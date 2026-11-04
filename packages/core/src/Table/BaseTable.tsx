@@ -208,10 +208,12 @@ interface TableRowProps<T extends Record<string, unknown>> {
   rowIndex: number;
   rowKey: string | number;
   /**
-   * The resolved canonical key for plugin consumption (`transformBodyRow`'s
-   * fourth argument). `undefined` when the table has no explicit `idKey` —
-   * index-keyed rows carry no stable identity, so identity-dependent plugins
-   * stay inert instead of keying by position.
+   * The resolved canonical key for first-party plugin consumption. Passed as
+   * an internal fourth `transformBodyRow` argument until the parent
+   * `TableRowContext` protocol lands; external transforms keep three args.
+   * `undefined` when the table has no explicit `idKey` — index-keyed rows
+   * carry no stable identity, so identity-dependent plugins stay inert
+   * instead of keying by position.
    */
   resolvedRowKey: string | number | undefined;
   columns: TableColumn<T>[];
@@ -328,7 +330,15 @@ function TableRowInner<T extends Record<string, unknown>>({
   // base htmlProp so plugins compose over it and can still override.
   const rowRenderProps = applyRowPlugins(
     plugins,
-    p => p.transformBodyRow,
+    p =>
+      p.transformBodyRow as
+        | ((
+            props: BodyRowRenderProps,
+            item: T,
+            index: number,
+            rowKey: string | number | undefined,
+          ) => BodyRowRenderProps)
+        | undefined,
     {
       htmlProps: ariaRowIndex == null ? {} : {'aria-rowindex': ariaRowIndex},
       xstyle: [],
