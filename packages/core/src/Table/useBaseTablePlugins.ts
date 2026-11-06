@@ -104,6 +104,9 @@ const VALID_TRANSFORM_KEYS = new Set([
   'transformTableContext',
 ]);
 
+/** Known non-transform fields on the TablePlugin interface. */
+const VALID_NON_TRANSFORM_KEYS = new Set(['usesCanonicalRowKey']);
+
 /**
  * Validate a plugin object in development mode.
  * Warns about common mistakes like misspelled transform names,
