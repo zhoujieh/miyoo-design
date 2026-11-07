@@ -501,6 +501,15 @@ export interface TablePlugin<
    */
   readonly rowModel?: TableRenderContext['rowModel'];
   /**
+   * Internal: this plugin reads the row's canonical identity from the row
+   * context. Declared explicitly instead of sniffing the transform's arity,
+   * so an unrelated four-parameter transform never opts a table in and a
+   * wrapped transform keeps working.
+   *
+   * @internal
+   */
+  readonly usesCanonicalRowKey?: boolean;
+  /**
    * Transform the column definitions before rendering.
    * Runs before any element-level transforms. Use to filter, reorder,
    * or inject synthetic columns (e.g. a selection checkbox column).
