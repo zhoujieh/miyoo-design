@@ -90,7 +90,7 @@ function sortPluginEntries<T extends Record<string, unknown>>(
 // Plugin Validation (dev mode only)
 // ======================================================================
 /** Known declaration fields on the TablePlugin interface. */
-const VALID_DECLARATION_KEYS = new Set(['rowModel']);
+const VALID_DECLARATION_KEYS = new Set(['rowModel', 'usesCanonicalRowKey']);
 
 /** Known transform method names on the TablePlugin interface. */
 const VALID_TRANSFORM_KEYS = new Set([
@@ -103,9 +103,6 @@ const VALID_TRANSFORM_KEYS = new Set([
   'transformScrollWrapper',
   'transformTableContext',
 ]);
-
-/** Known non-transform fields on the TablePlugin interface. */
-const VALID_NON_TRANSFORM_KEYS = new Set(['usesCanonicalRowKey']);
 
 /**
  * Validate a plugin object in development mode.

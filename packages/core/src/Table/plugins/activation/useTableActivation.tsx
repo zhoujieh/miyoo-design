@@ -22,7 +22,11 @@ import {mergeRefs} from '../../../utils/mergeRefs';
 import {warnOnce} from '../../../utils/devWarning';
 import {isRtlElement} from '../../../hooks/isRtlElement';
 import {hasInteractiveAncestor} from '../../../hooks/useClickableContainer';
-import type {TablePlugin, BodyRowRenderProps} from '../../types';
+import type {
+  TablePlugin,
+  BodyRowRenderProps,
+  TableRowContext,
+} from '../../types';
 
 // =============================================================================
 // Config Type
@@ -527,25 +531,40 @@ export function useTableActivation<T extends Record<string, unknown>>(
 
   return useMemo(
     (): TablePlugin<T> => ({
-      // Canonical identity opt-in: Table hands this transform the resolved
-      // key as its fourth argument (see `usesCanonicalRowKey`).
+      // Flat row model: one product row per data item. Non-flat models make
+      // the row kind `unknown`, which stays inert below.
+      rowModel: 'flat',
+      // Canonical identity opt-in: Table publishes the resolved key and its
+      // status on the row context (see `TableRowContext`).
       usesCanonicalRowKey: true,
       transformBodyRow(
         props: BodyRowRenderProps,
         item: T,
         _index: number,
-        rowKey?: string | number,
+        context?: TableRowContext,
       ): BodyRowRenderProps {
         const {getIsItemActivatable} = store.getConfig();
         // Eligibility resolves once per row update; the first subscriber
         // apply below reuses this result rather than re-invoking the caller
         // predicate, while later applies and every press re-resolve it live.
         const eligible = getIsItemActivatable?.(item) ?? true;
-        // No stable identity without an explicit idKey: stay inert rather
-        // than keying activation by row position. The parent owns the
-        // missing-idKey diagnostic, so an invalid value under an explicit
-        // idKey stays silent here.
-        if (rowKey === undefined) {
+        // Identity comes from the row context: no usable key without an
+        // explicit idKey, and repeated or unusable values stay inert rather
+        // than keying activation by row position. Rows of a declared
+        // non-flat model (grouped, tree, detail) stay inert too; an
+        // undeclared body transform leaves the model `custom`, which keeps
+        // product rows activatable. The parent owns the missing-idKey
+        // diagnostic, so an invalid value under an explicit idKey stays
+        // silent here.
+        const rowKey = context?.key;
+        const rowModel = context?.render.rowModel;
+        if (
+          rowKey === undefined ||
+          context?.identityStatus !== 'valid' ||
+          rowModel === 'grouped' ||
+          rowModel === 'tree' ||
+          rowModel === 'detail'
+        ) {
           return props;
         }
         // A row an earlier plugin already marked current keeps its
@@ -568,7 +587,10 @@ export function useTableActivation<T extends Record<string, unknown>>(
 
         // An earlier plugin's explicit tabIndex (including -1 for roving
         // focus) stays authoritative; rows are sequential stops by default.
+        // Both are restored when this row stops taking activation presses,
+        // so an earlier owner keeps its tab stop and key announcements.
         const tabIndex = props.htmlProps.tabIndex ?? 0;
+        const priorTabIndex = props.htmlProps.tabIndex;
 
         // Compose Enter/Space discoverability with earlier metadata instead
         // of replacing it.
@@ -631,8 +653,22 @@ export function useTableActivation<T extends Record<string, unknown>>(
               row.setAttribute('aria-keyshortcuts', keyShortcuts);
             } else {
               row.removeAttribute('data-activation-eligible');
-              row.removeAttribute('tabindex');
-              row.removeAttribute('aria-keyshortcuts');
+              // Restore what the transform saw, never blank it: a row the
+              // predicate excludes keeps an earlier owner's tab stop and key
+              // announcements.
+              if (priorTabIndex == null) {
+                row.removeAttribute('tabindex');
+              } else {
+                row.setAttribute('tabindex', String(priorTabIndex));
+              }
+              if (
+                priorShortcuts == null ||
+                typeof priorShortcuts !== 'string'
+              ) {
+                row.removeAttribute('aria-keyshortcuts');
+              } else {
+                row.setAttribute('aria-keyshortcuts', priorShortcuts);
+              }
             }
           };
           // The first apply reuses the render-time eligibility above, so the

@@ -209,15 +209,18 @@ interface TableRowProps<T extends Record<string, unknown>> {
   rowIndex: number;
   rowKey: string | number;
   /**
-   * The resolved canonical key for first-party plugin consumption. Passed as
-   * an internal fourth `transformBodyRow` argument to plugins that declare
-   * the `usesCanonicalRowKey` opt-in, until the parent `TableRowContext`
-   * protocol lands; external transforms keep three args. `undefined` when
-   * the table has no explicit `idKey` — index-keyed rows carry no stable
-   * identity, so identity-dependent plugins stay inert instead of keying
-   * by position.
+   * The row's canonical identity for the row context. `undefined` when the
+   * table has no explicit `idKey` or the row's value is unusable — rows
+   * without stable identity stay inert in identity-dependent plugins instead
+   * of keying by position.
    */
-  resolvedRowKey: string | number | undefined;
+  identityKey: string | number | undefined;
+  /**
+   * Whether the identity key is usable. Mirrors the row context's
+   * `identityStatus`: always `valid` unless an identity-consuming plugin
+   * opts the table into canonical resolution.
+   */
+  identityStatus: 'valid' | 'missing' | 'invalid' | 'duplicate';
   columns: TableColumn<T>[];
   plugins: TablePlugin<T>[];
   textOverflow: 'wrap' | 'truncate';
@@ -241,7 +244,8 @@ function TableRowInner<T extends Record<string, unknown>>({
   item,
   rowIndex,
   rowKey,
-  resolvedRowKey,
+  identityKey,
+  identityStatus,
   columns,
   plugins,
   textOverflow,
@@ -253,15 +257,15 @@ function TableRowInner<T extends Record<string, unknown>>({
   const context = useMemo<TableRowContext>(
     () =>
       Object.freeze({
-        key: rowKey,
-        identityStatus: 'valid',
+        key: identityKey,
+        identityStatus,
         kind: renderContext.rowModel === 'flat' ? 'product' : 'unknown',
         logicalIndex: rowIndex,
         logicalRowCount: renderContext.logicalRowCount,
         headerRowCount: renderContext.headerRowCount,
         render: renderContext,
       }),
-    [rowKey, rowIndex, renderContext],
+    [identityKey, identityStatus, rowIndex, renderContext],
   );
   // Build cells first
   const cells = columns.map((col, columnIndex) => {
@@ -332,15 +336,7 @@ function TableRowInner<T extends Record<string, unknown>>({
   // base htmlProp so plugins compose over it and can still override.
   const rowRenderProps = applyRowPlugins(
     plugins,
-    p =>
-      p.transformBodyRow as
-        | ((
-            props: BodyRowRenderProps,
-            item: T,
-            index: number,
-            rowKey: string | number | undefined,
-          ) => BodyRowRenderProps)
-        | undefined,
+    p => p.transformBodyRow,
     {
       htmlProps: ariaRowIndex == null ? {} : {'aria-rowindex': ariaRowIndex},
       xstyle: [],
@@ -349,7 +345,6 @@ function TableRowInner<T extends Record<string, unknown>>({
     context,
     item,
     rowIndex,
-    resolvedRowKey,
   );
 
   const row = (
@@ -394,7 +389,10 @@ function areRowPropsEqual<T extends Record<string, unknown>>(
   if (prevProps.rowKey !== nextProps.rowKey) {
     return false;
   }
-  if (prevProps.resolvedRowKey !== nextProps.resolvedRowKey) {
+  if (prevProps.identityKey !== nextProps.identityKey) {
+    return false;
+  }
+  if (prevProps.identityStatus !== nextProps.identityStatus) {
     return false;
   }
   if (
@@ -712,11 +710,10 @@ function BaseTableInner<T extends Record<string, unknown>>({
         }
       : mergedStyle;
 
-  // Canonical identity for the new-capability path. A plugin consumes
-  // identity by declaring the internal `usesCanonicalRowKey` opt-in; until
-  // the parent row-context protocol lands, that flag is the opt-in signal.
-  // Tables without such a plugin keep released key behavior exactly,
-  // with no diagnostics.
+  // Canonical identity for the row context. A plugin consumes identity by
+  // declaring the internal `usesCanonicalRowKey` opt-in, which publishes the
+  // resolved key and its status on the row context; tables without such a
+  // plugin keep released key behavior exactly, with no diagnostics.
   const canonicalIdentityOptIn = plugins.some(
     p => p.transformBodyRow != null && p.usesCanonicalRowKey === true,
   );
@@ -826,14 +823,14 @@ function BaseTableInner<T extends Record<string, unknown>>({
           <TableBody>
             {hasData
               ? data.map((item, rowIndex) => {
-                  // The canonical key identity consumers use. Without the
-                  // opt-in this is the released logic exactly: the row index,
-                  // the function result, or the string projection (even of a
-                  // missing value). On the opt-in path a valid unique key
-                  // resolves, anything else stays inert with a deterministic
-                  // per-record fallback; function keys keep their type in
-                  // callbacks while type-tagged React keys tell numeric `0`
-                  // from string `"0"`.
+                  // The canonical key identity consumers read from the row
+                  // context. Without the opt-in this is the released logic
+                  // exactly: the row index, the function result, or the string
+                  // projection (even of a missing value). On the opt-in path a
+                  // valid unique key resolves, anything else stays inert with
+                  // a deterministic per-record fallback; function keys keep
+                  // their type in callbacks while type-tagged React keys tell
+                  // numeric `0` from string `"0"`.
                   const resolvedRowKey =
                     canonicalIdentityOptIn && idKey != null
                       ? resolvedKeys[rowIndex]
@@ -846,6 +843,28 @@ function BaseTableInner<T extends Record<string, unknown>>({
                         : typeof idKey === 'function'
                           ? idKey(item)
                           : String(item[idKey]);
+                  // The context identity: released behavior exactly without
+                  // the opt-in; the resolved key and its status with it, so a
+                  // missing idKey, an unusable value, or a repeated value
+                  // stays inert in identity-dependent plugins.
+                  const identityKey = !canonicalIdentityOptIn
+                    ? rowKey
+                    : idKey != null
+                      ? resolvedRowKey
+                      : undefined;
+                  const identityStatus = !canonicalIdentityOptIn
+                    ? ('valid' as const)
+                    : idKey == null
+                      ? ('missing' as const)
+                      : resolvedRowKey !== undefined
+                        ? ('valid' as const)
+                        : canonicalKeys[rowIndex] !== undefined
+                          ? ('duplicate' as const)
+                          : (typeof idKey === 'function'
+                                ? idKey(item)
+                                : item[idKey]) == null
+                            ? ('missing' as const)
+                            : ('invalid' as const);
                   // Type-tagged reconciliation keys live only on the
                   // new-capability path; the released path keeps its keys
                   // exactly. Valid keys carry a type tag and invalid rows a
@@ -864,7 +883,8 @@ function BaseTableInner<T extends Record<string, unknown>>({
                       item={item}
                       rowIndex={rowIndex}
                       rowKey={rowKey}
-                      resolvedRowKey={resolvedRowKey}
+                      identityKey={identityKey}
+                      identityStatus={identityStatus}
                       columns={resolvedColumns}
                       plugins={plugins}
                       textOverflow={textOverflow}

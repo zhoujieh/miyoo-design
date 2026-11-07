@@ -901,7 +901,7 @@ component DateInput(props: DateInputProps)
   prop size?: DateInputSize = 'md'
   prop status?: InputStatus
   prop statusVariant?: FieldStatusPlacement = 'attached'
-  prop value?: ISODateString
+  prop value?: ISODateString | undefined
   prop weekStartsOn?: DayOfWeek | DayOfWeekName = 0
   prop width?: SizeValue
   inherits AriaAttributes, DOMAttributes, HTMLAttributes
@@ -977,7 +977,7 @@ component DateTimeInput(props: DateTimeInputProps)
   prop timeLabel?: string
   prop timeOptionInterval?: DateTimeInputTimeOptionInterval
   prop timePlaceholder?: string = "Select a time"
-  prop value?: ISODateTimeString
+  prop value?: ISODateTimeString | undefined
   prop weekStartsOn?: DayOfWeek | DayOfWeekName = 0
   prop width?: SizeValue
   inherits AriaAttributes, DOMAttributes, HTMLAttributes
@@ -2544,7 +2544,7 @@ component TimeInput(props: TimeInputProps)
   prop size?: TimeInputSize = 'md'
   prop status?: InputStatus
   prop statusVariant?: FieldStatusPlacement = 'attached'
-  prop value?: ISOTimeString
+  prop value?: ISOTimeString | undefined
   prop width?: SizeValue
   inherits AriaAttributes, DOMAttributes, HTMLAttributes
 component Timer(props: TimerProps)
@@ -2950,7 +2950,7 @@ hook useResizable
   overload <const Config extends UseResizableSingleConfig>(config: SingleResizableArgument<Config>) => ResizableRegion
   overload <const Config extends UseResizableMultiConfig>(config: MultiResizableArgument<Config>) => Record<string, ResizableRegion>
 hook useScrollLock: (isLocked: boolean) => void
-hook useScrollOverflow: () => { overflowStart: boolean; overflowEnd: boolean; hasOverflow: boolean; scrollRef: (el: HTMLElement | null) => void }
+hook useScrollOverflow: () => { scrollRef: (el: HTMLElement | null) => void; overflowStart: boolean; overflowEnd: boolean; hasOverflow: boolean }
 hook useScrollableArea: ({…}: UseScrollableAreaOptions) => UseScrollableAreaResult
 hook useSelectedItemOffset: ({…}: UseSelectedItemOffsetOptions) => UseSelectedItemOffsetResult
 hook useSideNavCollapse: () => SideNavCollapseState
@@ -5505,9 +5505,23 @@ interface TableProps<T extends Record<string, unknown>> extends Omit<BaseTablePr
   verticalAlign?: TableVerticalAlign = 'middle'
   xstyle?: StyleXStyles
   inherits AriaAttributes, DOMAttributes, HTMLAttributes
+interface TableRenderContext
+  headerRowCount: number
+  logicalRowCount: number
+  mode: 'data' | 'children'
+  rowModel: 'flat' | 'tree' | 'grouped' | 'detail' | 'custom'
+  viewport: React.RefObject<HTMLDivElement | null>
 interface TableRenderProps
   htmlProps: HTMLAttributes<HTMLTableElement>
   xstyle: StyleXStyles[]
+interface TableRowContext
+  headerRowCount: number
+  identityStatus: 'valid' | 'missing' | 'invalid' | 'duplicate'
+  key: string | number | undefined
+  kind: 'product' | 'synthetic' | 'unknown'
+  logicalIndex: number
+  logicalRowCount: number
+  render: TableRenderContext
 interface TableRowProps extends BaseProps<HTMLTableRowElement> (props of TableRow)
 interface TableRowStatus
   color: TableRowStatusColor | (string & {})
@@ -5518,23 +5532,9 @@ interface TableSelectionState
   hasSelection: boolean
   selectedCount: number
   selectedKeys: ReadonlySet<string>
-interface TableRenderContext
-  headerRowCount: number
-  logicalRowCount: number
-  mode: 'data' | 'children'
-  rowModel: 'flat' | 'tree' | 'grouped' | 'detail' | 'custom'
-  viewport: React.RefObject<HTMLDivElement | null>
 interface TableSelectionToolbarProps extends Omit<ToolbarProps, 'endContent' | 'label'> (props of TableSelectionToolbar)
 interface TableSemanticRowStatus
   color?: never
-interface TableRowContext
-  headerRowCount: number
-  identityStatus: 'valid' | 'missing' | 'invalid' | 'duplicate'
-  key: string | number | undefined
-  kind: 'product' | 'synthetic' | 'unknown'
-  logicalIndex: number
-  logicalRowCount: number
-  render: TableRenderContext
   icon?: never
   label: string
   status: 'success' | 'warning' | 'error'
@@ -6261,7 +6261,7 @@ interface UseTableRowExpansionConfig<T extends Record<string, unknown>>
   panelVariant?: 'muted' | 'transparent' = 'transparent'
   renderExpanded: (item: T) => ReactNode
 interface UseTableRowIndexConfig<T extends Record<string, unknown>>
-  data: T[]
+  data?: T[]
   getRowKey?: (item: T) => string
   label?: ReactNode = '#'
   startFrom?: number = 1
@@ -6278,7 +6278,7 @@ interface UseTableSelectionConfig<T extends Record<string, unknown>>
   onSelectAll: (event: { isAllSelected: boolean }) => void
   onSelectItem: (event: { item: T; isSelected: boolean }) => void
 interface UseTableSelectionStateConfig<T extends Record<string, unknown>>
-  data?: T[]
+  data: T[]
   getIsItemEnabled?: (item: T) => boolean = () => true
   getIsItemSelectable?: (item: T) => boolean = () => true
   idKey: (keyof T & string) | ((item: T) => string)
@@ -8752,8 +8752,10 @@ TableHeaderCellProps (.)
 TableHeaderProps (.)
 TablePlugin (.)
 TableProps (.)
+TableRenderContext (.)
 TableRenderProps (.)
 TableRow (.)
+TableRowContext (.)
 TableRowProps (.)
 TableRowStatus (.)
 TableSelectionState (.)
@@ -8772,10 +8774,8 @@ UseTableActivationConfig (.)
 UseTableColumnResizeConfig (.)
 UseTableColumnSettingsConfig (.)
 UseTableColumnSettingsStateConfig (.)
-TableRenderContext (.)
 UseTableColumnSettingsStateReturn (.)
 UseTableFilteringConfig (.)
-TableRowContext (.)
 UseTableGroupedRowsConfig (.)
 UseTableGroupedRowsResult (.)
 UseTablePaginationConfig (.)
@@ -10358,7 +10358,7 @@ target checkbox-label (CheckboxInput)
 target checkbox-list (CheckboxList)
 target citation (Citation) props [variant]
 target clickable-card (ClickableCard) props [variant]
-target code (Code) props [color]
+target code (Code) props [color, size]
 target code-block (CodeBlock) props [container, language, size]
 target code-block-copy-button (CodeBlock)
 target code-block-header (CodeBlock) props [container, language, size]
@@ -10641,7 +10641,7 @@ attr data-sender (theme reflection on 2 targets)
 attr data-shade (theme reflection on 1 target)
 attr data-shape (theme reflection on 5 targets)
 attr data-side (theme reflection on 3 targets)
-attr data-size (theme reflection on 55 targets)
+attr data-size (theme reflection on 56 targets)
 attr data-snap (theme reflection on 1 target)
 attr data-state (theme reflection on 7 targets)
 attr data-status (theme reflection on 24 targets)

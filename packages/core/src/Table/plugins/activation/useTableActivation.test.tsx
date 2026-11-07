@@ -20,7 +20,12 @@ import {
   selectionEndsIntersectRow,
 } from './useTableActivation';
 import {useTableSelection} from '../selection/useTableSelection';
-import type {BodyRowRenderProps, TableColumn, TablePlugin} from '../../types';
+import type {
+  BodyRowRenderProps,
+  TableColumn,
+  TablePlugin,
+  TableRowContext,
+} from '../../types';
 import {__resetDevWarnings} from '../../../utils/devWarning';
 
 // =============================================================================
@@ -1091,7 +1096,7 @@ describe('paint ownership and cleanup', () => {
       striped: boolean;
       dividers: 'rows' | 'none';
     }) {
-      const [activeKey, setActiveKey] = useState<string | null>('2');
+      const [activeKey, setActiveKey] = useState<string | number | null>('2');
       const plugin = useTableActivation<Member>({
         activeKey,
         onActivate: (_item, key) => setActiveKey(key),
@@ -1590,12 +1595,12 @@ describe('review follow-ups, round three', () => {
     // must not switch the table onto canonical keys and diagnostics.
     function nosyPlugin(): TablePlugin<Member> {
       return {
-        transformBodyRow: ((
+        transformBodyRow: (
           props: BodyRowRenderProps,
           _item: Member,
           _index: number,
           _extra: unknown,
-        ) => props) as TablePlugin<Member>['transformBodyRow'],
+        ) => props,
       };
     }
     try {
@@ -1631,12 +1636,7 @@ describe('review follow-ups, round three', () => {
       const wrapped = useMemo<TablePlugin<Member>>(() => {
         const inner = activation.transformBodyRow;
         type FourArgTransform = (
-          ...args: [
-            BodyRowRenderProps,
-            Member,
-            number,
-            (string | number | undefined)?,
-          ]
+          ...args: [BodyRowRenderProps, Member, number, TableRowContext?]
         ) => BodyRowRenderProps;
         const fourArg: FourArgTransform | undefined = inner;
         const transformBodyRow: FourArgTransform = (...args) =>
@@ -1729,5 +1729,52 @@ describe('review follow-ups, round three', () => {
     } finally {
       warn.mockRestore();
     }
+  });
+
+  it('restores an earlier tab stop and shortcuts when the predicate excludes the row', () => {
+    const onActivate = vi.fn();
+    function rovingPlugin(): TablePlugin<Member> {
+      return {
+        transformBodyRow: props => ({
+          ...props,
+          htmlProps: {
+            ...props.htmlProps,
+            tabIndex: -1,
+            'aria-keyshortcuts': 'Alt+A',
+          },
+        }),
+      };
+    }
+    function Harness({allowAll}: {allowAll: boolean}) {
+      const plugin = useTableActivation<Member>({
+        activeKey: null,
+        onActivate,
+        getIsItemActivatable: item => allowAll || item.id !== '1',
+      });
+      const plugins = useMemo(
+        () => ({roving: rovingPlugin(), activation: plugin}),
+        [plugin],
+      );
+      return (
+        <Table
+          data={members}
+          columns={memberColumns}
+          idKey="id"
+          plugins={plugins}
+        />
+      );
+    }
+    const {rerender} = render(<Harness allowAll={true} />);
+    const rows = bodyRows();
+    // Eligible: activation affordances compose over the earlier owner.
+    expect(rows[0].getAttribute('tabindex')).toBe('-1');
+    expect(rows[0].getAttribute('aria-keyshortcuts')).toContain('Enter');
+    // Excluded after a flip: the earlier owner's values come back instead
+    // of leaving the row with no tab stop or shortcuts.
+    rerender(<Harness allowAll={false} />);
+    expect(rows[0].getAttribute('tabindex')).toBe('-1');
+    expect(rows[0].getAttribute('aria-keyshortcuts')).toBe('Alt+A');
+    fireEvent.click(rows[0]);
+    expect(onActivate).not.toHaveBeenCalled();
   });
 });
