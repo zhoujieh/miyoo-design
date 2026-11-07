@@ -1525,10 +1525,7 @@ describe('RichTextEditorToolbar', () => {
         toolbar={<RichTextEditorToolbar />}
       />,
     );
-    expect(screen.getByRole('button', {name: 'Bold'})).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
+    expect(screen.getByRole('button', {name: 'Bold'})).toBeDisabled();
   });
 
   it('renders a theme-registered icon override for a richtext:* key', () => {
@@ -2388,17 +2385,12 @@ describe('toolbar follows the editable props after mount', () => {
         toolbar={<RichTextEditorToolbar />}
       />,
     );
-    expect(screen.getByRole('button', {name: 'Bold'})).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
+    expect(screen.getByRole('button', {name: 'Bold'})).toBeDisabled();
 
     rerender(
       <RichTextEditor label="Notes" toolbar={<RichTextEditorToolbar />} />,
     );
-    expect(screen.getByRole('button', {name: 'Bold'})).not.toHaveAttribute(
-      'aria-disabled',
-    );
+    expect(screen.getByRole('button', {name: 'Bold'})).toBeEnabled();
 
     rerender(
       <RichTextEditor
@@ -2407,10 +2399,7 @@ describe('toolbar follows the editable props after mount', () => {
         toolbar={<RichTextEditorToolbar />}
       />,
     );
-    expect(screen.getByRole('button', {name: 'Bold'})).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
+    expect(screen.getByRole('button', {name: 'Bold'})).toBeDisabled();
   });
 });
 

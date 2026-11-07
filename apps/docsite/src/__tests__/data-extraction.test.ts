@@ -285,12 +285,7 @@ describe('componentRegistry', () => {
       'ChartTooltip',
     ]);
     expect(components['@astryxdesign/richtext'].map(comp => comp.name)).toEqual(
-      [
-        'RichTextEditor',
-        'RichTextEditorAutoLinkPlugin',
-        'RichTextEditorToolbar',
-        'RichTextView',
-      ],
+      ['RichTextEditor'],
     );
     expect(components['@astryxdesign/vega'].map(comp => comp.name)).toEqual([
       'VegaChart',

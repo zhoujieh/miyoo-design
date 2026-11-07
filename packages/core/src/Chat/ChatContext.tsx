@@ -12,9 +12,8 @@
  *   ChatComposerInput, ChatSendButton, and custom inputs.
  */
 
-import {use, type RefObject} from 'react';
+import {createContext, use, type RefObject} from 'react';
 import {createLayerScopedContext} from '../Layer/layerScopedContext';
-import {createSharedContext} from '../utils/sharedContext';
 
 export type ChatMessageSender = 'user' | 'assistant' | 'system';
 export type ChatDensity = 'compact' | 'balanced' | 'spacious';
@@ -25,11 +24,7 @@ export interface ChatMessageContextValue {
 }
 
 export const ChatMessageContext =
-  createLayerScopedContext<ChatMessageContextValue | null>(
-    'ChatMessageContext',
-    1,
-    null,
-  );
+  createLayerScopedContext<ChatMessageContextValue | null>(null);
 ChatMessageContext.displayName = 'ChatMessageContext';
 
 export function useChatMessageContext(): ChatMessageContextValue | null {
@@ -41,11 +36,7 @@ export interface ChatListContextValue {
 }
 
 export const ChatListContext =
-  createLayerScopedContext<ChatListContextValue | null>(
-    'ChatListContext',
-    1,
-    null,
-  );
+  createLayerScopedContext<ChatListContextValue | null>(null);
 ChatListContext.displayName = 'ChatListContext';
 
 export function useChatListContext(): ChatListContextValue | null {
@@ -92,11 +83,7 @@ export interface ChatComposerContextValue {
 }
 
 export const ChatComposerContext =
-  createSharedContext<ChatComposerContextValue | null>(
-    'ChatComposerContext',
-    1,
-    null,
-  );
+  createContext<ChatComposerContextValue | null>(null);
 ChatComposerContext.displayName = 'ChatComposerContext';
 
 export function useChatComposerContext(): ChatComposerContextValue | null {
@@ -114,12 +101,9 @@ export interface ChatLayoutContextValue {
   contentRef: (el: HTMLElement | null) => void;
 }
 
-export const ChatLayoutContext =
-  createSharedContext<ChatLayoutContextValue | null>(
-    'ChatLayoutContext',
-    1,
-    null,
-  );
+export const ChatLayoutContext = createContext<ChatLayoutContextValue | null>(
+  null,
+);
 ChatLayoutContext.displayName = 'ChatLayoutContext';
 
 export function useChatLayoutContext(): ChatLayoutContextValue | null {

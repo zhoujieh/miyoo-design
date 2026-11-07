@@ -15,7 +15,7 @@
  * - /packages/core/src/Table/index.ts (exports if types change)
  */
 
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 import type {TableVerticalAlign} from './types';
 
 export interface TableContextValue {
@@ -27,9 +27,5 @@ export interface TableContextValue {
   textOverflow: 'wrap' | 'truncate';
 }
 
-export const TableContext = createLayerScopedContext<TableContextValue | null>(
-  'TableContext',
-  1,
-  null,
-);
+export const TableContext = createContext<TableContextValue | null>(null);
 TableContext.displayName = 'TableContext';

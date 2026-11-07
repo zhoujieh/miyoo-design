@@ -17,7 +17,7 @@
  */
 
 import {RadioListReasonContext} from './RadioListReasonContext';
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 import React, {
   useCallback,
   useId,
@@ -63,12 +63,9 @@ export interface RadioListContextValue {
   status?: InputStatus;
 }
 
-export const RadioListContext =
-  createLayerScopedContext<RadioListContextValue | null>(
-    'RadioListContext',
-    1,
-    null,
-  );
+export const RadioListContext = createContext<RadioListContextValue | null>(
+  null,
+);
 RadioListContext.displayName = 'RadioListContext';
 
 const styles = stylex.create({

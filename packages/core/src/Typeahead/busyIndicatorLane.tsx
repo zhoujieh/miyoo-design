@@ -9,8 +9,7 @@
  * @position Package-internal; not exported from the package entry point
  */
 
-import {use, useSyncExternalStore} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use, useSyncExternalStore} from 'react';
 
 /**
  * How the base hands its busy state to a wrapper that owns the inline-end lane.
@@ -93,11 +92,7 @@ export function useIsBusy(lane: BusyIndicatorLane): boolean {
   return useSyncExternalStore(lane.subscribe, lane.getIsBusy, lane.getIsBusy);
 }
 
-const BusyIndicatorLaneContext = createSharedContext<BusyIndicatorLane | null>(
-  'BusyIndicatorLaneContext',
-  1,
-  null,
-);
+const BusyIndicatorLaneContext = createContext<BusyIndicatorLane | null>(null);
 BusyIndicatorLaneContext.displayName = 'BusyIndicatorLaneContext';
 
 export const BusyIndicatorLaneProvider = BusyIndicatorLaneContext.Provider;

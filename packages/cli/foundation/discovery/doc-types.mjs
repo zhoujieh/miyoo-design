@@ -27,8 +27,7 @@
  *   none), and a `<topic>.doc.<lang>.mjs` overlay against
  *   `ReferenceTranslationDoc`;
  * - themes root: `ThemeDoc`;
- * - iconSets root: `IconSetDoc`, and a set's own definition (stamped
- *   `type: 'icon-definition'`) `IconDefinitionDoc`.
+ * - iconSets root: `IconSetDoc`.
  * Every finding is a warning, names the field, and says how to fix it.
  *
  * @input Doc files with the root each was found in, the package root, and the
@@ -313,13 +312,7 @@ function expectedType(ts, root, exportName, node, core = false) {
     return {typeExpr: authoring('ThemeDoc'), typeName: 'ThemeDoc'};
   }
   if (root === 'icon-sets') {
-    // A set's own definitions live in its folder too.
-    return shape?.stamp === 'icon-definition'
-      ? {
-          typeExpr: authoring('IconDefinitionDoc'),
-          typeName: 'IconDefinitionDoc',
-        }
-      : {typeExpr: authoring('IconSetDoc'), typeName: 'IconSetDoc'};
+    return {typeExpr: authoring('IconSetDoc'), typeName: 'IconSetDoc'};
   }
   if (translation) {
     return {

@@ -14,12 +14,7 @@
  * marker and does not inherit the formatting request.
  */
 
-import type {ReactNode} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, type ReactNode} from 'react';
 
-export const ItemMarkerColumnsContext = createSharedContext<ReactNode>(
-  'ItemMarkerColumnsContext',
-  1,
-  null,
-);
+export const ItemMarkerColumnsContext = createContext<ReactNode>(null);
 ItemMarkerColumnsContext.displayName = 'ItemMarkerColumnsContext';

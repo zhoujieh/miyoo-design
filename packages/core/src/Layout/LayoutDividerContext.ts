@@ -16,16 +16,12 @@
  * - /packages/core/src/Layout/LayoutFooter.tsx
  */
 
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
 export interface LayoutDividerContextValue {
   defaultHasDividers: boolean;
 }
 
 export const LayoutDividerContext =
-  createLayerScopedContext<LayoutDividerContextValue | null>(
-    'LayoutDividerContext',
-    1,
-    null,
-  );
+  createContext<LayoutDividerContextValue | null>(null);
 LayoutDividerContext.displayName = 'LayoutDividerContext';

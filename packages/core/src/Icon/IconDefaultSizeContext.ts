@@ -10,14 +10,10 @@
  */
 
 import {use} from 'react';
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 import type {IconSize} from './IconSize.stylex';
 
-const IconDefaultSizeContext = createLayerScopedContext<IconSize | null>(
-  'IconDefaultSizeContext',
-  1,
-  null,
-);
+const IconDefaultSizeContext = createContext<IconSize | null>(null);
 IconDefaultSizeContext.displayName = 'IconDefaultSizeContext';
 
 export const IconDefaultSizeProvider = IconDefaultSizeContext.Provider;

@@ -3,9 +3,8 @@
 /**
  * @file pressFeedback.ts
  * @input The press state machine (pressGesture.ts), the menu-press and
- *   press-group markers and the scroll-view test (scrollView.ts). Also the
- *   input clock (inputAge.ts) and the document's pointer, keyboard, scroll
- *   and visibility events
+ *   press-group markers, the scroll-view test (scrollView.ts) and the document's pointer, keyboard, scroll and
+ *   visibility events
  * @output PRESSABLE_ATTRIBUTE, PRESSED_ATTRIBUTE, pressableProps,
  *   pressFadeMs, installPressFeedback, cancelPress and installBoxHold
  * @position The DOM half of the touch press model. usePressFeedback installs
@@ -29,9 +28,8 @@
 //
 // A finger waits only inside a scroller. Outside one, a surface highlights in
 // the frame the finger lands, as a UIControl does. Inside one, it waits the
-// content-touch delay, because the touch can become a scroll. The delay counts
-// from the touch's own timestamp, so a late listener does not add to it. Rows
-// follow the same rule.
+// content-touch delay, because the touch can become a scroll. Rows follow the
+// same rule.
 //
 // A surface's hold does nothing, so it keeps the browser's long-press text
 // selection (AST-094). Only an element whose hold does something suppresses
@@ -53,7 +51,6 @@ import {reducedMotionFadeConsts} from '../motion/reducedMotion.stylex';
 import {parseMotionRoleValue} from '../motion/roles';
 import {subscribeInput} from './inputStream';
 import {isInsideScrollView} from './scrollView';
-import {msSinceInput} from './inputAge';
 import {TOUCH_QUERY} from './touchPresentation';
 import {holdsPressThroughDrag} from '../privateAttributes/pressHoldsDrag.stylex';
 import {isTrackedByGroup} from '../privateAttributes/pressGroupItem.stylex';
@@ -332,7 +329,7 @@ function clearTimer(slot: Slot): void {
  * - The same during the fade strands `fading` and the tracking slot, which
  *   holds an element that a virtualized list may have unmounted.
  */
-function apply(slot: Slot, step: PressStep, sinceEventMs = 0): void {
+function apply(slot: Slot, step: PressStep): void {
   const live = slot.live;
   if (live == null) {
     return;
@@ -371,13 +368,8 @@ function apply(slot: Slot, step: PressStep, sinceEventMs = 0): void {
     } else {
       // A TIMER, never `requestAnimationFrame`: iOS throttles frame callbacks
       // while a scroll runs, so a frame-based delay would fire late, after the
-      // scroll, and paint a control nobody is pressing any more. The onset
-      // counts from the touch, so the time the listener waited comes off it.
-      const delay =
-        kind === 'onset'
-          ? Math.max(0, TIMER_MS.onset - sinceEventMs)
-          : TIMER_MS[kind];
-      const timer = setTimeout(fire, delay);
+      // scroll, and paint a control nobody is pressing any more.
+      const timer = setTimeout(fire, TIMER_MS[kind]);
       live.timer = () => clearTimeout(timer);
     }
   }
@@ -614,7 +606,6 @@ function onPointerDown(event: PointerEvent): void {
       y: event.clientY,
       delayed: isInsideScrollView(element),
     }),
-    msSinceInput(event.timeStamp, event),
   );
 }
 

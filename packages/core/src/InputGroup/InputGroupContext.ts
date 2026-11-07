@@ -10,7 +10,7 @@
  */
 
 import {use} from 'react';
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
 export interface InputGroupContextValue {
   isInGroup: true;
@@ -20,12 +20,9 @@ export interface InputGroupContextValue {
   describedByIDs?: string;
 }
 
-export const InputGroupContext =
-  createLayerScopedContext<InputGroupContextValue | null>(
-    'InputGroupContext',
-    1,
-    null,
-  );
+export const InputGroupContext = createContext<InputGroupContextValue | null>(
+  null,
+);
 InputGroupContext.displayName = 'InputGroupContext';
 
 /**

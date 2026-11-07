@@ -4,7 +4,7 @@
 
 /**
  * @file LinkContext.ts
- * @input createSharedContext, LinkComponentType
+ * @input React createContext, LinkComponentType
  * @output Exports LinkContext and LinkContextValue
  * @position Context definition for polymorphic link support
  *
@@ -19,8 +19,8 @@
  * - /packages/core/src/Link/Link.doc.mjs
  */
 
+import {createContext} from 'react';
 import type {LinkComponentType} from './types';
-import {createSharedContext} from '../utils/sharedContext';
 
 /**
  * Context value for the link provider.
@@ -33,9 +33,5 @@ export interface LinkContextValue {
  * Context for providing a custom link component to all Astryx components.
  * Defaults to null (components fall back to native `<a>`).
  */
-export const LinkContext = createSharedContext<LinkContextValue | null>(
-  'LinkContext',
-  1,
-  null,
-);
+export const LinkContext = createContext<LinkContextValue | null>(null);
 LinkContext.displayName = 'LinkContext';

@@ -1931,13 +1931,10 @@ for (const [viewport, colorMode] of [
   });
 }
 
-// RichText blocks take the direction of the surface around them, whatever
-// their first strong character. Markdown blocks take the direction of their
-// own text, and the provider's when their text has no strong character.
+// spec:AST-061 FR6: every block takes the direction of the surface around
+// it, whatever its first strong character, on both surfaces.
 for (const direction of ['ltr', 'rtl'] as const) {
-  test(`blocks take their surface's direction rule (${direction})`, async ({
-    page,
-  }) => {
+  test(`blocks take the provider direction (${direction})`, async ({page}) => {
     const errors = await openStory(
       page,
       STORY.sideBySide,
@@ -1947,43 +1944,24 @@ for (const direction of ['ltr', 'rtl'] as const) {
     await waitForDocument(page, MARKDOWN);
     await waitForDocument(page, RICH_TEXT);
     for (const surface of [MARKDOWN, RICH_TEXT]) {
-      const ownText = surface === MARKDOWN;
-      // RichText: every block, and inside blocks too: table rows and cells,
-      // list items, and paragraphs. Markdown: every prose block and table
-      // cell, read against its own text; a container or wrapper is not
-      // checked, because it takes its parent's direction.
-      const mismatched = await page.evaluate(
-        ({selector, provider, isOwnText}) => {
-          const strong =
-            /[A-Za-z\u00C0-\u024F\u0370-\u03FF\u0400-\u04FF\u3040-\u9FFF\uAC00-\uD7AF]|([\u0590-\u08FF\uFB1D-\uFDFF\uFE70-\uFEFF])/u;
-          const expectedFor = (element: Element): string => {
-            if (!isOwnText) {
-              return provider;
-            }
-            const match = strong.exec(element.textContent ?? '');
-            return match == null ? provider : match[1] != null ? 'rtl' : 'ltr';
-          };
-          const targets = isOwnText
-            ? ':is([role="paragraph"], p, h1, h2, h3, h4, h5, h6, blockquote, li, th, td)'
-            : ':is([data-parity-block], tr, th, td, li, p)';
-          return [
+      const geometry = await surfaceGeometry(page, surface);
+      const otherDirection = geometry.blocks
+        .filter(block => block.direction !== direction)
+        .map(block => block.key);
+      expect(otherDirection, surface).toEqual([]);
+      // Inside blocks too: table rows and cells, list items, and paragraphs.
+      const nested = await page.evaluate(
+        ({selector, expected}) =>
+          [
             ...document.querySelectorAll(
-              `${selector} [data-parity-body] ${targets}`,
+              `${selector} [data-parity-body] :is(tr, th, td, li, p)`,
             ),
           ]
-            .filter(
-              element =>
-                getComputedStyle(element).direction !== expectedFor(element),
-            )
-            .map(
-              element =>
-                (element as HTMLElement).dataset.parityBlock ??
-                `${element.tagName} ${(element.textContent ?? '').slice(0, 24)}`,
-            );
-        },
-        {selector: surface, provider: direction, isOwnText: ownText},
+            .filter(element => getComputedStyle(element).direction !== expected)
+            .map(element => element.tagName),
+        {selector: surface, expected: direction},
       );
-      expect(mismatched, surface).toEqual([]);
+      expect(nested, `${surface} nested`).toEqual([]);
     }
     expect(errors).toEqual([]);
   });

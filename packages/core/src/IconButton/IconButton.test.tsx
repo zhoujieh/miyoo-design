@@ -159,7 +159,7 @@ describe('IconButton', () => {
     );
 
     const button = screen.getByRole('button');
-    expect(button).toHaveAttribute('aria-disabled', 'true');
+    expect(button).toBeDisabled();
     await user.click(button);
     expect(handleClick).not.toHaveBeenCalled();
   });

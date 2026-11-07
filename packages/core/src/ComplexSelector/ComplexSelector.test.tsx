@@ -439,8 +439,9 @@ describe('ComplexSelector', () => {
       </ComplexSelector>,
     );
 
-    // Closed, the surface carries no dialog role, so find the layer itself.
-    const popover = document.querySelector('[popover]');
+    const popover = screen
+      .getByRole('dialog', {hidden: true})
+      .closest('[popover]');
     expect(popover?.getAttribute('style')).toContain(
       'position-area: self-block-end span-self-inline-start',
     );

@@ -4,7 +4,7 @@
 
 /**
  * @file LayoutAreaContext.ts
- * @input Uses createSharedContext
+ * @input Uses React createContext
  * @output Exports LayoutAreaContext and LayoutArea type
  * @position Context for layout slot detection
  *
@@ -12,14 +12,19 @@
  * - /packages/core/src/Layout/Layout.doc.mjs
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
 /**
  * Layout area type representing which slot a component is rendered in.
  * Used by content area components to detect their position and adjust styling.
  */
 export type LayoutArea =
-  'header' | 'footer' | 'content' | 'start' | 'end' | null;
+  | 'header'
+  | 'footer'
+  | 'content'
+  | 'start'
+  | 'end'
+  | null;
 
 /**
  * Context for detecting which layout area a component is rendered in.
@@ -28,9 +33,5 @@ export type LayoutArea =
  * - Apply correct semantic elements
  * - Adjust internal spacing
  */
-export const LayoutAreaContext = createSharedContext<LayoutArea>(
-  'LayoutAreaContext',
-  1,
-  null,
-);
+export const LayoutAreaContext = createContext<LayoutArea>(null);
 LayoutAreaContext.displayName = 'LayoutAreaContext';

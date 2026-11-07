@@ -13,8 +13,7 @@
  * - /packages/core/src/Layer/LayerProvider.tsx
  */
 
-import {use} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use} from 'react';
 
 /**
  * The inset an app declares for a persistent bar floating over a viewport
@@ -69,11 +68,7 @@ export interface LayerContextValue {
  * React context for the layer provider.
  * Default value is null — hooks detect this and use the fallback.
  */
-export const LayerContext = createSharedContext<LayerContextValue | null>(
-  'LayerContext',
-  1,
-  null,
-);
+export const LayerContext = createContext<LayerContextValue | null>(null);
 LayerContext.displayName = 'LayerContext';
 
 /**

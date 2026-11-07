@@ -31,6 +31,7 @@
     "@astryxdesign/theme-neutral": "*",
     "@astryxdesign/theme-stone": "*",
     "@astryxdesign/theme-y2k": "*",
+    "@zhoujieh/miyoo-design": "*",
     "@astryxdesign/vega": "*",
     "fflate": "^0.8.2",
     "lucide-react": "^1.18.0",

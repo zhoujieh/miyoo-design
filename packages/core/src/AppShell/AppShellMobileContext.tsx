@@ -4,7 +4,7 @@
 
 /**
  * @file AppShellMobileContext.tsx
- * @input Uses createSharedContext, use
+ * @input Uses React createContext, use
  * @output Exports AppShellMobileContext, useAppShellMobile
  * @position Internal context for mobile nav state; consumed by MobileNavToggle, TopNav (future)
  *
@@ -13,8 +13,7 @@
  * to adapt rendering based on mobile context.
  */
 
-import {use} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use} from 'react';
 
 export interface AppShellMobileContextValue {
   /** Whether the viewport is below the mobile breakpoint */
@@ -52,11 +51,7 @@ const defaultValue: AppShellMobileContextValue = {
 };
 
 export const AppShellMobileContext =
-  createSharedContext<AppShellMobileContextValue>(
-    'AppShellMobileContext',
-    1,
-    defaultValue,
-  );
+  createContext<AppShellMobileContextValue>(defaultValue);
 AppShellMobileContext.displayName = 'AppShellMobileContext';
 
 /**

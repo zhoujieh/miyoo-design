@@ -15,8 +15,7 @@
  *   render does not change the key and reloads nothing.
  */
 
-import {use} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use} from 'react';
 
 export type CommittedChoices = {
   /** Changes exactly when the committed values change. */
@@ -27,9 +26,9 @@ export type CommittedChoices = {
   isAtLimit: boolean;
 };
 
-export const CommittedChoicesKeyContext = createSharedContext<
+export const CommittedChoicesKeyContext = createContext<
   CommittedChoices | undefined
->('CommittedChoicesKeyContext', 1, undefined);
+>(undefined);
 CommittedChoicesKeyContext.displayName = 'CommittedChoicesKeyContext';
 
 /** The caller's committed values, if a caller provides them. */

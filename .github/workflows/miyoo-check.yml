@@ -1,0 +1,27 @@
+name: MiYoo foundation check
+on:
+  workflow_dispatch:
+    inputs:
+      build_site:
+        description: Build the standalone design website
+        type: boolean
+        default: true
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npx --yes pnpm@11.10.0 install --frozen-lockfile
+      - run: npx --yes pnpm@11.10.0 miyoo:build
+      - run: npx --yes pnpm@11.10.0 miyoo:check
+      - name: Build design website
+        if: inputs.build_site
+        run: npx --yes pnpm@11.10.0 miyoo:site:build

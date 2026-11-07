@@ -328,15 +328,8 @@ export function CommentComposerBase({
     }
   };
 
-  // The picker, a paste, and a drop all arrive here. A busy composer starts
-  // no upload, so none of them can add images to a draft in flight.
   const beginImageUpload = (files: readonly File[]) => {
-    if (
-      onUploadImages == null ||
-      files.length === 0 ||
-      isSubmittingRef.current ||
-      actionPendingRef.current
-    ) {
+    if (onUploadImages == null || files.length === 0) {
       return;
     }
     const images = files.filter(file => file.type.startsWith('image/'));

@@ -4,7 +4,7 @@
 
 /**
  * @file TopNavRenderContext.ts
- * @input createSharedContext, use
+ * @input React createContext, use
  * @output Exports TopNavRenderContext and useTopNavRenderMode hook
  * @position Internal context for controlling TopNav rendering mode
  *
@@ -15,16 +15,12 @@
  * - 'drawer': nav items as vertical list elements (mobile drawer)
  */
 
-import {use} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use} from 'react';
 
 export type TopNavRenderMode = 'default' | 'mobile-bar' | 'drawer';
 
-export const TopNavRenderContext = createSharedContext<TopNavRenderMode>(
-  'TopNavRenderContext',
-  1,
-  'default',
-);
+export const TopNavRenderContext =
+  createContext<TopNavRenderMode>('default');
 TopNavRenderContext.displayName = 'TopNavRenderContext';
 
 /**

@@ -16,7 +16,7 @@
  * - /packages/cli/assets/templates/blocks/components/Text/ (showcase blocks)
  */
 
-import {use, useRef, type ReactNode} from 'react';
+import {lazy, Suspense, use, useRef, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type {
   TextType,
@@ -47,17 +47,16 @@ import {
   truncationTooltipStyles,
 } from './text.stylex';
 import {useTruncation} from './useTruncation';
-import {
-  TruncationTooltip,
-  useTruncationTooltipInterest,
-} from './TruncationTooltip';
-import {composeEventHandlers} from '../utils/composeEventHandlers';
 import type {LayerPlacement} from '../Layer';
 import {mergeProps} from '../utils/mergeProps';
 import {useMergedRefs} from '../hooks/useMergedRefs';
 import type {BaseProps} from '../BaseProps';
 import {themeProps} from '../utils/themeProps';
 import {TextClampContext} from './textClampContext';
+
+const LazyXDSTooltip = lazy(async () =>
+  import('../Tooltip/Tooltip').then(mod => ({default: mod.Tooltip})),
+);
 
 export type {TextType, TextSize};
 
@@ -274,8 +273,6 @@ export function Text({
     typeof hasTruncateTooltip === 'string' ? hasTruncateTooltip : 'above';
   const tooltipEnabled =
     maxLines > 0 && hasTruncateTooltip !== false && truncation.isTruncated;
-  // The tooltip mounts on the first hover, tap or focus, not with the text.
-  const tooltipInterest = useTruncationTooltipInterest(tooltipEnabled);
 
   // Ref for the text element (used as tooltip anchor)
   const textRef = useRef<HTMLElement>(null);
@@ -324,37 +321,24 @@ export function Text({
           className,
           {...style, ...inlineStyle},
         )}
-        {...props}
-        onPointerEnter={composeEventHandlers(
-          tooltipInterest.onPointerEnter,
-          props.onPointerEnter,
-        )}
-        onPointerLeave={composeEventHandlers(
-          tooltipInterest.onPointerLeave,
-          props.onPointerLeave,
-        )}
-        onPointerDown={composeEventHandlers(
-          tooltipInterest.onPointerDown,
-          props.onPointerDown,
-        )}
-        onFocus={composeEventHandlers(tooltipInterest.onFocus, props.onFocus)}
-        onBlur={composeEventHandlers(tooltipInterest.onBlur, props.onBlur)}>
+        {...props}>
         {/* Always mounted, so a change of maxLines keeps every child mounted. */}
         <TextClampContext value={isClamped || isInClampedText}>
           {children}
         </TextClampContext>
       </Component>
-      {tooltipEnabled && tooltipInterest.isWanted && (
-        <TruncationTooltip
-          anchorRef={textRef}
-          content={
-            <span {...stylex.props(truncationTooltipStyles.content)}>
-              {truncation.fullText}
-            </span>
-          }
-          placement={tooltipPlacement}
-          interest={tooltipInterest}
-        />
+      {tooltipEnabled && (
+        <Suspense fallback={null}>
+          <LazyXDSTooltip
+            anchorRef={textRef}
+            content={
+              <span {...stylex.props(truncationTooltipStyles.content)}>
+                {truncation.fullText}
+              </span>
+            }
+            placement={tooltipPlacement}
+          />
+        </Suspense>
       )}
     </>
   );

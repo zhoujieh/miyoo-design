@@ -16,11 +16,7 @@
  * - /packages/core/src/Spinner/Spinner.tsx
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
-export const SpinnerOwnerContext = createSharedContext(
-  'SpinnerOwnerContext',
-  1,
-  false,
-);
+export const SpinnerOwnerContext = createContext(false);
 SpinnerOwnerContext.displayName = 'SpinnerOwnerContext';

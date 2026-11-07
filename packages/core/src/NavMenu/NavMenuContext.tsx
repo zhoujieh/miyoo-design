@@ -12,9 +12,8 @@
  * - /packages/core/src/NavMenu/index.ts
  */
 
-import {use} from 'react';
+import {createContext, use} from 'react';
 import {createLayerScopedContext} from '../Layer/layerScopedContext';
-import {createSharedContext} from '../utils/sharedContext';
 
 export type NavHeadingMenuSize = 'sm' | 'md' | 'lg';
 
@@ -28,11 +27,7 @@ export interface NavHeadingCloseContextValue {
 }
 
 export const NavHeadingCloseContext =
-  createSharedContext<NavHeadingCloseContextValue | null>(
-    'NavHeadingCloseContext',
-    1,
-    null,
-  );
+  createContext<NavHeadingCloseContextValue | null>(null);
 NavHeadingCloseContext.displayName = 'NavHeadingCloseContext';
 
 export function useNavHeadingCloseContext(): NavHeadingCloseContextValue | null {
@@ -45,9 +40,9 @@ export function useNavHeadingCloseContext(): NavHeadingCloseContextValue | null 
  * expanded SideNavHeading, FR7). NavHeadingMenu calls it for a mouse released
  * outside, never on an item's selection.
  */
-export const NavHeadingDismissContext = createSharedContext<{
+export const NavHeadingDismissContext = createContext<{
   dismiss: () => void;
-} | null>('NavHeadingDismissContext', 1, null);
+} | null>(null);
 NavHeadingDismissContext.displayName = 'NavHeadingDismissContext';
 
 /**
@@ -60,11 +55,7 @@ export interface NavHeadingMenuContextValue {
 }
 
 export const NavHeadingMenuContext =
-  createLayerScopedContext<NavHeadingMenuContextValue | null>(
-    'NavHeadingMenuContext',
-    1,
-    null,
-  );
+  createLayerScopedContext<NavHeadingMenuContextValue | null>(null);
 NavHeadingMenuContext.displayName = 'NavHeadingMenuContext';
 
 export function useNavHeadingMenuContext(): NavHeadingMenuContextValue | null {

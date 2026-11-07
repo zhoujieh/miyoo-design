@@ -19,7 +19,7 @@
  */
 
 import {useCallback, use, useMemo, type ReactNode} from 'react';
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 import * as stylex from '@stylexjs/stylex';
 import {spacingVars} from '../theme/tokens.stylex';
 import type {ButtonSize} from '../Button';
@@ -44,11 +44,7 @@ interface ToggleButtonGroupContextValue {
 }
 
 const ToggleButtonGroupContext =
-  createLayerScopedContext<ToggleButtonGroupContextValue | null>(
-    'ToggleButtonGroupContext',
-    1,
-    null,
-  );
+  createContext<ToggleButtonGroupContextValue | null>(null);
 ToggleButtonGroupContext.displayName = 'ToggleButtonGroupContext';
 
 /**

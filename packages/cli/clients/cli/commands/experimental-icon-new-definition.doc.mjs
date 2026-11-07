@@ -18,8 +18,7 @@ export const doc = {
       name: 'name',
       param: 'name',
       required: true,
-      description:
-        'The definition name, in camelCase (rocketLaunch) or kebab-case (rocket-launch)',
+      description: 'The definition name, in camelCase (rocketLaunch)',
     },
   ],
   options: [

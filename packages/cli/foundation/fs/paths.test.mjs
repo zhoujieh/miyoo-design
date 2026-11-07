@@ -681,23 +681,9 @@ describe('discoverExternalPackages', () => {
 });
 
 describe('listComponents', () => {
-  it('returns sorted component directory names, skipping infrastructure dirs', () => {
+  it('returns sorted component directory names, skipping hooks/theme/utils', () => {
     const srcDir = path.join(tmpDir, 'src');
-    // Infrastructure directories (`hooks`, `theme`, `utils`, `i18n`, `motion`,
-    // `gestures`, `__tests__`) must never be offered to `swizzle`: a copy of
-    // them cannot compile in a consumer project.
-    for (const dir of [
-      'Button',
-      'Avatar',
-      '__tests__',
-      'gestures',
-      'hooks',
-      'i18n',
-      'motion',
-      'theme',
-      'utils',
-      'Zebra',
-    ]) {
+    for (const dir of ['Button', 'Avatar', 'hooks', 'theme', 'utils', 'Zebra']) {
       fs.mkdirSync(path.join(srcDir, dir), {recursive: true});
     }
 

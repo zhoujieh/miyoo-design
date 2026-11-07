@@ -399,9 +399,6 @@ export interface BlockedWindow extends BusyWindow {
  * animation inside `during` counts but the busy-window control's own
  * (`startBusyControl`, mounted inside a dialog with `within`), so pick an
  * element that runs nothing else meanwhile.
- * With `pseudoElement`, only that pseudo-element's animations on `during`
- * itself count, as `sampleCurve` reads them. A child's animation, such as a
- * switch thumb's press, then does not start the block.
  *
  * An animation counts once it is no longer pending and has run at least one
  * frame (`minProgressMs` below 16 ms is raised to 16). One created in the
@@ -446,21 +443,10 @@ export async function blockMainThread(
   {
     during,
     minProgressMs = 16,
-    pseudoElement,
     timeout = 5_000,
-  }: {
-    during?: Locator;
-    minProgressMs?: number;
-    pseudoElement?: '::before' | '::after';
-    timeout?: number;
-  } = {},
+  }: {during?: Locator; minProgressMs?: number; timeout?: number} = {},
 ): Promise<BlockedWindow> {
   const minProgress = Math.max(minProgressMs, ONE_FRAME_MS);
-  if (pseudoElement != null && during == null) {
-    throw new TypeError(
-      'blockMainThread: pseudoElement names a part of `during`; pass `during` too',
-    );
-  }
   if (during == null) {
     return page.evaluate(duration => {
       // The harness's own work: a trace sets it apart (trace.ts HARNESS_READ).
@@ -495,7 +481,7 @@ export async function blockMainThread(
   // wait and not awaited, so the wait starts no later than it did.
   const defined = page.evaluate(defineCurveEnd);
   const waited = during.evaluate(
-    (element, {duration, minProgress, pseudo, wait}) =>
+    (element, {duration, minProgress, wait}) =>
       new Promise<BlockedWindow>((resolve, reject) => {
         // The harness's own waits run on the real timers: a frozen timer gate
         // (story.ts) holds only the page's.
@@ -521,18 +507,6 @@ export async function blockMainThread(
             target.closest('[data-harness-control]') != null
           );
         };
-        // With a pseudo-element, only its own animations on the element.
-        const counts = (a: Animation) => {
-          if (isControl(a)) {
-            return false;
-          }
-          const effect = a.effect as KeyframeEffect | null;
-          return (
-            pseudo == null ||
-            (effect?.target === element &&
-              (effect.pseudoElement ?? null) === pseudo)
-          );
-        };
         // Where each animation's curve ends, its held tail excluded.
         const curveEnd =
           (
@@ -547,9 +521,7 @@ export async function blockMainThread(
             );
           });
         // What already ran when the wait began.
-        const before = new Set(
-          element.getAnimations({subtree: true}).filter(counts),
-        );
+        const before = new Set(element.getAnimations({subtree: true}));
         const numbersOf = (a: Animation) => ({
           currentTimeMs: Number(a.currentTime ?? 0),
           curveEndMs: curveEnd(a),
@@ -566,7 +538,7 @@ export async function blockMainThread(
             .getAnimations({subtree: true})
             .filter(
               a =>
-                counts(a) &&
+                !isControl(a) &&
                 a.playState === 'running' &&
                 !a.pending &&
                 Number(a.currentTime ?? 0) >= minProgress,
@@ -613,7 +585,7 @@ export async function blockMainThread(
         };
         frame(tick);
       }),
-    {duration: ms, minProgress, pseudo: pseudoElement ?? null, wait: timeout},
+    {duration: ms, minProgress, wait: timeout},
   );
   try {
     const [, held] = await Promise.all([defined, waited]);
@@ -662,7 +634,6 @@ export interface BusyProof extends FrameStats {
    * The cast's position step, CSS px: the largest of 0.5, 1 and 2 that every
    * change of the tracked value in the judged part is a multiple of, or 0.5
    * when it does not change there (WebKit's casts step 2: see the README).
-   * A sub-pixel read (`trackMarker` with `subpixel`) uses its own step.
    */
   readonly stepPx: number;
   /** The tracked value's mean motion per screencast interval in the judged part, px. */
@@ -994,15 +965,6 @@ export function busyWindowProof(
       'busyWindowProof: give settledWithin or settledWithinSteps, not both',
     );
   }
-  // A sub-pixel read (`trackMarker` with `subpixel`) shows changes far under
-  // a pixel. There a change counts from half its step; on a whole-pixel read,
-  // from 0.25 px.
-  const readStepPx = tracked.some(f => f.step != null)
-    ? castStep(tracked, axis)
-    : null;
-  const subpixelStepPx =
-    readStepPx != null && readStepPx < 0.5 ? readStepPx : null;
-  const epsilon = subpixelStepPx == null ? 0.25 : subpixelStepPx / 2;
   // The cast's own position step, for a proof that bounds its settle in it.
   const castStepPx =
     settledWithinSteps == null ? null : castStep(tracked, axis);
@@ -1080,7 +1042,7 @@ export function busyWindowProof(
     if (
       v.value != null &&
       previous != null &&
-      Math.abs(v.value - previous) > epsilon
+      Math.abs(v.value - previous) > 0.25
     ) {
       inWindow.push(v.t);
     }
@@ -1101,7 +1063,7 @@ export function busyWindowProof(
   });
   const lead = prior.flatMap(f => (f.box == null ? [] : [f.box[axis]]));
   const movedBefore = lead.some(
-    (value, i) => i > leadFrom && Math.abs(value - lead[i - 1]) > epsilon,
+    (value, i) => i > leadFrom && Math.abs(value - lead[i - 1]) > 0.25,
   );
   // Held from before the block to its first presented change inside it: in
   // WebKit a just-started compositor animation is presented late (a sheet's
@@ -1115,7 +1077,7 @@ export function busyWindowProof(
   let holdStart = lead.length - 1;
   while (
     holdStart > 0 &&
-    Math.abs(lead[holdStart - 1] - lead[lead.length - 1]) <= epsilon
+    Math.abs(lead[holdStart - 1] - lead[lead.length - 1]) <= 0.25
   ) {
     holdStart -= 1;
   }
@@ -1126,14 +1088,15 @@ export function busyWindowProof(
       v =>
         v.value != null &&
         v.t < (inWindow[0] ?? -Infinity) &&
-        Math.abs(v.value - lead[lead.length - 1]) <= epsilon,
+        Math.abs(v.value - lead[lead.length - 1]) <= 0.25,
     ).length;
   // A late hand-off holds the page's last position. An animation that froze
   // at the block's start holds a position of its own. Within one cast step:
   // WebKit's cast reads positions on a 2 px grid, so a held position can read
-  // up to a step off. A cast with no step is read within a pixel, and a
-  // sub-pixel read within half a pixel.
-  const matchPx = subpixelStepPx != null ? 0.5 : (readStepPx ?? 1);
+  // up to a step off. A cast with no step is read within a pixel.
+  const matchPx = tracked.some(f => f.step != null)
+    ? castStep(tracked, axis)
+    : 1;
   const heldFromBeforeBlock =
     setBeforeBlock != null &&
     lead.length > 0 &&
@@ -1164,7 +1127,6 @@ export function busyWindowProof(
   const stats = frameStats(
     tracked.map(f => ({t: f.t, value: f.box == null ? null : f.box[axis]})),
     judged,
-    epsilon,
   );
   const cadence =
     intervals.length >= 4
@@ -1263,16 +1225,14 @@ export function busyWindowProof(
         : deliveredFrames;
   const movedFraction = (moved + recorderSkipped) / Math.max(1, judgedFrames);
   // The cast's position step for the tracked value, read from the judged
-  // part. A sub-pixel read carries its own.
-  const stepPx =
-    subpixelStepPx ??
-    motionStepPx(
-      tracked.flatMap(f =>
-        f.box != null && f.t >= judged.from && f.t <= judged.to
-          ? [f.box[axis]]
-          : [],
-      ),
-    );
+  // part.
+  const stepPx = motionStepPx(
+    tracked.flatMap(f =>
+      f.box != null && f.t >= judged.from && f.t <= judged.to
+        ? [f.box[axis]]
+        : [],
+    ),
+  );
   const judgedValues = tracked.flatMap(f =>
     f.box != null && f.t >= judged.from && f.t <= judged.to
       ? [{t: f.t, value: f.box[axis]}]
@@ -1334,7 +1294,7 @@ export function busyWindowProof(
     );
     const seriesIndex = new Map(series.map((f, i) => [f.t, i]));
     const same = (a: number, b: number) =>
-      Math.abs(series[a].value - series[b].value) <= epsilon;
+      Math.abs(series[a].value - series[b].value) <= 0.25;
     // The first frame of the run of equal positions that holds frame i.
     const runStart = (i: number): number => {
       let s = i;
@@ -1580,17 +1540,10 @@ export interface PooledBusyProof {
    * Each run judged on its own against its control: read its numbers, not its
    * verdict (one short run can hold too few frames to judge).
    */
-  readonly runs: readonly (BusyProof | null)[];
-  /**
-   * For each run, the `BusyWindowTooLateError` its window threw, or null. Such
-   * a run's block began after its motion had settled, so its `runs` entry is
-   * null: the run holds nothing to judge.
-   */
-  readonly late: readonly (BusyWindowTooLateError | null)[];
+  readonly runs: readonly BusyProof[];
   /**
    * Whether each run was judged. A run whose control moved on fewer than
-   * `minRunFrames` frames is too little to judge, and so is a run that began
-   * too late (`late`). The pool leaves both out.
+   * `minRunFrames` frames is too little to judge, and the pool leaves it out.
    */
   readonly judged: readonly boolean[];
   /**
@@ -1611,9 +1564,7 @@ export interface PooledBusyProof {
  * present fewer than `minJudgedFrames` in one run, and one run cannot decide.
  * A run whose control moved on fewer than `minRunFrames` frames (1 by
  * default) is too little to judge: the machine starved it. The summary names
- * it, and the pool leaves it out, so it never counts as a pass. A run whose
- * window throws `BusyWindowTooLateError` is left out the same way: its block
- * began after its motion had settled.
+ * it, and the pool leaves it out, so it never counts as a pass.
  * The judged runs are judged as one long window is:
  * - at least `minJudgedRuns` runs are judged (by default, half the runs,
  *   rounded up);
@@ -1653,31 +1604,15 @@ export function pooledBusyProof(
       `pooledBusyProof: minJudgedRuns ${minJudgedRuns} is not between 1 and the ${runs.length} runs`,
     );
   }
-  const late: (BusyWindowTooLateError | null)[] = [];
-  const proofs = runs.map(run => {
-    try {
-      const proof = busyWindowProof(run.tracked, run.window, {
-        ...windowOptions,
-        control: run.control,
-      });
-      late.push(null);
-      return proof;
-    } catch (error) {
-      if (!(error instanceof BusyWindowTooLateError)) {
-        throw error;
-      }
-      late.push(error);
-      return null;
-    }
-  });
-  const reads = proofs.map(proof =>
-    proof == null ? null : (proof.control as BusyControlRead),
+  const proofs = runs.map(run =>
+    busyWindowProof(run.tracked, run.window, {
+      ...windowOptions,
+      control: run.control,
+    }),
   );
-  const judged = reads.map(read => read != null && read.moved >= minRunFrames);
-  const judgedReads = reads.filter(
-    (read, i): read is BusyControlRead => judged[i] && read != null,
-  );
-  const lateRuns = late.filter(error => error != null).length;
+  const reads = proofs.map(proof => proof.control as BusyControlRead);
+  const judged = reads.map(read => read.moved >= minRunFrames);
+  const judgedReads = reads.filter((_, i) => judged[i]);
   const total = (key: 'moved' | 'movedWith' | 'belowStep') =>
     judgedReads.reduce((sum, read) => sum + read[key], 0);
   const moved = total('moved');
@@ -1689,9 +1624,7 @@ export function pooledBusyProof(
   const failures: string[] = [];
   if (judgedReads.length < minJudgedRuns) {
     failures.push(
-      lateRuns === 0
-        ? `${judgedReads.length} of ${runs.length} runs judged, under ${minJudgedRuns}: the compositor presented too little in the others to judge`
-        : `${judgedReads.length} of ${runs.length} runs judged, under ${minJudgedRuns}: ${lateRuns} began after the motion had settled, and the compositor presented too little in any other to judge`,
+      `${judgedReads.length} of ${runs.length} runs judged, under ${minJudgedRuns}: the compositor presented too little in the others to judge`,
     );
   }
   if (judgedReads.length > 0 && moved < minJudgedFrames) {
@@ -1711,18 +1644,15 @@ export function pooledBusyProof(
     );
   }
   proofs.forEach((proof, i) => {
-    if (proof == null) {
-      return;
-    }
     if (proof.frames > 0 && proof.medianFrameMs > maxMedianFrameMs) {
       failures.push(
         `run ${i + 1}: median frame interval ${proof.medianFrameMs.toFixed(1)} ms > ${maxMedianFrameMs} ms`,
       );
     }
-    const read = reads[i];
-    if (!judged[i] || read == null) {
+    if (!judged[i]) {
       return;
     }
+    const read = reads[i];
     if (read.movedWith < read.moved) {
       failures.push(
         `run ${i + 1}: moved on ${read.movedWith} of the ${read.moved} frames its control moved`,
@@ -1742,16 +1672,13 @@ export function pooledBusyProof(
     `: moved on ${movedWith} of the control's ${moved} frames` +
     proofs
       .map((proof, i) =>
-        proof == null
-          ? `; run ${i + 1}: too late to judge: ${late[i]?.message ?? ''}`
-          : judged[i]
-            ? `; run ${i + 1}: ${proof.summary}`
-            : `; run ${i + 1}: too little to judge, the control moved on ${reads[i]?.moved ?? 0} frames, under ${minRunFrames}: ${proof.summary}`,
+        judged[i]
+          ? `; run ${i + 1}: ${proof.summary}`
+          : `; run ${i + 1}: too little to judge, the control moved on ${reads[i].moved} frames, under ${minRunFrames}: ${proof.summary}`,
       )
       .join('');
   return {
     runs: proofs,
-    late,
     judged,
     control: {moved, movedWith},
     verdict: {pass: failures.length === 0, failures},

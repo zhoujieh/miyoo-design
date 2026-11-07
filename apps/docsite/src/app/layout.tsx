@@ -8,8 +8,6 @@
 
 import type {Metadata} from 'next';
 import {InternalDocsReachabilityProvider} from '../components/InternalDocsPrompt';
-import {Analytics} from '@vercel/analytics/next';
-import {SpeedInsights} from '@vercel/speed-insights/next';
 import './globals.css';
 import {Providers} from './providers';
 // Public origin and identity live in lib/siteConfig so the sitemap and
@@ -33,28 +31,26 @@ import {
 // Default social card image: the launch banner that the announcement blog post
 // uses for its cover. Reusing the same branded banner keeps the shared-link
 // preview consistent with the launch creative across the site and the post.
-const OG_IMAGE = '/images/Astryx-Banner.png';
+const OG_IMAGE = '/miyoo-mark.svg';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    // Per-page `title` values render as "<page> · Astryx".
+    // Per-page `title` values render as "<page> · MiYoo Design".
     template: `%s · ${SITE_NAME}`,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   icons: {
-    icon: '/favicon.svg',
+    icon: '/miyoo-mark.svg',
   },
   alternates: {
     types: {
       'application/rss+xml': '/rss.xml',
     },
   },
-  verification: {
-    google: '2R11kontqme-N-8WuDSR0MZ1YVbKX3IQg3OM08UO_e0',
-  },
+  robots: {index: false, follow: false},
   openGraph: {
     type: 'website',
     siteName: SITE_NAME,
@@ -64,9 +60,9 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE,
-        width: 2400,
-        height: 1260,
-        alt: 'Astryx — an open source design system by Meta',
+        width: 256,
+        height: 256,
+        alt: 'MiYoo Design — a design system based on Astryx',
       },
     ],
   },
@@ -84,7 +80,7 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
     // color, top spacing) apply on the first paint. Deliberately no data-theme:
     // reset.css then keeps `color-scheme: light dark`, so the light-dark()
     // tokens follow the OS preference with no script and no flash (#2713).
-    <html lang="en" data-astryx-theme="astryx">
+    <html lang="zh-CN" data-astryx-theme="astryx">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
@@ -98,8 +94,6 @@ export default function RootLayout({children}: {children: React.ReactNode}) {
         />
       </head>
       <body>
-        <Analytics />
-        <SpeedInsights />
         <Providers>
           <InternalDocsReachabilityProvider>
             {children}

@@ -39,12 +39,8 @@ export function addAnchorName(el: HTMLElement, name: string): void {
 }
 
 export function removeAnchorName(el: HTMLElement, name: string): void {
-  const names = readAnchorNames(el);
-  // A write invalidates the element's style even when the value is the same.
-  if (names.includes(name)) {
-    writeAnchorNames(
-      el,
-      names.filter(existing => existing !== name),
-    );
-  }
+  writeAnchorNames(
+    el,
+    readAnchorNames(el).filter(existing => existing !== name),
+  );
 }

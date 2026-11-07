@@ -33,6 +33,7 @@ const integrationPackages = readAdmittedIntegrationPackages(
   resolve(ROOT, 'src/generated'),
   getTarget(),
 );
+const themePackages = JSON.parse(readFileSync(resolve(ROOT, 'src/generated/themePackages.json'), 'utf-8'));
 
 const HEADER = `// Copyright (c) Meta Platforms, Inc. and affiliates.
 
@@ -69,11 +70,9 @@ const nestedModules = exportKeys
     };
   });
 
-// Themes — add new themes here as they become available
-const SCOPE_THEMES = [
-  {pkg: '@astryxdesign/theme-neutral', name: 'neutralTheme', subpath: '/built'},
-  {pkg: '@astryxdesign/theme-matcha', name: 'matchaTheme', subpath: '/built'},
-];
+// Read the exact theme set emitted by generate-data so runtime imports,
+// registries, CSS, and editor declarations share one discovery snapshot.
+const SCOPE_THEMES = themePackages.map(t => ({pkg: t.name, name: t.exportName, subpath: t.themeSubpath}));
 
 // Heroicons variants — exposed alongside Lucide so playground snippets
 // and shared template code that still imports from '@heroicons/react/*'
@@ -393,8 +392,12 @@ for (const [index, pkg] of integrationPackages.entries()) {
 
 // themes
 for (const t of SCOPE_THEMES) {
-  lines.push(`  '${t.pkg}': {default: ${t.name}, ${t.name}},`);
-  lines.push(`  '${t.pkg}/built': {default: ${t.name}, ${t.name}},`);
+  // Integration packages already occupy their root specifier in the scope;
+  // keep their provider exports intact and expose the theme via its subpath.
+  if (!integrationPackages.includes(t.pkg)) {
+    lines.push(`  '${t.pkg}': {default: ${t.name}, ${t.name}},`);
+  }
+  lines.push(`  '${t.pkg}${t.subpath}': {default: ${t.name}, ${t.name}},`);
 }
 
 // Theme (controlled wrapper)

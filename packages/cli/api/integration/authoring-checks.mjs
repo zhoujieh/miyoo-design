@@ -57,7 +57,12 @@ import {
 } from './validate-integration.mjs';
 import {rootProblem} from '../../foundation/integrations/validate-contributions.mjs';
 import {normalizeProviderId} from '../../foundation/identity/provider-identity.mjs';
-import {shellArg} from '../../foundation/text/shell-arg.mjs';
+
+/** @param {string} value */
+export function shellArg(value) {
+  if (/^[A-Za-z0-9@/._-]+$/.test(value)) return value;
+  return `'${value.replace(/'/g, `'\\''`)}'`;
+}
 
 /**
  * The provider ID a package without a name is checked under: a valid bare

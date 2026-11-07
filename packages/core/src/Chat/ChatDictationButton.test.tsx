@@ -84,7 +84,7 @@ describe('ChatDictationButton', () => {
 
     expect(
       screen.getByRole('button', {name: 'Start dictation'}),
-    ).toHaveAttribute('aria-disabled', 'true');
+    ).toBeDisabled();
   });
 
   it('forwards the root ref and accepted span props', () => {

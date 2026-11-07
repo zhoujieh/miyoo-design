@@ -12,7 +12,7 @@
  *   SelectableCard's public props do not change.
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
 /** The native input a group gives one card. */
 export interface SelectableCardInput {
@@ -26,9 +26,5 @@ export interface SelectableCardInput {
 
 /** Without a provider, a card renders its own checkbox. */
 export const SelectableCardInputContext =
-  createSharedContext<SelectableCardInput | null>(
-    'SelectableCardInputContext',
-    1,
-    null,
-  );
+  createContext<SelectableCardInput | null>(null);
 SelectableCardInputContext.displayName = 'SelectableCardInputContext';

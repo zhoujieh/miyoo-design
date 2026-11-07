@@ -2,13 +2,15 @@
 
 /**
  * @file analytics.ts
- * @position src/lib — typed analytics helpers wrapping @vercel/analytics.
+ * @position src/lib — typed local event hooks; telemetry is disabled by default.
  *
  * Convention: small fixed set of event names, context pushed into properties.
  * See https://github.com/meta/astryx/issues/2607 for the full spec.
  */
 
-import {track} from '@vercel/analytics';
+function track(_event: string, _properties: Record<string, string | number | boolean>) {
+  // MiYoo has no analytics destination configured.
+}
 
 // ---------------------------------------------------------------------------
 // Types

@@ -8,14 +8,13 @@
  * absolute URLs stay consistent across metadata and crawler surfaces.
  *
  * Override SITE_URL per environment (e.g. preview deploys) via
- * NEXT_PUBLIC_SITE_URL; it defaults to the production domain so social
- * scrapers resolve relative OG image paths to absolute URLs.
+ * NEXT_PUBLIC_SITE_URL; the local default does not claim a production domain.
  */
 
 export const SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL ?? 'https://astryx.atmeta.com';
+  process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
-export const SITE_NAME = 'Astryx';
-export const SITE_TITLE = 'Astryx Design System';
+export const SITE_NAME = 'MiYoo Design';
+export const SITE_TITLE = 'MiYoo Design（米由设计）';
 export const SITE_DESCRIPTION =
-  'An open source design system that is fully customizable and agent ready.';
+  'MiYoo Design（米由设计）是基于 Astryx 构建的设计系统，提供组件、主题工具、模板与完整文档。';

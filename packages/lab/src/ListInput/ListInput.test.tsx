@@ -973,10 +973,7 @@ describe('ListInput', () => {
 
     renderListInput({maxItems: 2, onChange});
 
-    expect(screen.getByRole('button', {name: 'Add guest'})).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
+    expect(screen.getByRole('button', {name: 'Add guest'})).toBeDisabled();
     const remove = screen.getByRole('button', {name: 'Remove guest 1'});
     expect(remove).toBeEnabled();
 
@@ -1357,10 +1354,7 @@ describe('ListInput', () => {
     for (const field of screen.getAllByRole('textbox')) {
       expect(field).toBeDisabled();
     }
-    expect(screen.getByRole('button', {name: /add guest/i})).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
+    expect(screen.getByRole('button', {name: /add guest/i})).toBeDisabled();
     expect(
       screen.getByRole('button', {name: 'Reorder guest 1'}),
     ).toBeDisabled();

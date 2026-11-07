@@ -19,7 +19,6 @@ import {
   HeroReelProvider,
   HeroReelCards,
   HeroReelStack,
-  HeroReelWordmark,
   HeroReelDots,
   useHeroReelIsDark,
 } from './_landing/hero/HeroThemeReel';
@@ -195,15 +194,15 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
       data-home-page="true"
       align="stretch"
       xstyle={[styles.heroContent, isDark && styles.heroTextDark]}>
-      <HeroReelWordmark />
+      <Text type="display-1" weight="bold" color={isDark ? 'inherit' : 'primary'}>MiYoo Design</Text>
       <Heading
         level={1}
         type="display-1"
         color={isDark ? 'inherit' : 'primary'}
         xstyle={styles.heroHeadline}>
-        An open source design system that's{' '}
+        MiYoo Design（米由设计）基于 Astryx，提供{' '}
         <Text as="span" type="inherit" color="inherit" weight="semibold">
-          fully customizable and agent ready
+          组件、主题工具与完整模板
         </Text>
       </Heading>
       <VStack gap={4} align="center">

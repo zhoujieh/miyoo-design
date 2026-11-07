@@ -12,7 +12,7 @@
  * - /packages/core/src/Avatar/Avatar.doc.mjs
  */
 
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
 /**
  * Context that provides the resolved numeric avatar size (in pixels)
@@ -20,9 +20,5 @@ import {createLayerScopedContext} from '../Layer/layerScopedContext';
  *
  * Default value of 36 matches the default 'md' avatar size.
  */
-export const AvatarSizeContext = createLayerScopedContext<number>(
-  'AvatarSizeContext',
-  1,
-  36,
-);
+export const AvatarSizeContext = createContext<number>(36);
 AvatarSizeContext.displayName = 'AvatarSizeContext';

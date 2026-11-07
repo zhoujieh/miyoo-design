@@ -4,7 +4,7 @@
 
 /**
  * @file ItemListRowContext.tsx
- * @input Uses createSharedContext
+ * @input Uses React createContext
  * @output Exports ItemListRowContext
  * @position Internal seam between ListItem and the Item it renders. Under a
  *   coarse primary pointer a List row's whole touch target follows its link,
@@ -12,11 +12,7 @@
  *   content, and a standalone Item has none.
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
-export const ItemListRowContext = createSharedContext(
-  'ItemListRowContext',
-  1,
-  false,
-);
+export const ItemListRowContext = createContext(false);
 ItemListRowContext.displayName = 'ItemListRowContext';

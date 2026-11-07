@@ -317,10 +317,8 @@ describe('Lightbox', () => {
       // focused control and drops focus to <body>.
       const prev = screen.getByLabelText('Previous');
       expect(prev).toBeInTheDocument();
-      expect(prev).toHaveAttribute('aria-disabled', 'true');
-      expect(screen.getByLabelText('Next')).not.toHaveAttribute(
-        'aria-disabled',
-      );
+      expect(prev).toBeDisabled();
+      expect(screen.getByLabelText('Next')).not.toBeDisabled();
     });
 
     it('keeps next mounted and disabled on last item', () => {
@@ -334,10 +332,8 @@ describe('Lightbox', () => {
       );
       const next = screen.getByLabelText('Next');
       expect(next).toBeInTheDocument();
-      expect(next).toHaveAttribute('aria-disabled', 'true');
-      expect(screen.getByLabelText('Previous')).not.toHaveAttribute(
-        'aria-disabled',
-      );
+      expect(next).toBeDisabled();
+      expect(screen.getByLabelText('Previous')).not.toBeDisabled();
     });
 
     it('does not drop focus to <body> when navigating to the last item', () => {

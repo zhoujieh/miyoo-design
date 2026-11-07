@@ -854,8 +854,7 @@ export function discoverExternalPackages(startDir = process.cwd()) {
 
 /**
  * List available component directories in packages/core/src.
- * Component directories are capitalized (`Button`, `Dialog`); lowercase
- * directories hold shared infrastructure and are never listed.
+ * Returns directory names that contain Astryx*.tsx files.
  * @param {string} coreDir
  */
 export function listComponents(coreDir) {
@@ -866,7 +865,9 @@ export function listComponents(coreDir) {
   return entries
     .filter(e => {
       if (!e.isDirectory()) return false;
-      return /^[A-Z]/.test(e.name);
+      // Skip non-component dirs
+      if (['hooks', 'theme', 'utils'].includes(e.name)) return false;
+      return true;
     })
     .map(e => e.name)
     .sort();

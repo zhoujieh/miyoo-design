@@ -13,17 +13,12 @@
  *   navigation, selection, or token editing (family:input-fields FR10).
  */
 
-import {use, type KeyboardEvent} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use, type KeyboardEvent} from 'react';
 
 export type TrailingKeyDown =
   ((event: KeyboardEvent<HTMLInputElement>) => void) | undefined;
 
-export const TrailingKeyDownContext = createSharedContext<TrailingKeyDown>(
-  'TrailingKeyDownContext',
-  1,
-  undefined,
-);
+export const TrailingKeyDownContext = createContext<TrailingKeyDown>(undefined);
 TrailingKeyDownContext.displayName = 'TrailingKeyDownContext';
 
 /** The consumer key handler BaseTypeahead runs after its own, if any. */

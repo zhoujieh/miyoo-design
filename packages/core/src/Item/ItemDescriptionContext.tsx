@@ -4,7 +4,7 @@
 
 /**
  * @file ItemDescriptionContext.tsx
- * @input Uses createSharedContext
+ * @input Uses React createContext
  * @output Exports ItemDescriptionContext
  * @position Internal seam between Item and a control it renders in a slot
  *
@@ -23,11 +23,7 @@
  * `aria-describedby`.
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
-export const ItemDescriptionContext = createSharedContext<string | null>(
-  'ItemDescriptionContext',
-  1,
-  null,
-);
+export const ItemDescriptionContext = createContext<string | null>(null);
 ItemDescriptionContext.displayName = 'ItemDescriptionContext';

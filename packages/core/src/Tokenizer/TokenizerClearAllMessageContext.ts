@@ -13,9 +13,9 @@
  *   words (component:Tokenizer AR7).
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
-export const TokenizerClearAllMessageContext = createSharedContext<
-  string | null
->('TokenizerClearAllMessageContext', 1, null);
+export const TokenizerClearAllMessageContext = createContext<string | null>(
+  null,
+);
 TokenizerClearAllMessageContext.displayName = 'TokenizerClearAllMessageContext';

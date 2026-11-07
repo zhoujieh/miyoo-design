@@ -62,6 +62,8 @@ const nextConfig = {
       // traced at that path.
       './node_modules/@astryxdesign/{lab,charts,richtext,vega}/{package.json,astryx.integration.mjs}',
       './node_modules/@astryxdesign/{lab,charts,richtext,vega}/{src,blocks,docs,dist}/**/*',
+      './node_modules/@zhoujieh/miyoo-design/{package.json,astryx.integration.mjs}',
+      './node_modules/@zhoujieh/miyoo-design/{src,themes,docs,templates,dist}/**/*',
     ],
   },
   // Packages the CLI imports for other commands but a search never loads
@@ -178,6 +180,12 @@ const nextConfig = {
         'dist/theme.css',
       );
     }
+    // MiYoo is an integration-owned theme, so its package is outside the
+    // official packages/themes workspace tree above.
+    config.resolve.alias['@zhoujieh/miyoo-design/theme.css'] = resolve(
+      import.meta.dirname,
+      '../../packages/miyoo-design/themes/miyoo/miyoo.css',
+    );
 
     // Vercel can add Toolbar instrumentation to Next's shared main-app entry.
     // Its cookie probe throws before React starts in the playground's opaque

@@ -14,7 +14,7 @@
  * - /packages/core/src/FormLayout/index.ts (exports if types change)
  */
 
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
 /**
  * Direction of form field arrangement.
@@ -44,8 +44,8 @@ export type FormOptionality = 'optional' | 'required';
  * for spatial arrangement, and `defaultOptionality` so a field can suppress the
  * indicator that merely restates the form-wide default.
  */
-export const FormLayoutContext = createLayerScopedContext<{
+export const FormLayoutContext = createContext<{
   direction: FormLayoutDirection;
   defaultOptionality?: FormOptionality;
-}>('FormLayoutContext', 1, {direction: 'vertical'});
+}>({direction: 'vertical'});
 FormLayoutContext.displayName = 'FormLayoutContext';

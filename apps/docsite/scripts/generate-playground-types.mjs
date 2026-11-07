@@ -286,25 +286,25 @@ function buildLucideTypes() {
 // has. Synthesize the declaration from the table rather than reading the
 // package's dist: CI's docsite-test job builds core but not the theme
 // packages, so their dist does not exist when this script runs there.
-const SCOPE_THEMES = [
-  {pkg: '@astryxdesign/theme-neutral', name: 'neutralTheme'},
-  {pkg: '@astryxdesign/theme-matcha', name: 'matchaTheme'},
-];
+const SCOPE_THEMES = JSON.parse(readFileSync(join(root, 'src/generated/themePackages.json'), 'utf-8'))
+  .map(theme => ({pkg: theme.name, name: theme.exportName, subpath: theme.themeSubpath}));
 
 function buildThemeTypes() {
   const files = {};
-  for (const {pkg, name} of SCOPE_THEMES) {
+  for (const {pkg, name, subpath} of SCOPE_THEMES) {
     const registry = name.replace(/Theme$/, 'IconRegistry');
-    files[pkg] = {
-      'index.d.ts':
-        `declare module '${pkg}/built' {\n` +
+    const declaration =
+        `declare module '${pkg}${subpath}' {\n` +
         `  import type {DefinedTheme} from '@astryxdesign/core/theme';\n` +
         `  import type {IconRegistry} from '@astryxdesign/core/Icon';\n` +
         `  export const ${name}: DefinedTheme;\n` +
         `  export const ${registry}: IconRegistry;\n` +
         `}\n` +
-        `declare module '${pkg}' {\n  export * from '${pkg}/built';\n}`,
+        `declare module '${pkg}' {\n  export * from '${pkg}${subpath}';\n}`;
+    files[pkg] = {
+      'index.d.ts': declaration,
     };
+    files[`${pkg}${subpath}`] = {'index.d.ts': declaration};
   }
   return files;
 }

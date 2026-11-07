@@ -9,11 +9,7 @@
  * @position Internal group state; not re-exported by index.ts
  */
 
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
-export const InputGroupInternalContext = createLayerScopedContext(
-  'InputGroupInternalContext',
-  1,
-  {isDisabled: false},
-);
+export const InputGroupInternalContext = createContext({isDisabled: false});
 InputGroupInternalContext.displayName = 'InputGroupInternalContext';

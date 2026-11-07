@@ -297,22 +297,22 @@ describe('useChatStreamScroll — reader intent while content arrives', () => {
     // inline style.
     const {api, el, unmount} = renderHook();
     settleAtBottom(el);
-    expect(el.getAttribute('data-astryx-scroll-anchoring')).toBe('off');
+    expect(el.hasAttribute('data-astryx-chat-following')).toBe(true);
     const rule = document.head.querySelector(
-      '[data-astryx-scroll-anchoring="rule"]',
+      '[data-astryx-chat-following-style]',
     );
     expect(rule?.textContent).toContain('overflow-anchor:none !important');
     expect(el.style.overflowAnchor).toBe('');
 
     scrollUpDuringGrowth(el);
     expect(api.current!.isLocked).toBe(false);
-    expect(el.hasAttribute('data-astryx-scroll-anchoring')).toBe(false);
+    expect(el.hasAttribute('data-astryx-chat-following')).toBe(false);
 
     act(() => api.current!.scrollToBottom({behavior: 'instant'}));
-    expect(el.getAttribute('data-astryx-scroll-anchoring')).toBe('off');
+    expect(el.hasAttribute('data-astryx-chat-following')).toBe(true);
 
     unmount();
-    expect(el.hasAttribute('data-astryx-scroll-anchoring')).toBe(false);
+    expect(el.hasAttribute('data-astryx-chat-following')).toBe(false);
   });
 
   it("never touches the element's own overflow-anchor, whatever it becomes", () => {

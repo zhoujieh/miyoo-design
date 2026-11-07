@@ -12,7 +12,7 @@
  *   rendered inside the SideNav, registers itself (`component:SideNav` AR3).
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
 export interface SideNavFocusTargets {
   /**
@@ -25,9 +25,5 @@ export interface SideNavFocusTargets {
 }
 
 export const SideNavFocusTargetsContext =
-  createSharedContext<SideNavFocusTargets | null>(
-    'SideNavFocusTargetsContext',
-    1,
-    null,
-  );
+  createContext<SideNavFocusTargets | null>(null);
 SideNavFocusTargetsContext.displayName = 'SideNavFocusTargetsContext';

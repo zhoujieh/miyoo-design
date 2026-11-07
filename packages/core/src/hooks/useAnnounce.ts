@@ -15,8 +15,7 @@
  * - /packages/core/src/hooks/index.ts
  */
 
-import {use, useCallback, useRef, type RefObject} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use, useCallback, useRef, type RefObject} from 'react';
 
 /**
  * Announcement urgency:
@@ -359,12 +358,9 @@ export interface ModalAnnounceScope {
   parent: ModalAnnounceScope | null;
 }
 
-export const ModalAnnounceContext =
-  createSharedContext<ModalAnnounceScope | null>(
-    'ModalAnnounceContext',
-    1,
-    null,
-  );
+export const ModalAnnounceContext = createContext<ModalAnnounceScope | null>(
+  null,
+);
 ModalAnnounceContext.displayName = 'ModalAnnounceContext';
 
 /** The modal route `modalAnnounce.ts` installs when a provider loads it. */

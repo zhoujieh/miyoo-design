@@ -87,7 +87,7 @@ async function position(page: Page) {
   return viewport(page).evaluate(element => ({
     top: element.scrollTop,
     gap: element.scrollHeight - element.clientHeight - element.scrollTop,
-    following: getComputedStyle(element).overflowAnchor === 'none',
+    following: element.hasAttribute('data-astryx-chat-following'),
     dpr: devicePixelRatio,
     reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
   }));

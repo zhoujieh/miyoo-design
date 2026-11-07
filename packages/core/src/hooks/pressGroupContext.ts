@@ -26,9 +26,5 @@ export {pressGroupItemProps} from '../privateAttributes/pressGroupItem.stylex';
  * `:active` paint, so one press never lights two.
  */
 export const PressGroupContext =
-  createLayerScopedContext<ReadonlyArray<string> | null>(
-    'PressGroupContext',
-    1,
-    null,
-  );
+  createLayerScopedContext<ReadonlyArray<string> | null>(null);
 PressGroupContext.displayName = 'PressGroupContext';

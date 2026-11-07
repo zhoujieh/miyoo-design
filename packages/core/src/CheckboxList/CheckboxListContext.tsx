@@ -60,9 +60,5 @@ export interface CheckboxListContextValue {
 }
 
 export const CheckboxListContext =
-  createLayerScopedContext<CheckboxListContextValue | null>(
-    'CheckboxListContext',
-    1,
-    null,
-  );
+  createLayerScopedContext<CheckboxListContextValue | null>(null);
 CheckboxListContext.displayName = 'CheckboxListContext';

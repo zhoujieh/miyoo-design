@@ -430,10 +430,10 @@ describe('Pagination', () => {
         );
         expect(
           screen.getByRole('button', {name: 'Go to first page'}),
-        ).toHaveAttribute('aria-disabled', 'true');
+        ).toBeDisabled();
         expect(
           screen.getByRole('button', {name: 'Go to last page'}),
-        ).not.toHaveAttribute('aria-disabled');
+        ).not.toBeDisabled();
 
         rerender(
           <Pagination
@@ -446,10 +446,10 @@ describe('Pagination', () => {
         );
         expect(
           screen.getByRole('button', {name: 'Go to first page'}),
-        ).not.toHaveAttribute('aria-disabled');
+        ).not.toBeDisabled();
         expect(
           screen.getByRole('button', {name: 'Go to last page'}),
-        ).toHaveAttribute('aria-disabled', 'true');
+        ).toBeDisabled();
       });
 
       it('omits first/last when the total page count is unknown', async () => {
@@ -1096,10 +1096,10 @@ describe('Pagination', () => {
         );
         expect(
           screen.getByRole('button', {name: 'Go to first page'}),
-        ).toHaveAttribute('aria-disabled', 'true');
+        ).toBeDisabled();
         expect(
           screen.getByRole('button', {name: 'Go to last page'}),
-        ).not.toHaveAttribute('aria-disabled');
+        ).not.toBeDisabled();
 
         rerender(
           <Pagination
@@ -1112,10 +1112,10 @@ describe('Pagination', () => {
         );
         expect(
           screen.getByRole('button', {name: 'Go to last page'}),
-        ).toHaveAttribute('aria-disabled', 'true');
+        ).toBeDisabled();
         expect(
           screen.getByRole('button', {name: 'Go to first page'}),
-        ).not.toHaveAttribute('aria-disabled');
+        ).not.toBeDisabled();
       });
 
       it('hides first/last when hasFirstLast is false', () => {
@@ -1576,34 +1576,34 @@ describe('Pagination', () => {
       render(<Pagination page={1} onChange={() => {}} totalPages={5} />);
       expect(
         screen.getByRole('button', {name: 'Go to previous page'}),
-      ).toHaveAttribute('aria-disabled', 'true');
+      ).toBeDisabled();
     });
 
     it('disables next button on last page', () => {
       render(<Pagination page={5} onChange={() => {}} totalPages={5} />);
       expect(
         screen.getByRole('button', {name: 'Go to next page'}),
-      ).toHaveAttribute('aria-disabled', 'true');
+      ).toBeDisabled();
     });
 
     it('enables both buttons on middle page', () => {
       render(<Pagination page={3} onChange={() => {}} totalPages={5} />);
       expect(
         screen.getByRole('button', {name: 'Go to previous page'}),
-      ).not.toHaveAttribute('aria-disabled');
+      ).not.toBeDisabled();
       expect(
         screen.getByRole('button', {name: 'Go to next page'}),
-      ).not.toHaveAttribute('aria-disabled');
+      ).not.toBeDisabled();
     });
 
     it('disables both buttons when only one page', () => {
       render(<Pagination page={1} onChange={() => {}} totalPages={1} />);
       expect(
         screen.getByRole('button', {name: 'Go to previous page'}),
-      ).toHaveAttribute('aria-disabled', 'true');
+      ).toBeDisabled();
       expect(
         screen.getByRole('button', {name: 'Go to next page'}),
-      ).toHaveAttribute('aria-disabled', 'true');
+      ).toBeDisabled();
     });
   });
 
@@ -1616,28 +1616,28 @@ describe('Pagination', () => {
       render(<Pagination page={1} onChange={() => {}} hasMore />);
       expect(
         screen.getByRole('button', {name: 'Go to next page'}),
-      ).not.toHaveAttribute('aria-disabled');
+      ).not.toBeDisabled();
     });
 
     it('disables next when hasMore is false', () => {
       render(<Pagination page={3} onChange={() => {}} hasMore={false} />);
       expect(
         screen.getByRole('button', {name: 'Go to next page'}),
-      ).toHaveAttribute('aria-disabled', 'true');
+      ).toBeDisabled();
     });
 
     it('disables previous on first page with hasMore', () => {
       render(<Pagination page={1} onChange={() => {}} hasMore />);
       expect(
         screen.getByRole('button', {name: 'Go to previous page'}),
-      ).toHaveAttribute('aria-disabled', 'true');
+      ).toBeDisabled();
     });
 
     it('enables previous on page > 1 with hasMore', () => {
       render(<Pagination page={2} onChange={() => {}} hasMore />);
       expect(
         screen.getByRole('button', {name: 'Go to previous page'}),
-      ).not.toHaveAttribute('aria-disabled');
+      ).not.toBeDisabled();
     });
   });
 
@@ -1684,14 +1684,12 @@ describe('Pagination', () => {
       );
       expect(
         screen.getByRole('button', {name: 'Go to previous page'}),
-      ).toHaveAttribute('aria-disabled', 'true');
+      ).toBeDisabled();
       expect(
         screen.getByRole('button', {name: 'Go to next page'}),
-      ).toHaveAttribute('aria-disabled', 'true');
+      ).toBeDisabled();
       // Page buttons should also be disabled
-      expect(
-        screen.getByRole('button', {name: 'Go to page 1'}),
-      ).toHaveAttribute('aria-disabled', 'true');
+      expect(screen.getByRole('button', {name: 'Go to page 1'})).toBeDisabled();
     });
 
     it('does not call onChange when disabled', async () => {

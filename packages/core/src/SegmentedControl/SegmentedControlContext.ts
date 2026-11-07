@@ -12,7 +12,7 @@
  */
 
 import {use} from 'react';
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
 export type SegmentedControlSize = 'sm' | 'md' | 'lg';
 export type SegmentedControlLayout = 'hug' | 'fill';
@@ -38,11 +38,7 @@ export interface SegmentedControlContextValue {
 }
 
 export const SegmentedControlContext =
-  createLayerScopedContext<SegmentedControlContextValue | null>(
-    'SegmentedControlContext',
-    1,
-    null,
-  );
+  createContext<SegmentedControlContextValue | null>(null);
 SegmentedControlContext.displayName = 'SegmentedControlContext';
 
 export function useSegmentedControlContext(): SegmentedControlContextValue {

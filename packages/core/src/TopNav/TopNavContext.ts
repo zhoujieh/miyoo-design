@@ -10,15 +10,11 @@
  */
 
 import {use} from 'react';
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
 export type TopNavSlot = 'start' | 'center' | 'end';
 
-export const TopNavSlotContext = createLayerScopedContext<TopNavSlot>(
-  'TopNavSlotContext',
-  1,
-  'start',
-);
+export const TopNavSlotContext = createContext<TopNavSlot>('start');
 TopNavSlotContext.displayName = 'TopNavSlotContext';
 
 export function useTopNavSlot(): TopNavSlot {

@@ -6,8 +6,8 @@
  * @output Selectable theme options + value→theme lookup for the playground
  * @position Playground — single source of truth for selectable themes.
  *
- * Derived entirely from the docsite's generated registries, so any official
- * @astryxdesign/theme-* package installed on the docsite automatically shows up in the
+ * Derived entirely from the docsite's generated registries, so any discovered
+ * official or integration theme automatically shows up in the
  * playground theme selector (and resolves in the preview) with no code change.
  */
 
@@ -28,8 +28,8 @@ const displayNameByPackage = new Map(
   packages.map(p => [p.name, p.displayName]),
 );
 
-/** "@astryxdesign/theme-neutral" → "neutral" */
-function toShortName(packageName: string): string {
+function toShortName(packageName: string, theme: DefinedTheme): string {
+  if (theme.name) return theme.name;
   return packageName.replace(/^@astryxdesign\/theme-/, '');
 }
 
@@ -47,7 +47,7 @@ function toLabel(packageName: string, shortName: string): string {
 
 const PLAYGROUND_THEMES: PlaygroundTheme[] = Object.entries(themeObjectsFull)
   .map(([packageName, theme]) => {
-    const value = toShortName(packageName);
+    const value = toShortName(packageName, theme);
     return {value, label: toLabel(packageName, value), theme};
   })
   .sort((a, b) => a.label.localeCompare(b.label));
@@ -60,8 +60,8 @@ export const themeByValue: Record<string, DefinedTheme> = Object.fromEntries(
   PLAYGROUND_THEMES.map(t => [t.value, t.theme]),
 );
 
-/** Preferred initial theme — neutral if present, else the first available. */
+/** Preferred initial theme — MiYoo if present, else the first available. */
 export const DEFAULT_PLAYGROUND_THEME =
-  PLAYGROUND_THEMES.find(t => t.value === 'neutral')?.value ??
+  PLAYGROUND_THEMES.find(t => t.value === 'miyoo')?.value ??
   PLAYGROUND_THEMES[0]?.value ??
   'default';

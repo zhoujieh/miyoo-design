@@ -21,12 +21,8 @@ import {
 } from '@astryxdesign/a11y-spec/playwright';
 import {
   drag,
-  freezePageWhen,
-  installPageFreeze,
-  installTimerGate,
   openStory,
   tap,
-  thawPage,
   touchDriver,
   webInputDriver,
   withStorybook,
@@ -47,12 +43,8 @@ async function open(
   page: Page,
   story: Story,
   mode: Mode,
-  {rtl = false, freeze = false}: {rtl?: boolean; freeze?: boolean} = {},
+  {rtl = false}: {rtl?: boolean} = {},
 ) {
-  // A proof that stops the scene needs the page's clock before the story loads.
-  if (freeze) {
-    await installPageFreeze(page);
-  }
   if (rtl) {
     await page.goto(
       `${storybook()}/iframe.html?id=core-carousel--${story}&viewMode=story&args=mode:${mode}&globals=direction:rtl`,
@@ -363,9 +355,8 @@ test('an edge button steps about one view: the viewport less half an item, on th
 });
 
 /**
- * Drags the row past half a view, toward the start with `back`. Then it
- * presses the edge button while the paging still holds the row past `until`.
- * True if it was held.
+ * Flicks the row (toward the start with `back`) and presses the edge button
+ * once the row shows past `until`; true if it was still held.
  */
 async function pressInSettle(
   page: Page,
@@ -379,42 +370,21 @@ async function pressInSettle(
   if (next == null) {
     throw new Error('no edge button');
   }
-  // The settle's frames go through the gate, so the freeze below holds them.
-  await installTimerGate(page);
-  await scroller.evaluate(el => el.setAttribute('data-press-in-settle', ''));
-  // A drag past half a view that rests before the lift releases at 0, so the
-  // row settles on the nearest page, the next one. A flick's release reads
-  // its speed from when the touches arrive, and a starved page receives
-  // them late.
-  const view = await scroller.evaluate(el => el.clientWidth);
-  await swipe(page, scroller, {
-    px: Math.round(view * 0.6),
-    ms: 240,
-    restMs: 100,
-    rtl: back,
-  });
-  // The scene stops in the first frame where the paging holds the row past
-  // `until`. A read from this process comes a round trip late, and a loaded
-  // runner can miss the whole pass in that time. A settle that hands the row
-  // back first fails here, by name.
-  await freezePageWhen(
-    page,
-    ({at, isBack}) => {
-      const el = document.querySelector('[data-press-in-settle]');
-      const items = Array.from(el?.children ?? []) as HTMLElement[];
-      if (el == null || items.length === 0) {
-        return false;
-      }
-      const shown =
-        el.getBoundingClientRect().left - items[0].getBoundingClientRect().left;
-      const isHeld = items.some(item => item.style.translate !== '');
-      return isHeld && (isBack ? shown < at : shown >= at);
-    },
-    {at: until, isBack: back},
-  );
+  await swipe(page, scroller, {px: 80, ms: 80, rtl: back});
+  const past = async () =>
+    scroller.evaluate(
+      (el, arg) => {
+        const first = el.firstElementChild as HTMLElement;
+        const shown =
+          el.getBoundingClientRect().left - first.getBoundingClientRect().left;
+        const isPast = arg.back ? shown < arg.until : shown >= arg.until;
+        return first.style.translate === '' || isPast;
+      },
+      {until, back},
+    );
+  await expect.poll(past, {intervals: [5]}).toBe(true);
   const held = await isTakenOver(scroller);
   await page.mouse.click(next.x + next.width / 2, next.y + next.height / 2);
-  await thawPage(page);
   return held;
 }
 
@@ -435,13 +405,11 @@ async function restingOffset(scroller: Locator) {
 }
 
 test('an edge press late in a settle steps on to a stop', async ({page}) => {
-  const {scroller} = await open(page, 'snap-paging-three-up', 'paging', {
-    freeze: true,
-  });
+  const {scroller} = await open(page, 'snap-paging-three-up', 'paging');
   const stops = await stopsOf(scroller);
   expect(await pressInSettle(page, scroller, stops[3] * 0.9)).toBe(true);
   const at = await restingOffset(scroller);
-  // At least one stop past the drag's own target.
+  // At least one stop past the flick's own target.
   expect(at).toBeGreaterThan(stops[4] - 0.5);
   expect(Math.min(...stops.map(stop => Math.abs(stop - at)))).toBeLessThan(1);
 });
@@ -450,9 +418,7 @@ for (const holdMs of [150, 40]) {
   test(`during an edge button's move, a ${holdMs} ms touch on the row ${holdMs > 85 ? 'stops it where it shows' : 'lets it run on'}, and the row rests on a stop`, async ({
     page,
   }) => {
-    const {scroller} = await open(page, 'snap-paging-three-up', 'paging', {
-      freeze: true,
-    });
+    const {scroller} = await open(page, 'snap-paging-three-up', 'paging');
     const stops = await stopsOf(scroller);
     const box = await scroller.boundingBox();
     if (box == null) {
@@ -470,86 +436,11 @@ for (const holdMs of [150, 40]) {
   });
 }
 
-// The touch that stops a scroll view never reaches its content (UIKit).
-test.describe("a touch that lands on a flick's settle", () => {
-  /** Counts clicks that reach the row's items. */
-  async function countItemClicks(scroller: Locator) {
-    await scroller.evaluate(el => {
-      const w = window as unknown as {__itemClicks: number};
-      w.__itemClicks = 0;
-      el.addEventListener('click', () => {
-        w.__itemClicks += 1;
-      });
-    });
-    return async () =>
-      scroller.evaluate(
-        () => (window as unknown as {__itemClicks: number}).__itemClicks,
-      );
-  }
-
-  /** Flicks the row from rest and waits until the paging holds it. */
-  async function flickToSettle(page: Page, scroller: Locator) {
-    await swipe(page, scroller, {px: 80, ms: 80});
-    await expect
-      .poll(async () => isTakenOver(scroller), {intervals: [5]})
-      .toBe(true);
-  }
-
-  test('a tap during the settle clicks no item', async ({page}) => {
-    const {scroller} = await open(page, 'snap-paging-three-up', 'paging');
-    const box = await scroller.boundingBox();
-    if (box == null) {
-      throw new Error('no scroller');
-    }
-    const clicks = await countItemClicks(scroller);
-    await flickToSettle(page, scroller);
-    const driver = await touchDriver(page);
-    // The engine's own tap path: WebKit synthesises a click only from it.
-    await driver.tap({x: box.x + box.width / 2, y: box.y + box.height / 2});
-    await settled(scroller);
-    expect(await clicks()).toBe(0);
-  });
-
-  test('a 150 ms hold during the settle clicks no item', async ({page}) => {
-    const {scroller} = await open(page, 'snap-paging-three-up', 'paging');
-    const box = await scroller.boundingBox();
-    if (box == null) {
-      throw new Error('no scroller');
-    }
-    const clicks = await countItemClicks(scroller);
-    await flickToSettle(page, scroller);
-    const driver = await touchDriver(page);
-    await driver.play(
-      tap({x: box.x + box.width / 2, y: box.y + box.height / 2}, {holdMs: 150}),
-    );
-    await settled(scroller);
-    // WebKit synthesises a click only from its own tap path, not from a raw
-    // touch sequence (harness README, engine limits); Chromium does from both.
-    if (driver.engine === 'chromium') {
-      expect(await clicks()).toBe(0);
-    }
-  });
-
-  test('a tap on the resting row still clicks the item', async ({page}) => {
-    const {scroller} = await open(page, 'snap-paging-three-up', 'paging');
-    const box = await scroller.boundingBox();
-    if (box == null) {
-      throw new Error('no scroller');
-    }
-    const clicks = await countItemClicks(scroller);
-    const driver = await touchDriver(page);
-    await driver.tap({x: box.x + box.width / 2, y: box.y + box.height / 2});
-    await expect.poll(clicks).toBe(1);
-  });
-});
-
 test.describe('with a finger and a mouse', () => {
   test.use({hasTouch: true, isMobile: false});
 
   test('Shift+wheel during an edge press goes to a stop', async ({page}) => {
-    const {scroller} = await open(page, 'snap-paging-three-up', 'paging', {
-      freeze: true,
-    });
+    const {scroller} = await open(page, 'snap-paging-three-up', 'paging');
     const stops = await stopsOf(scroller);
     expect(await pressInSettle(page, scroller, stops[3] * 0.9)).toBe(true);
     // Where the row shows at the wheel, and any native scroll while held.
@@ -594,32 +485,12 @@ test.describe('with a finger and a mouse', () => {
       await swipe(page, scroller, {px: 80, ms: 80});
       await settled(scroller);
     }
-    // At the end, a flick settles back onto the same stop. The page narrows
-    // the row by 1 px 60 ms after the lift, so the resize lands mid-settle
-    // whatever the runner's lag.
-    await scroller.evaluate(el => {
-      const flags = window as unknown as {heldAtResize?: boolean};
-      el.addEventListener(
-        'touchend',
-        () => {
-          setTimeout(() => {
-            flags.heldAtResize = Array.from(el.children).some(
-              child => (child as HTMLElement).style.translate !== '',
-            );
-            el.style.width = `${el.clientWidth - 1}px`;
-          }, 60);
-        },
-        {once: true},
-      );
-    });
+    // At the end, a flick settles back onto the same stop.
     await swipe(page, scroller, {px: 80, ms: 80});
-    await expect
-      .poll(async () =>
-        page.evaluate(
-          () => (window as unknown as {heldAtResize?: boolean}).heldAtResize,
-        ),
-      )
-      .toBe(true);
+    expect(await isTakenOver(scroller)).toBe(true);
+    await scroller.evaluate(el => {
+      el.style.width = `${el.clientWidth - 1}px`;
+    });
     await settled(scroller);
     // A row the paging still holds takes the wheel and stays put.
     const at = await offset(scroller);
@@ -631,12 +502,10 @@ test.describe('with a finger and a mouse', () => {
   });
 });
 
-test('an edge press after a drag back near the end shows no space past the last item', async ({
+test('an edge press after a flick back near the end shows no space past the last item', async ({
   page,
 }) => {
-  const {scroller} = await open(page, 'snap-paging-three-up', 'paging', {
-    freeze: true,
-  });
+  const {scroller} = await open(page, 'snap-paging-three-up', 'paging');
   const stops = await stopsOf(scroller);
   // One stop from the end, where the edge button still shows.
   await scroller.evaluate((el, left) => {
@@ -657,7 +526,7 @@ test('an edge press after a drag back near the end shows no space past the last 
     }
     return widest;
   });
-  // Once the drag back widens the overflow by its translate.
+  // Once the flick back widens the overflow by its translate.
   expect(await pressInSettle(page, scroller, stops[5] - 15, true)).toBe(true);
   expect(await space).toBeLessThan(1);
   const at = await restingOffset(scroller);

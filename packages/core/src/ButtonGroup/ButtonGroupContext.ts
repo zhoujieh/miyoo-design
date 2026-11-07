@@ -10,7 +10,7 @@
  */
 
 import {use} from 'react';
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
 export type ButtonGroupOrientation = 'horizontal' | 'vertical';
 
@@ -19,12 +19,9 @@ export interface ButtonGroupContextValue {
   isDisabled: boolean;
 }
 
-export const ButtonGroupContext =
-  createLayerScopedContext<ButtonGroupContextValue | null>(
-    'ButtonGroupContext',
-    1,
-    null,
-  );
+export const ButtonGroupContext = createContext<ButtonGroupContextValue | null>(
+  null,
+);
 ButtonGroupContext.displayName = 'ButtonGroupContext';
 
 /**

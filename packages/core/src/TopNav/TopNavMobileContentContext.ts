@@ -4,7 +4,7 @@
 
 /**
  * @file TopNavMobileContentContext.ts
- * @input createSharedContext, use
+ * @input React createContext, use
  * @output Exports TopNavMobileContentContext and useTopNavMobileContent
  * @position Internal context for passing additional drawer content to TopNav
  *
@@ -13,14 +13,9 @@
  * mobile drawer, producing a single combined drawer.
  */
 
-import {use, type ReactNode} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use, type ReactNode} from 'react';
 
-export const TopNavMobileContentContext = createSharedContext<ReactNode>(
-  'TopNavMobileContentContext',
-  1,
-  null,
-);
+export const TopNavMobileContentContext = createContext<ReactNode>(null);
 TopNavMobileContentContext.displayName = 'TopNavMobileContentContext';
 
 /**

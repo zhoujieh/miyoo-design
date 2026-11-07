@@ -14,12 +14,8 @@
  *   is unchanged.
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
 /** Whether Escape may dismiss the sheet; `purpose="required"` still blocks it. */
-export const BottomSheetEscapeContext = createSharedContext(
-  'BottomSheetEscapeContext',
-  1,
-  true,
-);
+export const BottomSheetEscapeContext = createContext(true);
 BottomSheetEscapeContext.displayName = 'BottomSheetEscapeContext';

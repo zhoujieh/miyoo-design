@@ -106,7 +106,10 @@ function getRequiredFallbackValue(
     case 'enum':
       return coerceEnumOption(control, control.options[0]);
     case 'theme':
-      return Object.values(themeObjectsFull)[0];
+      return (
+        themeObjectsFull['@zhoujieh/miyoo-design'] ??
+        Object.values(themeObjectsFull)[0]
+      );
     case 'syntax-theme':
       return allSyntaxPresets[0];
     case 'input-status':

@@ -4,7 +4,7 @@
 
 /**
  * @file SideNavCollapseContext.ts
- * @input createSharedContext, use
+ * @input React createContext, use
  * @output Exports SideNavCollapseContext and useSideNavCollapse hook
  * @position Internal context for sidenav collapse state
  *
@@ -14,8 +14,7 @@
  * takes the controlled `collapsible` config as a prop instead.
  */
 
-import {use} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use} from 'react';
 
 export interface SideNavCollapseState {
   /** Whether the sidenav is currently collapsed */
@@ -53,15 +52,11 @@ export interface SideNavImperativeCollapseHandle {
   getCollapseState: () => SideNavCollapseState | null;
 }
 
-export const SideNavCollapseContext = createSharedContext<SideNavCollapseState>(
-  'SideNavCollapseContext',
-  1,
-  {
-    isCollapsed: false,
-    toggle: () => {},
-    isCollapsible: false,
-  },
-);
+export const SideNavCollapseContext = createContext<SideNavCollapseState>({
+  isCollapsed: false,
+  toggle: () => {},
+  isCollapsible: false,
+});
 SideNavCollapseContext.displayName = 'SideNavCollapseContext';
 
 /**

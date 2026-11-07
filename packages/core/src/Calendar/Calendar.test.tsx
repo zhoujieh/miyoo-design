@@ -1434,10 +1434,7 @@ describe('Calendar', () => {
       last.focus();
       await user.keyboard('{ArrowRight}');
       // January stays, focus stays on the max day.
-      expect(screen.getByRole('button', {name: 'Next month'})).toHaveAttribute(
-        'aria-disabled',
-        'true',
-      );
+      expect(screen.getByRole('button', {name: 'Next month'})).toBeDisabled();
       expect(document.activeElement).toBe(getDayButton(31));
 
       // Later the range widens and the user clicks Next: no stale target
@@ -2087,14 +2084,14 @@ describe('Calendar', () => {
     render(<Calendar focusDate="2026-01-01" min="2026-01-15" />);
 
     const prevButton = getButton('Previous month');
-    expect(prevButton).toHaveAttribute('aria-disabled', 'true');
+    expect(prevButton).toBeDisabled();
   });
 
   it('next button is disabled when focusDate month contains max', () => {
     render(<Calendar focusDate="2026-01-01" max="2026-01-15" />);
 
     const nextButton = getButton('Next month');
-    expect(nextButton).toHaveAttribute('aria-disabled', 'true');
+    expect(nextButton).toBeDisabled();
   });
 
   it('outside days are not clickable when hasOutsideDays is true', async () => {

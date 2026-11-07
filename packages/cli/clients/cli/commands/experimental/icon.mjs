@@ -20,7 +20,6 @@ import {
   getCliInvocation,
 } from '../../../../foundation/env/package-manager.mjs';
 import {jsonOut} from '../../../../foundation/response/json.mjs';
-import {logger} from '../../../../api/logger.mjs';
 import {resultSet} from '../../../../foundation/debug/index.mjs';
 import {
   emit,
@@ -141,7 +140,7 @@ export function registerExperimentalIcon(group, program) {
             ),
           ),
           text(
-            `Built-in definitions are the ones every set maps. Map one: ${run} experimental icon map <definition> <icon id> --set <set>`,
+            `Built-in definitions are the ones every set maps. Map one: ${run} experimental icon map <definition> <icon id>`,
           ),
         );
         return answered;
@@ -158,9 +157,7 @@ export function registerExperimentalIcon(group, program) {
                 `${each.id}: ${each.words.join(', ')}${each.definitions.length > 0 ? ` = ${each.definitions.join(', ')}` : ''}`,
             ),
           ),
-          text(
-            `Map one: ${run} experimental icon map <definition> <id> --set ${set}`,
-          ),
+          text(`Map one: ${run} experimental icon map <definition> <id>`),
         );
         return answered;
       }
@@ -311,9 +308,6 @@ export function registerExperimentalIcon(group, program) {
    * @param {(result: any) => void} print
    */
   const run = async (call, print) => {
-    // Reading a large library reports its progress through the shared
-    // logger: on stderr in text mode, never under --json.
-    logger.setSilent(Boolean(program.opts().json));
     let result;
     try {
       result = await call();
@@ -442,7 +436,7 @@ export function registerExperimentalIcon(group, program) {
             return;
           }
           if (result.type === 'icon.definitionMatches') {
-            const {matches, newDefinition, variant} = result.data;
+            const {matches, newDefinition} = result.data;
             emit(
               section(
                 `Icon definitions for ${result.data.export} (${matches.length})`,
@@ -469,13 +463,6 @@ export function registerExperimentalIcon(group, program) {
                 ? [
                     text(
                       `None fits well? Add your own: ${formatCliCommand(newDefinition)}`,
-                    ),
-                  ]
-                : []),
-              ...(variant
-                ? [
-                    text(
-                      `The set already has this glyph in another look. Add this one as its variant: ${formatCliCommand(variant)}`,
                     ),
                   ]
                 : []),
@@ -513,25 +500,17 @@ export function registerExperimentalIcon(group, program) {
       const {root, manifest, files, written, dryRun} = data;
       const state = dryRun ? 'plan' : written ? 'ok' : 'unchanged';
       const refreshed = data.refreshed === true;
-      const updated = data.updated === true;
-      const What = `${what[0].toUpperCase()}${what.slice(1)}`;
       emit(
         section(
           refreshed
             ? dryRun
               ? `Refresh ${what} plan`
-              : `${What} refreshed`
-            : updated
-              ? dryRun
-                ? `${What} update plan`
-                : written && files.length > 0
-                  ? `${What} updated`
-                  : `${What} unchanged`
-              : dryRun
-                ? `New ${what} plan`
-                : written
-                  ? `New ${what} added`
-                  : `New ${what} unchanged`,
+              : `${what[0].toUpperCase()}${what.slice(1)} refreshed`
+            : dryRun
+              ? `New ${what} plan`
+              : written
+                ? `New ${what} added`
+                : `New ${what} unchanged`,
         ),
         text(`[${state}] ${data.name}`),
         // What the command did (or, in a dry run, would do): never a step
@@ -563,7 +542,7 @@ export function registerExperimentalIcon(group, program) {
               list(
                 data.suggestions.map(
                   each =>
-                    `${each.definition} -> ${each.icon} (${each.word}): ${formatCliCommand(`astryx experimental icon map ${each.definition} ${each.icon} --set ${data.name}`)}`,
+                    `${each.definition} -> ${each.icon} (${each.word}): ${formatCliCommand(`astryx experimental icon map ${each.definition} ${each.icon}`)}`,
                 ),
               ),
             ]

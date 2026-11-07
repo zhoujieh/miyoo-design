@@ -1,13 +1,13 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 /**
- * Astryx CLI integrations the docsite documents. The canary site documents
- * every package here from the workspace. Production documents the ones that
- * are stable releases, from their published tarballs, and never loads a
- * canary-only package (src/lib/integrationTargets.mjs).
+ * MiYoo CLI integrations. MiYoo site commands select the workspace content
+ * target (called canary upstream) in every environment, including production,
+ * so private project assets and upstream integrations use one source baseline.
  */
 export default {
   integrations: [
+    '@zhoujieh/miyoo-design',
     '@astryxdesign/lab',
     '@astryxdesign/charts',
     '@astryxdesign/richtext',

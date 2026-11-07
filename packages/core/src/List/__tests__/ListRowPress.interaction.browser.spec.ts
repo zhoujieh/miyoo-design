@@ -52,6 +52,7 @@ import {
   timeline,
   touchDriver,
   traceRendering,
+  waitForAnimation,
   watchAnimations,
   withStorybook,
   writeEvidence,
@@ -520,9 +521,8 @@ test('the release does no Layout or Paint per frame', async ({
   let release = {from: 0, to: 0};
   const started = Date.now();
   const trace = await traceRendering(page, async () => {
-    const watch = await watchAnimations(row);
     await driver.play(tap(center, {holdMs: HOLD_MS}));
-    [release] = await watch.started();
+    [release] = await waitForAnimation(row);
     await page.waitForTimeout(exit.ms + 100);
   });
   // The steady part of the release: its first and last frames may commit.
@@ -747,16 +747,12 @@ test(
       width: page.viewportSize()?.width ?? 402,
       height: box.height + 32,
     };
-    // Armed before the press, so the film starts where the release starts.
-    const hold = await armHold(page, row, {
-      judges: {target: row, property: 'opacity', pseudoElement: '::before'},
-    });
     await driver.play(tap(center, {holdMs: HOLD_MS}));
     await freezeTimers(page);
     const {storyboard} = await animationStoryboard(page, {
       name: 'list-row-press-release',
       clip,
-      held: await hold.held(),
+      scope: row,
       measure: async () => ({
         opacity: await layerOpacity(row),
         state: await pressState(row),

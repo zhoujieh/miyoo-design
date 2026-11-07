@@ -12,7 +12,7 @@
  */
 
 import {use} from 'react';
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
 /**
  * Size variants for tab list items.
@@ -48,12 +48,7 @@ export interface TabListContextValue {
   pattern: TabListPattern;
 }
 
-export const TabListContext =
-  createLayerScopedContext<TabListContextValue | null>(
-    'TabListContext',
-    1,
-    null,
-  );
+export const TabListContext = createContext<TabListContextValue | null>(null);
 TabListContext.displayName = 'TabListContext';
 
 /**

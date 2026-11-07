@@ -3,14 +3,13 @@
 'use client';
 /**
  * @file CommandPaletteContext.ts
- * @input Uses createSharedContext
+ * @input Uses React createContext
  * @output Exports CommandPaletteContext and useCommandPaletteContext hook
  * @position Internal context; consumed by composable sub-components
  */
 
-import {use} from 'react';
+import {createContext, use} from 'react';
 import type {SearchableItem} from '../Typeahead';
-import {createSharedContext} from '../utils/sharedContext';
 
 export interface CommandPaletteContextValue {
   /** Current search query. */
@@ -46,11 +45,7 @@ export interface CommandPaletteContextValue {
 }
 
 export const CommandPaletteContext =
-  createSharedContext<CommandPaletteContextValue | null>(
-    'CommandPaletteContext',
-    1,
-    null,
-  );
+  createContext<CommandPaletteContextValue | null>(null);
 CommandPaletteContext.displayName = 'CommandPaletteContext';
 
 /**

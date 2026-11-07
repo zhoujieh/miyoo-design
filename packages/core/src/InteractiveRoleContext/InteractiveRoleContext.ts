@@ -4,7 +4,7 @@
 
 /**
  * @file InteractiveRoleContext.ts
- * @input createSharedContext, use
+ * @input React createContext, use
  * @output Exports InteractiveRoleContext, useInteractiveRoleContext
  * @position Context primitive; consumed by useInteractiveRole hook
  *
@@ -23,9 +23,8 @@
  * - /packages/core/src/InteractiveRoleContext/index.ts
  */
 
-import {use} from 'react';
+import {createContext, use} from 'react';
 import type {InteractiveRole} from '../hooks/useInteractiveRole';
-import {createSharedContext} from '../utils/sharedContext';
 
 /**
  * Context that provides a role override to child components.
@@ -38,11 +37,7 @@ import {createSharedContext} from '../utils/sharedContext';
  * `null` means no parent is overriding — resolve based on own props.
  */
 export const InteractiveRoleContext =
-  createSharedContext<InteractiveRole | null>(
-    'InteractiveRoleContext',
-    1,
-    null,
-  );
+  createContext<InteractiveRole | null>(null);
 InteractiveRoleContext.displayName = 'InteractiveRoleContext';
 
 /**

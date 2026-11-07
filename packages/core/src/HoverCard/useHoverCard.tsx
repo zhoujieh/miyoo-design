@@ -138,7 +138,8 @@ export interface HoverCardOptions {
   /**
    * Controlled open state. When provided, overrides the hover trigger:
    * - `true`: force-show the hover card (hover/focus hide is suppressed)
-   * - `false`: hide the hover card and keep hover and focus from opening it
+   * - `false`: hide the hover card and keep hover from opening it; focus on
+   *   the trigger still opens it
    * - `undefined`: uncontrolled — hover/focus triggers manage visibility
    *
    * A controlled hover card still takes Escape when it is the top-most layer,
@@ -432,10 +433,6 @@ export function useHoverCard(options: HoverCardOptions = {}): HoverCardReturn {
         isEscapeDismissingRef.current = false;
         return;
       }
-      // The caller owns a controlled `false`, so no focus opens the card.
-      if (isOpen === false) {
-        return;
-      }
       clearTimeouts();
       showLayer();
     },
@@ -443,7 +440,6 @@ export function useHoverCard(options: HoverCardOptions = {}): HoverCardReturn {
       focusGate,
       focusTrigger,
       isEnabled,
-      isOpen,
       isTouchInteraction,
       clearTimeouts,
       showLayer,

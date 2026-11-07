@@ -20,13 +20,11 @@ import {
   X_URL,
 } from '../constants';
 import {
-  AstryxLogo,
   GitHubLogo,
   ThreadsLogo,
   XLogo,
   InstagramLogo,
   FacebookLogo,
-  MetaOpenSourceLogo,
   DiscordLogo,
 } from './logos';
 
@@ -130,16 +128,16 @@ const SOCIAL_LINKS: ReadonlyArray<{
   Icon: (props: React.SVGProps<SVGSVGElement>) => React.ReactElement;
 }> = [
   {label: 'GitHub', href: GITHUB_REPO, Icon: GitHubLogo},
-  {label: 'Discord', href: DISCORD_URL, Icon: DiscordLogo},
-  {label: 'Facebook', href: FACEBOOK_URL, Icon: FacebookLogo},
-  {label: 'Instagram', href: INSTAGRAM_URL, Icon: InstagramLogo},
-  {label: 'Threads', href: THREADS_URL, Icon: ThreadsLogo},
-  {label: 'X', href: X_URL, Icon: XLogo},
+  {label: 'Astryx Discord', href: DISCORD_URL, Icon: DiscordLogo},
+  {label: 'Astryx Facebook', href: FACEBOOK_URL, Icon: FacebookLogo},
+  {label: 'Astryx Instagram', href: INSTAGRAM_URL, Icon: InstagramLogo},
+  {label: 'Astryx Threads', href: THREADS_URL, Icon: ThreadsLogo},
+  {label: 'Astryx X', href: X_URL, Icon: XLogo},
 ];
 
 const LEGAL_LINKS: ReadonlyArray<{label: string; href: string}> = [
-  {label: 'Terms of use', href: 'https://opensource.fb.com/legal/terms'},
-  {label: 'Privacy policy', href: 'https://opensource.fb.com/legal/privacy'},
+  {label: '来源与许可', href: `${GITHUB_REPO}/blob/main/UPSTREAM.md`},
+  {label: 'MiYoo 内容归属', href: `${GITHUB_REPO}/blob/main/MIYOO-NOTICE.md`},
 ];
 
 function NavLinks() {
@@ -204,11 +202,11 @@ function LegalLinks() {
 export function SiteFooter({year}: {year: number}) {
   // The regex compliance check requires the year to immediately follow the
   // copyright mark — `©{year}`, no separating space. See PR description.
-  const copyright = `\u00A9${year} Meta Platforms, Inc.`;
+  const copyright = `©${year} MiYoo Design`;
 
   const astryxLogo = (
-    <Link href="/" label="Astryx">
-      <AstryxLogo aria-hidden="true" {...stylex.props(styles.astryxLogo)} />
+    <Link href="/" label="MiYoo Design（米由设计）">
+      <Text weight="bold">MiYoo Design</Text>
     </Link>
   );
 
@@ -217,10 +215,7 @@ export function SiteFooter({year}: {year: number}) {
       href="https://opensource.fb.com"
       label="Meta Open Source"
       target="_blank">
-      <MetaOpenSourceLogo
-        aria-hidden="true"
-        {...stylex.props(styles.metaOpenSourceLogo)}
-      />
+      <Text type="supporting">基于 Astryx · Meta MIT</Text>
     </Link>
   );
 

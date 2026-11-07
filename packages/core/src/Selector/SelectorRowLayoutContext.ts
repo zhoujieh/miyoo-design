@@ -16,16 +16,12 @@
  */
 
 import {use} from 'react';
-import {createLayerScopedContext} from '../Layer/layerScopedContext';
+import {createLayerScopedContext as createContext} from '../Layer/layerScopedContext';
 
 export type SelectorRowLayout = 'stacked' | 'inline';
 
 export const SelectorRowLayoutContext =
-  createLayerScopedContext<SelectorRowLayout>(
-    'SelectorRowLayoutContext',
-    1,
-    'stacked',
-  );
+  createContext<SelectorRowLayout>('stacked');
 SelectorRowLayoutContext.displayName = 'SelectorRowLayoutContext';
 
 /**

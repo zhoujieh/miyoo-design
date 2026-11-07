@@ -56,6 +56,7 @@ import {
 import {
   docs as readDocs,
   template as queryTemplates,
+  themeListAvailable,
 } from '@astryxdesign/cli/api';
 import {
   discoverAll,
@@ -181,12 +182,18 @@ function discoverConfiguredComponentPackages() {
     ? docsiteConfig.integrations
     : [];
   const discovered = new Set(result.data.map(pkg => pkg.name));
-  const missing = configured.filter(name => !discovered.has(name));
+  const localIntegrations = new Set(
+    expandWorkspaceDirs(CONTENT_ROOT)
+      .filter(dir => fs.existsSync(path.join(dir, 'astryx.integration.mjs')))
+      .map(dir => JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf-8')).name),
+  );
+  const missing = configured.filter(name => !discovered.has(name) && !localIntegrations.has(name));
   if (missing.length > 0) {
     throw new Error(
       `Astryx CLI did not discover configured integration packages: ${missing.join(', ')}`,
     );
   }
+  for (const name of configured) if (localIntegrations.has(name)) discovered.add(name);
   return discovered;
 }
 
@@ -443,13 +450,14 @@ function generatePackageRegistry() {
       const raw = JSON.parse(fs.readFileSync(pkgPath, 'utf-8'));
 
       const canaryOnly = raw.astryx?.canaryOnly === true;
+      const configuredIntegration = docsiteConfig.integrations?.includes(raw.name);
 
       // Private packages stay internal unless they are explicitly published on
       // the canary line. The latest content snapshot never contains those
       // packages, so this exception cannot leak them into production docs.
       if (
         raw.private === true &&
-        !(DOCSITE_TARGET === 'canary' && canaryOnly)
+        !(DOCSITE_TARGET === 'canary' && (canaryOnly || configuredIntegration))
       ) {
         return null;
       }
@@ -2162,9 +2170,37 @@ function generateSearchLinks({
 
 async function generateThemeRegistry(packages) {
   console.log('Generating theme registry...');
-  const themePackages = packages.filter(p =>
-    p.name.startsWith('@astryxdesign/theme-'),
-  );
+  const themePackages = [];
+  for (const p of packages) {
+    if (p.name.startsWith('@astryxdesign/theme-')) {
+      const slug = p.name.replace('@astryxdesign/theme-', '');
+      themePackages.push({...p, themeName: slug, exportName: `${slug}Theme`, themeSubpath: '/built'});
+      continue;
+    }
+    // Integration-owned themes are admitted through the same CLI component
+    // discovery snapshot as the integration package itself. Read their
+    // descriptor to obtain the authored name; never duplicate theme tokens.
+    const themesDir = path.join(CONTENT_ROOT, p.packagePath, 'themes');
+    if (!fs.existsSync(themesDir)) continue;
+    const descriptors = [];
+    const pending = [themesDir];
+    while (pending.length) {
+      const dir = pending.pop();
+      for (const entry of fs.readdirSync(dir, {withFileTypes: true})) {
+        const entryPath = path.join(dir, entry.name);
+        if (entry.isDirectory()) pending.push(entryPath);
+        else if (entry.isFile() && entry.name.endsWith('.doc.mjs')) descriptors.push(entryPath);
+      }
+    }
+    for (const file of descriptors) {
+      const descriptor = (await import(pathToFileURL(file).href)).default;
+      if (descriptor?.type !== 'theme' || !descriptor.name) continue;
+      const pascalName = descriptor.name.replace(/(^|[-_\s]+)([a-z])/g, (_, __, c) => c.toUpperCase()).replace(/[^A-Za-z0-9]/g, '');
+      const exportName = `${pascalName.charAt(0).toLowerCase()}${pascalName.slice(1)}Theme`;
+      themePackages.push({...p, themeName: descriptor.name, exportName, themeSubpath: `/themes/${descriptor.name}`});
+    }
+  }
+  fs.writeFileSync(path.join(OUT_DIR, 'themePackages.json'), JSON.stringify(themePackages.map(({name, themeName, exportName, themeSubpath}) => ({name, themeName, exportName, themeSubpath})), null, 2) + '\n');
   if (!themePackages.length) {
     writeRegistry(
       'themeRegistry.ts',
@@ -2179,17 +2215,12 @@ export const themeObjects: Record<string, DefinedTheme> = {};
   }
 
   const imports = themePackages
-    .map(p => {
-      const slug = p.name.replace('@astryxdesign/theme-', '');
-      const exportName = `${slug}Theme`;
-      return `import {${exportName}} from '${p.name}/built';`;
-    })
+    .map(p => `import {${p.exportName}} from '${p.name}${p.themeSubpath}';`)
     .join('\n');
 
   const entries = themePackages
     .map(p => {
-      const slug = p.name.replace('@astryxdesign/theme-', '');
-      return `  '${p.name}': ${slug}Theme,`;
+      return `  '${p.name}': ${p.exportName},`;
     })
     .join('\n');
 
@@ -2203,10 +2234,38 @@ export const themeObjects: Record<string, DefinedTheme> = {};
   // at runtime and so need the overrides (e.g. display fonts) on the object.
   const componentOverrides = {};
   for (const p of themePackages) {
-    const slug = p.name.replace('@astryxdesign/theme-', '');
     try {
-      const mod = await import(p.name);
-      const theme = mod[`${slug}Theme`];
+      let mod;
+      if (p.themeSubpath === '/built') {
+        // Official packages expose their full source theme at the package root;
+        // `/built` contains tokens only.
+        mod = await import(p.name);
+      } else {
+        // Ask the supported CLI API to confirm the integration descriptor and
+        // package discovery, then evaluate its single authoring source with the
+        // same TypeScript-aware loader used by Astryx theme builds. The built
+        // artifact intentionally omits component overrides.
+        const available = await themeListAvailable({
+          cwd: DOCSITE_ROOT,
+          package: p.name,
+        });
+        const discovered = available.data.find(theme => theme.slug === p.themeName);
+        if (!discovered) {
+          throw new Error(`Astryx CLI did not discover theme ${p.themeName}`);
+        }
+        const sourcePath = path.join(
+          CONTENT_ROOT,
+          p.packagePath,
+          'themes',
+          p.themeName,
+          `${p.themeName}Theme.ts`,
+        );
+        const cliRequire = createRequire(path.join(REPO_ROOT, 'packages/cli/package.json'));
+        const {createJiti} = cliRequire('jiti');
+        const jiti = createJiti(sourcePath);
+        mod = await jiti.import(sourcePath);
+      }
+      const theme = mod[p.exportName];
       if (theme?.components && Object.keys(theme.components).length > 0) {
         componentOverrides[p.name] = theme.components;
       }
@@ -2219,8 +2278,7 @@ export const themeObjects: Record<string, DefinedTheme> = {};
 
   const fullEntries = themePackages
     .map(p => {
-      const slug = p.name.replace('@astryxdesign/theme-', '');
-      return `  '${p.name}': {...${slug}Theme, components: componentOverrides['${p.name}']},`;
+      return `  '${p.name}': {...${p.exportName}, components: componentOverrides['${p.name}']},`;
     })
     .join('\n');
 

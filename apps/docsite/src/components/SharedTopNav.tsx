@@ -20,7 +20,7 @@ import {HStack} from '@astryxdesign/core/Layout';
 import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {Search, HeartHandshake, Sun, Moon, Menu} from 'lucide-react';
 import {GITHUB_REPO} from '../constants';
-import {AstryxIcon} from './logos';
+import {Text} from '@astryxdesign/core/Text';
 import {useThemeMode} from '../app/providers';
 import {trackSearch, trackClickCta} from '../lib/analytics';
 import {useAppShellHeaderHeight} from '../lib/useAppShellHeaderHeight';
@@ -217,18 +217,10 @@ export function SharedTopNav() {
     <>
       <TopNav
         ref={navRef}
-        label="Astryx navigation"
+        label="MiYoo Design navigation"
         heading={
           <TopNavHeading
-            logo={
-              <AstryxIcon
-                width={24}
-                height={24}
-                role="img"
-                aria-label="Astryx"
-                style={{display: 'block', color: 'var(--color-brand)'}}
-              />
-            }
+            heading="MiYoo Design"
             headingHref="/"
           />
         }
@@ -367,16 +359,8 @@ export function SharedTopNav() {
           isOpen={isMenuOpen}
           onOpenChange={setIsMenuOpen}
           side="end"
-          label="Astryx navigation"
-          header={
-            <AstryxIcon
-              width={24}
-              height={24}
-              role="img"
-              aria-label="Astryx"
-              style={{display: 'block', color: 'var(--color-brand)'}}
-            />
-          }>
+          label="MiYoo Design navigation"
+          header={<Text weight="bold">MiYoo Design</Text>}>
           <TopNavRenderContext value="drawer">
             <div {...stylex.props(styles.drawerItems)}>
               {navLinks(() => setIsMenuOpen(false))}

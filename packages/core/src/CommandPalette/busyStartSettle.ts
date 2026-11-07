@@ -16,15 +16,11 @@
  * module boundary.
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
 /** Registers the input's settle function, or `null` when the input goes away. */
 export type RegisterBusyStartSettle = (settle: (() => void) | null) => void;
 
 export const BusyStartSettleContext =
-  createSharedContext<RegisterBusyStartSettle | null>(
-    'BusyStartSettleContext',
-    1,
-    null,
-  );
+  createContext<RegisterBusyStartSettle | null>(null);
 BusyStartSettleContext.displayName = 'BusyStartSettleContext';

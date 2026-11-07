@@ -9,7 +9,7 @@
  * @position Internal to Core; not exported from the Token entry point
  */
 
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext} from 'react';
 
 /**
  * Names for a Token whose visible text runs past its label. PowerSearch
@@ -24,9 +24,5 @@ export interface TokenNaming {
   removeName?: string;
 }
 
-export const TokenNamingContext = createSharedContext<TokenNaming | null>(
-  'TokenNamingContext',
-  1,
-  null,
-);
+export const TokenNamingContext = createContext<TokenNaming | null>(null);
 TokenNamingContext.displayName = 'TokenNamingContext';

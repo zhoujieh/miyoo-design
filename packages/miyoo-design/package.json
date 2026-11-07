@@ -1,0 +1,77 @@
+{
+  "name": "@zhoujieh/miyoo-design",
+  "version": "0.1.0-alpha.1",
+  "displayName": "MiYoo Design",
+  "private": true,
+  "description": "MiYoo integration package for Astryx. The neutral theme is a temporary baseline pending approved MiYoo design tokens.",
+  "license": "UNLICENSED",
+  "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/MiYooProvider.js",
+  "types": "./dist/MiYooProvider.d.ts",
+  "files": [
+    "astryx.integration.mjs",
+    "themes",
+    "src",
+    "docs",
+    "dist",
+    "README.md",
+    "LICENSE",
+    "NOTICE",
+    "templates",
+    "LICENSE.astryx"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/MiYooProvider.d.ts",
+      "import": "./dist/MiYooProvider.js"
+    },
+    "./theme": {
+      "types": "./dist/miyooTheme.d.ts",
+      "import": "./dist/miyooTheme.js"
+    },
+    "./templates/miyoo-provider": "./templates/miyoo-provider.tsx",
+    "./themes/miyoo": {
+      "types": "./themes/miyoo/miyoo.d.ts",
+      "import": "./themes/miyoo/miyoo.js"
+    },
+    "./themes/miyoo.css": {
+      "types": "./themes/miyoo/miyoo.css.d.ts",
+      "default": "./themes/miyoo/miyoo.css"
+    },
+    "./theme.css": {
+      "types": "./themes/miyoo/miyoo.css.d.ts",
+      "default": "./themes/miyoo/miyoo.css"
+    }
+  },
+  "scripts": {
+    "build": "npm run clean && astryx theme build themes/miyoo/miyooTheme.ts && babel src --out-dir dist --extensions .ts,.tsx --out-file-extension .js --ignore \"**/*.doc.mjs,**/*.d.ts\" --config-file ./babel.config.json && tsc --project tsconfig.build.json",
+    "build:theme": "astryx theme build themes/miyoo/miyooTheme.ts",
+    "build:js": "babel src --out-dir dist --extensions .ts,.tsx --out-file-extension .js --ignore \"**/*.doc.mjs,**/*.d.ts\" --config-file ./babel.config.json",
+    "build:types": "tsc --project tsconfig.build.json",
+    "typecheck": "tsc --project tsconfig.json --noEmit",
+    "prepack": "npm run build",
+    "clean": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true})\""
+  },
+  "peerDependencies": {
+    "@astryxdesign/core": "0.7.11",
+    "@astryxdesign/cli": ">=0.7.11",
+    "@astryxdesign/theme-neutral": "0.7.11",
+    "react": ">=19.0.0 <20",
+    "react-dom": ">=19.0.0 <20"
+  },
+  "peerDependenciesMeta": {
+    "@astryxdesign/cli": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@astryxdesign/cli": "workspace:*",
+    "@babel/cli": "catalog:",
+    "@babel/core": "catalog:",
+    "@babel/preset-react": "catalog:",
+    "@babel/preset-typescript": "catalog:"
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "name": "astryx",
+  "name": "miyoo-design",
   "version": "0.0.0",
   "private": true,
   "license": "MIT",
@@ -101,7 +101,12 @@
     "check:knowledge": "node scripts/check-knowledge.mjs",
     "review:pre": "node scripts/pre-review.mjs",
     "specs:for": "node scripts/specs-for-file.mjs",
-    "check:published-manifests": "node scripts/npm/published-manifests.mjs"
+    "check:published-manifests": "node scripts/npm/published-manifests.mjs",
+    "miyoo:build": "pnpm build && pnpm --filter @zhoujieh/miyoo-design build",
+    "miyoo:check": "pnpm --filter @zhoujieh/miyoo-design exec astryx integration check --strict",
+    "miyoo:pack": "pnpm --filter @zhoujieh/miyoo-design pack --pack-destination artifacts",
+    "miyoo:site": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite dev",
+    "miyoo:site:build": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite build"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",

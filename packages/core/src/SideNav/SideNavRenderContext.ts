@@ -4,7 +4,7 @@
 
 /**
  * @file SideNavRenderContext.ts
- * @input createSharedContext, use
+ * @input React createContext, use
  * @output Exports SideNavRenderContext and useSideNavRenderMode hook
  * @position Internal context for controlling SideNav rendering mode
  *
@@ -15,17 +15,16 @@
  * - 'drawer': children only, skip heading + footerIcons (mobile drawer)
  */
 
-import {use} from 'react';
-import {createSharedContext} from '../utils/sharedContext';
+import {createContext, use} from 'react';
 
 export type SideNavRenderMode =
-  'default' | 'topbar' | 'drawer' | 'drawer-content';
+  | 'default'
+  | 'topbar'
+  | 'drawer'
+  | 'drawer-content';
 
-export const SideNavRenderContext = createSharedContext<SideNavRenderMode>(
-  'SideNavRenderContext',
-  1,
-  'default',
-);
+export const SideNavRenderContext =
+  createContext<SideNavRenderMode>('default');
 SideNavRenderContext.displayName = 'SideNavRenderContext';
 
 /**
