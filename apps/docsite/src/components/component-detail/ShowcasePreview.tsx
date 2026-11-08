@@ -2,7 +2,8 @@
 
 'use client';
 
-import {LocalizedText} from '../LocaleProvider';
+import {LocalizedText, useLocale} from '../LocaleProvider';
+import {ButtonGroupShowcaseZhCN} from './ButtonGroupShowcaseZhCN';
 import {useEffect, useState, type ComponentType} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Center} from '@astryxdesign/core/Center';
@@ -44,6 +45,7 @@ interface ShowcasePreviewProps {
 export function ShowcasePreview({name}: ShowcasePreviewProps) {
   const [Component, setComponent] = useState<ComponentType | null>(null);
   const [error, setError] = useState(false);
+  const {locale} = useLocale();
   const isSmall = useMediaQuery('(max-width: 768px)');
 
   useEffect(() => {
@@ -64,7 +66,15 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
     ? {minHeight: 160, width: '100%'}
     : {aspectRatio: '16 / 9', width: '100%'};
 
-  if (error) {
+  // Keep the published CLI example unmodified and copyable. Only the site
+  // preview uses a localized equivalent when the visitor selects Chinese.
+  const LocalizedComponent =
+    locale === 'zh-CN' && name === 'ButtonGroup'
+      ? ButtonGroupShowcaseZhCN
+      : null;
+  const DisplayedComponent = LocalizedComponent ?? Component;
+
+  if (error && !LocalizedComponent) {
     return (
       <Center style={placeholderStyle}>
         <Text type="supporting" color="secondary">
@@ -74,7 +84,7 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
     );
   }
 
-  if (!Component) {
+  if (!DisplayedComponent) {
     return (
       <Center style={placeholderStyle}>
         <Spinner size="md" />
@@ -107,7 +117,7 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
             minWidth: 'min-content',
             flexShrink: 1000,
           }}>
-          <Component />
+          <DisplayedComponent />
         </div>
       </div>
     );
@@ -127,7 +137,7 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
         justifyContent: 'safe center',
       }}
       {...previewNavigationProps}>
-      <Component />
+      <DisplayedComponent />
     </div>
   );
 }
