@@ -862,6 +862,15 @@ export function PlaygroundClient() {
       }
       endContent={
         <HStack gap={1} align="center">
+          <Button
+            label={mode === 'light' ? t('Switch to dark') : t('Switch to light')}
+            tooltip={mode === 'light' ? t('Dark mode') : t('Light mode')}
+            variant="ghost"
+            size="md"
+            isIconOnly
+            icon={mode === 'light' ? <Moon size={20} /> : <Sun size={20} />}
+            onClick={togglePreviewMode}
+          />
           <LanguageSwitcher compact />
           <Button
             label={copied ? t('✓ Copied') : t('Share')}
@@ -893,7 +902,6 @@ export function PlaygroundClient() {
         />
       }
       collapsible={{isCollapsed: true, hasButton: false}}
-      footer={<LanguageSwitcher compact />}
       xstyle={s.desktopCollapsedSideNav}>
       <SideNavSection title={t('Playground views')} isHeaderHidden>
         <SideNavItem
@@ -1066,6 +1074,7 @@ export function PlaygroundClient() {
                     }
                     onClick={togglePreviewMode}
                   />
+                  <LanguageSwitcher compact />
                   <SegmentedControl
                     label={t('Viewport size')}
                     size="md"
