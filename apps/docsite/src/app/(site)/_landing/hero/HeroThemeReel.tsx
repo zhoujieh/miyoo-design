@@ -491,7 +491,7 @@ export function HeroReelStack() {
 
 /** Dot controls + a polite live region announcing the active theme. */
 export function HeroReelDots() {
-  const {t} = useLocale();
+  const {t, locale} = useLocale();
   const reel = useHeroReel();
   if (!reel || reel.slides.length <= 1) {
     return null;
@@ -507,7 +507,7 @@ export function HeroReelDots() {
       <div {...stylex.props(styles.dots)}>
         <Pagination
           variant="dots"
-          label={t('Preview Astryx themes')}
+          label={locale === 'zh-CN' ? '预览米由主题' : 'Preview MiYoo themes'}
           page={index + 1}
           totalPages={slides.length}
           onChange={p => goTo(p - 1)}
@@ -518,7 +518,7 @@ export function HeroReelDots() {
         type="supporting"
         aria-live="polite"
         xstyle={styles.srOnly}>
-        {t('{name} theme', {name: active.label})}
+        {t('{name} theme', {name: active.label === 'MiYoo' ? getBrandCopy(locale).siteName : active.label})}
       </Text>
     </>
   );
