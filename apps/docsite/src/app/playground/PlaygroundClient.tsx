@@ -87,6 +87,7 @@ import githubLight from './codeEditorThemes/github-light.json';
 import githubDark from './codeEditorThemes/github-dark.json';
 import {useThemeMode} from '../providers';
 import {useLocale} from '../../components/LocaleProvider';
+import {LanguageSwitcher} from '../../components/LanguageSwitcher';
 import {
   DEFAULT_PLAYGROUND_THEME,
   PLAYGROUND_THEME_OPTIONS,
@@ -860,12 +861,15 @@ export function PlaygroundClient() {
         </TabList>
       }
       endContent={
-        <Button
-          label={copied ? t('✓ Copied') : t('Share')}
-          variant="primary"
-          size="md"
-          onClick={handleShare}
-        />
+        <HStack gap={1} align="center">
+          <LanguageSwitcher compact />
+          <Button
+            label={copied ? t('✓ Copied') : t('Share')}
+            variant="primary"
+            size="md"
+            onClick={handleShare}
+          />
+        </HStack>
       }
     />
   ) : undefined;
@@ -889,6 +893,7 @@ export function PlaygroundClient() {
         />
       }
       collapsible={{isCollapsed: true, hasButton: false}}
+      footer={<LanguageSwitcher compact />}
       xstyle={s.desktopCollapsedSideNav}>
       <SideNavSection title={t('Playground views')} isHeaderHidden>
         <SideNavItem

@@ -4,7 +4,13 @@ import {Button} from '@astryxdesign/core/Button';
 import {Languages} from 'lucide-react';
 import {useLocale} from './LocaleProvider';
 
-export function LanguageSwitcher({onChange}: {onChange?: () => void}) {
+export function LanguageSwitcher({
+  onChange,
+  compact = false,
+}: {
+  onChange?: () => void;
+  compact?: boolean;
+}) {
   const {locale, setLocale} = useLocale();
   const isChinese = locale === 'zh-CN';
   return (
@@ -12,6 +18,7 @@ export function LanguageSwitcher({onChange}: {onChange?: () => void}) {
       label={isChinese ? 'English' : '中文'}
       tooltip={isChinese ? '切换到英文' : 'Switch to Chinese'}
       variant="ghost"
+      isIconOnly={compact}
       icon={<Languages size={18} />}
       data-language-switcher
       onClick={() => {
