@@ -83,6 +83,14 @@ const styles = stylex.create({
     alignItems: 'center',
     gap: spacingVars['--spacing-1'],
   },
+  desktopAction: {
+    display: {
+      default: 'inline-flex',
+      [MOBILE_BREAKPOINT]: 'none',
+    },
+    alignItems: 'center',
+    gap: spacingVars['--spacing-0-5'],
+  },
   mobileToggle: {
     display: {
       default: 'none',
@@ -214,6 +222,15 @@ export function SharedTopNav() {
       />
     ));
 
+  // Keep secondary links accessible in the phone drawer.
+  const drawerNavLinks = (onNavigate?: () => void) => (
+    <>
+      {navLinks(onNavigate)}
+      <TopNavItem label={text('Community')} href="/community" onClick={onNavigate} />
+      <TopNavItem label="GitHub" href={GITHUB_REPO} onClick={onNavigate} />
+    </>
+  );
+
   return (
     <>
       <TopNav
@@ -229,7 +246,7 @@ export function SharedTopNav() {
           renderMode === 'drawer' ? (
             // Bare items — AppShell's drawer supplies its own vertical list;
             // the desktopNav wrapper would hide them (display:none) here.
-            <>{navLinks(closeMobileNav)}</>
+            <>{drawerNavLinks(closeMobileNav)}</>
           ) : (
             <div {...stylex.props(styles.desktopNav)}>{navLinks()}</div>
           )
@@ -299,8 +316,9 @@ export function SharedTopNav() {
                 icon={<Languages size={16} />}
                 onClick={() => setLocale(locale === 'zh-CN' ? 'en' : 'zh-CN')}
               />
-              <Button
-                label={text('Community')}
+              <span {...stylex.props(styles.desktopAction)}>
+                <Button
+                  label={text('Community')}
                 tooltip={text('Community')}
                 variant="ghost"
                 isIconOnly
@@ -315,16 +333,19 @@ export function SharedTopNav() {
                 icon={<GitHubIcon />}
                 href={GITHUB_REPO}
                 onClick={() => trackClickCta({target: 'github'})}
-              />
+                />
+              </span>
             </HStack>
-            <Button
-              label={text('Get started')}
+            <span {...stylex.props(styles.desktopAction)}>
+              <Button
+                label={text('Get started')}
               variant="primary"
               href="/docs/getting-started"
               onClick={() =>
                 trackClickCta({page: 'landing', target: 'get_started'})
               }
-            />
+              />
+            </span>
             {(!isMobileNavEnabled || renderMode === 'default') && (
               <div {...stylex.props(styles.mobileToggle)}>
                 <Button
@@ -372,7 +393,7 @@ export function SharedTopNav() {
           header={<Text weight="bold">MiYoo Design</Text>}>
           <TopNavRenderContext value="drawer">
             <div {...stylex.props(styles.drawerItems)}>
-              {navLinks(() => setIsMenuOpen(false))}
+              {drawerNavLinks(() => setIsMenuOpen(false))}
             </div>
           </TopNavRenderContext>
         </MobileNav>

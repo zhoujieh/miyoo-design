@@ -21,7 +21,6 @@ import {SharedTopNav} from './SharedTopNav';
 import {useSiteLanguage} from '../app/providers';
 import {componentSearchTerms} from '../lib/siteI18n';
 import {HeaderHeightSeed} from './HeaderHeightSeed';
-import {DocsBanner} from './InternalDocsPrompt';
 import type {
   DocsNav,
   DocsNavEntry,
@@ -169,7 +168,6 @@ export function DocsShell({children, nav}: DocsShellProps) {
       className="astryx-docs-shell"
       variant="surface"
       height="auto"
-      banner={<DocsBanner />}
       topNav={
         <>
           <SharedTopNav />

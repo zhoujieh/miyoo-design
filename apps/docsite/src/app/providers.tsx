@@ -71,6 +71,19 @@ export function Providers({children}: {children: React.ReactNode}) {
     }
   }, []);
 
+  // Keep the language preference synchronized across browser tabs.
+  useEffect(() => {
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === SITE_LOCALE_STORAGE_KEY || event.key === null) {
+        setSiteLocale(
+          isSiteLocale(event.newValue) ? event.newValue : DEFAULT_SITE_LOCALE,
+        );
+      }
+    };
+    window.addEventListener('storage', onStorage);
+    return () => window.removeEventListener('storage', onStorage);
+  }, []);
+
   useEffect(() => {
     document.documentElement.lang = siteLocale;
   }, [siteLocale]);

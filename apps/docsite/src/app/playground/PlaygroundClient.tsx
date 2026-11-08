@@ -38,7 +38,6 @@ import {useSearchParams} from 'next/navigation';
 import dynamic from 'next/dynamic';
 import * as stylex from '@stylexjs/stylex';
 import {AppShell} from '@astryxdesign/core/AppShell';
-import {DocsBanner} from '../../components/InternalDocsPrompt';
 import {compressCode, decompressCode} from '../../lib/compress';
 import {usePreviewFrame} from './usePreviewFrame';
 import {Button} from '@astryxdesign/core/Button';
@@ -929,7 +928,6 @@ export function PlaygroundClient() {
       variant="section"
       height="fill"
       contentPadding={0}
-      banner={<DocsBanner />}
       mobileNav={isMobile ? false : {}}
       topNav={mobileTopNav}
       sideNav={playgroundSideNav}>

@@ -12,7 +12,6 @@ import {Center} from '@astryxdesign/core/Center';
 import {VStack} from '@astryxdesign/core/Layout';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {SharedTopNav} from '../components/SharedTopNav';
-import {DocsBanner} from '../components/InternalDocsPrompt';
 import {DidYouMean} from '../components/DidYouMean';
 import {SiteFooter} from '../components/SiteFooter';
 import {getCopyrightYear} from '../lib/copyrightYear';
@@ -32,7 +31,6 @@ export default async function NotFound() {
       variant="surface"
       height="fill"
       mobileNav={false}
-      banner={<DocsBanner />}
       topNav={<SharedTopNav />}>
       <div className={styles.shell}>
         <div className={styles.content}>
