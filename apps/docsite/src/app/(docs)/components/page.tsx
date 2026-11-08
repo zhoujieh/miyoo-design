@@ -31,6 +31,7 @@ import {
 } from '../../../components/Deprecation';
 import {normalizeComponentCategory} from '../../../lib/componentCategories';
 import {layout} from '../../../layout.stylex';
+import {useSiteLanguage} from '../../../app/providers';
 
 const FIGMA_LIBRARY_URL =
   'https://www.figma.com/community/file/1659998707120781098/astryx-library-community';
@@ -127,6 +128,7 @@ function ComponentGrid({items}: {items: CategoryItem[]}) {
 }
 
 export default function ComponentsGalleryPage() {
+  const {text, t} = useSiteLanguage();
   /** All categorized components (excluding hidden, hooks, and utilities) */
   const categorizedItems = useMemo(() => {
     const items: CategoryItem[] = [];
@@ -214,11 +216,10 @@ export default function ComponentsGalleryPage() {
         <VStack gap={4} hAlign="center">
           <VStack gap={2} style={{alignItems: 'center'}}>
             <Text type="display-1" xstyle={styles.heroTitle}>
-              Browse the library
+              {t('Browse the library', '浏览组件库')}
             </Text>
             <Text type="body" color="secondary" xstyle={styles.heroTitle}>
-              Every component, with copy-ready examples for every variant,
-              state, and pattern.
+              {t('Every component, with copy-ready examples for every variant, state, and pattern.', '浏览全部组件，以及覆盖不同变体、状态和使用模式的可复制示例。')}
             </Text>
           </VStack>
           <HStack gap={3} vAlign="center">
@@ -228,7 +229,7 @@ export default function ComponentsGalleryPage() {
                 <VStack gap={3}>
                   <VStack gap={1}>
                     <Text type="body" weight="bold">
-                      1. Install the package
+                      {t('1. Install the package', '1. 安装组件包')}
                     </Text>
                     <Card padding={0}>
                       <CodeExampleBlock
@@ -240,7 +241,7 @@ export default function ComponentsGalleryPage() {
                   </VStack>
                   <VStack gap={1}>
                     <Text type="body" weight="bold">
-                      2. Import a component
+                      {t('2. Import a component', '2. 导入组件')}
                     </Text>
                     <Card padding={0}>
                       <CodeExampleBlock
@@ -255,13 +256,13 @@ export default function ComponentsGalleryPage() {
               <Button
                 variant="primary"
                 size="lg"
-                label="Install core library"
+                label={text('Install core library')}
               />
             </Popover>
             <Button
               variant="secondary"
               size="lg"
-              label="View Figma"
+              label={text('View Figma')}
               href={FIGMA_LIBRARY_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -279,7 +280,7 @@ export default function ComponentsGalleryPage() {
             <Fragment key={cat}>
               <Divider />
               <VStack gap={4}>
-                <Heading level={2}>{cat}</Heading>
+                <Heading level={2}>{text(cat)}</Heading>
                 <ComponentGrid items={items} />
               </VStack>
             </Fragment>
