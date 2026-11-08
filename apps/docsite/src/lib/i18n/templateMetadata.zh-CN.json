@@ -1,0 +1,287 @@
+{
+  "ai-chat-landing": {
+    "name": "AI 对话首页",
+    "description": "以聊天输入框和建议指令为核心的空状态入口，适合尚无对话历史的初始场景。",
+    "category": "AI 对话 - 首页"
+  },
+  "ai-chat": {
+    "name": "AI 对话工作台",
+    "description": "对话记录与可调整宽度的内容面板并排，支持 Markdown、代码和工具调用结果。",
+    "category": "AI 对话 - 对话"
+  },
+  "blank": {
+    "name": "空白页面",
+    "description": "只有标题区域与空白内容区域，不附加导航，适合作为最简页面起点。",
+    "category": "应用框架 - 空白"
+  },
+  "canvas-editor": {
+    "name": "画布编辑器",
+    "description": "包含图层、画布、文档标签和属性检查器的设计工作台，支持缩放及对象定位。",
+    "category": "工具 - 画布编辑"
+  },
+  "centered-hero": {
+    "name": "居中首屏",
+    "description": "大图背景上居中展示标题、简短说明与两个主要操作，突出单一视觉主题。",
+    "category": "图库 - 首屏"
+  },
+  "checkout-wizard": {
+    "name": "结算向导",
+    "description": "多步骤购物结算流程，订单摘要随填写实时更新，并在本地完成校验。",
+    "category": "表单 - 结算"
+  },
+  "classic-gallery": {
+    "name": "标准图库",
+    "description": "统一比例的图片网格，包含居中介绍与筛选标签，适合图片展示和作品索引。",
+    "category": "图库 - 基础"
+  },
+  "contact-form": {
+    "name": "联系表单",
+    "description": "单列混合输入表单，包含文本、选项、下拉选择与长文本，最终统一提交。",
+    "category": "表单 - 基础"
+  },
+  "dashboard-alert-rail": {
+    "name": "服务监控看板",
+    "description": "状态指标、趋势图和可独立滚动的告警列表组成的实时监控界面。",
+    "category": "数据看板 - 服务监控"
+  },
+  "dashboard-cohort-funnel": {
+    "name": "转化与留存看板",
+    "description": "结合分阶段转化漏斗和二维同期群热力图，分析转化流失与用户留存。",
+    "category": "数据看板 - 转化与留存"
+  },
+  "dashboard-comparison": {
+    "name": "数据对比看板",
+    "description": "固定筛选栏下展示指标、趋势火花线和多个时间周期的对比数据。",
+    "category": "数据看板 - 数据对比"
+  },
+  "dashboard-composition": {
+    "name": "资产组合看板",
+    "description": "通过余额指标、堆叠面积图与贡献排名表展示资产价值及其构成变化。",
+    "category": "数据看板 - 资产组合"
+  },
+  "dashboard-progress": {
+    "name": "项目进度看板",
+    "description": "汇集完成率、时间轴、负责人进展、风险事项与燃尽图的项目状态页面。",
+    "category": "数据看板 - 项目进度"
+  },
+  "dashboard-scorecard": {
+    "name": "管理驾驶舱",
+    "description": "以核心指标、目标完成情况、趋势图和分析文字组成的管理层摘要报告。",
+    "category": "数据看板 - 指标摘要"
+  },
+  "dashboard": {
+    "name": "数据分析看板",
+    "description": "顶部统一筛选，下方依次展示指标卡、图表与数据表的综合分析页面。",
+    "category": "数据看板 - 数据分析"
+  },
+  "detail-page": {
+    "name": "订单详情",
+    "description": "双列详情布局，包含订单状态、商品清单、金额汇总与按时间排序的活动记录。",
+    "category": "内容 - 订单详情"
+  },
+  "documentation-design": {
+    "name": "设计规范文档",
+    "description": "结合交互预览、属性表、推荐与禁止对比以及可复制代码的组件参考页面。",
+    "category": "内容 - 设计文档"
+  },
+  "documentation-technical": {
+    "name": "技术教程文档",
+    "description": "按步骤组织内容，每一步配有代码，并通过提示卡说明前提条件与后续操作。",
+    "category": "内容 - 技术文档"
+  },
+  "documentation": {
+    "name": "文档目录",
+    "description": "分类导航卡片与顶部说明组成的文档入口，方便快速进入不同指南。",
+    "category": "内容 - 文档目录"
+  },
+  "editor": {
+    "name": "页面编辑器",
+    "description": "左侧素材区、中间实时画布和右侧属性检查器组成的三栏可视化编辑工作台。",
+    "category": "工具 - 页面编辑"
+  },
+  "file-explorer": {
+    "name": "文件资源管理器",
+    "description": "使用相邻列逐级浏览目录，结合面包屑、列表/网格切换和文件属性面板。",
+    "category": "工具 - 文件管理"
+  },
+  "form-two-column": {
+    "name": "双列表单",
+    "description": "双列布局：一侧填写表单，另一侧固定显示上下文说明，最终统一提交。",
+    "category": "表单 - 双列"
+  },
+  "form-wizard-dialog": {
+    "name": "弹窗式向导",
+    "description": "在对话框中完成简短多步骤操作，保留底层页面，适合邀请、设置和引导流程。",
+    "category": "表单 - 弹窗向导"
+  },
+  "form-wizard-inline": {
+    "name": "内嵌式向导",
+    "description": "以折叠区块连续排列步骤，当前步骤展开，已完成步骤收起并保留结果摘要。",
+    "category": "表单 - 内嵌向导"
+  },
+  "form-wizard-vertical": {
+    "name": "纵向步骤向导",
+    "description": "左侧固定步骤导航，表单内容滚动，侧边说明随当前焦点变化，适合复杂流程。",
+    "category": "表单 - 纵向向导"
+  },
+  "form-wizard": {
+    "name": "分步表单",
+    "description": "顶部显示进度条，每次只呈现当前步骤，适合需要逐步校验的线性表单。",
+    "category": "表单 - 分步"
+  },
+  "gallery-hero": {
+    "name": "图库首屏",
+    "description": "居中标题、说明和操作按钮，与多张图片组成的视觉网格结合。",
+    "category": "图库 - 首屏"
+  },
+  "ide": {
+    "name": "集成开发环境",
+    "description": "可调整和折叠的多面板工作区，包含文件树、文档标签、底部面板和检查器。",
+    "category": "工具 - IDE"
+  },
+  "incident-console": {
+    "name": "事件处理台",
+    "description": "高密度事件队列与详情检查器，支持按严重度和状态分组、筛选与调整面板宽度。",
+    "category": "工具 - 事件处理"
+  },
+  "kanban-board": {
+    "name": "看板任务板",
+    "description": "可拖拽的横向任务列，用列位置表达状态，卡片高度随内容变化。",
+    "category": "工具 - 看板"
+  },
+  "library": {
+    "name": "卡片网格",
+    "description": "按主题组织的可搜索卡片列表，支持筛选和真正的空状态展示。",
+    "category": "内容 - 卡片网格"
+  },
+  "login-card": {
+    "name": "卡片式登录",
+    "description": "居中卡片内展示凭据输入、第三方登录按钮、注册链接及法律说明。",
+    "category": "登录 - 卡片"
+  },
+  "login-split": {
+    "name": "分栏登录",
+    "description": "一侧登录表单、一侧大幅品牌图片的双栏布局。",
+    "category": "登录 - 分栏"
+  },
+  "login-sso": {
+    "name": "单点登录",
+    "description": "先输入邮箱识别身份提供方，再进入相应登录路径，密码登录作为回退。",
+    "category": "登录 - 单点登录"
+  },
+  "login": {
+    "name": "基础登录",
+    "description": "居中展示邮箱与密码输入框和提交按钮，不添加多余操作干扰。",
+    "category": "登录 - 基础"
+  },
+  "messaging-shell": {
+    "name": "消息应用框架",
+    "description": "工作区、频道列表、聊天消息及讨论详情四列嵌套导航，适合高密度沟通。",
+    "category": "应用框架 - 消息"
+  },
+  "mixed-gallery": {
+    "name": "混排图库",
+    "description": "不等高图片以瀑布流方式紧密排列，保留每张图片独立的标题说明。",
+    "category": "图库 - 混排"
+  },
+  "payment-form": {
+    "name": "支付表单",
+    "description": "联系信息、地址、配送方式和支付详情连续填写，旁边保留实时更新的订单摘要。",
+    "category": "表单 - 支付"
+  },
+  "product-detail": {
+    "name": "商品详情",
+    "description": "商品图库与购买选项并排，支持规格、数量、主要操作和折叠的详情说明。",
+    "category": "内容 - 商品详情"
+  },
+  "product-gallery": {
+    "name": "商品图库",
+    "description": "统一卡片网格展示商品图片、名称、说明和价格，适合浏览和选择。",
+    "category": "图库 - 商品"
+  },
+  "settings-dialog": {
+    "name": "设置弹窗",
+    "description": "在不离开当前页面的情况下，通过弹窗中的分类搜索和选项分组调整偏好。",
+    "category": "设置 - 弹窗"
+  },
+  "settings-sidebar": {
+    "name": "分栏设置",
+    "description": "左侧分类导航切换右侧偏好面板，支持在列表中直接编辑设置。",
+    "category": "设置 - 分栏"
+  },
+  "settings": {
+    "name": "设置表单",
+    "description": "按区块连续排列的偏好设置页面，所有选项均可通过滚动访问。",
+    "category": "设置 - 表单"
+  },
+  "shell-nav": {
+    "name": "复合导航框架",
+    "description": "顶部菜单与可调整宽度的左侧导航栏结合，并支持命令搜索。",
+    "category": "应用框架 - 复合导航"
+  },
+  "shell-side-nav": {
+    "name": "侧边导航框架",
+    "description": "单个可折叠、可调整宽度的左侧导航栏，包含分组记录与搜索。",
+    "category": "应用框架 - 侧边导航"
+  },
+  "shell-top-nav": {
+    "name": "顶部导航框架",
+    "description": "顶部水平导航与全宽大型菜单结合，保留完整的内容宽度。",
+    "category": "应用框架 - 顶部导航"
+  },
+  "side-gallery": {
+    "name": "侧重式图库",
+    "description": "文字介绍与不规则图片拼贴左右分栏，形成有意的不对称视觉布局。",
+    "category": "图库 - 侧重布局"
+  },
+  "table-collapsible": {
+    "name": "折叠分组表格",
+    "description": "多个表格各自位于可折叠卡片中，适合字段不同的分组数据和时间范围分析。",
+    "category": "表格 - 折叠分组"
+  },
+  "table-comparison": {
+    "name": "对比表格",
+    "description": "以候选项为列、比较维度为行，可冻结标题列并调整、增加候选项。",
+    "category": "表格 - 对比"
+  },
+  "table-filter": {
+    "name": "可筛选表格",
+    "description": "从简单筛选逐步扩展到复杂查询，支持保存视图、列设置和可调整宽度的详情区。",
+    "category": "表格 - 筛选"
+  },
+  "table-grouped": {
+    "name": "分组表格",
+    "description": "将长列表按分组折叠展示，显示组内数量，支持搜索与侧边详情。",
+    "category": "表格 - 分组"
+  },
+  "table-inbox": {
+    "name": "收件箱表格",
+    "description": "列表与阅读面板并排，支持调整宽度、折叠消息及直接回复。",
+    "category": "表格 - 收件箱"
+  },
+  "table-page": {
+    "name": "可搜索表格",
+    "description": "结合全文搜索、范围切换和列级筛选，支持排序、行详情及根据结果计算的合计。",
+    "category": "表格 - 搜索"
+  },
+  "table-tree": {
+    "name": "树形表格",
+    "description": "分层数据表格支持父级汇总、列宽调整、同级排序、键盘导航和分支搜索。",
+    "category": "表格 - 树形"
+  },
+  "table": {
+    "name": "基础表格",
+    "description": "可排序与多选的平面数据表格，支持批量操作工具栏和行级更多菜单。",
+    "category": "表格 - 基础"
+  },
+  "theme-showcase": {
+    "name": "主题效果展示",
+    "description": "在同一画布上并排展示多种界面场景，方便整体评估主题令牌的改动。",
+    "category": "主题 - 效果展示"
+  },
+  "work-item-detail": {
+    "name": "工作项详情",
+    "description": "双列任务详情，包含状态、描述、子任务进度、附件、评论和属性侧栏。",
+    "category": "内容 - 工作项详情"
+  }
+}

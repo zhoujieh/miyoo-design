@@ -2841,7 +2841,67 @@ async function main() {
   const {blocks, blockCount} = await generateBlockRegistry();
   generatePackageStyles(packages, blocks, allComponents);
   const {templates, templateCount} = await generateTemplateRegistry();
+  // Site-only translations of template titles, categories and summaries.
+  // The canonical CLI source and copyable examples remain in English.
+  const templateCopyFile = path.join(
+    DOCSITE_ROOT, 'src/lib/i18n/templateMetadata.zh-CN.json',
+  );
+  const templateCopy = JSON.parse(fs.readFileSync(templateCopyFile, 'utf8'));
+  for (const item of templates) {
+    const localized = templateCopy[item.slug];
+    if (!localized) throw new Error('Missing Chinese template metadata for ' + item.slug);
+    for (const key of ['name', 'description', 'category']) {
+      if (typeof item[key] !== 'string' || !item[key]) continue;
+      const translated = localized[key];
+      if (typeof translated !== 'string' || !/[一-龥]/u.test(translated)) {
+        throw new Error('Missing Chinese template '+key+' for '+item.slug);
+      }
+      authoredChinese.set(item[key].replace(/\s+/g,' ').trim(), translated);
+      if (key === 'category') {
+        const rawGroup = item[key].split(' - ')[0];
+        const translatedGroup = translated.split(' - ')[0];
+        if (rawGroup && translatedGroup && rawGroup !== translatedGroup) {
+          authoredChinese.set(rawGroup, translatedGroup);
+        }
+      }
+    }
+  }
+  // Starter scaffolds (e.g. 'blank') live in the CLI catalog but are not
+  // published in the site's interactive template gallery.
+  const staleTemplateSlugs = Object.keys(templateCopy)
+    .filter(slug => !templates.some(item => item.slug === slug))
+    .filter(slug => {
+      const docPath = path.join(
+        CLI_ROOT, 'assets/templates/pages', slug, 'template.doc.mjs',
+      );
+      return !fs.existsSync(docPath) ||
+        !/\bscaffold:\s*true\b/.test(fs.readFileSync(docPath, 'utf8'));
+    });
+  if (staleTemplateSlugs.length) {
+    throw new Error('Stale Chinese template entries: '+staleTemplateSlugs.join(', '));
+  }
   const {docTopics, docsCount} = await generateDocsRegistry();
+  // The namespaced CLI docs tree has its own authored Chinese sidecars
+  // (for example tokens-color.doc.zh.mjs). Include those existing reviews.
+  const docsTreeDir = path.join(CLI_ROOT, 'assets/docs/tree');
+  if (fs.existsSync(docsTreeDir)) {
+    for (const filename of fs.readdirSync(docsTreeDir)) {
+      if (!filename.endsWith('.doc.zh.mjs')) continue;
+      const sourceFile = path.join(
+        docsTreeDir, filename.replace(/\.doc\.zh\.mjs$/, '.doc.mjs'),
+      );
+      if (!fs.existsSync(sourceFile)) continue;
+      const sourceModule = await import(pathToFileURL(sourceFile).href);
+      const translatedModule = await import(
+        pathToFileURL(path.join(docsTreeDir, filename)).href
+      );
+      collectReferenceZh(
+        authoredChinese,
+        sourceModule.docs,
+        translatedModule.docsZh,
+      );
+    }
+  }
   writeRegistry(
     'authorTranslationsZhCN.ts',
     '// Auto-generated from authored docsZh / .doc.zh.mjs — do not edit\n' +

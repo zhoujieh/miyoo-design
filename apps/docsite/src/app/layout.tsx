@@ -28,9 +28,8 @@ import {
 // loads via the shared Google Fonts <link> in <head> below, which is the
 // "Good" path from the theming wiki §Font Declarations.
 
-// Default social card image: the launch banner that the announcement blog post
-// uses for its cover. Reusing the same branded banner keeps the shared-link
-// preview consistent with the launch creative across the site and the post.
+// Current placeholder icon for MiYoo Design social cards, pending a finalized
+// independent brand mark. Never present this as an approved master logo.
 const OG_IMAGE = '/miyoo-mark.svg';
 
 export const metadata: Metadata = {
@@ -45,11 +44,6 @@ export const metadata: Metadata = {
   icons: {
     icon: '/miyoo-mark.svg',
   },
-  alternates: {
-    types: {
-      'application/rss+xml': '/rss.xml',
-    },
-  },
   robots: {index: false, follow: false},
   openGraph: {
     type: 'website',
@@ -62,7 +56,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 256,
         height: 256,
-        alt: 'MiYoo Design — a design system based on Astryx',
+        alt: '米由设计 — 面向真实产品的设计系统',
       },
     ],
   },

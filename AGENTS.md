@@ -46,6 +46,6 @@ Claude 原入口引用上述共享技能，规则以这里及目标目录的 `AG
 - `origin` 是私有 MiYoo 仓库；`upstream` 是只读 Astryx。禁止向上游推送。
 - 复用匹配分支；需隔离时使用清楚的主题名，不要求编号。Git 写操作串行，不强推或覆盖其他成果。按当前授权提交/同步，PR 按需。
 - 上游自动发布、外部服务和定时工作流已移到 `.github/upstream-workflows/`，不自动执行；MiYoo 只保留手动基础检查入口。
-- 网站独立部署在 Vercel 的 `weux / miyoo-design` 项目，生产分支为 `main`；同步到 `main` 会触发设计站构建与发布。只在当前任务授权内同步，核对提交、项目与环境，不误操作旧 WEUX 或产品站点。
+- 网站独立部署在 Vercel 的 `weux / miyoo-design` 项目，生产分支为 `main`。通常 Git 同步会触发发布；**2026-11-08 用户要求先回写合并但不部署，当前根目录及 `apps/docsite/vercel.json` 的 `git.deploymentEnabled` 均为 `false`，暂停 Git 自动预览与生产部署。** 不得自行恢复自动部署、调用部署 API/CLI 或发布 hook；后续明确获准发布时才恢复。代码合并不代表汉化完成或上线验收通过，详见 `docs/i18n/offline-fix-20261108.md`。只在当前任务授权内同步，核对提交、项目与环境，不误操作旧 WEUX 或产品站点。
 - 网站使用 `miyoo:site` / `miyoo:site:build` 固定读取本仓库资产，不切到上游 `latest` 公开包快照。生产与预览都保持 Vercel Authentication `All Deployments`；`noindex` 不是访问控制。域名、区域和环境配置见 `docs/部署与访问.md`。设计站发布与产品组件包升级、产品发布分别执行。
 - 子代理默认 Luna（`gpt-6-luna`），显式推理等级、任务自包含、按文件职责分工；主代理复核后统一同步。

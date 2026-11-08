@@ -18,6 +18,7 @@
  */
 
 import {useLocale} from '../../../../components/LocaleProvider';
+import {getBrandCopy} from '../../../../lib/miyooBrand';
 import {
   createContext,
   useCallback,
@@ -41,7 +42,6 @@ import {
   REEL_IMAGE_SRCS,
   type HeroThemeSlide,
 } from './heroThemeContent';
-import {AstryxLogo} from '../../../../components/logos';
 import {HeroFloatingCards} from './HeroFloatingCards';
 
 // How long each theme stays on screen before auto-advancing (ms).
@@ -115,14 +115,17 @@ const styles = stylex.create({
     transitionDuration: 'var(--duration-medium, 300ms)',
     transitionTimingFunction: 'var(--ease-standard, ease)',
   },
-  // Hero-scale wordmark, smaller on narrow screens.
+  // Temporary typographic identifier, not an approved brand symbol.
   wordmark: {
-    width: {
-      default: 'min(360px, 70%)',
-      '@media (min-width: 768px)': 'min(440px, 70%)',
-      '@media (min-width: 1024px)': 'min(520px, 70%)',
+    display: 'block',
+    fontSize: {
+      default: 'clamp(56px, 12vw, 112px)',
+      '@media (min-width: 768px)': 'clamp(92px, 9vw, 152px)',
     },
-    height: 'auto',
+    fontWeight: 700,
+    letterSpacing: '-0.065em',
+    lineHeight: 1.1,
+    whiteSpace: 'nowrap',
   },
   // Sticky, zero-height layer hosting the overlap cards so they pin with the
   // hero and don't intercept clicks.
@@ -391,8 +394,10 @@ export function HeroReelProvider({children}: {children: ReactNode}) {
   );
 }
 
-/** Themed, recolorable Astryx wordmark for the centered content column. */
+/** Theme-reactive temporary MiYoo lettering, until brand approval. */
 export function HeroReelWordmark() {
+  const {locale} = useLocale();
+  const displayName = getBrandCopy(locale).studioName;
   const reel = useHeroReel();
 
   if (!reel || reel.slides.length === 0) {
@@ -404,11 +409,9 @@ export function HeroReelWordmark() {
           styles.wordmarkWrap,
           dynamic.wordmarkColor('var(--color-text-accent)'),
         )}>
-        <AstryxLogo
-          role="img"
-          aria-label="Astryx"
-          className={stylex.props(styles.wordmark).className}
-        />
+        <span aria-hidden="true" {...stylex.props(styles.wordmark)}>
+          {displayName}
+        </span>
       </div>
     );
   }
@@ -421,11 +424,9 @@ export function HeroReelWordmark() {
           styles.wordmarkWrap,
           dynamic.wordmarkColor(active.wordmarkColor),
         )}>
-        <AstryxLogo
-          role="img"
-          aria-label="Astryx"
-          className={stylex.props(styles.wordmark).className}
-        />
+        <span aria-hidden="true" {...stylex.props(styles.wordmark)}>
+          {displayName}
+        </span>
       </div>
     </Theme>
   );
@@ -490,7 +491,7 @@ export function HeroReelStack() {
 
 /** Dot controls + a polite live region announcing the active theme. */
 export function HeroReelDots() {
-  const {t} = useLocale();
+  const {t, locale} = useLocale();
   const reel = useHeroReel();
   if (!reel || reel.slides.length <= 1) {
     return null;
@@ -506,7 +507,7 @@ export function HeroReelDots() {
       <div {...stylex.props(styles.dots)}>
         <Pagination
           variant="dots"
-          label={t('Preview Astryx themes')}
+          label={locale === 'zh-CN' ? '预览米由主题' : 'Preview MiYoo themes'}
           page={index + 1}
           totalPages={slides.length}
           onChange={p => goTo(p - 1)}
@@ -517,7 +518,7 @@ export function HeroReelDots() {
         type="supporting"
         aria-live="polite"
         xstyle={styles.srOnly}>
-        {t('{name} theme', {name: active.label})}
+        {t('{name} theme', {name: active.label === 'MiYoo' ? getBrandCopy(locale).siteName : active.label})}
       </Text>
     </>
   );

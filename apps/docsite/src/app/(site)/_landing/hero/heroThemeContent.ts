@@ -122,7 +122,7 @@ const CONTENT_BY_THEME: Record<string, HeroThemeContent> = {
       label: 'Points',
       value: 7,
       total: 8,
-      member: 'Astryx team',
+      member: 'MiYoo',
     },
   },
   '@astryxdesign/theme-neutral': {
@@ -263,7 +263,7 @@ function fallbackContent(name: string): HeroThemeContent {
 
 // Properly-cased dot labels (package displayNames are sometimes lowercased).
 const LABEL_BY_THEME: Record<string, string> = {
-  [ASTRYX]: 'Astryx',
+  [ASTRYX]: 'MiYoo',
   '@astryxdesign/theme-neutral': 'Neutral',
   '@astryxdesign/theme-butter': 'Butter',
   '@astryxdesign/theme-matcha': 'Matcha',

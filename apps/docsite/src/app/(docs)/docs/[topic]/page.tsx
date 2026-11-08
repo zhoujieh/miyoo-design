@@ -94,7 +94,7 @@ export async function generateMetadata({
       title: topic.title,
       description:
         topic.description ||
-        `${topic.title} documentation for the Astryx design system.`,
+        `${topic.title} documentation for MiYoo Design.`,
       path: `/docs/${slug}`,
       type: 'article',
     });
@@ -108,7 +108,7 @@ export async function generateMetadata({
       title: pkg.displayName,
       description:
         pkg.description ||
-        `The ${pkg.name} package for the Astryx design system.`,
+        `The ${pkg.name} package documented by MiYoo Design.`,
       path: `/docs/${slug}`,
       type: 'article',
     });
