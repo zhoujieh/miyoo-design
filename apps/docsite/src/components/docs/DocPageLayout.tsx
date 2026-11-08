@@ -28,6 +28,7 @@ import {
   typeScaleVars,
 } from '@astryxdesign/core/theme/tokens.stylex';
 import {layout} from '../../layout.stylex';
+import {useSiteLanguage} from '../../app/providers';
 
 // Both the aside and the mobile jump-menu are styled for their side of this
 // breakpoint so the initial (server) render is jank-free; useMediaQuery then
@@ -132,6 +133,7 @@ export function DocPageLayout({
    */
   outline?: OutlineItem[];
 }) {
+  const {text} = useSiteLanguage();
   const hasOutline = outline != null && outline.length > 0;
   const isNarrow = useMediaQuery(TOC_BREAKPOINT);
   const showAside = hasOutline && !isNarrow;
@@ -162,8 +164,8 @@ export function DocPageLayout({
   }, []);
 
   const selectorOptions = useMemo(
-    () => (outline ?? []).map(item => ({value: item.id, label: item.label})),
-    [outline],
+    () => (outline ?? []).map(item => ({value: item.id, label: text(item.label)})),
+    [outline, text],
   );
 
   const scrollToId = useCallback((id: string) => {
@@ -183,11 +185,11 @@ export function DocPageLayout({
       <VStack gap={10}>
         <VStack gap={4}>
           <Heading level={1} type="display-1">
-            {title}
+            {text(title)}
           </Heading>
           {description ? (
             <Text type="large" weight="normal" color="secondary">
-              {description}
+              {text(description)}
             </Text>
           ) : null}
           <Divider xstyle={hasOutline && styles.titleDivider} />
@@ -195,7 +197,7 @@ export function DocPageLayout({
         {showSelector ? (
           <div ref={selectorRef} {...stylex.props(styles.mobileOutline)}>
             <Selector
-              label="On this page"
+              label={text('On this page')}
               isLabelHidden
               options={selectorOptions}
               value={activeId}
@@ -228,8 +230,8 @@ export function DocPageLayout({
       {showAside ? (
         <aside {...stylex.props(styles.aside)}>
           <Outline
-            items={outline}
-            label="On this page"
+            items={outline?.map(item => ({...item, label: text(item.label)}))}
+            label={text('On this page')}
             density="compact"
             onActiveIdChange={setActiveId}
           />
