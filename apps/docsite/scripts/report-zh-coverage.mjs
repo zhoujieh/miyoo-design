@@ -18,7 +18,7 @@ const occurrences = new Map();
 const parseErrors = [];
 const approvedOriginals = new Set([
   'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML',
-  'StyleX', 'Tailwind', 'GitHub', 'MiYoo Design', 'Astryx', 'Playground',
+  'StyleX', 'Tailwind', 'GitHub', 'MiYoo Design', 'Astryx',
   'API', 'CLI', 'MCP', 'Vercel', 'Storybook', 'npm', 'pnpm',
 ]);
 const keysOfText = new Set([
@@ -33,7 +33,10 @@ function human(value) {
   if (!t || !englishWord.test(t) || approvedOriginals.has(t)) return false;
   if (/^(?:https?:|\/|\.\/|@|--|#|var\(|[a-z_-]+\.(?:js|tsx?|css)|[A-Z][a-zA-Z]*\.[a-zA-Z]+)/.test(t)) return false;
   if (!/[\s-]/.test(t) && /^[a-zA-Z0-9_\-./]+$/.test(t)) {
-    return t.length >= 3 && /^[A-Z][a-z]+$/.test(t); // e.g. "Save", "Overview".
+    // PascalCase APIs and low-level property identifiers are not UI copy.
+    if (/^[a-z]+[A-Z]|^use[A-Z]|^[A-Z][a-z]+[A-Z]/.test(t)) return false;
+    if (/^[a-z0-9_]+$/.test(t)) return false;
+    return t.length >= 3 && /^[A-Z][a-z]+$/.test(t);
   }
   if (/^[\d\s.:/+\-|]+$/.test(t)) return false;
   return true;
@@ -88,6 +91,10 @@ function loadCatalog() {
   for (const [key, value] of Object.entries(authored)) {
     if (!catalog.has(normalize(key))) catalog.set(normalize(key), value);
   }
+  // Blog metadata is stored in a generated sidecar catalog rather than a
+  // hand-authored TypeScript message map.
+  const blogCopy = getRegistry('blogZhCN.ts','blogCopyZhCN');
+  for(const [key,value] of Object.entries(blogCopy))catalog.set(normalize(key),value);
 }
 
 function contentProse(block, path) {
@@ -243,8 +250,14 @@ mkdirSync(generatedDir,{recursive:true});
 writeFileSync(join(generatedDir,'i18nCoverageReport.json'),JSON.stringify(report,null,2)+'\n');
 console.log('MiYoo i18n coverage: '+translated+'/'+total+' ('+report.totals.coverage+'%) — '+report.totals.missing+' untranslated entries.');
 for(const [area,s] of Object.entries(scopes))console.log('  '+area+': '+s.translated+' translated / '+s.missing+' missing');
+for(const area of Object.keys(scopes)){
+  const examples=missing.filter(x=>x.area===area).slice(0,3);
+  for(const item of examples)console.log('    MISSING '+JSON.stringify(item.source.slice(0,110))+' @ '+item.locations[0]?.path);
+}
 if(parseErrors.length)console.warn('i18n inventory scan warnings: '+parseErrors.length+' (see generated report)');
-if(process.argv.includes('--strict')&&(missing.length||parseErrors.length)) {
+// A production release cannot silently publish partial Chinese coverage.
+const strict = process.argv.includes('--strict') || process.env.VERCEL_ENV === 'production';
+if(strict&&(missing.length||parseErrors.length)) {
   console.error('Missing site translations. See src/generated/i18nCoverageReport.json before publishing.');
   process.exitCode=1;
 }

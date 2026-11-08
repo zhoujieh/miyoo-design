@@ -2713,6 +2713,15 @@ async function generateBlogRegistry() {
     if (JSON.stringify(fences(body)) !== JSON.stringify(fences(post.body))) {
       throw new Error('Translated article modified executable Markdown fences: ' + post.slug);
     }
+    if (!/[一-龥]/u.test(body)) {
+      throw new Error('Localized article lacks Chinese prose: ' + post.slug);
+    }
+    const linkTargets = text =>
+      [...text.matchAll(/!?\[[^\]]*\]\(([^)]+)\)/g)]
+        .map(link => link[1]).sort();
+    if (JSON.stringify(linkTargets(body)) !== JSON.stringify(linkTargets(post.body))) {
+      throw new Error('Localized article changed Markdown link destinations: ' + post.slug);
+    }
     blogZhCN[post.slug] = {body};
     for (const field of ['title','description','dek','coverAlt']) {
       if (typeof post[field] === 'string' && typeof meta[field] === 'string') {
