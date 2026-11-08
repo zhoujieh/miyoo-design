@@ -24,7 +24,7 @@ const required = [
 ];
 for (const key of required) {
   const zh = catalog[key];
-  assert(typeof zh === 'string' && /[\\u3400-\\u9fff]/u.test(zh),
+  assert(typeof zh === 'string' && /[一-龥]/u.test(zh),
     'Missing Chinese translation for: ' + key.slice(0, 80));
   assert(!zh.includes('{@'), 'Unresolved CLI macro in translation: ' + key.slice(0, 50));
 }
