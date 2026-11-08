@@ -78,7 +78,7 @@ export function BlogArticle({post}: BlogArticleProps) {
             </BreadcrumbItem>
           </Breadcrumbs>
           <Heading level={1} type="display-1">
-            {post.title}
+            <LocalizedText>{post.title}</LocalizedText>
           </Heading>
           <MarkdownText type="large" weight="normal" color="secondary">
             {post.dek ?? post.description}

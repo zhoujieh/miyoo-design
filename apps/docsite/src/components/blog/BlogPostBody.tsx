@@ -29,6 +29,8 @@ import {
   LIVE_BLOCK_LANGUAGE,
 } from '../../lib/blog/liveBlocks.mjs';
 import css from './BlogPostBody.module.css';
+import {useLocale} from '../LocaleProvider';
+import {blogZhCN} from '../../generated/blogZhCN';
 
 // One post per page, so ids are unprefixed and match each heading's own text.
 const headingLinks = createMarkdownHeadingLinks();
@@ -81,6 +83,8 @@ export interface BlogPostBodyProps {
 }
 
 export function BlogPostBody({body, slug}: BlogPostBodyProps) {
+  const {locale} = useLocale();
+  const visibleBody = locale === 'zh-CN' ? (blogZhCN[slug]?.body ?? body) : body;
   const plugins = useMemo(
     () => [headingLinks, createLiveExamples(slug)],
     [slug],
@@ -92,7 +96,7 @@ export function BlogPostBody({body, slug}: BlogPostBodyProps) {
         contentWidth="100%"
         components={{image: MarkdownImage}}
         plugins={plugins}>
-        {body}
+        {visibleBody}
       </Markdown>
     </div>
   );

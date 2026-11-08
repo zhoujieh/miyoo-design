@@ -17,6 +17,7 @@ import {BlogCoverArt} from './BlogCoverArt';
 import {ReleaseCoverArt} from './ReleaseCoverArt';
 import {parseReleaseVersion} from '../../lib/blog/release';
 import css from './BlogCard.module.css';
+import {LocalizedText} from '../LocaleProvider';
 
 const styles = stylex.create({
   card: {
@@ -118,7 +119,7 @@ export function BlogCard({
             <Heading
               level={feature ? 1 : 3}
               xstyle={feature ? styles.featureTitle : undefined}>
-              {post.title}
+              <LocalizedText>{post.title}</LocalizedText>
             </Heading>
             {hideDescription ? null : (
               <Text
@@ -131,7 +132,7 @@ export function BlogCard({
                     : styles.excerpt
                 }
                 className={css.description}>
-                {post.description}
+                <LocalizedText>{post.description}</LocalizedText>
               </Text>
             )}
           </VStack>
