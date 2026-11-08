@@ -1,5 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+'use client';
+
 /**
  * @file AuthorByline.tsx
  * Blog byline: author avatars + names, plus publish/updated date and reading
@@ -15,15 +17,15 @@ import {Link} from '@astryxdesign/core/Link';
 import {HStack} from '@astryxdesign/core/Layout';
 import {Divider} from '@astryxdesign/core/Divider';
 import {resolveAuthor} from '../../content/blog/authors';
-import {LocalizedText} from '../LocaleProvider';
+import {LocalizedText, useLocale} from '../LocaleProvider';
 
-export function formatDate(iso: string): string {
+export function formatDate(iso: string, locale: 'zh-CN' | 'en' = 'en'): string {
   // Parse as UTC to avoid off-by-one from local timezones.
   const d = new Date(iso + 'T00:00:00Z');
   if (Number.isNaN(d.getTime())) {
     return iso;
   }
-  return d.toLocaleDateString('en-US', {
+  return d.toLocaleDateString(locale === 'zh-CN' ? 'zh-CN' : 'en-US', {
     year: 'numeric',
     month: 'short',
     day: 'numeric',
@@ -54,6 +56,7 @@ export function AuthorByline({
   variant = 'compact',
   className,
 }: AuthorBylineProps) {
+  const {locale} = useLocale();
   const resolved = authors.map(resolveAuthor);
   const avatarSize = variant === 'full' ? 'md' : 'xsm';
   const textType = variant === 'full' ? 'body' : 'supporting';
@@ -97,13 +100,13 @@ export function AuthorByline({
         </>
       ) : null}
       <Text type={textType} color="secondary">
-        {formatDate(date)}
+        {formatDate(date, locale)}
       </Text>
       {variant === 'full' && updatedAt ? (
         <>
           <Divider orientation="vertical" xstyle={styles.divider} />
           <Text type={textType} color="secondary">
-            <LocalizedText values={{date: formatDate(updatedAt)}}>
+            <LocalizedText values={{date: formatDate(updatedAt, locale)}}>
               {'Updated {date}'}
             </LocalizedText>
           </Text>

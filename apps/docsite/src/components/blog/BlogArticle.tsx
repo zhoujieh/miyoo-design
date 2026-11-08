@@ -1,5 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+'use client';
+
 /**
  * @file BlogArticle.tsx
  * Full blog post layout: breadcrumb, title, byline, cover, prose, related docs.
@@ -25,7 +27,7 @@ import {ReleaseCoverArt} from './ReleaseCoverArt';
 import {BlogPostBody} from './BlogPostBody';
 import {parseReleaseVersion} from '../../lib/blog/release';
 import {layout} from '../../layout.stylex';
-import {LocalizedText} from '../LocaleProvider';
+import {LocalizedText, useLocale} from '../LocaleProvider';
 
 const styles = stylex.create({
   section: {
@@ -61,6 +63,7 @@ export interface BlogArticleProps {
 }
 
 export function BlogArticle({post}: BlogArticleProps) {
+  const {t} = useLocale();
   const releaseVersion = parseReleaseVersion(post.title);
   return (
     <Section
@@ -97,7 +100,7 @@ export function BlogArticle({post}: BlogArticleProps) {
           <AspectRatio ratio={16 / 9} xstyle={styles.cover}>
             <img
               src={post.coverImage}
-              alt={post.coverAlt ?? ''}
+              alt={t(post.coverAlt ?? '')}
               {...stylex.props(styles.coverImg)}
             />
           </AspectRatio>
@@ -115,7 +118,7 @@ export function BlogArticle({post}: BlogArticleProps) {
         {post.tags.length > 0 ? (
           <HStack gap={1} xstyle={styles.tagRow}>
             {post.tags.map(tag => (
-              <Badge key={tag} label={tag} variant="neutral" />
+              <Badge key={tag} label={t(tag)} variant="neutral" />
             ))}
           </HStack>
         ) : null}
@@ -131,12 +134,12 @@ export function BlogArticle({post}: BlogArticleProps) {
                 <ClickableCard
                   key={doc.href}
                   href={doc.href}
-                  label={doc.title}
+                  label={t(doc.title)}
                   padding={3}
                   variant="muted">
                   <HStack justify="between" align="center" gap={2}>
                     <Text type="body" weight="medium">
-                      {doc.title}
+                      {t(doc.title)}
                     </Text>
                     <Icon icon="chevronRight" size="sm" color="secondary" />
                   </HStack>

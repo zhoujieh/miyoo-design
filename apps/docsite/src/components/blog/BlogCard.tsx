@@ -1,5 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+'use client';
+
 /**
  * @file BlogCard.tsx
  * Blog index card: cover, title, excerpt, and byline.
@@ -17,7 +19,7 @@ import {BlogCoverArt} from './BlogCoverArt';
 import {ReleaseCoverArt} from './ReleaseCoverArt';
 import {parseReleaseVersion} from '../../lib/blog/release';
 import css from './BlogCard.module.css';
-import {LocalizedText} from '../LocaleProvider';
+import {LocalizedText, useLocale} from '../LocaleProvider';
 
 const styles = stylex.create({
   card: {
@@ -88,11 +90,12 @@ export function BlogCard({
   feature = false,
   hideDescription = false,
 }: BlogCardProps) {
+  const {t} = useLocale();
   const releaseVersion = parseReleaseVersion(post.title);
   return (
     <Link
       href={`/blog/${post.slug}`}
-      label={post.title}
+      label={t(post.title)}
       color="inherit"
       display="block"
       xstyle={styles.card}
@@ -102,7 +105,7 @@ export function BlogCard({
           {post.coverImage ? (
             <img
               src={post.coverImage}
-              alt={post.coverAlt ?? ''}
+              alt={t(post.coverAlt ?? '')}
               {...stylex.props(styles.coverImg)}
             />
           ) : releaseVersion ? (
