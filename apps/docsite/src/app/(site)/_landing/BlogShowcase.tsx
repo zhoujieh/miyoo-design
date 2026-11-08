@@ -31,6 +31,7 @@ import {VStack, HStack} from '@astryxdesign/core/Layout';
 import {Button} from '@astryxdesign/core/Button';
 import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {blogPosts} from '../../../generated/blogRegistry';
+import {useSiteLanguage} from '../../../app/providers';
 import {BlogCard} from '../../../components/blog/BlogCard';
 import {BlogFeatureCard} from '../../../components/blog/BlogFeatureCard';
 
@@ -87,16 +88,17 @@ const styles = stylex.create({
 // Section shell shared by both layouts:
 // with the layout-specific grid passed in as children.
 function BlogSection({children}: {children: ReactNode}) {
+  const {text} = useSiteLanguage();
   return (
     <VStack as="section" align="center" gap={8} width="100%">
       <VStack gap={8} xstyle={styles.section}>
         <HStack xstyle={styles.header}>
           <Heading level={2} type="display-2" color="primary">
-            Stay in the know
+            {text('Stay in the know')}
           </Heading>
           <Button
             variant="ghost"
-            label="View all posts"
+            label={text('View all posts')}
             href="/blog"
             endContent={<Icon icon={ArrowRight} size="sm" />}
           />
