@@ -26,13 +26,23 @@ export const docsZh = {
       null,
       null,
       {type:'prose',text:'必须保留 astryx.css：组件样式始终来自预编译样式表。StyleX 编译器只应处理业务源码，绝不要重新编译 node_modules/@astryxdesign 下的文件。请按打包工具选择插件。'},
-      null,
+      {type:'table',headers:['构建工具','插件'],rows:[
+        ['Webpack','@stylexjs/webpack-plugin'],
+        ['Vite / Rollup','@stylexjs/rollup-plugin'],
+        ['Babel（所有环境）','@stylexjs/babel-plugin + @stylexjs/postcss-plugin'],
+        ['Next.js（保留 next/font）','@stylexswc/nextjs-plugin'],
+      ]},
       {type:'prose',text:'如果迁移到项目中的组件运行时出现 stylex.create 错误，说明尚未配置 StyleX 编译器。请参阅设计令牌与构建配置指南。'},
     ]},
     {section:'Other Astryx packages',title:'其他 Astryx 包',content:[
       {type:'prose',text:'所有带组件样式的 Astryx 包都提供各自预编译的样式表。使用这些包时应在 astryx.css 后导入对应样式文件。它们都位于 astryx-base 层，因此主题覆盖可以作用于所有组件。'},
       null,
-      null,
+      {type:'table',headers:['组件包','样式文件'],rows:[
+        ['@astryxdesign/core','@astryxdesign/core/astryx.css'],
+        ['@astryxdesign/richtext','@astryxdesign/richtext/richtext.css'],
+        ['@astryxdesign/lab','@astryxdesign/lab/lab.css'],
+        ['@astryxdesign/charts','@astryxdesign/charts/charts.css'],
+      ]},
     ]},
     {section:'What each import does',title:'各样式文件的作用',content:[
       {type:'table',headers:['导入文件','层级','用途'],rows:[
@@ -43,6 +53,13 @@ export const docsZh = {
         ['tailwind-theme.css','—','Tailwind v4 工具类到设计令牌的桥接文件，纯 CSS、无需 JavaScript，仅用于 Tailwind 方案。'],
       ]},
     ]},
-    {section:'Further reading',title:'延伸阅读',content:[]},
+    {section:'Further reading',title:'延伸阅读',content:[
+      {type:'list',items:[
+        '[组件样式](/docs/styling)：xstyle、className、数据属性选择器与代码中的设计令牌。',
+        '[其他样式库](/docs/styling-libraries)：Tailwind 桥接、Panda、Chakra、MUI、CSS Modules 和非 CSS 令牌解析。',
+        '[使用主题](/docs/use-a-theme)：应用主题、深色模式与嵌套主题；[创建主题](/docs/author-a-theme)：defineTheme、覆盖设置和生产构建。',
+        '[迁移指南](/docs/migration)：层叠层检查、兼容 Tailwind v3 与基础样式验证。',
+      ]},
+    ]},
   ],
 };

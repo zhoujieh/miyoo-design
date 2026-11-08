@@ -21,8 +21,14 @@ export const docsZh = {
       content: [
         {
           type: 'prose',
-          text: '使用 `defineTheme` 进行令牌覆盖、比例配置和组件样式覆盖。新建完整调色板时，请运行 `astryx theme palette generate palette.config.json --out palette.generated.ts`，审核并提交生成的模块和收据，再使用 `import {palette} from \'./palette.generated\';` 导入调色板，让语义令牌引用稳定的色阶，例如 `palette.neutral.light[100]` 和 `palette.neutral.dark[15]`。重新生成已接受的调色板时，所有保留这些引用的映射令牌会一并更新；生成操作不会自动修改主题。完整指南请参阅 [创建主题](/docs/author-a-theme)。',
+          text: '通过 defineTheme 覆盖设计令牌、比例设置和组件样式。调色板生成、主题继承、设备适配、自定义变体与生产构建的完整说明请参阅 [创建主题](/docs/author-a-theme)。',
         },
+        null,
+        {
+          type: 'prose',
+          text: '如需生成协调统一的新颜色系统，可运行 astryx theme palette generate palette.config.json --out palette.generated.ts，审核并提交调色板模块及生成记录。导入 palette 后，让语义令牌引用 palette.neutral.light[100]、palette.neutral.dark[15] 等稳定色阶。重新生成已接受的调色板会同步更新这些令牌；生成操作不会自动修改主题。',
+        },
+        null,
       ],
     },
     {

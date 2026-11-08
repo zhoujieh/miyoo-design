@@ -31,7 +31,15 @@ export const docsZh = {
       null,
       {type:'prose',text:'运行 theme list 查看全部可选主题。'},
       null,
-      null,
+      {type:'list',items:[
+        '`@astryxdesign/theme-neutral`：低饱和简约风格，适合作为基础主题。',
+        '`@astryxdesign/theme-butter`：温暖金黄色调，搭配蓝色强调。',
+        '`@astryxdesign/theme-chocolate`：浓郁巧克力色与焦糖色。',
+        '`@astryxdesign/theme-gothic`：仅深色主题，带有深色墨水和黑色电影风格。',
+        '`@astryxdesign/theme-matcha`：植物灵感的大地绿。',
+        '`@astryxdesign/theme-stone`：砂岩灵感的温暖中性色。',
+        '`@astryxdesign/theme-y2k`：充满活力的千禧年复古流行风格。',
+      ]},
       {type:'prose',text:'这些样式使用 CSS 层叠层：重置样式位于 reset 层，组件样式位于 astryx-base 层。如果项目已使用全局 CSS、旧版 reset 或 Tailwind，应显式声明层叠顺序，并为各样式表指定层级；未分层样式及更靠后的层都可能覆盖 astryx-base。开发界面前先检查迁移文档中的层叠层说明。'},
       {type:'prose',text:'有关主题的完整用法，请参阅“使用主题”指南。'},
     ]},
@@ -45,7 +53,12 @@ export const docsZh = {
     ]},
     {section:'Example Apps',title:'示例应用',content:[
       {type:'prose',text:'如需完整可运行的项目，可以克隆仓库中的示例应用。它们已经配置好路由、主题和组件，适合作为起点。'},
-      null,
+      {type:'table',headers:['示例','技术栈','路径'],rows:[
+        ['Next.js','Next.js + 主题 CSS','[apps/example-nextjs](https://github.com/meta/astryx/tree/main/apps/example-nextjs)'],
+        ['Next.js + StyleX','Next.js + 用于自定义样式的 StyleX','[apps/example-nextjs-stylex](https://github.com/meta/astryx/tree/main/apps/example-nextjs-stylex)'],
+        ['Next.js + Tailwind','Next.js + Tailwind 桥接样式','[apps/example-nextjs-tailwind](https://github.com/meta/astryx/tree/main/apps/example-nextjs-tailwind)'],
+        ['Vite + Tailwind','Vite + Tailwind 桥接样式','[apps/example-vite-tailwind](https://github.com/meta/astryx/tree/main/apps/example-vite-tailwind)'],
+      ]},
       null,
     ]},
     {section:'Explore the CLI',title:'了解 CLI',content:[
