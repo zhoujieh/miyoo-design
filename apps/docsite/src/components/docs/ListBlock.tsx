@@ -6,6 +6,7 @@ import {Badge} from '@astryxdesign/core/Badge';
 import {Table} from '@astryxdesign/core/Table';
 import {List, ListItem} from '@astryxdesign/core/List';
 import {renderInlineMarkdown} from './inlineMarkdown';
+import {useSiteLanguage} from '../../app/providers';
 
 export function ListBlock({
   items,
@@ -14,6 +15,7 @@ export function ListBlock({
   items: string[];
   listStyle?: string;
 }) {
+  const {text} = useSiteLanguage();
   if (listStyle === 'do-dont-merged') {
     const data = items.map((item, i) => {
       const isDo = item.startsWith('do:');
@@ -31,17 +33,17 @@ export function ListBlock({
         columns={[
           {
             key: 'guidance',
-            header: 'Guidance',
+            header: text('Guidance'),
             renderCell: (item: Record<string, unknown>) => (
               <Badge
-                label={item.guidance as string}
+                label={text(item.guidance as string)}
                 variant={(item.isDo as boolean) ? 'success' : 'error'}
               />
             ),
           },
           {
             key: 'text',
-            header: 'Practice',
+            header: text('Practice'),
             renderCell: (item: Record<string, unknown>) =>
               renderInlineMarkdown(item.text as string),
           },
