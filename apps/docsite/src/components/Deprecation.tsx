@@ -12,6 +12,9 @@
  *   search palette, so every surface says the same thing.
  */
 
+'use client';
+
+import {useLocale} from './LocaleProvider';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Banner} from '@astryxdesign/core/Banner';
 import {Button} from '@astryxdesign/core/Button';
@@ -23,7 +26,8 @@ export const DEPRECATED_LABEL = 'Deprecated';
 // Neutral: metadata beside the module name, not an alert. The notice on the
 // page carries the message.
 export function DeprecatedBadge() {
-  return <Badge variant="neutral" label={DEPRECATED_LABEL} />;
+  const {t} = useLocale();
+  return <Badge variant="neutral" label={t(DEPRECATED_LABEL)} />;
 }
 
 /**
@@ -36,17 +40,18 @@ export function DeprecationNotice({
 }: {
   deprecation: ComponentDeprecation;
 }) {
+  const {t} = useLocale();
   const replacement = deprecation.replacementDisplayName;
   return (
     <Banner
       status="warning"
-      title={`${DEPRECATED_LABEL}: use ${replacement} instead`}
-      description={deprecation.description}
+      title={t('Deprecated: use {replacement} instead', {replacement})}
+      description={t(deprecation.description)}
       endContent={
         <Button
           variant="secondary"
           size="sm"
-          label={`View ${replacement}`}
+          label={t('View {replacement}', {replacement})}
           href={`/components/${deprecation.replacement}`}
         />
       }

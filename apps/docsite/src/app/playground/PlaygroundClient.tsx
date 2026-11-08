@@ -86,6 +86,7 @@ import {
 import githubLight from './codeEditorThemes/github-light.json';
 import githubDark from './codeEditorThemes/github-dark.json';
 import {useThemeMode} from '../providers';
+import {useLocale} from '../../components/LocaleProvider';
 import {
   DEFAULT_PLAYGROUND_THEME,
   PLAYGROUND_THEME_OPTIONS,
@@ -102,11 +103,7 @@ import {generateThemeCode} from './themeEditor/helpers';
 import {DEFAULT_CODE} from './defaultCode';
 import {stripCodeExampleCopyrightHeader} from '../../lib/codeExamples';
 import {configureMonaco, type MonacoInstance} from './monacoSetup';
-import {
-  formatButtonTooltip,
-  formatShortcutHint,
-  runFormatAction,
-} from './formatCode';
+import {formatShortcutHint, runFormatAction} from './formatCode';
 
 import type * as MonacoTypes from 'monaco-editor';
 import type {DefinedTheme} from '@astryxdesign/core/theme';
@@ -117,13 +114,18 @@ import {tokenDefaults} from '@astryxdesign/core/theme';
 const THEME_SHOWCASE_SOURCE =
   templates.find(t => t.slug === 'theme-showcase')?.source ?? '';
 
+function EditorLoading() {
+  const {t} = useLocale();
+  return (
+    <Center height="100%">
+      <Spinner label={t('Loading editor…')} />
+    </Center>
+  );
+}
+
 const MonacoEditor = dynamic(() => import('@monaco-editor/react'), {
   ssr: false,
-  loading: () => (
-    <Center height="100%">
-      <Spinner label="Loading editor…" />
-    </Center>
-  ),
+  loading: EditorLoading,
 });
 
 function getInitialCode(): string {
@@ -267,6 +269,7 @@ const s = stylex.create({
 });
 
 export function PlaygroundClient() {
+  const {t} = useLocale();
   const isMobile = useMediaQuery(MOBILE_BREAKPOINT_QUERY);
   const toast = useToast();
   // The editor chrome follows the docsite's own light/dark mode, not the OS
@@ -644,11 +647,13 @@ export function PlaygroundClient() {
   // buffer never lands here; Monaco's squiggles already cover that case.
   const handleFormatFailure = useCallback(() => {
     toast({
-      body: 'Could not format — the code formatter failed to load. Check your connection and try again.',
+      body: t(
+        'Could not format — the code formatter failed to load. Check your connection and try again.',
+      ),
       type: 'error',
       uniqueID: 'playground-format-failed',
     });
-  }, [toast]);
+  }, [toast, t]);
 
   // Monaco binds Format Document to Ctrl+Shift+I on Linux and Shift+Alt+F
   // elsewhere. The platform is only knowable from `navigator`, which does not
@@ -658,7 +663,9 @@ export function PlaygroundClient() {
   useEffect(() => {
     setFormatShortcut(formatShortcutHint(navigator.userAgent));
   }, []);
-  const formatTooltip = formatButtonTooltip(formatShortcut);
+  const formatTooltip = formatShortcut
+    ? `${t('Format code')} (${formatShortcut})`
+    : t('Format code');
 
   const handleShare = useCallback(() => {
     navigator.clipboard.writeText(window.location.href).then(() => {
@@ -735,10 +742,10 @@ export function PlaygroundClient() {
   const themeMenuItems = useMemo(
     () =>
       PLAYGROUND_THEME_OPTIONS.map(option => ({
-        label: option.label,
+        label: t(option.label),
         onClick: () => setPendingExampleTheme(option.value),
       })),
-    [],
+    [t],
   );
 
   // "Templates" dropdown — the published, ready templates from the generated
@@ -746,7 +753,7 @@ export function PlaygroundClient() {
   const templateMenuItems = useMemo(
     () => [
       {
-        label: 'Theme Showcase',
+        label: t('Theme Showcase'),
         onClick: () => setPendingTemplateSource(THEME_SHOWCASE_SOURCE),
       },
       ...templates
@@ -762,11 +769,11 @@ export function PlaygroundClient() {
         })
         .sort((a, b) => a.label.localeCompare(b.label))
         .map(({label, source}) => ({
-          label,
+          label: t(label),
           onClick: () => setPendingTemplateSource(source),
         })),
     ],
-    [],
+    [t],
   );
 
   const editorOptions = useMemo(
@@ -812,7 +819,7 @@ export function PlaygroundClient() {
 
   const mobileTopNav = isMobile ? (
     <TopNav
-      label="Playground navigation"
+      label={t('Playground navigation')}
       heading={
         <TopNavHeading
           logo={
@@ -834,19 +841,19 @@ export function PlaygroundClient() {
           size="sm">
           <Tab
             value="preview"
-            label="Preview"
+            label={t('Preview')}
             icon={<Monitor size={14} />}
             isLabelHidden
           />
           <Tab
             value="code"
-            label="Code"
+            label={t('Code')}
             icon={<Code2 size={14} />}
             isLabelHidden
           />
           <Tab
             value="theme"
-            label="Theme"
+            label={t('Theme')}
             icon={<Palette size={14} />}
             isLabelHidden
           />
@@ -854,7 +861,7 @@ export function PlaygroundClient() {
       }
       endContent={
         <Button
-          label={copied ? '✓ Copied' : 'Share'}
+          label={copied ? t('✓ Copied') : t('Share')}
           variant="primary"
           size="md"
           onClick={handleShare}
@@ -876,16 +883,16 @@ export function PlaygroundClient() {
               style={{display: 'block', color: 'var(--color-brand)'}}
             />
           }
-          heading="Home"
+          heading={t('Home')}
           headingHref="/"
           xstyle={s.sideNavHeading}
         />
       }
       collapsible={{isCollapsed: true, hasButton: false}}
       xstyle={s.desktopCollapsedSideNav}>
-      <SideNavSection title="Playground views" isHeaderHidden>
+      <SideNavSection title={t('Playground views')} isHeaderHidden>
         <SideNavItem
-          label="Code Editor"
+          label={t('Code Editor')}
           icon={Code2}
           isSelected={activeView === 'code'}
           onClick={() => {
@@ -894,7 +901,7 @@ export function PlaygroundClient() {
           }}
         />
         <SideNavItem
-          label="Theme Editor"
+          label={t('Theme Editor')}
           icon={Palette}
           isSelected={activeView === 'theme'}
           onClick={() => {
@@ -939,10 +946,10 @@ export function PlaygroundClient() {
               justify={isMobile ? 'end' : 'between'}
               align="center"
               xstyle={s.leftPanelHeader}>
-              {!isMobile && <Heading level={3}>Playground</Heading>}
+              {!isMobile && <Heading level={3}>{t('Playground')}</Heading>}
               <HStack gap={2} align="center">
                 <Button
-                  label="Format code"
+                  label={t('Format code')}
                   tooltip={formatTooltip}
                   variant="secondary"
                   size="md"
@@ -954,7 +961,7 @@ export function PlaygroundClient() {
                 {!isMobile && (
                   <DropdownMenu
                     button={{
-                      label: 'Themes',
+                      label: t('Themes'),
                       variant: 'secondary',
                       size: 'md',
                     }}
@@ -965,7 +972,7 @@ export function PlaygroundClient() {
                 {!isMobile && (
                   <DropdownMenu
                     button={{
-                      label: 'Templates',
+                      label: t('Templates'),
                       variant: 'secondary',
                       size: 'md',
                     }}
@@ -1004,7 +1011,7 @@ export function PlaygroundClient() {
 
         {!isMobile && (
           <ResizeHandle
-            label="Resize editor panel"
+            label={t('Resize editor panel')}
             resizable={editorPanel.props}
             pillPlacement="center"
             hasDivider
@@ -1015,14 +1022,14 @@ export function PlaygroundClient() {
         <VStack xstyle={[s.rightPanel, !showPreviewPanel && s.hidden]}>
           {!isMobile && (
             <Toolbar
-              label="Preview controls"
+              label={t('Preview controls')}
               startContent={
                 <ToggleButton
-                  label="Target element"
+                  label={t('Target element')}
                   tooltip={
                     isTargeting
-                      ? 'Exit targeting (Esc)'
-                      : 'Click to select an element'
+                      ? t('Exit targeting (Esc)')
+                      : t('Click to select an element')
                   }
                   isPressed={isTargeting}
                   onPressedChange={toggleTargeting}
@@ -1039,9 +1046,13 @@ export function PlaygroundClient() {
                 <HStack gap={2} vAlign="center">
                   <Button
                     label={
-                      mode === 'light' ? 'Switch to dark' : 'Switch to light'
+                      mode === 'light'
+                        ? t('Switch to dark')
+                        : t('Switch to light')
                     }
-                    tooltip={mode === 'light' ? 'Dark mode' : 'Light mode'}
+                    tooltip={
+                      mode === 'light' ? t('Dark mode') : t('Light mode')
+                    }
                     variant="ghost"
                     size="md"
                     isIconOnly
@@ -1051,26 +1062,26 @@ export function PlaygroundClient() {
                     onClick={togglePreviewMode}
                   />
                   <SegmentedControl
-                    label="Viewport size"
+                    label={t('Viewport size')}
                     size="md"
                     value={viewport}
                     onChange={v => setViewport(v as Viewport)}>
                     <SegmentedControlItem
                       value="desktop"
-                      label="Desktop"
+                      label={t('Desktop')}
                       isLabelHidden
                       icon={<Monitor size={20} />}
                     />
                     <SegmentedControlItem
                       value="phone"
-                      label="Phone"
+                      label={t('Phone')}
                       isLabelHidden
                       icon={<Smartphone size={20} />}
                     />
                   </SegmentedControl>
                   <Button
-                    label="Expand"
-                    tooltip="Fullscreen preview"
+                    label={t('Expand')}
+                    tooltip={t('Fullscreen preview')}
                     variant="ghost"
                     size="md"
                     isIconOnly
@@ -1091,16 +1102,16 @@ export function PlaygroundClient() {
                       ]}>
                       <StatusDot
                         variant={BUILD_STATUS_META[buildStatus].variant}
-                        label={BUILD_STATUS_META[buildStatus].label}
+                        label={t(BUILD_STATUS_META[buildStatus].label)}
                         isPulsing={buildStatus === 'building'}
                       />
                       <Text type="supporting" color="secondary">
-                        {BUILD_STATUS_META[buildStatus].label}
+                        {t(BUILD_STATUS_META[buildStatus].label)}
                       </Text>
                       {buildStatus === 'error' && (
                         <Button
-                          label="Rebuild"
-                          tooltip="Rebuild"
+                          label={t('Rebuild')}
+                          tooltip={t('Rebuild')}
                           variant="ghost"
                           size="sm"
                           isIconOnly
@@ -1111,7 +1122,7 @@ export function PlaygroundClient() {
                     </HStack>
                   )}
                   <Popover
-                    label="Share template"
+                    label={t('Share template')}
                     placement="below"
                     alignment="end"
                     xstyle={s.popoverPadding}
@@ -1127,11 +1138,11 @@ export function PlaygroundClient() {
                       <VStack gap={6}>
                         <VStack gap={2}>
                           <Text type="label" weight="semibold">
-                            Share Playground
+                            {t('Share Playground')}
                           </Text>
                           <HStack gap={2} vAlign="center" width="100%">
                             <TextInput
-                              label="Share URL"
+                              label={t('Share URL')}
                               isLabelHidden
                               isDisabled
                               value={shareUrl}
@@ -1139,8 +1150,8 @@ export function PlaygroundClient() {
                               controlXstyle={s.shareInput}
                             />
                             <Button
-                              label={copied ? 'Copied' : 'Copy URL'}
-                              tooltip={copied ? 'Copied' : 'Copy URL'}
+                              label={copied ? t('Copied') : t('Copy URL')}
+                              tooltip={copied ? t('Copied') : t('Copy URL')}
                               variant="secondary"
                               size="md"
                               isIconOnly
@@ -1157,13 +1168,13 @@ export function PlaygroundClient() {
                         </VStack>
                         <VStack gap={2}>
                           <Text type="label" weight="semibold">
-                            Export Theme File
+                            {t('Export Theme File')}
                           </Text>
                           <HStack gap={2} vAlign="center" width="100%">
                             <TextInput
-                              label="Theme name"
+                              label={t('Theme name')}
                               isLabelHidden
-                              placeholder="Enter theme name"
+                              placeholder={t('Enter theme name')}
                               value={themeName}
                               onChange={v =>
                                 setThemeName(v.replace(/[\s-]/g, ''))
@@ -1171,8 +1182,8 @@ export function PlaygroundClient() {
                               controlXstyle={s.shareInput}
                             />
                             <Button
-                              label="Download theme"
-                              tooltip="Download theme"
+                              label={t('Download theme')}
+                              tooltip={t('Download theme')}
                               variant="secondary"
                               size="md"
                               isIconOnly
@@ -1188,18 +1199,18 @@ export function PlaygroundClient() {
                                 {...stylex.props(s.hidden)}
                                 aria-hidden="true"
                                 tabIndex={-1}>
-                                Download theme file
+                                {t('Download theme file')}
                               </a>
                             )}
                           </HStack>
                           <Link href="/docs/theme" hasUnderline>
-                            Learn about using themes
+                            {t('Learn about using themes')}
                           </Link>
                         </VStack>
                       </VStack>
                     }>
                     <Button
-                      label="Export"
+                      label={t('Export')}
                       variant="primary"
                       size="md"
                       endContent={<ExternalLink size={16} />}
@@ -1211,9 +1222,9 @@ export function PlaygroundClient() {
           )}
           {process.env.NODE_ENV !== 'development' && (
             <Text type="supporting" color="secondary" xstyle={s.previewNotice}>
-              Ephemeral preview: no local storage or parent-page access.
-              Reloading or navigating the preview resets runtime state, then
-              restores your code and theme.
+              {t(
+                'Ephemeral preview: no local storage or parent-page access. Reloading or navigating the preview resets runtime state, then restores your code and theme.',
+              )}
             </Text>
           )}
           <PreviewStage
@@ -1231,8 +1242,10 @@ export function PlaygroundClient() {
 
       <ConfirmDialog
         isOpen={pendingExampleTheme != null}
-        title="Apply example theme"
-        message="Applying an example theme will overwrite your current theme. Any changes you've made in the Theme editor will be lost. Do you want to continue?"
+        title={t('Apply example theme')}
+        message={t(
+          "Applying an example theme will overwrite your current theme. Any changes you've made in the Theme editor will be lost. Do you want to continue?",
+        )}
         onCancel={() => setPendingExampleTheme(null)}
         onConfirm={() => {
           if (pendingExampleTheme != null) {
@@ -1243,8 +1256,10 @@ export function PlaygroundClient() {
       />
       <ConfirmDialog
         isOpen={pendingTemplateSource != null}
-        title="Load template"
-        message="Loading this template will replace the current contents of the code editor. Any changes you've made there will be lost. Do you want to continue?"
+        title={t('Load template')}
+        message={t(
+          "Loading this template will replace the current contents of the code editor. Any changes you've made there will be lost. Do you want to continue?",
+        )}
         onCancel={() => setPendingTemplateSource(null)}
         onConfirm={() => {
           if (pendingTemplateSource != null) {

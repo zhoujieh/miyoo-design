@@ -203,7 +203,7 @@ describe('theming tab — component detail wiring', () => {
   );
 
   it('renders a dedicated Theming tab', () => {
-    expect(source).toMatch(/<Tab value="theming" label="Theming" \/>/);
+    expect(source).toMatch(/<Tab\s+value="theming"\s+label=\{t\(['"]Theming['"]\)\}\s*\/>/);
   });
 
   it('only mounts the Theming tab when there is themeable content', () => {

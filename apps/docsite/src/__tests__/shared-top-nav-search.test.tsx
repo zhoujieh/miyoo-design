@@ -8,6 +8,7 @@ import {cleanup, render, screen, waitFor} from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {SEARCH_WARMUP_URL, resetSearchWarmup} from '../lib/searchWarmup';
+import {LocaleScope} from '../components/LocaleProvider';
 
 const fetchSpy = vi.fn((_url: string, _init?: RequestInit) =>
   Promise.resolve(new Response(null, {status: 204})),
@@ -130,6 +131,13 @@ import {SharedTopNav} from '../components/SharedTopNav';
 const warmups = () =>
   fetchSpy.mock.calls.filter(([url]) => url === SEARCH_WARMUP_URL);
 
+const renderEnglish = () =>
+  render(
+    <LocaleScope locale="en">
+      <SharedTopNav />
+    </LocaleScope>,
+  );
+
 describe('SharedTopNav search lifecycle', () => {
   beforeEach(() => {
     fetchSpy.mockClear();
@@ -139,7 +147,7 @@ describe('SharedTopNav search lifecycle', () => {
 
   it('starts the search server before the first keystroke, once', async () => {
     const user = userEvent.setup();
-    render(<SharedTopNav />);
+    renderEnglish();
     const trigger = screen.getByRole('button', {name: 'Search'});
 
     await user.hover(trigger);
@@ -154,13 +162,13 @@ describe('SharedTopNav search lifecycle', () => {
   });
 
   it('starts the search server once the page is idle, with no interaction', async () => {
-    render(<SharedTopNav />);
+    renderEnglish();
     await waitFor(() => expect(warmups()).toHaveLength(1), {timeout: 3_000});
   });
 
   it('keeps Search mounted through close so focus returns to its trigger', async () => {
     const user = userEvent.setup();
-    render(<SharedTopNav />);
+    renderEnglish();
     const trigger = screen.getByRole('button', {name: 'Search'});
 
     await user.click(trigger);
@@ -170,5 +178,17 @@ describe('SharedTopNav search lifecycle', () => {
     expect(screen.getByTestId('search-palette').textContent).toContain(
       'Search closed',
     );
+  });
+
+  it('shows Chinese navigation and search labels in the default locale', () => {
+    render(
+      <LocaleScope locale="zh-CN">
+        <SharedTopNav />
+      </LocaleScope>,
+    );
+    expect(screen.getAllByRole('link', {name: '文档'}).length).toBeGreaterThan(
+      0,
+    );
+    expect(screen.getByRole('button', {name: '搜索'})).toBeTruthy();
   });
 });

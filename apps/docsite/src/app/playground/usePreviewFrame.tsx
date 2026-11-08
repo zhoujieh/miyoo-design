@@ -27,6 +27,7 @@ import {
 } from 'react';
 import {createPreviewConnector, previewSrc} from './previewChannel';
 import type {PreviewConnector} from './previewChannel';
+import {useLocale} from '../../components/LocaleProvider';
 
 // Under `next dev` the preview frame keeps the site origin (the sandbox the
 // preview always had before isolation): the dev server serves its /_next
@@ -79,11 +80,15 @@ export interface PreviewFrameHandle {
 export function usePreviewFrame(
   options: UsePreviewFrameOptions,
 ): PreviewFrameHandle {
+  const {locale} = useLocale();
   // The connector fires these long after the Effect that wires it ran, so
   // each reads the latest callbacks.
-  const onMessage = useEffectEvent((event: MessageEvent) =>
-    options.onMessage(event),
-  );
+  const onMessage = useEffectEvent((event: MessageEvent) => {
+    if ((event.data as {type?: unknown} | null)?.type === 'preview-ready') {
+      connectorRef.current?.post({type: 'preview-locale', locale});
+    }
+    options.onMessage(event);
+  });
   const onIssue = useEffectEvent(() => options.onIssue?.());
   const onAttested = useEffectEvent(() => options.onAttested?.());
   const onReplaced = useEffectEvent(() => options.onReplaced?.());
@@ -119,6 +124,12 @@ export function usePreviewFrame(
       connectorRef.current = null;
     };
   }, []);
+
+  // Locale is ordinary data on the existing attested port. It never remounts
+  // the iframe or re-evaluates the editor's source, so demo state survives.
+  useEffect(() => {
+    connectorRef.current?.post({type: 'preview-locale', locale});
+  }, [locale]);
 
   // React clears the old element's ref before attaching the new one's, and
   // the connector forgets its window on every issue() anyway, so the null on

@@ -11,6 +11,7 @@
 
 import React, {useState, type ErrorInfo, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
+import {useLocale} from '../../../components/LocaleProvider';
 
 // Render-error fallback (deliberately stark + monospace, theme-independent).
 const styles = stylex.create({
@@ -26,6 +27,7 @@ const styles = stylex.create({
 });
 
 export function ErrorDisplay({message}: {message: string}) {
+  const {t} = useLocale();
   const [expanded, setExpanded] = useState(false);
   const preview = message.length > 120 ? message.slice(0, 120) + '…' : message;
 
@@ -34,7 +36,7 @@ export function ErrorDisplay({message}: {message: string}) {
       <div
         {...stylex.props(styles.header)}
         onClick={() => setExpanded(e => !e)}>
-        ⚠ Render Error {message.length > 120 && (expanded ? '▾' : '▸')}
+        ⚠ {t('Render Error')} {message.length > 120 && (expanded ? '▾' : '▸')}
       </div>
       <pre {...stylex.props(styles.message)}>
         {expanded ? message : preview}

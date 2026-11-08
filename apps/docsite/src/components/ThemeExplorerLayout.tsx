@@ -16,6 +16,7 @@ import {VStack} from '@astryxdesign/core/Layout';
 import {Divider} from '@astryxdesign/core/Divider';
 import {VisuallyHidden} from '@astryxdesign/core/VisuallyHidden';
 import {layout} from '../layout.stylex';
+import {LocalizedText} from './LocaleProvider';
 
 /** Breakpoint shared by the resolved explorer and its loading state. */
 export const THEME_EXPLORER_SIDEBAR_QUERY = '(max-width: 900px)';
@@ -142,7 +143,7 @@ export function ThemeExplorerLayout({
 }: {
   children: ReactNode;
   /** Accessible loading label; omitted for the resolved explorer. */
-  statusLabel?: string;
+  statusLabel?: ReactNode;
 }) {
   return (
     <>
@@ -163,7 +164,12 @@ export function ThemeExplorerLayout({
 /** Sticky desktop sidebar, hidden at the shared mobile breakpoint. */
 export function ThemeExplorerSidebar({children}: {children: ReactNode}) {
   return (
-    <aside {...stylex.props(styles.sidebar)} aria-label="Theme picker">
+    <aside
+      {...stylex.props(styles.sidebar)}
+      aria-labelledby="theme-picker-label">
+      <VisuallyHidden id="theme-picker-label" as="span">
+        <LocalizedText>Theme picker</LocalizedText>
+      </VisuallyHidden>
       {children}
     </aside>
   );

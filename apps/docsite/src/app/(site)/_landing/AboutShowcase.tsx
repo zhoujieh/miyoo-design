@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../../../components/LocaleProvider';
 import type {ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {VStack} from '@astryxdesign/core/Layout';
@@ -238,26 +239,30 @@ function AboutHeading() {
   return (
     <VStack gap={4} xstyle={styles.headingBlock}>
       <Heading level={2} type="display-2" color="primary">
-        Astryx powers over 13,000 apps
+        <LocalizedText>{'Astryx powers over 13,000 apps'}</LocalizedText>
       </Heading>
       <Text type="large" weight="normal" color="secondary">
-        Astryx has grown inside Meta over the last eight years, shaped by the
-        engineers, designers, and product teams who depend on it every day.
+        <LocalizedText>
+          {
+            'Astryx has grown inside Meta over the last eight years, shaped by the engineers, designers, and product teams who depend on it every day.'
+          }
+        </LocalizedText>
       </Text>
     </VStack>
   );
 }
 
 function AboutColumn({column}: {column: AboutColumn}) {
+  const {t} = useLocale();
   return (
     <VStack gap={3} xstyle={styles.column}>
       <span {...stylex.props(styles.shapeSlot)}>{column.shape}</span>
       <VStack gap={2}>
         <Heading level={2} color="primary">
-          {column.title}
+          {t(column.title)}
         </Heading>
         <Text type="body" color="primary">
-          {column.description}
+          {t(column.description)}
         </Text>
       </VStack>
       <Link
@@ -266,7 +271,7 @@ function AboutColumn({column}: {column: AboutColumn}) {
         href={column.ctaHref}
         hasUnderline={false}
         xstyle={styles.cta}>
-        {column.ctaLabel}
+        {t(column.ctaLabel)}
       </Link>
     </VStack>
   );

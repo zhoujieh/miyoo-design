@@ -18,6 +18,7 @@ import {
   INTERNAL_DOCS_ORIGIN,
   useInternalDocsPrompt,
 } from '../lib/useInternalDocsPrompt';
+import {useLocale} from './LocaleProvider';
 
 const ReachabilityContext = createContext(false);
 
@@ -93,29 +94,33 @@ function DocsInfoBanner({
   internalHref?: string;
   productionHref: string | null;
 }) {
+  const {t} = useLocale();
   const isCanary = CURRENT_TARGET === 'canary';
   return (
     <Banner
       role="region"
-      aria-label="Documentation notice"
+      aria-label={t('Documentation notice')}
       container="section"
       status={internalHref ? 'info' : 'warning'}
       isDismissable
-      dismissLabel="Dismiss documentation notice for this page view"
+      dismissLabel={t('Dismiss documentation notice for this page view')}
       title={
         internalHref
-          ? 'Working on Meta internal tools?'
-          : "You're viewing Canary docs"
+          ? t('Working on Meta internal tools?')
+          : t("You're viewing Canary docs")
       }
       description={
         <>
           {internalHref &&
-            'Meta internal docs include Meta-specific components and guidance.'}
+            t(
+              'Meta internal docs include Meta-specific components and guidance.',
+            )}
           {isCanary && internalHref && <br />}
           {isCanary && (
             <>
-              These docs may include unreleased components and props. View
-              production docs for the latest stable release.
+              {t(
+                'These docs may include unreleased components and props. View production docs for the latest stable release.',
+              )}
             </>
           )}
         </>
@@ -124,14 +129,14 @@ function DocsInfoBanner({
         <>
           {internalHref && (
             <Button
-              label="Meta internal docs"
+              label={t('Meta internal docs')}
               variant="secondary"
               href={internalHref}
             />
           )}
           {productionHref && (
             <Button
-              label="View production"
+              label={t('View production')}
               variant="secondary"
               href={productionHref}
             />

@@ -11,6 +11,7 @@
  * (see issue: "Add section header link copy to docsite").
  */
 
+import {useLocale} from '../LocaleProvider';
 import {useCallback, useState} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Link2, Check} from 'lucide-react';
@@ -64,6 +65,7 @@ export interface AnchorHeadingProps {
 }
 
 export function AnchorHeading({id, level, type, children}: AnchorHeadingProps) {
+  const {t} = useLocale();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(() => {
@@ -81,14 +83,16 @@ export function AnchorHeading({id, level, type, children}: AnchorHeadingProps) {
   return (
     <div id={id} {...stylex.props(styles.row, anchorHeadingScope)}>
       <Heading level={level} type={type}>
-        {children}
+        {typeof children === 'string' ? t(children) : children}
       </Heading>
       <span {...stylex.props(styles.reveal)}>
         <IconButton
           size="sm"
           variant="ghost"
-          label={`Copy link to "${typeof children === 'string' ? children : 'section'}"`}
-          tooltip={copied ? 'Copied' : 'Copy link'}
+          label={t('Copy link to "{section}"', {
+            section: typeof children === 'string' ? t(children) : t('section'),
+          })}
+          tooltip={t(copied ? 'Copied' : 'Copy link')}
           icon={<Icon icon={copied ? Check : Link2} size="sm" />}
           onClick={handleCopy}
         />

@@ -17,6 +17,7 @@
  * keyboard navigation (arrow keys, Home/End) via the useListFocus primitive.
  */
 
+import {useLocale} from '../../../../components/LocaleProvider';
 import {
   createContext,
   useCallback,
@@ -489,6 +490,7 @@ export function HeroReelStack() {
 
 /** Dot controls + a polite live region announcing the active theme. */
 export function HeroReelDots() {
+  const {t} = useLocale();
   const reel = useHeroReel();
   if (!reel || reel.slides.length <= 1) {
     return null;
@@ -504,7 +506,7 @@ export function HeroReelDots() {
       <div {...stylex.props(styles.dots)}>
         <Pagination
           variant="dots"
-          label="Preview Astryx themes"
+          label={t('Preview Astryx themes')}
           page={index + 1}
           totalPages={slides.length}
           onChange={p => goTo(p - 1)}
@@ -515,7 +517,7 @@ export function HeroReelDots() {
         type="supporting"
         aria-live="polite"
         xstyle={styles.srOnly}>
-        {active.label} theme
+        {t('{name} theme', {name: active.label})}
       </Text>
     </>
   );

@@ -96,8 +96,8 @@ describe('docsite static shell', () => {
     expect(themePage.match(/<ThemeHeading/g)).toHaveLength(2);
     expect(themes.match(/<ThemeHeading/g)).toHaveLength(2);
     expect(themePage).toContain('<ThemeExplorerLayout>');
-    expect(themes).toContain(
-      '<ThemeExplorerLayout statusLabel="Loading theme explorer">',
+    expect(themes).toMatch(
+      /<ThemeExplorerLayout\s+statusLabel=\{<LocalizedText>Loading theme explorer<\/LocalizedText>\}>/,
     );
     expect(layout).toContain('inert={statusLabel ? true : undefined}');
     expect(layout).toContain('<VisuallyHidden as="div" role="status">');

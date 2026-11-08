@@ -5,6 +5,7 @@
 import type {ReactNode} from 'react';
 import {render, screen} from '@testing-library/react';
 import {describe, expect, it, vi} from 'vitest';
+import {LocaleScope} from '../components/LocaleProvider';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/templates',
@@ -90,7 +91,11 @@ import TemplatesPage from '../app/(site)/templates/page';
 
 describe('TemplatesGallery order', () => {
   it('renders the All view alphabetically by title', () => {
-    render(<TemplatesPage />);
+    render(
+      <LocaleScope locale="en">
+        <TemplatesPage />
+      </LocaleScope>,
+    );
 
     expect(
       screen

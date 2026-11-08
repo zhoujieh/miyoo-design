@@ -7,6 +7,7 @@ import Link from 'next/link';
 import {Theme} from '@astryxdesign/core/theme';
 import {LinkProvider} from '@astryxdesign/core/Link';
 import {astryxTheme} from '../themes/astryx';
+import {LocaleProvider} from '../components/LocaleProvider';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -62,10 +63,13 @@ export function Providers({children}: {children: React.ReactNode}) {
   const resolvedMode: ThemeMode = mode === 'dark' ? 'dark' : 'light';
 
   return (
-    <ThemeModeContext value={{mode: resolvedMode, themeMode: mode, toggleMode}}>
-      <Theme theme={astryxTheme} mode={mode}>
-        <LinkProvider component={Link}>{children}</LinkProvider>
-      </Theme>
-    </ThemeModeContext>
+    <LocaleProvider>
+      <ThemeModeContext
+        value={{mode: resolvedMode, themeMode: mode, toggleMode}}>
+        <Theme theme={astryxTheme} mode={mode}>
+          <LinkProvider component={Link}>{children}</LinkProvider>
+        </Theme>
+      </ThemeModeContext>
+    </LocaleProvider>
   );
 }

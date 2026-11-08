@@ -22,6 +22,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../../../components/LocaleProvider';
 import type {ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {ArrowRight} from 'lucide-react';
@@ -87,16 +88,17 @@ const styles = stylex.create({
 // Section shell shared by both layouts:
 // with the layout-specific grid passed in as children.
 function BlogSection({children}: {children: ReactNode}) {
+  const {t} = useLocale();
   return (
     <VStack as="section" align="center" gap={8} width="100%">
       <VStack gap={8} xstyle={styles.section}>
         <HStack xstyle={styles.header}>
           <Heading level={2} type="display-2" color="primary">
-            Stay in the know
+            <LocalizedText>{'Stay in the know'}</LocalizedText>
           </Heading>
           <Button
             variant="ghost"
-            label="View all posts"
+            label={t('View all posts')}
             href="/blog"
             endContent={<Icon icon={ArrowRight} size="sm" />}
           />

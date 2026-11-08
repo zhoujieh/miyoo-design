@@ -21,6 +21,7 @@ import {
 } from '@astryxdesign/core/Layout';
 import {Text} from '@astryxdesign/core/Text';
 import {Dialog, DialogHeader} from '@astryxdesign/core/Dialog';
+import {useLocale} from '../../components/LocaleProvider';
 
 interface ConfirmDialogProps {
   /** Whether the dialog is open. */
@@ -48,6 +49,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const {t} = useLocale();
   return (
     <Dialog
       isOpen={isOpen}
@@ -72,12 +74,12 @@ export function ConfirmDialog({
             <HStack gap={2} justify="end" width="100%">
               <Button
                 variant="secondary"
-                label={cancelLabel}
+                label={t(cancelLabel)}
                 onClick={onCancel}
               />
               <Button
                 variant="primary"
-                label={confirmLabel}
+                label={t(confirmLabel)}
                 onClick={onConfirm}
               />
             </HStack>

@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../../../components/LocaleProvider';
 import {useEffect, useRef, useState} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {VStack} from '@astryxdesign/core/Layout';
@@ -193,6 +194,7 @@ const styles = stylex.create({
 });
 
 export function DiscoverShowcase() {
+  const {t} = useLocale();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [spread, setSpread] = useState(false);
 
@@ -266,21 +268,25 @@ export function DiscoverShowcase() {
           <VStack gap={6} align="center" xstyle={styles.cardContent}>
             <VStack gap={6} align="center">
               <Heading level={2} type="display-1" color="primary">
-                Discover the full
+                <LocalizedText>{'Discover the full'}</LocalizedText>
                 <AstryxLogo
                   role="img"
                   aria-label="Astryx"
                   {...stylex.props(styles.inlineWordmark)}
                 />
-                design system
+                <LocalizedText>{'design system'}</LocalizedText>
               </Heading>
               <Text
                 type="body"
                 color="secondary"
                 xstyle={styles.supportingText}>
-                Browse {CORE_COMPONENT_COUNT_ROUNDED}+ components, explore
-                production-ready templates, and tune themes to match your brand;
-                pick a starting point and go.
+                <LocalizedText>{'Browse '}</LocalizedText>
+                {CORE_COMPONENT_COUNT_ROUNDED}
+                <LocalizedText>
+                  {
+                    '+ components, explore production-ready templates, and tune themes to match your brand; pick a starting point and go.'
+                  }
+                </LocalizedText>
               </Text>
             </VStack>
             <Grid
@@ -290,13 +296,13 @@ export function DiscoverShowcase() {
               <Button
                 variant="primary"
                 size="lg"
-                label="Get started"
+                label={t('Get started')}
                 href="/docs/getting-started"
               />
               <Button
                 variant="secondary"
                 size="lg"
-                label="Browse components"
+                label={t('Browse components')}
                 href="/components"
               />
             </Grid>

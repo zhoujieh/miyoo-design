@@ -14,6 +14,7 @@
  * narrow-screen grid collage.
  */
 
+import {useLocale} from '../../../../components/LocaleProvider';
 import * as stylex from '@stylexjs/stylex';
 import {Plus, Sparkles} from 'lucide-react';
 import {Card} from '@astryxdesign/core/Card';
@@ -345,6 +346,7 @@ export function HeroFloatingCards({
   /** 'overlap' = desktop fixed art layout; 'stack' = mobile flow column. */
   layout?: 'overlap' | 'stack';
 }) {
+  const {t} = useLocale();
   const stack = layout === 'stack';
   // In the stacked layout cards render full-size in flow (no entrance pose).
   const pose = stack
@@ -357,7 +359,7 @@ export function HeroFloatingCards({
   const badgeEl = (
     <Badge
       variant="green"
-      label={content.pills.leading}
+      label={t(content.pills.leading)}
       icon={<Sparkles size={12} />}
       xstyle={styles.pillSelf}
     />
@@ -366,12 +368,12 @@ export function HeroFloatingCards({
   const radioEl = (
     <Card padding={2} xstyle={styles.radioPillCard}>
       <RadioList
-        label={content.pills.trailing}
+        label={t(content.pills.trailing)}
         isLabelHidden
         value="selected"
         onChange={() => {}}
         size="sm">
-        <RadioListItem label={content.pills.trailing} value="selected" />
+        <RadioListItem label={t(content.pills.trailing)} value="selected" />
       </RadioList>
     </Card>
   );
@@ -381,7 +383,7 @@ export function HeroFloatingCards({
       value=""
       onChange={() => {}}
       onSubmit={() => {}}
-      placeholder={content.chatPrompt}
+      placeholder={t(content.chatPrompt)}
       xstyle={styles.composerSurface}
       footerActions={
         <Button
@@ -389,7 +391,7 @@ export function HeroFloatingCards({
           size="md"
           isIconOnly
           icon={<Plus size={16} />}
-          label="Add attachment"
+          label={t('Add attachment')}
         />
       }
       sendButton={<ChatSendButton isDisabled={false} />}
@@ -408,12 +410,12 @@ export function HeroFloatingCards({
       }>
       <VStack gap={4} xstyle={stack ? styles.collageProductBody : undefined}>
         <VStack gap={1}>
-          <Heading level={2}>{content.product.title}</Heading>
+          <Heading level={2}>{t(content.product.title)}</Heading>
           <Text
             type="body"
             color="secondary"
             xstyle={styles.productDescription}>
-            {content.product.description}
+            {t(content.product.description)}
           </Text>
         </VStack>
         {stack ? (
@@ -475,14 +477,14 @@ export function HeroFloatingCards({
         <VStack gap={2}>
           <HStack gap={2} hAlign="between" vAlign="center">
             <Text type="body" weight="semibold">
-              {content.reward.label}
+              {t(content.reward.label)}
             </Text>
             <Text type="supporting" color="secondary">
               {content.reward.value}/{content.reward.total}
             </Text>
           </HStack>
           <ProgressBar
-            label={content.reward.label}
+            label={t(content.reward.label)}
             isLabelHidden
             value={content.reward.value}
             max={content.reward.total}
@@ -521,19 +523,19 @@ export function HeroFloatingCards({
             />
           </div>
           <VStack gap={1} xstyle={styles.fullWidth}>
-            <Heading level={3}>{content.mini.title}</Heading>
+            <Heading level={3}>{t(content.mini.title)}</Heading>
             <Text
               type="supporting"
               color="secondary"
               xstyle={styles.buyDescription}>
-              {content.mini.description}
+              {t(content.mini.description)}
             </Text>
           </VStack>
         </HStack>
         <Button
           variant="secondary"
           size="md"
-          label="Add to cart"
+          label={t('Add to cart')}
           xstyle={styles.fullWidth}
         />
       </VStack>

@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../LocaleProvider';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {VStack, HStack} from '@astryxdesign/core/Layout';
 import {Section} from '@astryxdesign/core/Section';
@@ -67,13 +68,14 @@ function ParamRowMobile({
   param: HookParamDoc;
   typeDefs: TypeDefinition[];
 }) {
+  const {t} = useLocale();
   return (
     <VStack gap={1} style={{paddingBlock: 8}}>
       <HStack gap={1} vAlign="center">
         <Text type="code" weight="bold">
           {param.name}
         </Text>
-        {param.required && <Badge label="required" variant="info" />}
+        {param.required && <Badge label={t('required')} variant="info" />}
       </HStack>
       <Text type="code" color="secondary">
         <HookTypeText
@@ -121,6 +123,7 @@ function ReturnRowMobile({
 }
 
 export function HookSignature({params, returns, typeDefs}: HookSignatureProps) {
+  const {t} = useLocale();
   const isMobile = useMediaQuery('(max-width: 768px)');
 
   const paramData = params.map(p => ({
@@ -144,7 +147,9 @@ export function HookSignature({params, returns, typeDefs}: HookSignatureProps) {
       {params.length > 0 && (
         <Section>
           <VStack gap={2}>
-            <Heading level={3}>Parameters</Heading>
+            <Heading level={3}>
+              <LocalizedText>{'Parameters'}</LocalizedText>
+            </Heading>
             {isMobile ? (
               params.map(p => (
                 <div key={p.name}>
@@ -158,7 +163,7 @@ export function HookSignature({params, returns, typeDefs}: HookSignatureProps) {
                 columns={[
                   {
                     key: 'name',
-                    header: 'Param',
+                    header: t('Param'),
                     width: pixel(240),
                     renderCell: (item: Record<string, unknown>) => (
                       <HStack
@@ -169,14 +174,14 @@ export function HookSignature({params, returns, typeDefs}: HookSignatureProps) {
                           {item.name as string}
                         </Text>
                         {item.required === true && (
-                          <Badge label="required" variant="info" />
+                          <Badge label={t('required')} variant="info" />
                         )}
                       </HStack>
                     ),
                   },
                   {
                     key: 'type',
-                    header: 'Type',
+                    header: t('Type'),
                     width: pixel(240),
                     renderCell: (item: Record<string, unknown>) => (
                       <Text type="code" color="secondary">
@@ -191,7 +196,7 @@ export function HookSignature({params, returns, typeDefs}: HookSignatureProps) {
                   },
                   {
                     key: 'description',
-                    header: 'Description',
+                    header: t('Description'),
                     renderCell: (item: Record<string, unknown>) => (
                       <MarkdownText type="body">
                         {item.description as string}
@@ -209,7 +214,9 @@ export function HookSignature({params, returns, typeDefs}: HookSignatureProps) {
       {returns.length > 0 && (
         <Section>
           <VStack gap={2}>
-            <Heading level={3}>Returns</Heading>
+            <Heading level={3}>
+              <LocalizedText>{'Returns'}</LocalizedText>
+            </Heading>
             {isMobile ? (
               returns.map(r => (
                 <div key={r.name}>
@@ -223,7 +230,7 @@ export function HookSignature({params, returns, typeDefs}: HookSignatureProps) {
                 columns={[
                   {
                     key: 'name',
-                    header: 'Field',
+                    header: t('Field'),
                     width: pixel(220),
                     renderCell: (item: Record<string, unknown>) => (
                       <Text
@@ -236,7 +243,7 @@ export function HookSignature({params, returns, typeDefs}: HookSignatureProps) {
                   },
                   {
                     key: 'type',
-                    header: 'Type',
+                    header: t('Type'),
                     width: pixel(240),
                     renderCell: (item: Record<string, unknown>) => (
                       <Text type="code" color="secondary">
@@ -250,7 +257,7 @@ export function HookSignature({params, returns, typeDefs}: HookSignatureProps) {
                   },
                   {
                     key: 'description',
-                    header: 'Description',
+                    header: t('Description'),
                     renderCell: (item: Record<string, unknown>) => (
                       <MarkdownText type="body">
                         {item.description as string}

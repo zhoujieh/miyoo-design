@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../../../components/LocaleProvider';
 import * as stylex from '@stylexjs/stylex';
 import {Send} from 'lucide-react';
 import {VStack, HStack} from '@astryxdesign/core/Layout';
@@ -47,18 +48,19 @@ const styles = stylex.create({
 });
 
 export function CliPreview() {
+  const {t} = useLocale();
   return (
     <VStack gap={3} align="stretch" xstyle={styles.root} inert>
       <Text type="supporting" color="secondary" xstyle={styles.helper}>
-        How can i help you today?
+        <LocalizedText>{'How can i help you today?'}</LocalizedText>
       </Text>
 
       <HStack gap={2} vAlign="center" hAlign="between" xstyle={styles.pill}>
         <Text type="body" color="primary" maxLines={1} xstyle={styles.message}>
-          Can you create me a table page
+          <LocalizedText>{'Can you create me a table page'}</LocalizedText>
         </Text>
         <IconButton
-          label="Send message"
+          label={t('Send message')}
           icon={<Send size={16} />}
           size="md"
           xstyle={styles.sendButton}

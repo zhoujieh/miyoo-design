@@ -42,6 +42,7 @@ declare const jsdom: {reconfigure(options: {url: string}): void};
 
 let Prompt: typeof InternalDocsPrompt;
 let href: typeof internalDocsHref;
+let LocaleScopeForPrompt: typeof import('../components/LocaleProvider').LocaleScope;
 const internalOrigin = 'https://docs.example.test';
 const probeOrigin = 'https://probe.example.test';
 const message = {type: 'codebunny:access-check:v1', reachable: true};
@@ -63,11 +64,15 @@ beforeEach(async () => {
 
 async function loadPrompt() {
   vi.resetModules();
+  const localeModule = await import('../components/LocaleProvider');
   const module = await import('../components/InternalDocsPrompt');
+  LocaleScopeForPrompt = localeModule.LocaleScope;
   Prompt = () => (
-    <module.InternalDocsReachabilityProvider>
-      <module.InternalDocsPrompt />
-    </module.InternalDocsReachabilityProvider>
+    <LocaleScopeForPrompt locale="en">
+      <module.InternalDocsReachabilityProvider>
+        <module.InternalDocsPrompt />
+      </module.InternalDocsReachabilityProvider>
+    </LocaleScopeForPrompt>
   );
   href = module.internalDocsHref;
 }
@@ -490,9 +495,11 @@ describe('InternalDocsPrompt', () => {
       const module = await import('../components/InternalDocsPrompt');
       route.suspendSearch = suspendSearch;
       const html = renderToString(
-        <module.InternalDocsReachabilityProvider>
-          <module.DocsBanner />
-        </module.InternalDocsReachabilityProvider>,
+        <LocaleScopeForPrompt locale="en">
+          <module.InternalDocsReachabilityProvider>
+            <module.DocsBanner />
+          </module.InternalDocsReachabilityProvider>
+        </LocaleScopeForPrompt>,
       );
       expect(html).toContain(
         'These docs may include unreleased components and props. View production docs for the latest stable release.',

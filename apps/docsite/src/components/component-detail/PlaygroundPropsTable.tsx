@@ -9,6 +9,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../LocaleProvider';
 import {createElement, useState} from 'react';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
@@ -60,7 +61,11 @@ function formatType(type: string, defaultValue?: string): React.ReactNode {
   if (defaultValue != null) {
     return (
       <>
-        {type} <span style={{opacity: 0.6}}>(default: {defaultValue})</span>
+        {type}{' '}
+        <span style={{opacity: 0.6}}>
+          <LocalizedText>{'(default: '}</LocalizedText>
+          {defaultValue})
+        </span>
       </>
     );
   }
@@ -90,7 +95,10 @@ function PropTypeText({
     <>
       <TypeRefText type={prop.type} defs={defs} />
       {prop.default != null && (
-        <span style={{opacity: 0.6}}> (default: {prop.default})</span>
+        <span style={{opacity: 0.6}}>
+          <LocalizedText>{' (default: '}</LocalizedText>
+          {prop.default})
+        </span>
       )}
     </>
   );
@@ -182,6 +190,7 @@ function ThemeControl({
   value: unknown;
   onChange: (next: unknown) => void;
 }) {
+  const {t} = useLocale();
   if (themeOptions.length === 0) {
     return null;
   }
@@ -198,7 +207,7 @@ function ThemeControl({
 
   return (
     <Selector
-      label="Theme"
+      label={t('Theme')}
       isLabelHidden
       value={selected}
       options={themeOptions.map(({value: optionValue, label}) => ({
@@ -222,6 +231,7 @@ function SyntaxThemeControl({
   value: unknown;
   onChange: (next: unknown) => void;
 }) {
+  const {t} = useLocale();
   const selected =
     syntaxThemeOptions.find(
       option =>
@@ -234,7 +244,7 @@ function SyntaxThemeControl({
 
   return (
     <Selector
-      label="Syntax theme"
+      label={t('Syntax theme')}
       isLabelHidden
       value={selected}
       options={syntaxThemeOptions.map(({value: optionValue, label}) => ({
@@ -262,6 +272,7 @@ function ElementControl({
   onChange: (next: unknown) => void;
   prop: PropDoc;
 }) {
+  const {t} = useLocale();
   const [selected, setSelected] = useState<string>('None');
 
   if (control.options.length === 1) {
@@ -285,7 +296,7 @@ function ElementControl({
     <Selector
       label={prop.name}
       isLabelHidden
-      placeholder="None"
+      placeholder={t('None')}
       value={value != null ? selected : 'None'}
       options={['None', ...control.options.map(o => o.label)]}
       onChange={next => {
@@ -314,6 +325,7 @@ function SlotListControl({
   onChange: (next: unknown) => void;
   prop: PropDoc;
 }) {
+  const {t} = useLocale();
   const items = Array.isArray(value) ? value : [];
   const count = items.length;
 
@@ -358,8 +370,8 @@ function SlotListControl({
       </Text>
       <HStack gap={1}>
         <IconButton
-          label="Remove item"
-          tooltip="Remove item"
+          label={t('Remove item')}
+          tooltip={t('Remove item')}
           icon={<Minus size={16} />}
           variant="ghost"
           size="sm"
@@ -367,8 +379,8 @@ function SlotListControl({
           onClick={removeItem}
         />
         <IconButton
-          label="Add item"
-          tooltip="Add item"
+          label={t('Add item')}
+          tooltip={t('Add item')}
           icon={<Plus size={16} />}
           variant="ghost"
           size="sm"
@@ -415,6 +427,7 @@ function InlineControl({
   onChange: (next: unknown) => void;
   prop: PropDoc;
 }) {
+  const {t} = useLocale();
   switch (control.kind) {
     case 'boolean':
       return (
@@ -480,7 +493,7 @@ function InlineControl({
       return (
         <TextInput
           label=""
-          placeholder="value"
+          placeholder={t('value')}
           value={typeof value === 'string' ? value : ''}
           onChange={next => onChange(next)}
         />
@@ -619,7 +632,7 @@ export function PlaygroundPropsTable({
       {required.length > 0 && (
         <>
           <Heading level={4} color="secondary">
-            Required
+            <LocalizedText>{'Required'}</LocalizedText>
           </Heading>
           {required
             .toSorted((a, b) => a.name.localeCompare(b.name))
@@ -641,7 +654,7 @@ export function PlaygroundPropsTable({
       {optional.length > 0 && (
         <>
           <Heading level={4} color="secondary" style={{marginTop: 8}}>
-            Optional
+            <LocalizedText>{'Optional'}</LocalizedText>
           </Heading>
           {optional
             .toSorted((a, b) => a.name.localeCompare(b.name))

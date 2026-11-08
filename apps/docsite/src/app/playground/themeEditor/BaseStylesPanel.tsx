@@ -19,6 +19,7 @@ import {SelectableCard} from '@astryxdesign/core/SelectableCard';
 import {FONT_OPTIONS, RATIO_OPTIONS, UNIFIED_PRESETS} from './constants';
 import {getConcentricityWarning, spacingToPx} from './helpers';
 import {useLiveNumberInput} from '@/lib/useLiveNumberInput';
+import {useLocale} from '../../../components/LocaleProvider';
 
 const styles = stylex.create({
   fullWidthField: {width: '100%'},
@@ -27,6 +28,22 @@ const styles = stylex.create({
 interface ScaleOption {
   label: string;
   value: string;
+}
+
+function localizeConcentricityWarning(
+  description: string,
+  t: (message: string, values?: Record<string, string | number>) => string,
+) {
+  const match = description.match(
+    /^Container radius \((\d+)px\) − spacing-1 \((\d+)px\) = (\d+)px, but element radius is (\d+)px, so nested corners won't look concentric\. (Set (radius|spacing) to (\d+)px) to match\.$/,
+  );
+  if (!match) return t(description);
+  const [, container, gap, result, element, , control, value] = match;
+  const suggestion = t(`Set ${control} to {value}px`, {value});
+  return t(
+    "Container radius ({container}px) − spacing-1 ({gap}px) = {result}px, but element radius is {element}px, so nested corners won't look concentric. {suggestion} to match.",
+    {container, gap, result, element, suggestion},
+  );
 }
 
 interface ScaleControlProps {
@@ -68,6 +85,7 @@ function ScaleControl({
   step,
   units,
 }: ScaleControlProps) {
+  const {t} = useLocale();
   const liveNumber = useLiveNumberInput(
     numberValue,
     nextValue => {
@@ -82,7 +100,7 @@ function ScaleControl({
     <VStack gap={1}>
       <HStack gap={1} vAlign="center">
         <Text type="label" color="secondary">
-          {label}
+          {t(label)}
         </Text>
         <Tooltip content={tooltip}>
           <Icon icon="info" size="sm" color="secondary" />
@@ -90,7 +108,7 @@ function ScaleControl({
       </HStack>
       <HStack gap={2} vAlign="center" justify="between">
         <ToggleButtonGroup
-          label={`${controlLabel} preset`}
+          label={`${t(controlLabel)} ${t('preset')}`}
           type="single"
           size="sm"
           value={toggleValue}
@@ -100,11 +118,11 @@ function ScaleControl({
             }
           }}>
           {options.map(o => (
-            <ToggleButton key={o.value} label={o.label} value={o.value} />
+            <ToggleButton key={o.value} label={t(o.label)} value={o.value} />
           ))}
         </ToggleButtonGroup>
         <NumberInput
-          label={controlLabel}
+          label={t(controlLabel)}
           isLabelHidden
           value={liveNumber.value}
           placeholder="—"
@@ -173,6 +191,7 @@ export function BaseStylesPanel({
   onApplyDurationScale,
   onApplyUnifiedPreset,
 }: BaseStylesPanelProps) {
+  const {t} = useLocale();
   // Reflect the active token values in the typography controls. Fonts map
   // directly to a token; the type scale ratio is derived from the raw
   // --font-size-* tokens (present only when a theme customizes its scale).
@@ -299,7 +318,7 @@ export function BaseStylesPanel({
       {/* Color */}
       <VStack gap={3}>
         <Text type="label" color="secondary">
-          Colors
+          {t('Colors')}
         </Text>
         <VStack gap={0}>
           {[
@@ -325,7 +344,7 @@ export function BaseStylesPanel({
       {/* Presets */}
       <VStack gap={3}>
         <Text type="label" color="secondary">
-          Preset
+          {t('Preset')}
         </Text>
         <Grid columns={4} gap={2}>
           {Object.keys(UNIFIED_PRESETS).map(key => {
@@ -349,11 +368,11 @@ export function BaseStylesPanel({
             const fillColor = isSelected
               ? 'var(--color-accent)'
               : 'var(--color-text-disabled)';
-            const title = key.charAt(0).toUpperCase() + key.slice(1);
+            const title = t(key.charAt(0).toUpperCase() + key.slice(1));
             return (
               <SelectableCard
                 key={key}
-                label={`${title} preset`}
+                label={`${title} ${t('preset')}`}
                 isSelected={isSelected}
                 onChange={() => onApplyUnifiedPreset(key)}
                 padding={2}>
@@ -411,15 +430,15 @@ export function BaseStylesPanel({
       <VStack gap={4}>
         <VStack gap={3}>
           {[
-            {token: '--font-family-heading', label: 'Heading Font'},
-            {token: '--font-family-body', label: 'Body Font'},
+            {token: '--font-family-heading', label: t('Heading Font')},
+            {token: '--font-family-body', label: t('Body Font')},
           ].map(({token, label}) => (
             <LabeledField key={token} label={label}>
               <Selector
                 label={label}
                 isLabelHidden
                 size="sm"
-                placeholder="Custom"
+                placeholder={t('Custom')}
                 controlXstyle={styles.fullWidthField}
                 options={FONT_OPTIONS}
                 value={fontValue(token)}
@@ -427,23 +446,25 @@ export function BaseStylesPanel({
               />
             </LabeledField>
           ))}
-          <LabeledField label="Type Scale">
+          <LabeledField label={t('Type Scale')}>
             <Selector
-              label="Type Scale"
+              label={t('Type Scale')}
               isLabelHidden
               size="sm"
-              placeholder="Default"
+              placeholder={t('Default')}
               controlXstyle={styles.fullWidthField}
               options={[
                 ...RATIO_OPTIONS.map(opt => ({
                   value: String(opt.value),
-                  label: opt.label,
+                  label: `${opt.value.toFixed(3)} — ${t(opt.label.split(' — ')[1] ?? opt.label)}`,
                 })),
                 ...(tokenTypeRatio != null && !matchedRatio
                   ? [
                       {
                         value: 'custom',
-                        label: `Custom — ${tokenTypeRatio.toFixed(3)}`,
+                        label: t('Custom — {value}', {
+                          value: tokenTypeRatio.toFixed(3),
+                        }),
                       },
                     ]
                   : []),
@@ -464,8 +485,14 @@ export function BaseStylesPanel({
           </LabeledField>
         </VStack>
         <ScaleControl
-          label="Type Size"
-          tooltip={`Geometric scale: size = round(base × ratio^step). Base = ${typeSizeMatch ?? typeScaleBase}px, ratio = ${typeScaleRatio.toFixed(3)}.`}
+          label={t('Type Size')}
+          tooltip={t(
+            'Geometric scale: size = round(base × ratio^step). Base = {base}px, ratio = {ratio}.',
+            {
+              base: typeSizeMatch ?? typeScaleBase,
+              ratio: typeScaleRatio.toFixed(3),
+            },
+          )}
           controlLabel="Type size"
           options={[
             {label: 'S', value: '12'},
@@ -488,8 +515,16 @@ export function BaseStylesPanel({
       <VStack gap={4}>
         <VStack gap={2}>
           <ScaleControl
-            label="Corner Radius"
-            tooltip={`Linear scale: inner = ${shownRadius}px, element = ${shownRadius * 2}px, container = ${shownRadius * 3}px, page = ${Math.round(shownRadius * 7)}px.`}
+            label={t('Corner Radius')}
+            tooltip={t(
+              'Linear scale: inner = {inner}px, element = {element}px, container = {container}px, page = {page}px.',
+              {
+                inner: shownRadius,
+                element: shownRadius * 2,
+                container: shownRadius * 3,
+                page: Math.round(shownRadius * 7),
+              },
+            )}
             controlLabel="Radius"
             options={[
               {label: 'S', value: '2'},
@@ -509,15 +544,20 @@ export function BaseStylesPanel({
           {radiusWarning && (
             <Banner
               status="warning"
-              title={radiusWarning.title}
-              description={radiusWarning.description}
+              title={t(radiusWarning.title)}
+              description={localizeConcentricityWarning(
+                radiusWarning.description,
+                t,
+              )}
             />
           )}
         </VStack>
         <VStack gap={2}>
           <ScaleControl
-            label="Spacing"
-            tooltip={`Linear scale: step N = ${shownSpacing}px × N.`}
+            label={t('Spacing')}
+            tooltip={t('Linear scale: step N = {spacing}px × N.', {
+              spacing: shownSpacing,
+            })}
             controlLabel="Spacing"
             options={[
               {label: 'S', value: '2'},
@@ -537,14 +577,21 @@ export function BaseStylesPanel({
           {spacingWarning && (
             <Banner
               status="warning"
-              title={spacingWarning.title}
-              description={spacingWarning.description}
+              title={t(spacingWarning.title)}
+              description={localizeConcentricityWarning(
+                spacingWarning.description,
+                t,
+              )}
             />
           )}
         </VStack>
         <ScaleControl
-          label="Element Size"
-          tooltip={`sm = ${(sizeMatch ?? sizeBase) - 4}px, md = ${sizeMatch ?? sizeBase}px, lg = ${(sizeMatch ?? sizeBase) + 4}px.`}
+          label={t('Element Size')}
+          tooltip={t('sm = {sm}px, md = {md}px, lg = {lg}px.', {
+            sm: (sizeMatch ?? sizeBase) - 4,
+            md: sizeMatch ?? sizeBase,
+            lg: (sizeMatch ?? sizeBase) + 4,
+          })}
           controlLabel="Element size"
           options={[
             {label: 'S', value: '28'},
@@ -565,8 +612,11 @@ export function BaseStylesPanel({
 
       {/* Motion */}
       <ScaleControl
-        label="Duration"
-        tooltip={`Speed multiplier for all motion. Current: ${durationStep}× (e.g. medium = ${Math.round(410 / durationStep)}ms).`}
+        label={t('Duration')}
+        tooltip={t(
+          'Speed multiplier for all motion. Current: {multiplier}× (e.g. medium = {duration}ms).',
+          {multiplier: durationStep, duration: Math.round(410 / durationStep)},
+        )}
         controlLabel="Duration"
         options={[
           {label: '0.5×', value: '0.5'},

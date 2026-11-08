@@ -1,0 +1,56 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+
+/** Query-only aliases; result ids, ranking, and API responses stay canonical. */
+const SEARCH_ALIASES: ReadonlyArray<readonly [string, string]> = [
+  ['快速开始', 'Getting Started'],
+  ['日期选择器', 'DateInput'],
+  ['文本输入框', 'TextInput'],
+  ['侧边导航', 'SideNav'],
+  ['按钮组', 'ButtonGroup'],
+  ['复选框', 'Checkbox'],
+  ['单选按钮', 'Radio'],
+  ['下拉菜单', 'Dropdown'],
+  ['弹出菜单', 'Menu'],
+  ['对话框', 'Dialog'],
+  ['模态框', 'Modal'],
+  ['工具提示', 'Tooltip'],
+  ['提示消息', 'Toast'],
+  ['日期输入', 'DateInput'],
+  ['时间输入', 'TimeInput'],
+  ['文本区域', 'TextArea'],
+  ['选择器', 'Selector'],
+  ['分段控件', 'SegmentedControl'],
+  ['按钮', 'Button'],
+  ['表格', 'Table'],
+  ['列表', 'List'],
+  ['布局', 'Layout'],
+  ['卡片', 'Card'],
+  ['日历', 'Calendar'],
+  ['分页', 'Pagination'],
+  ['进度条', 'Progress'],
+  ['骨架屏', 'Skeleton'],
+  ['导航', 'Navigation'],
+  ['开关', 'Switch'],
+  ['滑块', 'Slider'],
+  ['徽标', 'Badge'],
+  ['头像', 'Avatar'],
+  ['图标', 'Icon'],
+  ['颜色', 'Color'],
+  ['字体', 'Typography'],
+  ['间距', 'Spacing'],
+  ['令牌', 'Tokens'],
+  ['无障碍', 'Accessibility'],
+  ['输入框', 'Input'],
+  ['组件', 'component'],
+  ['文档', 'docs'],
+  ['模板', 'template'],
+  ['主题', 'theme'],
+  ['钩子', 'hook'],
+];
+
+export function toSearchQuery(query: string): string {
+  return SEARCH_ALIASES.reduce(
+    (normalized, [alias, canonical]) => normalized.replaceAll(alias, canonical),
+    query,
+  );
+}

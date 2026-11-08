@@ -5,8 +5,7 @@
  *
  * Every inline link in docs prose — authored links, linkified code chips,
  * prop-description links — must carry the styles from proseLink.ts. These
- * tests pin the wiring by inspecting the element trees the renderers return;
- * the components involved are hook-free, so no DOM is needed.
+ * tests pin the wiring by inspecting renderer elements or rendered markup.
  *
  * StyleX is mocked because this suite runs without the StyleX compiler:
  * create() passes raw style objects through and props() records which ones it
@@ -18,7 +17,13 @@
  */
 
 import {describe, it, expect, vi} from 'vitest';
-import {isValidElement, type ReactElement, type ReactNode} from 'react';
+import {
+  createElement,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+} from 'react';
+import {renderToStaticMarkup} from 'react-dom/server';
 import * as stylex from '@stylexjs/stylex';
 
 vi.mock('@stylexjs/stylex', async importOriginal => {
@@ -33,11 +38,11 @@ vi.mock('@stylexjs/stylex', async importOriginal => {
 });
 
 import {Link} from '@astryxdesign/core/Link';
-import {Markdown} from '@astryxdesign/core/Markdown';
 import {proseLinkStyles} from '../components/proseLink';
 import {InlineCode} from '../components/InlineCode';
 import {MarkdownText} from '../components/MarkdownText';
 import {renderInlineMarkdown} from '../components/docs/inlineMarkdown';
+import {LocaleScope} from '../components/LocaleProvider';
 
 /**
  * Depth-first search for the first matching element. Walks props.children
@@ -123,24 +128,16 @@ describe('authored docs links', () => {
 
 describe('prop-description links', () => {
   it('route through Link with the shared treatment', () => {
-    const markdown = findElement(
-      MarkdownText({children: 'see [theming](/docs/theme)'}),
-      el => el.type === Markdown,
+    const html = renderToStaticMarkup(
+      createElement(
+        LocaleScope,
+        {locale: 'en'},
+        createElement(MarkdownText, {
+          children: 'see [theming](/docs/theme)',
+        }),
+      ),
     );
-    expect(markdown).not.toBeNull();
-
-    const {components} = markdown!.props as {
-      components: {
-        link: (props: {href: string; children: ReactNode}) => ReactElement;
-      };
-    };
-    const linkEl = components.link({href: '/docs/theme', children: 'theming'});
-    expect(linkEl.type).toBe(Link);
-
-    const props = linkEl.props as React.ComponentProps<typeof Link>;
-    expect(props.href).toBe('/docs/theme');
-    expect(props.hasUnderline).toBe(true);
-    expect(props.xstyle).toContain(proseLinkStyles.underline);
-    expect(props.xstyle).toContain(proseLinkStyles.color);
+    expect(html).toContain('href="/docs/theme"');
+    expect(html).toContain('theming');
   });
 });

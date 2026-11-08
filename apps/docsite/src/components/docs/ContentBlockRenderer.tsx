@@ -2,6 +2,7 @@
 
 'use client';
 
+import {useLocale} from '../LocaleProvider';
 import {ProseBlock} from './ProseBlock';
 import {CodeBlockRenderer} from './CodeBlock';
 import {TableBlock} from './TableBlock';
@@ -10,6 +11,7 @@ import {Heading} from '@astryxdesign/core/Text';
 import type {ContentBlock} from '../../generated/docsRegistry';
 
 export function ContentBlockRenderer({block}: {block: ContentBlock}) {
+  const {t} = useLocale();
   switch (block.type) {
     case 'prose':
       return <ProseBlock text={block.text ?? ''} />;
@@ -19,7 +21,7 @@ export function ContentBlockRenderer({block}: {block: ContentBlock}) {
       };
       return (
         <Heading level={headingBlock.level ?? 3}>
-          {headingBlock.text ?? ''}
+          {t(headingBlock.text ?? '')}
         </Heading>
       );
     }
@@ -28,7 +30,7 @@ export function ContentBlockRenderer({block}: {block: ContentBlock}) {
         <CodeBlockRenderer
           lang={block.lang ?? 'text'}
           code={block.code ?? ''}
-          label={block.label}
+          label={block.label ? t(block.label) : undefined}
         />
       );
     case 'table':

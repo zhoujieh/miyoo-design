@@ -25,6 +25,7 @@ import {ReleaseCoverArt} from './ReleaseCoverArt';
 import {BlogPostBody} from './BlogPostBody';
 import {parseReleaseVersion} from '../../lib/blog/release';
 import {layout} from '../../layout.stylex';
+import {LocalizedText} from '../LocaleProvider';
 
 const styles = stylex.create({
   section: {
@@ -69,9 +70,11 @@ export function BlogArticle({post}: BlogArticleProps) {
       <VStack gap={10}>
         <VStack gap={4}>
           <Breadcrumbs>
-            <BreadcrumbItem href="/blog">Blog</BreadcrumbItem>
+            <BreadcrumbItem href="/blog">
+              <LocalizedText>Blog</LocalizedText>
+            </BreadcrumbItem>
             <BreadcrumbItem isCurrent>
-              {POST_TYPE_LABELS[post.type]}
+              <LocalizedText>{POST_TYPE_LABELS[post.type]}</LocalizedText>
             </BreadcrumbItem>
           </Breadcrumbs>
           <Heading level={1} type="display-1">
@@ -121,7 +124,7 @@ export function BlogArticle({post}: BlogArticleProps) {
           <VStack gap={6}>
             <Divider />
             <Heading level={2} type="display-3">
-              Related
+              <LocalizedText>Related</LocalizedText>
             </Heading>
             <Grid columns={{minWidth: 280, repeat: 'fill'}} gap={2}>
               {post.relatedDocs.map(doc => (

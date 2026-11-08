@@ -75,7 +75,10 @@ function isReferenceDoc(result: SiteSearchResult): boolean {
   return result.domain === 'doc' && docType(result) === 'Reference';
 }
 
-function contextForDoc(result: SiteSearchResult): string {
+function contextForDoc(
+  result: SiteSearchResult,
+  t: (message: string) => string,
+): string {
   const parts = canonicalDocTitleParts(result);
   const root = parts[0];
   const type = docType(result);
@@ -90,25 +93,28 @@ function contextForDoc(result: SiteSearchResult): string {
     : Object.hasOwn(FALLBACK_DOC_ROOT_TYPES, root)
       ? parts.slice(1, -1)
       : parts.slice(0, -1);
-  const breadcrumb = location.join(' › ');
-  return breadcrumb ? `${type} · ${breadcrumb}` : type;
+  const breadcrumb = location.map(t).join(' › ');
+  return breadcrumb ? `${t(type)} · ${breadcrumb}` : t(type);
 }
 
-function contextForCatalogResult(result: SiteSearchResult): string {
+function contextForCatalogResult(
+  result: SiteSearchResult,
+  t: (message: string) => string,
+): string {
   if (componentDestination(result)) {
-    return 'Component';
+    return t('Component');
   }
   switch (result.domain) {
     case 'component':
       return result.deprecated
-        ? `Component · ${DEPRECATED_LABEL}`
-        : 'Component';
+        ? `${t('Component')} · ${t(DEPRECATED_LABEL)}`
+        : t('Component');
     case 'hook':
-      return 'Hook';
+      return t('Hook');
     case 'template':
-      return result.kind === 'block' ? 'Component Example' : 'Page Template';
+      return t(result.kind === 'block' ? 'Component Example' : 'Page Template');
     case 'theme':
-      return 'Theme';
+      return t('Theme');
     default:
       return result.domain;
   }
@@ -135,17 +141,20 @@ function iconForResult(result: SiteSearchResult): ComponentType<LucideProps> {
 }
 
 /** Human-facing presentation for one CLI-ranked site-search result. */
-export function searchResultPresentation(result: SiteSearchResult): {
+export function searchResultPresentation(
+  result: SiteSearchResult,
+  t: (message: string) => string = message => message,
+): {
   title: string;
   context: string;
   icon: ComponentType<LucideProps>;
 } {
   return {
-    title: displayTitleParts(result).at(-1) ?? result.name,
+    title: t(displayTitleParts(result).at(-1) ?? result.name),
     context:
       result.domain === 'doc'
-        ? contextForDoc(result)
-        : contextForCatalogResult(result),
+        ? contextForDoc(result, t)
+        : contextForCatalogResult(result, t),
     icon: iconForResult(result),
   };
 }

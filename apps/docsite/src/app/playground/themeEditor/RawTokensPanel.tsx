@@ -35,6 +35,7 @@ import {ColorSwatch} from './ColorSwatch';
 import {TokenRow} from './TokenRow';
 import {COLOR_CATEGORIES, TYPOGRAPHY_CATEGORIES} from './constants';
 import {spacingToPx} from './helpers';
+import {useLocale} from '../../../components/LocaleProvider';
 
 const s = stylex.create({
   scrollX: {
@@ -118,6 +119,7 @@ interface EditorProps {
 }
 
 function SpacingEditor({tokenName, value, onChange}: EditorProps) {
+  const {t} = useLocale();
   const numValue = spacingToPx(value);
   return (
     <TokenRow
@@ -132,7 +134,7 @@ function SpacingEditor({tokenName, value, onChange}: EditorProps) {
       }
       input={
         <TextInput
-          label="Value"
+          label={t('Value')}
           isLabelHidden
           value={value}
           onChange={val => onChange(tokenName, val)}
@@ -145,6 +147,7 @@ function SpacingEditor({tokenName, value, onChange}: EditorProps) {
 }
 
 function RadiusEditor({tokenName, value, onChange}: EditorProps) {
+  const {t} = useLocale();
   return (
     <TokenRow
       tokenName={tokenName}
@@ -153,7 +156,7 @@ function RadiusEditor({tokenName, value, onChange}: EditorProps) {
       }
       input={
         <TextInput
-          label="Value"
+          label={t('Value')}
           isLabelHidden
           value={value}
           onChange={val => onChange(tokenName, val)}
@@ -166,6 +169,7 @@ function RadiusEditor({tokenName, value, onChange}: EditorProps) {
 }
 
 function TypographyEditor({tokenName, value, onChange}: EditorProps) {
+  const {t} = useLocale();
   const isFont = tokenName.includes('font-') && !tokenName.includes('weight');
   const isSize = tokenName.includes('text-') && tokenName.includes('size');
   const isWeight = tokenName.includes('weight');
@@ -188,7 +192,7 @@ function TypographyEditor({tokenName, value, onChange}: EditorProps) {
       }
       input={
         <TextInput
-          label="Value"
+          label={t('Value')}
           isLabelHidden
           value={value}
           onChange={val => onChange(tokenName, val)}
@@ -201,12 +205,13 @@ function TypographyEditor({tokenName, value, onChange}: EditorProps) {
 }
 
 function GenericEditor({tokenName, value, onChange}: EditorProps) {
+  const {t} = useLocale();
   return (
     <TokenRow
       tokenName={tokenName}
       input={
         <TextInput
-          label="Value"
+          label={t('Value')}
           isLabelHidden
           value={value}
           onChange={val => onChange(tokenName, val)}
@@ -229,13 +234,14 @@ export function RawTokensPanel({
   mode,
   onTokenChange,
 }: RawTokensPanelProps) {
+  const {t} = useLocale();
   const [activeGroup, setActiveGroup] = useState<TokenGroupKey>('colors');
 
   return (
     <VStack gap={3}>
       <div {...stylex.props(s.scrollX)}>
         <ToggleButtonGroup
-          label="Token category"
+          label={t('Token category')}
           type="single"
           size="sm"
           value={activeGroup}
@@ -247,8 +253,8 @@ export function RawTokensPanel({
           {(Object.keys(TOKEN_GROUPS) as TokenGroupKey[]).map(groupKey => (
             <ToggleButton
               key={groupKey}
-              label={TOKEN_GROUPS[groupKey].label}
-              tooltip={TOKEN_GROUPS[groupKey].label}
+              label={t(TOKEN_GROUPS[groupKey].label)}
+              tooltip={t(TOKEN_GROUPS[groupKey].label)}
               value={groupKey}
               icon={TOKEN_ICONS[groupKey]}
               isIconOnly={activeGroup !== groupKey}
@@ -268,7 +274,7 @@ export function RawTokensPanel({
                   color="primary"
                   weight="semibold"
                   xstyle={s.categoryHeading}>
-                  {category}
+                  {t(category)}
                 </Text>
                 {tokenNames
                   .filter(t => {
@@ -321,7 +327,7 @@ export function RawTokensPanel({
                   color="primary"
                   weight="semibold"
                   xstyle={s.categoryHeading}>
-                  {category}
+                  {t(category)}
                 </Text>
                 {tokenNames.map(tokenName => (
                   <TypographyEditor

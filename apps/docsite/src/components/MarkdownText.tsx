@@ -11,6 +11,7 @@
  * @position Prose renderer for component detail pages, over core Markdown.
  */
 
+import {useLocale} from './LocaleProvider';
 import type {ComponentProps, ReactNode} from 'react';
 import type {StyleXStyles} from '@stylexjs/stylex';
 import {Markdown} from '@astryxdesign/core/Markdown';
@@ -73,7 +74,10 @@ export function MarkdownText({
   weight,
   style,
 }: MarkdownTextProps) {
-  const paragraphs = splitMarkdownParagraphs(children);
+  const {t} = useLocale();
+  const paragraphs = splitMarkdownParagraphs(children).map(paragraph =>
+    t(paragraph),
+  );
 
   if (paragraphs.length === 0) {
     return null;

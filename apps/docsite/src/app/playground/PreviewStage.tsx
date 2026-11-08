@@ -24,6 +24,7 @@ import {Center} from '@astryxdesign/core/Center';
 import {Button} from '@astryxdesign/core/Button';
 import {Minimize2} from 'lucide-react';
 import {PreviewFrame, type PreviewFrameGeneration} from './usePreviewFrame';
+import {useLocale} from '../../components/LocaleProvider';
 
 const noop = () => {};
 
@@ -146,6 +147,7 @@ export function PreviewStage({
   isInteractionDisabled = false,
   isFullBleed = false,
 }: PreviewStageProps) {
+  const {t} = useLocale();
   const isPhone = !isFullscreen && !isFullBleed && viewport === 'phone';
   const width = isPhone ? PHONE_WIDTH : '100%';
   const height = isPhone ? PHONE_HEIGHT : '100%';
@@ -161,8 +163,8 @@ export function PreviewStage({
       {isFullscreen && (
         <Card padding={0} xstyle={s.exitButtonCard}>
           <Button
-            label="Exit fullscreen"
-            tooltip="Exit fullscreen"
+            label={t('Exit fullscreen')}
+            tooltip={t('Exit fullscreen')}
             variant="ghost"
             size="sm"
             isIconOnly
@@ -184,7 +186,7 @@ export function PreviewStage({
             frame={frame}
             frameRef={frameRef}
             onLoad={onFrameLoad ?? noop}
-            title="Preview"
+            title={t('Preview')}
             {...stylex.props(s.iframe, isInteractionDisabled && s.iframeInert)}
           />
         )}

@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../LocaleProvider';
 import {Fragment} from 'react';
 import {Heading} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Layout';
@@ -17,6 +18,7 @@ interface AnatomyProps {
 }
 
 export function Anatomy({elements}: AnatomyProps) {
+  const {t} = useLocale();
   if (elements.length === 0) {
     return null;
   }
@@ -30,7 +32,7 @@ export function Anatomy({elements}: AnatomyProps) {
     <Section>
       <VStack gap={4}>
         <Heading level={2} type="display-3">
-          Anatomy
+          <LocalizedText>{'Anatomy'}</LocalizedText>
         </Heading>
         {/* Carded like the other tables on this page (BestPracticesBlock, the
             /docs TableBlock) rather than sitting bare on the page background. */}
@@ -40,7 +42,7 @@ export function Anatomy({elements}: AnatomyProps) {
             columns={[
               {
                 key: 'name',
-                header: 'Element',
+                header: t('Element'),
                 width: pixel(140),
                 renderCell: (item: Record<string, unknown>) =>
                   anatomyNameSegments(item.name as string).map(
@@ -54,7 +56,7 @@ export function Anatomy({elements}: AnatomyProps) {
               },
               {
                 key: 'description',
-                header: 'Description',
+                header: t('Description'),
                 renderCell: (item: Record<string, unknown>) => (
                   <MarkdownText type="body">
                     {item.description as string}

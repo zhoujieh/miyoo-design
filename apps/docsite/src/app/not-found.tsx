@@ -7,6 +7,7 @@
  * @position Fallback route rendered whenever no static or dynamic docsite page matches
  */
 
+import {LocalizedText} from '../components/LocaleProvider';
 import {AppShell} from '@astryxdesign/core/AppShell';
 import {Center} from '@astryxdesign/core/Center';
 import {VStack} from '@astryxdesign/core/Layout';
@@ -40,7 +41,7 @@ export default async function NotFound() {
                 404
               </Heading>
               <Text type="body" color="secondary">
-                This page could not be found.
+                <LocalizedText>{'This page could not be found.'}</LocalizedText>
               </Text>
               <DidYouMean pages={pages} />
             </VStack>

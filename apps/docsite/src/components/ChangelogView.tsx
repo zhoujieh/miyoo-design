@@ -19,6 +19,7 @@ import {Carousel} from '@astryxdesign/core/Carousel';
 import {typeScaleVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {layout} from '../layout.stylex';
 import {CHANGELOG_PAGE_TITLE} from '../lib/pageTitles';
+import {useLocale} from './LocaleProvider';
 import {
   linkifyPRs,
   linkifyContributors,
@@ -115,6 +116,7 @@ export function ChangelogView({
   selectedPackage,
   onPackageChange,
 }: ChangelogViewProps) {
+  const {t} = useLocale();
   const displayedChangelogs = changelogs
     .filter(changelog => !changelog.pkg.startsWith(THEME_PACKAGE_PREFIX))
     .sort((a, b) => packagePriority(a.pkg) - packagePriority(b.pkg));
@@ -129,10 +131,10 @@ export function ChangelogView({
       <VStack gap={8}>
         <VStack gap={4}>
           <Heading level={1} type="display-1">
-            {CHANGELOG_PAGE_TITLE}
+            {t(CHANGELOG_PAGE_TITLE)}
           </Heading>
           <Text type="large" weight="normal" color="secondary">
-            Release notes and changelog for all packages.
+            {t('Release notes and changelog for all packages.')}
           </Text>
         </VStack>
 
@@ -164,7 +166,7 @@ export function ChangelogView({
           </>
         ) : (
           <Text type="body" color="secondary">
-            Changelogs could not be loaded.
+            {t('Changelogs could not be loaded.')}
           </Text>
         )}
       </VStack>

@@ -31,6 +31,7 @@ import {
 } from '../../../components/Deprecation';
 import {normalizeComponentCategory} from '../../../lib/componentCategories';
 import {layout} from '../../../layout.stylex';
+import {useLocale} from '../../../components/LocaleProvider';
 
 const FIGMA_LIBRARY_URL =
   'https://www.figma.com/community/file/1659998707120781098/astryx-library-community';
@@ -97,6 +98,7 @@ interface CategoryItem {
 }
 
 function ComponentGrid({items}: {items: CategoryItem[]}) {
+  const {t} = useLocale();
   return (
     <Grid columns={{minWidth: 300, repeat: 'fill'}} gap={3} rowGap={4}>
       {items.map(item => (
@@ -104,8 +106,8 @@ function ComponentGrid({items}: {items: CategoryItem[]}) {
           <ClickableCard
             label={
               item.isDeprecated
-                ? `${item.displayName} (${DEPRECATED_LABEL})`
-                : item.displayName
+                ? `${t(item.displayName)} (${t(DEPRECATED_LABEL)})`
+                : t(item.displayName)
             }
             href={item.href}
             padding={0}
@@ -117,7 +119,7 @@ function ComponentGrid({items}: {items: CategoryItem[]}) {
             )}
           </ClickableCard>
           <HStack gap={2} vAlign="center">
-            <Text type="supporting">{item.displayName}</Text>
+            <Text type="supporting">{t(item.displayName)}</Text>
             {item.isDeprecated && <DeprecatedBadge />}
           </HStack>
         </VStack>
@@ -127,6 +129,7 @@ function ComponentGrid({items}: {items: CategoryItem[]}) {
 }
 
 export default function ComponentsGalleryPage() {
+  const {t} = useLocale();
   /** All categorized components (excluding hidden, hooks, and utilities) */
   const categorizedItems = useMemo(() => {
     const items: CategoryItem[] = [];
@@ -214,11 +217,12 @@ export default function ComponentsGalleryPage() {
         <VStack gap={4} hAlign="center">
           <VStack gap={2} style={{alignItems: 'center'}}>
             <Text type="display-1" xstyle={styles.heroTitle}>
-              Browse the library
+              {t('Browse the library')}
             </Text>
             <Text type="body" color="secondary" xstyle={styles.heroTitle}>
-              Every component, with copy-ready examples for every variant,
-              state, and pattern.
+              {t(
+                'Every component, with copy-ready examples for every variant, state, and pattern.',
+              )}
             </Text>
           </VStack>
           <HStack gap={3} vAlign="center">
@@ -228,7 +232,7 @@ export default function ComponentsGalleryPage() {
                 <VStack gap={3}>
                   <VStack gap={1}>
                     <Text type="body" weight="bold">
-                      1. Install the package
+                      {t('1. Install the package')}
                     </Text>
                     <Card padding={0}>
                       <CodeExampleBlock
@@ -240,7 +244,7 @@ export default function ComponentsGalleryPage() {
                   </VStack>
                   <VStack gap={1}>
                     <Text type="body" weight="bold">
-                      2. Import a component
+                      {t('2. Import a component')}
                     </Text>
                     <Card padding={0}>
                       <CodeExampleBlock
@@ -255,13 +259,13 @@ export default function ComponentsGalleryPage() {
               <Button
                 variant="primary"
                 size="lg"
-                label="Install core library"
+                label={t('Install core library')}
               />
             </Popover>
             <Button
               variant="secondary"
               size="lg"
-              label="View Figma"
+              label={t('View Figma')}
               href={FIGMA_LIBRARY_URL}
               target="_blank"
               rel="noopener noreferrer"
@@ -279,7 +283,7 @@ export default function ComponentsGalleryPage() {
             <Fragment key={cat}>
               <Divider />
               <VStack gap={4}>
-                <Heading level={2}>{cat}</Heading>
+                <Heading level={2}>{t(cat)}</Heading>
                 <ComponentGrid items={items} />
               </VStack>
             </Fragment>
@@ -292,7 +296,7 @@ export default function ComponentsGalleryPage() {
             <VStack gap={4}>
               <HStack gap={2} vAlign="center">
                 <Heading level={2}>{category.displayName}</Heading>
-                <Icon icon={FlaskConical} label="Canary" size="sm" />
+                <Icon icon={FlaskConical} label={t('Canary')} size="sm" />
               </HStack>
               <ComponentGrid items={category.items} />
             </VStack>

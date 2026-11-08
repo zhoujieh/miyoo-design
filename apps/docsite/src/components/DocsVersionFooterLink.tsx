@@ -6,6 +6,7 @@ import {usePathname} from 'next/navigation';
 import {Link} from '@astryxdesign/core/Link';
 import {CURRENT_TARGET, DOCS_VERSIONS, urlForTarget} from '../lib/docsVersions';
 import type {DocsTarget} from '../lib/docsVersions';
+import {useLocale} from './LocaleProvider';
 
 /**
  * Footer link to the sibling content line: from the Latest (production) site
@@ -17,6 +18,7 @@ import type {DocsTarget} from '../lib/docsVersions';
  * build where the destination resolves to the current origin).
  */
 export function DocsVersionFooterLink() {
+  const {t} = useLocale();
   const pathname = usePathname();
   const other: DocsTarget = CURRENT_TARGET === 'latest' ? 'canary' : 'latest';
   const href = urlForTarget(other, pathname);
@@ -25,7 +27,7 @@ export function DocsVersionFooterLink() {
     return null;
   }
 
-  const label = `${DOCS_VERSIONS[other].label} docs`;
+  const label = t(`${DOCS_VERSIONS[other].label} docs`);
 
   return (
     <Link href={href} type="supporting" color="secondary" isStandalone>

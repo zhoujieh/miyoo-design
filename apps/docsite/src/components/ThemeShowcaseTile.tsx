@@ -30,6 +30,7 @@ import {
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {TextInput} from '@astryxdesign/core/TextInput';
 import {Badge} from '@astryxdesign/core/Badge';
+import {useLocale} from './LocaleProvider';
 
 // Below 800px viewport, the tile's left card + right column stack
 // vertically (instead of side-by-side). The 2-column tile layout
@@ -418,6 +419,7 @@ export function ThemeShowcaseTile({
   themeName?: string;
   description?: string;
 }) {
+  const {t} = useLocale();
   // Step through candidate image URLs on each <img onError>. Each
   // error advances candidateIndex by one; when we run out of
   // candidates, we fall through to the gradient fallback. Memoized
@@ -455,7 +457,7 @@ export function ThemeShowcaseTile({
               </Heading>
               {description && (
                 <Text as="span" type="body" color="secondary">
-                  {description}
+                  {t(description)}
                 </Text>
               )}
             </VStack>
@@ -487,7 +489,7 @@ export function ThemeShowcaseTile({
                     Aa
                   </Text>
                   <Text as="span" type="supporting" color="secondary">
-                    Display
+                    {t('Display')}
                   </Text>
                 </VStack>
                 <VStack gap={0.5} xstyle={styles.typeSample}>
@@ -495,7 +497,7 @@ export function ThemeShowcaseTile({
                     Aa
                   </span>
                   <Text as="span" type="supporting" color="secondary">
-                    Heading
+                    {t('Heading')}
                   </Text>
                 </VStack>
                 <VStack gap={0.5} xstyle={styles.typeSample}>
@@ -503,7 +505,7 @@ export function ThemeShowcaseTile({
                     Aa
                   </span>
                   <Text as="span" type="supporting" color="secondary">
-                    Body
+                    {t('Body')}
                   </Text>
                 </VStack>
                 <VStack gap={0.5} xstyle={styles.typeSample}>
@@ -511,7 +513,7 @@ export function ThemeShowcaseTile({
                     Aa
                   </span>
                   <Text as="span" type="supporting" color="secondary">
-                    Mono
+                    {t('Mono')}
                   </Text>
                 </VStack>
               </HStack>
@@ -593,14 +595,14 @@ export function ThemeShowcaseTile({
             cluster together at the tighter gap. */}
         <VStack gap={3}>
           <TextInput
-            label="Input"
+            label={t('Input')}
             isLabelHidden
             size="sm"
-            placeholder="Type something..."
+            placeholder={t('Type something...')}
             value=""
             onChange={() => {}}
           />
-          <ProgressBar label="Progress" value={75} isLabelHidden />
+          <ProgressBar label={t('Progress')} value={75} isLabelHidden />
         </VStack>
 
         {/* Compact 3-column table with two example rows — demos the
@@ -610,37 +612,37 @@ export function ThemeShowcaseTile({
         <Table density="compact" dividers="rows">
           <TableHeader>
             <TableRow>
-              <TableHeaderCell>Table</TableHeaderCell>
-              <TableHeaderCell>Status</TableHeaderCell>
-              <TableHeaderCell>Action</TableHeaderCell>
+              <TableHeaderCell>{t('Table')}</TableHeaderCell>
+              <TableHeaderCell>{t('Status')}</TableHeaderCell>
+              <TableHeaderCell>{t('Action')}</TableHeaderCell>
             </TableRow>
           </TableHeader>
           <TableBody>
             <TableRow>
-              <TableCell>Example 1</TableCell>
+              <TableCell>{t('Example 1')}</TableCell>
               <TableCell>
-                <Badge label="Badge" variant="info" />
+                <Badge label={t('Badge')} variant="info" />
               </TableCell>
               <TableCell>
                 <Button
                   variant="ghost"
                   size="sm"
-                  label="Add"
+                  label={t('Add')}
                   isIconOnly
                   icon={<Plus />}
                 />
               </TableCell>
             </TableRow>
             <TableRow>
-              <TableCell>Example 2</TableCell>
+              <TableCell>{t('Example 2')}</TableCell>
               <TableCell>
-                <Badge label="Badge" variant="success" />
+                <Badge label={t('Badge')} variant="success" />
               </TableCell>
               <TableCell>
                 <Button
                   variant="ghost"
                   size="sm"
-                  label="Add"
+                  label={t('Add')}
                   isIconOnly
                   icon={<Plus />}
                 />
@@ -657,15 +659,15 @@ export function ThemeShowcaseTile({
             so the neighboring RadioList + CheckboxInput
             also use their default sizes to stay visually matched. */}
         <HStack gap={4} wrap="wrap" vAlign="center">
-          <Switch label="Toggle" value={true} />
+          <Switch label={t('Toggle')} value={true} />
           <RadioList
-            label="Radio"
+            label={t('Radio')}
             isLabelHidden
             value="radio"
             onChange={() => {}}>
-            <RadioListItem label="Radio Button" value="radio" />
+            <RadioListItem label={t('Radio Button')} value="radio" />
           </RadioList>
-          <CheckboxInput label="Checkbox" value={false} />
+          <CheckboxInput label={t('Checkbox')} value={false} />
         </HStack>
 
         {/* Action row — Primary / Secondary / Ghost button samples.
@@ -675,19 +677,19 @@ export function ThemeShowcaseTile({
             chrome (buttons) into compound chrome (banner stack). */}
         <div {...stylex.props(styles.actionRow)}>
           <HStack gap={2} wrap="wrap">
-            <Button variant="primary" size="sm" label="Primary" />
-            <Button variant="secondary" size="sm" label="Secondary" />
-            <Button variant="ghost" size="sm" label="Ghost" />
+            <Button variant="primary" size="sm" label={t('Primary')} />
+            <Button variant="secondary" size="sm" label={t('Secondary')} />
+            <Button variant="ghost" size="sm" label={t('Ghost')} />
           </HStack>
         </div>
 
         {/* Four banners stacked — demos the theme's info / success /
             warning / error chrome (icon, surface color, text color). */}
         <VStack gap={2}>
-          <Banner status="info" title="Banner Title" />
-          <Banner status="success" title="Banner Title" />
-          <Banner status="warning" title="Banner Title" />
-          <Banner status="error" title="Banner Title" />
+          <Banner status="info" title={t('Banner Title')} />
+          <Banner status="success" title={t('Banner Title')} />
+          <Banner status="warning" title={t('Banner Title')} />
+          <Banner status="error" title={t('Banner Title')} />
         </VStack>
       </div>
     </Card>

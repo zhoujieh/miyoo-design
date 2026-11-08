@@ -10,6 +10,7 @@
  * @position Client content for /components/[name].
  */
 
+import {LocalizedText, useLocale} from '../LocaleProvider';
 import * as stylex from '@stylexjs/stylex';
 import {Suspense} from 'react';
 import {useSearchParams, useRouter, usePathname} from 'next/navigation';
@@ -120,6 +121,7 @@ function OverviewContent({
   showcase,
   hasShowcase,
 }: ComponentDetailClientProps & {hasShowcase: boolean}) {
+  const {t} = useLocale();
   const isHook = comp.params != null;
   const importFrom = comp.importPath ?? `${pkg}/${comp.directory}`;
   const importPath = `import {${comp.moduleName}} from '${importFrom}'`;
@@ -140,7 +142,7 @@ function OverviewContent({
       {comp.usage && (
         <VStack gap={4}>
           <Heading level={2} type="display-3">
-            Usage
+            <LocalizedText>{'Usage'}</LocalizedText>
           </Heading>
           <MarkdownText type="large" weight="normal">
             {comp.usage.description}
@@ -174,17 +176,19 @@ function OverviewContent({
       )}
 
       {!isHook && !hasInteractivePlayground(comp) && comp.props.length > 0 && (
-        <PropsTable props={comp.props} heading="Props" />
+        <PropsTable props={comp.props} heading={t('Props')} />
       )}
 
       {(exampleRegistry[comp.name] || []).length > 0 && (
         <>
           <VStack gap={4}>
             <Heading level={2} type="display-3">
-              Examples
+              <LocalizedText>{'Examples'}</LocalizedText>
             </Heading>
             <Text type="large" weight="normal">
-              Common configurations, variations, and states.
+              <LocalizedText>
+                {'Common configurations, variations, and states.'}
+              </LocalizedText>
             </Text>
           </VStack>
           <VStack gap={10}>
@@ -200,7 +204,7 @@ function OverviewContent({
           <Divider />
           <VStack gap={2}>
             <Heading level={2} type="display-3">
-              Use with shadcn
+              <LocalizedText>{'Use with shadcn'}</LocalizedText>
             </Heading>
             <MarkdownText type="body">
               Already using the shadcn registry workflow? Install the real
@@ -209,7 +213,9 @@ function OverviewContent({
             </MarkdownText>
             {shadcnRegistryIsPreview && (
               <Text type="supporting" color="secondary">
-                This install URL expires with the draft preview.
+                <LocalizedText>
+                  {'This install URL expires with the draft preview.'}
+                </LocalizedText>
               </Text>
             )}
             <CodeExampleBlock
@@ -251,6 +257,7 @@ function ComponentDetailTabs({
   hasAccessibilityTab,
   hasShowcase,
 }: ComponentDetailTabsProps) {
+  const {t} = useLocale();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -293,11 +300,11 @@ function ComponentDetailTabs({
   return (
     <>
       <TabList value={tab} onChange={setTab} hasDivider>
-        <Tab value="overview" label="Overview" />
-        {hasPlayground && <Tab value="properties" label="Properties" />}
-        {hasThemingTab && <Tab value="theming" label="Theming" />}
+        <Tab value="overview" label={t('Overview')} />
+        {hasPlayground && <Tab value="properties" label={t('Properties')} />}
+        {hasThemingTab && <Tab value="theming" label={t('Theming')} />}
         {hasAccessibilityTab && (
-          <Tab value="accessibility" label="Accessibility" />
+          <Tab value="accessibility" label={t('Accessibility')} />
         )}
       </TabList>
 
@@ -332,7 +339,9 @@ function ComponentDetailTabs({
           {comp.props.length > 0 && (
             <Section>
               <VStack gap={3}>
-                <Heading level={3}>Props</Heading>
+                <Heading level={3}>
+                  <LocalizedText>{'Props'}</LocalizedText>
+                </Heading>
                 <PlaygroundPropsTable
                   props={comp.props}
                   typeDefs={comp.typeDefs}
@@ -362,10 +371,11 @@ function ComponentDetailTabs({
 }
 
 function ComponentDetailFallback({hasShowcase}: {hasShowcase: boolean}) {
+  const {t} = useLocale();
   return (
     <div
       role="status"
-      aria-label="Loading component documentation"
+      aria-label={t('Loading component documentation')}
       {...stylex.props(styles.loadingContent)}>
       <VStack gap={8}>
         <Skeleton width="100%" height={40} radius={0} index={0} />
@@ -391,6 +401,7 @@ export function ComponentDetailClient({
   pkgVersion,
   showcase,
 }: ComponentDetailClientProps) {
+  const {t} = useLocale();
   const hasShowcase = comp.name in showcaseRegistry;
   const hasPlayground = hasInteractivePlayground(comp);
   const hasThemingTab =
@@ -415,7 +426,7 @@ export function ComponentDetailClient({
         {/* This heading is independent of the URL and belongs in the static
             shell. Only the tab row and panel below need request state. */}
         <VStack gap={2}>
-          <Text type="display-1">{comp.displayName}</Text>
+          <Text type="display-1">{t(comp.displayName)}</Text>
           <Text type="supporting" color="secondary">
             {!comp.isReady ? 'Canary · ' : ''}
             {pkg}
@@ -424,7 +435,7 @@ export function ComponentDetailClient({
               <>
                 {' '}
                 <Badge
-                  label={stabilityBadge.label}
+                  label={t(stabilityBadge.label)}
                   variant={stabilityBadge.variant}
                 />
               </>

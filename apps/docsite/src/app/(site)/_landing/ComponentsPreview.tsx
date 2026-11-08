@@ -2,6 +2,7 @@
 
 'use client';
 
+import {useLocale} from '../../../components/LocaleProvider';
 import {useState} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Search} from 'lucide-react';
@@ -35,6 +36,7 @@ const buttonStyles = stylex.create({
 });
 
 export function ComponentsPreview() {
+  const {t} = useLocale();
   const [checked, setChecked] = useState(true);
   const [on, setOn] = useState(true);
   const [search, setSearch] = useState('');
@@ -47,10 +49,10 @@ export function ComponentsPreview() {
         vAlign="center"
         wrap="wrap"
         xstyle={styles.controlsRow}>
-        <Badge variant="orange" label="Badge" />
-        <Badge variant="blue" label="Badge" />
+        <Badge variant="orange" label={t('Badge')} />
+        <Badge variant="blue" label={t('Badge')} />
         <RadioList
-          label="Sample option"
+          label={t('Sample option')}
           isLabelHidden
           size="md"
           value=""
@@ -58,14 +60,14 @@ export function ComponentsPreview() {
           <RadioListItem label="" value="sample" />
         </RadioList>
         <CheckboxInput
-          label="Sample checkbox"
+          label={t('Sample checkbox')}
           isLabelHidden
           size="md"
           value={checked}
           onChange={setChecked}
         />
         <Switch
-          label="Sample switch"
+          label={t('Sample switch')}
           isLabelHidden
           value={on}
           onChange={setOn}
@@ -75,16 +77,20 @@ export function ComponentsPreview() {
       <Grid columns={2} gap={3}>
         <Button
           variant="secondary"
-          label="Secondary"
+          label={t('Secondary')}
           xstyle={buttonStyles.fill}
         />
-        <Button variant="primary" label="Primary" xstyle={buttonStyles.fill} />
+        <Button
+          variant="primary"
+          label={t('Primary')}
+          xstyle={buttonStyles.fill}
+        />
       </Grid>
 
       <TextInput
-        label="Search components"
+        label={t('Search components')}
         isLabelHidden
-        placeholder="Search..."
+        placeholder={t('Search...')}
         value={search}
         onChange={setSearch}
         startIcon={Search}

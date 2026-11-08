@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../../../components/LocaleProvider';
 import type {ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Card} from '@astryxdesign/core/Card';
@@ -335,6 +336,7 @@ const styles = stylex.create({
 
 type Feature = {
   title: string;
+  titleValues?: Record<string, string | number>;
   description: string;
   href: string;
   /**
@@ -358,7 +360,8 @@ type Feature = {
 // than counting indices.
 const features: Record<string, Feature> = {
   components: {
-    title: `Over ${CORE_COMPONENT_COUNT_ROUNDED} components`,
+    title: 'Over {count} components',
+    titleValues: {count: CORE_COMPONENT_COUNT_ROUNDED},
     description:
       'Accessible and themeable React components with built-in spacing, dark mode, and flexible styling.',
     href: '/components',
@@ -452,6 +455,7 @@ function FeatureCard({
    */
   bottomPreview?: boolean;
 }) {
+  const {t} = useLocale();
   const hasImage = feature.image != null;
   const hasPreview = feature.preview != null;
   const hasMedia = hasImage || hasPreview;
@@ -486,10 +490,10 @@ function FeatureCard({
             : styles.innerPaddingText
         }>
         <Heading level={2} color="primary">
-          {feature.title}
+          {t(feature.title, feature.titleValues)}
         </Heading>
         <Text type="body" color="primary">
-          {feature.description}
+          {t(feature.description)}
         </Text>
         <Link
           type="body"
@@ -497,7 +501,7 @@ function FeatureCard({
           href={feature.href}
           hasUnderline={false}
           xstyle={styles.exploreLink}>
-          Explore →
+          <LocalizedText>{'Explore →'}</LocalizedText>
         </Link>
         {hasPreview ? (
           // vAlign="center" + hAlign="center" centers the preview in
@@ -567,15 +571,18 @@ function HeadingBlock() {
   return (
     <VStack gap={4} xstyle={styles.headingCell}>
       <Heading level={2} type="display-2" color="primary">
-        Start anywhere.
+        <LocalizedText>{'Start anywhere.'}</LocalizedText>
         <br />
-        Change anything.
+        <LocalizedText>{'Change anything.'}</LocalizedText>
         <br />
-        Ship faster.
+        <LocalizedText>{'Ship faster.'}</LocalizedText>
       </Heading>
       <Text display="block" type="large" weight="normal" color="secondary">
-        A design system that adapts to your workflow, not the other way around.
-        Built for speed, clarity, and creative freedom.
+        <LocalizedText>
+          {
+            'A design system that adapts to your workflow, not the other way around. Built for speed, clarity, and creative freedom.'
+          }
+        </LocalizedText>
       </Text>
     </VStack>
   );

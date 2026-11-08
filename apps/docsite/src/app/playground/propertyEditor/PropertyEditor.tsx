@@ -46,6 +46,7 @@ import {
 import {isEditable, isSupportedProp} from './isSupportedProp';
 import {getComponentByModule} from './componentLookup';
 import {useLiveNumberInput} from '@/lib/useLiveNumberInput';
+import {useLocale} from '../../../components/LocaleProvider';
 
 const NUMERIC_RE = /^-?\d+(\.\d+)?$/;
 
@@ -85,13 +86,14 @@ function LiveNumberControl({
   isRequired: boolean;
   onChange: (value: number | null) => void;
 }) {
+  const {t} = useLocale();
   const liveNumber = useLiveNumberInput(value, onChange);
   return (
     <NumberInput
       label={label}
       isLabelHidden
       value={liveNumber.value}
-      placeholder={isRequired ? undefined : 'unset'}
+      placeholder={isRequired ? undefined : t('unset')}
       hasClear={!isRequired}
       onChange={liveNumber.handleChange}
       onFocus={liveNumber.handleFocus}
@@ -104,6 +106,7 @@ function LiveNumberControl({
 }
 
 function PropRow({prop, instance, code, onCodeChange}: PropRowProps) {
+  const {t} = useLocale();
   const control = useMemo(
     () => parsePropType(prop.type, prop.name, prop.slotElements),
     [prop],
@@ -180,7 +183,7 @@ function PropRow({prop, instance, code, onCodeChange}: PropRowProps) {
   if (!editable) {
     controlEl = (
       <Text type="supporting" color={attr ? 'secondary' : 'disabled'}>
-        {attr ? 'set in code' : '—'}
+        {attr ? t('set in code') : '—'}
       </Text>
     );
   } else if (control.kind === 'boolean') {
@@ -215,7 +218,7 @@ function PropRow({prop, instance, code, onCodeChange}: PropRowProps) {
       <TextInput
         label={prop.name}
         isLabelHidden
-        placeholder="value"
+        placeholder={t('value')}
         value={value}
         onChange={next => commit('string', next)}
         controlXstyle={s.inputControl}
@@ -269,6 +272,7 @@ export function PropertyEditor({
   externalSelection,
   onApplied,
 }: PropertyEditorProps) {
+  const {t} = useLocale();
   const {component: selected, instanceIndex} = externalSelection;
   const lastInstances = useRef<InstanceInfo[]>([]);
 
@@ -307,8 +311,8 @@ export function PropertyEditor({
     return (
       <Center xstyle={s.emptyWrap}>
         <EmptyState
-          title="No components detected"
-          description="Add a component in the Code tab to view properties."
+          title={t('No components detected')}
+          description={t('Add a component in the Code tab to view properties.')}
           isCompact
         />
       </Center>
@@ -327,13 +331,13 @@ export function PropertyEditor({
   if (!entry) {
     body = (
       <Text type="supporting" color="secondary">
-        {selected} is not part of @astryxdesign/core — no editable props.
+        {selected} {t('is not part of @astryxdesign/core — no editable props.')}
       </Text>
     );
   } else if (editableProps.length === 0) {
     body = (
       <Text type="supporting" color="secondary">
-        {entry.displayName} has no editable props.
+        {t(entry.displayName)} {t('has no editable props.')}
       </Text>
     );
   } else if (targetInstance == null) {
@@ -365,7 +369,7 @@ export function PropertyEditor({
       footer={
         <LayoutFooter hasDivider padding={3}>
           <Button
-            label="Apply"
+            label={t('Apply')}
             variant="primary"
             isDisabled={!isDirty}
             onClick={applyChanges}

@@ -11,6 +11,7 @@ import {Grid, GridSpan} from '@astryxdesign/core/Grid';
 import {Divider} from '@astryxdesign/core/Divider';
 import {Section} from '@astryxdesign/core/Section';
 import {DocsVersionFooterLink} from './DocsVersionFooterLink';
+import {useLocale} from './LocaleProvider';
 import {
   GITHUB_REPO,
   DISCORD_URL,
@@ -136,11 +137,15 @@ const SOCIAL_LINKS: ReadonlyArray<{
 ];
 
 const LEGAL_LINKS: ReadonlyArray<{label: string; href: string}> = [
-  {label: '来源与许可', href: `${GITHUB_REPO}/blob/main/UPSTREAM.md`},
-  {label: 'MiYoo 内容归属', href: `${GITHUB_REPO}/blob/main/MIYOO-NOTICE.md`},
+  {label: 'Source and license', href: `${GITHUB_REPO}/blob/main/UPSTREAM.md`},
+  {
+    label: 'MiYoo content attribution',
+    href: `${GITHUB_REPO}/blob/main/MIYOO-NOTICE.md`,
+  },
 ];
 
 function NavLinks() {
+  const {t} = useLocale();
   return (
     <>
       {FOOTER_LINKS.map(item => (
@@ -150,7 +155,7 @@ function NavLinks() {
           type="supporting"
           color="secondary"
           isStandalone>
-          {item.label}
+          {t(item.label)}
         </Link>
       ))}
       <DocsVersionFooterLink />
@@ -159,13 +164,14 @@ function NavLinks() {
 }
 
 function SocialButtons() {
+  const {t} = useLocale();
   return (
     <>
       {SOCIAL_LINKS.map(social => (
         <Button
           key={social.label}
-          label={social.label}
-          tooltip={social.label}
+          label={t(social.label)}
+          tooltip={t(social.label)}
           variant="secondary"
           isIconOnly
           icon={
@@ -182,6 +188,7 @@ function SocialButtons() {
 }
 
 function LegalLinks() {
+  const {t} = useLocale();
   return (
     <>
       {LEGAL_LINKS.map(link => (
@@ -192,7 +199,7 @@ function LegalLinks() {
           color="secondary"
           isStandalone
           target="_blank">
-          {link.label}
+          {t(link.label)}
         </Link>
       ))}
     </>
@@ -200,12 +207,13 @@ function LegalLinks() {
 }
 
 export function SiteFooter({year}: {year: number}) {
+  const {t} = useLocale();
   // The regex compliance check requires the year to immediately follow the
   // copyright mark — `©{year}`, no separating space. See PR description.
   const copyright = `©${year} MiYoo Design`;
 
   const astryxLogo = (
-    <Link href="/" label="MiYoo Design（米由设计）">
+    <Link href="/" label={t('MiYoo Design')}>
       <Text weight="bold">MiYoo Design</Text>
     </Link>
   );
@@ -213,9 +221,9 @@ export function SiteFooter({year}: {year: number}) {
   const metaOpenSourceLink = (
     <Link
       href="https://opensource.fb.com"
-      label="Meta Open Source"
+      label={t('Meta Open Source')}
       target="_blank">
-      <Text type="supporting">基于 Astryx · Meta MIT</Text>
+      <Text type="supporting">{t('Based on Astryx · Meta MIT')}</Text>
     </Link>
   );
 

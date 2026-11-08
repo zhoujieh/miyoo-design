@@ -21,6 +21,7 @@ import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 import {useThemeMode} from '../app/providers';
 import {getTemplateComponent} from './templateComponents';
 import css from './TemplatePreviewSurface.module.css';
+import {useLocale} from './LocaleProvider';
 
 const styles = stylex.create({
   emptyState: {
@@ -37,6 +38,7 @@ const styles = stylex.create({
 });
 
 export function TemplatePreviewSurface({slug}: {slug: string}) {
+  const {t} = useLocale();
   const {mode} = useThemeMode();
   const Component = getTemplateComponent(slug);
 
@@ -58,7 +60,7 @@ export function TemplatePreviewSurface({slug}: {slug: string}) {
       ) : (
         <div {...stylex.props(styles.emptyState)}>
           <Text type="body" color="secondary">
-            A live preview isn&rsquo;t available for this template yet.
+            {t("A live preview isn't available for this template yet.")}
           </Text>
         </div>
       )}

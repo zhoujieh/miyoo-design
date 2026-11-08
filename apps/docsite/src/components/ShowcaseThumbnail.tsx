@@ -28,6 +28,7 @@ import {useThemeMode} from '../app/providers';
 import {showcaseRegistry} from '../generated/showcaseRegistry';
 
 import {eagerShowcases} from './eagerShowcases';
+import {LocalizedText} from './LocaleProvider';
 
 /** Distance from the viewport at which a lazy tile starts loading. */
 const LAZY_ROOT_MARGIN = '400px';
@@ -93,7 +94,7 @@ class ShowcaseErrorBoundary extends React.Component<
       return (
         <div {...stylex.props(styles.errorFallback)}>
           <Text type="supporting" color="secondary">
-            Preview unavailable
+            <LocalizedText>Preview unavailable</LocalizedText>
           </Text>
         </div>
       );

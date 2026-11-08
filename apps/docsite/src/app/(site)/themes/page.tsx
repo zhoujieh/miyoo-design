@@ -44,6 +44,7 @@ import {
   ThemeExplorerSidebarSurface,
 } from '../../../components/ThemeExplorerLayout';
 import {pageMetadata} from '../../../lib/pageMetadata';
+import {LocalizedText} from '../../../components/LocaleProvider';
 
 // Static canonical metadata for /themes. The page also accepts a `?theme=`
 // param to preselect the picker, but every variant is the same surface, so the
@@ -152,7 +153,8 @@ function ThemeActionsFallback({index = 1}: {index?: number}) {
 
 function ThemeExplorerFallback() {
   return (
-    <ThemeExplorerLayout statusLabel="Loading theme explorer">
+    <ThemeExplorerLayout
+      statusLabel={<LocalizedText>Loading theme explorer</LocalizedText>}>
       <ThemeExplorerSidebar>
         <ThemeExplorerSidebarSurface>
           <ThemeExplorerSidebarContent

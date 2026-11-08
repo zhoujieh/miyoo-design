@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText} from '../LocaleProvider';
 import {useEffect, useState, type ComponentType} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Center} from '@astryxdesign/core/Center';
@@ -67,7 +68,7 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
     return (
       <Center style={placeholderStyle}>
         <Text type="supporting" color="secondary">
-          Preview not available
+          <LocalizedText>{'Preview not available'}</LocalizedText>
         </Text>
       </Center>
     );

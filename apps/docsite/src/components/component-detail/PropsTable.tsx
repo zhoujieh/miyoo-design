@@ -2,6 +2,7 @@
 
 'use client';
 
+import {useLocale} from '../LocaleProvider';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {VStack, HStack} from '@astryxdesign/core/Layout';
 import {Section} from '@astryxdesign/core/Section';
@@ -23,6 +24,7 @@ interface PropsTableProps {
 }
 
 export function PropsTable({props, heading}: PropsTableProps) {
+  const {t} = useLocale();
   if (props.length === 0) {
     return null;
   }
@@ -41,13 +43,13 @@ export function PropsTable({props, heading}: PropsTableProps) {
   return (
     <Section>
       <VStack gap={2}>
-        {heading && <Heading level={3}>{heading}</Heading>}
+        {heading && <Heading level={3}>{t(heading)}</Heading>}
         <Table
           data={data}
           columns={[
             {
               key: 'name',
-              header: 'Prop',
+              header: t('Prop'),
               width: pixel(180),
               renderCell: (item: Record<string, unknown>) => (
                 <HStack gap={1} vAlign="center">
@@ -55,14 +57,14 @@ export function PropsTable({props, heading}: PropsTableProps) {
                     {item.name as string}
                   </Text>
                   {item.required === true && (
-                    <Badge label="required" variant="info" />
+                    <Badge label={t('required')} variant="info" />
                   )}
                 </HStack>
               ),
             },
             {
               key: 'type',
-              header: 'Type',
+              header: t('Type'),
               width: pixel(240),
               renderCell: (item: Record<string, unknown>) => (
                 <Text type="code" color="secondary">
@@ -72,7 +74,7 @@ export function PropsTable({props, heading}: PropsTableProps) {
             },
             {
               key: 'description',
-              header: 'Description',
+              header: t('Description'),
               renderCell: (item: Record<string, unknown>) => (
                 <MarkdownText type="body">
                   {item.description as string}

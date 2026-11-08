@@ -13,6 +13,7 @@
 
 'use client';
 
+import {useLocale} from '../LocaleProvider';
 import {useCallback, useMemo, useRef, useState, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Text, Heading} from '@astryxdesign/core/Text';
@@ -132,6 +133,7 @@ export function DocPageLayout({
    */
   outline?: OutlineItem[];
 }) {
+  const {t} = useLocale();
   const hasOutline = outline != null && outline.length > 0;
   const isNarrow = useMediaQuery(TOC_BREAKPOINT);
   const showAside = hasOutline && !isNarrow;
@@ -162,8 +164,12 @@ export function DocPageLayout({
   }, []);
 
   const selectorOptions = useMemo(
-    () => (outline ?? []).map(item => ({value: item.id, label: item.label})),
-    [outline],
+    () =>
+      (outline ?? []).map(item => ({
+        value: item.id,
+        label: typeof item.label === 'string' ? t(item.label) : item.label,
+      })),
+    [outline, t],
   );
 
   const scrollToId = useCallback((id: string) => {
@@ -183,11 +189,11 @@ export function DocPageLayout({
       <VStack gap={10}>
         <VStack gap={4}>
           <Heading level={1} type="display-1">
-            {title}
+            {t(title)}
           </Heading>
           {description ? (
             <Text type="large" weight="normal" color="secondary">
-              {description}
+              {t(description)}
             </Text>
           ) : null}
           <Divider xstyle={hasOutline && styles.titleDivider} />
@@ -195,7 +201,7 @@ export function DocPageLayout({
         {showSelector ? (
           <div ref={selectorRef} {...stylex.props(styles.mobileOutline)}>
             <Selector
-              label="On this page"
+              label={t('On this page')}
               isLabelHidden
               options={selectorOptions}
               value={activeId}
@@ -228,8 +234,12 @@ export function DocPageLayout({
       {showAside ? (
         <aside {...stylex.props(styles.aside)}>
           <Outline
-            items={outline}
-            label="On this page"
+            items={outline?.map(item => ({
+              ...item,
+              label:
+                typeof item.label === 'string' ? t(item.label) : item.label,
+            }))}
+            label={t('On this page')}
             density="compact"
             onActiveIdChange={setActiveId}
           />

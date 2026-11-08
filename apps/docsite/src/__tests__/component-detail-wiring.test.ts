@@ -153,8 +153,8 @@ describe('component detail wiring', () => {
       'utf8',
     );
 
-    expect(source).toContain(
-      '<Tab value="accessibility" label="Accessibility" />',
+    expect(source).toMatch(
+      /<Tab\s+value="accessibility"\s+label=\{t\(['"]Accessibility['"]\)\}\s*\/>/,
     );
     expect(source).toContain('themeCoverage={accessibilityThemeCoverage}');
     expect(source).toContain('componentName={comp.name}');

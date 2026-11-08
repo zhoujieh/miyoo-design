@@ -21,6 +21,7 @@ import {
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
 import {act, cleanup, fireEvent, render, screen} from '@testing-library/react';
 import {TemplatePreviewDialog} from '../components/TemplatePreviewDialog';
+import {LocaleScope} from '../components/LocaleProvider';
 
 vi.mock('@stylexjs/stylex', () => ({
   create: (styles: unknown) => styles,
@@ -119,14 +120,22 @@ function PreviewProbe({slug}: {slug: string}) {
 }
 
 function preview(index: number, isOpen = true, variant?: 'fullscreen') {
-  return createElement(TemplatePreviewDialog, {
-    items,
-    index,
-    isOpen,
-    variant,
-    onOpenChange: vi.fn(),
-    onIndexChange: vi.fn(),
-  });
+  return createElement(
+    LocaleScope,
+    {locale: 'en'},
+    createElement(TemplatePreviewDialog, {
+      items,
+      index,
+      isOpen,
+      variant,
+      onOpenChange: vi.fn(),
+      onIndexChange: vi.fn(),
+    }),
+  );
+}
+
+function renderEnglish(node: ReactNode) {
+  return render(createElement(LocaleScope, {locale: 'en'}, node));
 }
 
 function expectOnlyVisible(slug: string) {
@@ -191,7 +200,7 @@ describe('template preview selection', () => {
         onOpenChange: vi.fn(),
       });
     }
-    render(createElement(Gallery));
+    renderEnglish(createElement(Gallery));
     for (const [label, oldSlug, nextSlug] of [
       ['Next template', 'template-a', 'template-b'],
       ['Previous template', 'template-b', 'template-a'],
@@ -233,7 +242,7 @@ describe('template preview selection', () => {
         createElement(Navigation, {index}),
       );
     }
-    render(createElement(Gallery));
+    renderEnglish(createElement(Gallery));
     fireEvent.click(screen.getByRole('button', {name: 'Next template'}));
     expect(screen.getByTestId('pending-preview')).not.toBeNull();
     expect(screen.getByTestId('preview').textContent).toBe('template-a');
@@ -288,7 +297,7 @@ describe('template preview selection', () => {
         createElement(Navigation, {index: routeSelection}),
       );
     }
-    render(createElement(Gallery));
+    renderEnglish(createElement(Gallery));
     fireEvent.click(screen.getByRole('button', {name: 'Next template'}));
     expect(screen.getByTestId('pending-preview')).not.toBeNull();
     fireEvent.click(screen.getByRole('button', {name: 'Close preview'}));

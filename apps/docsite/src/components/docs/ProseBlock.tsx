@@ -2,6 +2,7 @@
 
 'use client';
 
+import {useLocale} from '../LocaleProvider';
 import * as stylex from '@stylexjs/stylex';
 import {Text} from '@astryxdesign/core/Text';
 import {renderInlineMarkdown} from './inlineMarkdown';
@@ -14,9 +15,10 @@ const styles = stylex.create({
 });
 
 export function ProseBlock({text}: {text: string}) {
+  const {t} = useLocale();
   return (
     <Text as="p" display="block" xstyle={styles.prose}>
-      {renderInlineMarkdown(text)}
+      {renderInlineMarkdown(t(text))}
     </Text>
   );
 }

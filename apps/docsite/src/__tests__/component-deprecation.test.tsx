@@ -10,6 +10,7 @@
  */
 
 import {cleanup, render, screen, within} from '@testing-library/react';
+import type {ReactNode} from 'react';
 import {afterEach, beforeAll, describe, expect, it, vi} from 'vitest';
 import {components} from '../generated/componentRegistry';
 import {
@@ -19,6 +20,7 @@ import {
 } from '../components/Deprecation';
 import {ComponentDetailClient} from '../components/component-detail/ComponentDetailClient';
 import ComponentsGalleryPage from '../app/(docs)/components/page';
+import {LocaleScope} from '../components/LocaleProvider';
 
 vi.mock('next/navigation', () => ({
   usePathname: () => '/components/Example',
@@ -65,6 +67,10 @@ const all = Object.entries(components).flatMap(([pkg, entries]) =>
   entries.map(entry => ({pkg, entry})),
 );
 
+function renderEnglish(node: ReactNode) {
+  return render(<LocaleScope locale="en">{node}</LocaleScope>);
+}
+
 describe('deprecation presentation', () => {
   const deprecation = {
     replacement: 'NewThing',
@@ -73,7 +79,7 @@ describe('deprecation presentation', () => {
   };
 
   it('the notice states the status, names the replacement, and links to it', () => {
-    render(<DeprecationNotice deprecation={deprecation} />);
+    renderEnglish(<DeprecationNotice deprecation={deprecation} />);
     expect(
       screen.getByText(`${DEPRECATED_LABEL}: use New Thing instead`),
     ).toBeTruthy();
@@ -84,7 +90,7 @@ describe('deprecation presentation', () => {
   });
 
   it('the badge reads Deprecated, in the neutral variant', () => {
-    render(<DeprecatedBadge />);
+    renderEnglish(<DeprecatedBadge />);
     expect(
       screen
         .getByText(DEPRECATED_LABEL)
@@ -97,7 +103,7 @@ describe('deprecation presentation', () => {
     const found = all.find(({entry}) => entry.deprecated);
     expect(found).toBeDefined();
     const {pkg, entry} = found!;
-    render(
+    renderEnglish(
       <ComponentDetailClient
         comp={entry}
         pkg={pkg}
@@ -137,7 +143,7 @@ describe('deprecation presentation', () => {
 
   it('a deprecated component with a stability shows both badges in the header line, stability first', () => {
     const {pkg, entry} = all.find(({entry}) => entry.deprecated)!;
-    render(
+    renderEnglish(
       <ComponentDetailClient
         comp={{...entry, stability: 'experimental'}}
         pkg={pkg}
@@ -158,7 +164,7 @@ describe('deprecation presentation', () => {
   });
 
   it('the components index labels the deprecated tile, and only it', () => {
-    const {container} = render(<ComponentsGalleryPage />);
+    const {container} = renderEnglish(<ComponentsGalleryPage />);
     const deprecatedNames = new Set(
       all.filter(({entry}) => entry.deprecated).map(({entry}) => entry.name),
     );
@@ -185,7 +191,7 @@ describe('deprecation presentation', () => {
     const {pkg, entry} = all.find(
       ({entry}) => !entry.deprecated && entry.props.length > 0,
     )!;
-    render(
+    renderEnglish(
       <ComponentDetailClient
         comp={entry}
         pkg={pkg}

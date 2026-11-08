@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText} from '../LocaleProvider';
 import {useCallback, useMemo} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {VStack} from '@astryxdesign/core/Layout';
@@ -159,7 +160,7 @@ export function PackageStubPage({
           </div>
         ) : (
           <Text type="body" color="secondary">
-            No README available.
+            <LocalizedText>{'No README available.'}</LocalizedText>
           </Text>
         )}
       </VStack>

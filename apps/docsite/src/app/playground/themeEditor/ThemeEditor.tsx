@@ -16,6 +16,7 @@
 import {useCallback, useEffect, useMemo, useState} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {TabList, Tab} from '@astryxdesign/core/TabList';
+import {useLocale} from '../../../components/LocaleProvider';
 import {VStack, StackItem} from '@astryxdesign/core/Stack';
 import {
   defineTheme,
@@ -90,6 +91,7 @@ export function ThemeEditor({
   initialTheme,
   onThemeChange,
 }: ThemeEditorProps) {
+  const {t} = useLocale();
   const [tokens, setTokens] = useState<Record<string, string>>(() => ({
     ...ALL_DEFAULTS,
     ...initialTheme?.tokens,
@@ -231,9 +233,9 @@ export function ThemeEditor({
         hasDivider
         value={panelTab}
         onChange={v => setPanelTab(v as 'theme' | 'components' | 'tokens')}>
-        <Tab value="theme" label="Base Styles" />
-        <Tab value="components" label="Components" />
-        <Tab value="tokens" label="Advanced" />
+        <Tab value="theme" label={t('Base Styles')} />
+        <Tab value="components" label={t('Components')} />
+        <Tab value="tokens" label={t('Advanced')} />
       </TabList>
 
       <StackItem size="fill" xstyle={s.body}>

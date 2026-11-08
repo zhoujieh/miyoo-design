@@ -16,6 +16,7 @@ import {
   COMPONENT_VAR_TO_OVERRIDE,
   resolveOptionLabel,
 } from './constants';
+import {useLocale} from '../../../components/LocaleProvider';
 
 const styles = stylex.create({
   fullWidthField: {width: '100%'},
@@ -84,6 +85,7 @@ export function ComponentTokensPanel({
   onCustomOverridesChange,
   baseComponents,
 }: ComponentTokensPanelProps) {
+  const {t} = useLocale();
   const [customVars, setCustomVars] = useState<Set<string>>(new Set());
   const [newComponent, setNewComponent] = useState('button');
   const [newProperty, setNewProperty] = useState('');
@@ -139,7 +141,7 @@ export function ComponentTokensPanel({
     <VStack gap={4}>
       {Object.entries(COMPONENT_VARS).map(([key, comp]) => (
         <VStack key={key} gap={2}>
-          <Heading level={4}>{comp.label}</Heading>
+          <Heading level={4}>{t(comp.label)}</Heading>
           <VStack gap={1}>
             {comp.vars.map(v => {
               // Prefer an explicit token edit; otherwise fall back to the
@@ -160,7 +162,7 @@ export function ComponentTokensPanel({
                   xstyle={styles.row}>
                   <StackItem size="fill" xstyle={styles.rowLabel}>
                     <Text type="label" color="secondary" maxLines={1}>
-                      {v.description}
+                      {t(v.description)}
                     </Text>
                   </StackItem>
                   <StackItem xstyle={styles.rowControl}>
@@ -193,9 +195,12 @@ export function ComponentTokensPanel({
                         options={[
                           ...v.options.map(o => ({
                             value: o.value,
-                            label: resolveOptionLabel(o, tokens),
+                            label: resolveOptionLabel(
+                              {...o, label: t(o.label)},
+                              tokens,
+                            ),
                           })),
-                          {value: '__custom__', label: 'Custom...'},
+                          {value: '__custom__', label: t('Custom...')},
                         ]}
                         value={currentValue || v.default}
                         onChange={(val: string) => {
@@ -218,9 +223,9 @@ export function ComponentTokensPanel({
       <Divider />
 
       <VStack gap={3}>
-        <Heading level={4}>Custom Overrides</Heading>
+        <Heading level={4}>{t('Custom Overrides')}</Heading>
         <Text type="supporting" color="secondary">
-          Override any CSS property on any component.
+          {t('Override any CSS property on any component.')}
         </Text>
 
         {customOverrides.map((override, i) => (
@@ -232,7 +237,7 @@ export function ComponentTokensPanel({
                 </Text>
               </StackItem>
               <Button
-                label="Remove"
+                label={t('Remove')}
                 variant="ghost"
                 size="sm"
                 onClick={() => handleRemoveCustom(i)}
@@ -250,28 +255,28 @@ export function ComponentTokensPanel({
 
         <VStack gap={2}>
           <Selector
-            label="Component"
+            label={t('Component')}
             size="sm"
             value={newComponent}
             onChange={setNewComponent}
             options={ALL_COMPONENT_NAMES.map(n => ({value: n, label: n}))}
           />
           <TextInput
-            label="CSS property (camelCase)"
+            label={t('CSS property (camelCase)')}
             size="sm"
             value={newProperty}
-            placeholder="e.g. borderRadius"
+            placeholder={t('e.g. borderRadius')}
             onChange={setNewProperty}
           />
           <TextInput
-            label="CSS value"
+            label={t('CSS value')}
             size="sm"
             value={newValue}
-            placeholder="e.g. 9999px"
+            placeholder={t('e.g. 9999px')}
             onChange={setNewValue}
           />
           <Button
-            label="Add Override"
+            label={t('Add Override')}
             variant="secondary"
             size="sm"
             onClick={handleAddCustom}

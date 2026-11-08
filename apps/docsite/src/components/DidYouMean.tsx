@@ -14,12 +14,14 @@ import {VStack} from '@astryxdesign/core/Layout';
 import {Link} from '@astryxdesign/core/Link';
 import {Text} from '@astryxdesign/core/Text';
 import {findSimilarPages, type PageCandidate} from '../lib/didYouMean';
+import {useLocale} from './LocaleProvider';
 
 interface DidYouMeanProps {
   pages: readonly PageCandidate[];
 }
 
 export function DidYouMean({pages}: DidYouMeanProps) {
+  const {t} = useLocale();
   const pathname = usePathname();
   const suggestions = findSimilarPages(pathname, pages);
 
@@ -30,11 +32,11 @@ export function DidYouMean({pages}: DidYouMeanProps) {
   return (
     <VStack gap={1} hAlign="center">
       <Text type="body" color="secondary">
-        Did you mean?
+        {t('Did you mean?')}
       </Text>
       {suggestions.map(suggestion => (
         <Link key={suggestion.path} href={suggestion.path} isStandalone>
-          {suggestion.title}
+          {t(suggestion.title)}
         </Link>
       ))}
     </VStack>

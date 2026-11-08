@@ -15,6 +15,7 @@
  * Data shaping lives in ./themingHelpers (unit-tested); this file is the view.
  */
 
+import {LocalizedText, useLocale} from '../LocaleProvider';
 import {Fragment} from 'react';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {VStack} from '@astryxdesign/core/Layout';
@@ -46,6 +47,7 @@ interface TargetsTableProps {
 }
 
 function TargetsTable({targets, props}: TargetsTableProps) {
+  const {t} = useLocale();
   const isMobile = useMediaQuery('(max-width: 768px)');
 
   if (isMobile) {
@@ -68,17 +70,20 @@ function TargetsTable({targets, props}: TargetsTableProps) {
                   </Text>
                   {dataAttrs.length > 0 && (
                     <Text type="supporting" color="secondary">
-                      Data attrs: {dataAttrs.map(a => `[${a}]`).join(', ')}
+                      <LocalizedText>{'Data attrs: '}</LocalizedText>
+                      {dataAttrs.map(a => `[${a}]`).join(', ')}
                     </Text>
                   )}
                   {propValues.length > 0 && (
                     <Text type="supporting" color="secondary">
-                      Props: {propValues.join(', ')}
+                      <LocalizedText>{'Props: '}</LocalizedText>
+                      {propValues.join(', ')}
                     </Text>
                   )}
                   {states.length > 0 && (
                     <Text type="supporting" color="secondary">
-                      States: {states.join(', ')}
+                      <LocalizedText>{'States: '}</LocalizedText>
+                      {states.join(', ')}
                     </Text>
                   )}
                 </VStack>
@@ -105,7 +110,7 @@ function TargetsTable({targets, props}: TargetsTableProps) {
         columns={[
           {
             key: 'key',
-            header: 'Config key',
+            header: t('Config key'),
             width: pixel(180),
             renderCell: (item: Record<string, unknown>) => (
               <Text type="code" weight="bold" style={{whiteSpace: 'nowrap'}}>
@@ -115,7 +120,7 @@ function TargetsTable({targets, props}: TargetsTableProps) {
           },
           {
             key: 'className',
-            header: 'Class',
+            header: t('Class'),
             width: pixel(200),
             renderCell: (item: Record<string, unknown>) => (
               <Text
@@ -128,7 +133,7 @@ function TargetsTable({targets, props}: TargetsTableProps) {
           },
           {
             key: 'dataAttrs',
-            header: 'Data attributes',
+            header: t('Data attributes'),
             width: pixel(220),
             renderCell: (item: Record<string, unknown>) => {
               const attrs = item.dataAttrs as string[];
@@ -143,7 +148,7 @@ function TargetsTable({targets, props}: TargetsTableProps) {
           },
           {
             key: 'props',
-            header: 'Props',
+            header: t('Props'),
             renderCell: (item: Record<string, unknown>) => {
               const values = item.props as string[];
               return values.length > 0 ? (
@@ -157,7 +162,7 @@ function TargetsTable({targets, props}: TargetsTableProps) {
           },
           {
             key: 'states',
-            header: 'States',
+            header: t('States'),
             renderCell: (item: Record<string, unknown>) => {
               const values = item.states as string[];
               return values.length > 0 ? (
@@ -182,6 +187,7 @@ interface CssVarsTableProps {
 }
 
 function CssVarsTable({vars}: CssVarsTableProps) {
+  const {t} = useLocale();
   const isMobile = useMediaQuery('(max-width: 768px)');
 
   if (isMobile) {
@@ -224,7 +230,7 @@ function CssVarsTable({vars}: CssVarsTableProps) {
         columns={[
           {
             key: 'name',
-            header: 'CSS variable',
+            header: t('CSS variable'),
             width: pixel(240),
             renderCell: (item: Record<string, unknown>) => (
               <Text type="code" weight="bold" style={{whiteSpace: 'nowrap'}}>
@@ -234,7 +240,7 @@ function CssVarsTable({vars}: CssVarsTableProps) {
           },
           {
             key: 'default',
-            header: 'Default',
+            header: t('Default'),
             width: pixel(220),
             renderCell: (item: Record<string, unknown>) => (
               <Text type="code" color="secondary">
@@ -244,7 +250,7 @@ function CssVarsTable({vars}: CssVarsTableProps) {
           },
           {
             key: 'description',
-            header: 'Description',
+            header: t('Description'),
             renderCell: (item: Record<string, unknown>) => (
               <MarkdownText type="body">
                 {item.description as string}
@@ -265,6 +271,7 @@ interface ThemingProps {
 }
 
 export function Theming({theming, props}: ThemingProps) {
+  const {t} = useLocale();
   // Canary-only while the theming API is hardened. Production (`latest`) hides
   // the section entirely rather than documenting an unstable contract.
   if (CURRENT_TARGET !== 'canary') {
@@ -287,26 +294,39 @@ export function Theming({theming, props}: ThemingProps) {
         <Banner
           container="card"
           status="warning"
-          title="Experimental"
-          description="The theming API is experimental and not yet guaranteed — targets, keys, and CSS variables may change while we harden the theme system."
+          title={t('Experimental')}
+          description={t(
+            'The theming API is experimental and not yet guaranteed — targets, keys, and CSS variables may change while we harden the theme system.',
+          )}
         />
         <Text type="large" weight="normal">
-          Restyle this component with a <Text type="code">defineTheme</Text>{' '}
-          config. Target the component through the keys below, or override the
-          CSS variables it exposes.
+          <LocalizedText>{'Restyle this component with a '}</LocalizedText>
+          <Text type="code">defineTheme</Text>{' '}
+          <LocalizedText>
+            {
+              'config. Target the component through the keys below, or override the CSS variables it exposes.'
+            }
+          </LocalizedText>
         </Text>
       </VStack>
 
       {hasTargets && (
         <VStack gap={4}>
           <Heading level={2} type="display-3">
-            Theme targets
+            <LocalizedText>{'Theme targets'}</LocalizedText>
           </Heading>
           <Text color="secondary">
-            Each target is a key in the <Text type="code">components</Text> map
-            of <Text type="code">defineTheme</Text>. Scope styles to a prop or
-            state with a <Text type="code">prop:value</Text> or state key; use{' '}
-            <Text type="code">base</Text> for all instances.
+            <LocalizedText>{'Each target is a key in the '}</LocalizedText>
+            <Text type="code">components</Text>
+            <LocalizedText>{' map of '}</LocalizedText>
+            <Text type="code">defineTheme</Text>
+            <LocalizedText>
+              {'. Scope styles to a prop or state with a '}
+            </LocalizedText>
+            <Text type="code">prop:value</Text>
+            <LocalizedText>{' or state key; use'}</LocalizedText>{' '}
+            <Text type="code">base</Text>
+            <LocalizedText>{' for all instances.'}</LocalizedText>
           </Text>
           <TargetsTable targets={theming.targets} props={props} />
           {example && (
@@ -323,12 +343,18 @@ export function Theming({theming, props}: ThemingProps) {
       {hasVars && (
         <VStack gap={4}>
           <Heading level={2} type="display-3">
-            Themeable CSS variables
+            <LocalizedText>{'Themeable CSS variables'}</LocalizedText>
           </Heading>
           <Text color="secondary">
-            Additional custom properties this component reads. Override them in
-            a <Text type="code">base</Text> block of the component's{' '}
-            <Text type="code">defineTheme</Text> config.
+            <LocalizedText>
+              {
+                'Additional custom properties this component reads. Override them in a '
+              }
+            </LocalizedText>
+            <Text type="code">base</Text>
+            <LocalizedText>{" block of the component's"}</LocalizedText>{' '}
+            <Text type="code">defineTheme</Text>
+            <LocalizedText>{' config.'}</LocalizedText>
           </Text>
           <CssVarsTable vars={vars} />
         </VStack>

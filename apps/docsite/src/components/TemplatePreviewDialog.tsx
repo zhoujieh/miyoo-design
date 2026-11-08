@@ -49,6 +49,7 @@ import {Tooltip} from '@astryxdesign/core/Tooltip';
 import {TemplatePreviewSurface} from './TemplatePreviewSurface';
 import {buildTemplatePlaygroundHref} from './playgroundLink';
 import {trackCopy, trackOpenPlayground, trackNavigate} from '../lib/analytics';
+import {useLocale} from './LocaleProvider';
 
 export interface TemplatePreviewItem {
   slug: string;
@@ -178,16 +179,17 @@ function TemplatePreviewHeader({
   isFullscreen,
   onClose,
 }: TemplatePreviewHeaderProps) {
+  const {t} = useLocale();
   const metadata = (
     <VStack
       gap={0.5}
       xstyle={
         isFullscreen ? styles.mobileHeaderMeta : styles.desktopHeaderMeta
       }>
-      <Heading level={2}>{item.name}</Heading>
+      <Heading level={2}>{t(item.name)}</Heading>
       {item.description && (
         <Text type="body" color="secondary" maxLines={2}>
-          {item.description}
+          {t(item.description)}
         </Text>
       )}
     </VStack>
@@ -197,7 +199,7 @@ function TemplatePreviewHeader({
     <Button
       variant="secondary"
       isIconOnly
-      label="Close preview"
+      label={t('Close preview')}
       size="lg"
       icon={<Icon icon="close" color="inherit" />}
       onClick={onClose}
@@ -226,13 +228,14 @@ function TemplatePreviewFooter({
   copiedCommand,
   onCopyCommand,
 }: TemplatePreviewFooterProps) {
+  const {t} = useLocale();
   const playgroundHref = buildTemplatePlaygroundHref(item.slug);
 
   const installCommands = (
     <VStack gap={1} xstyle={styles.commandStack}>
       <HStack gap={2} vAlign="center" xstyle={styles.commandGroup}>
         <Text type="supporting" color="secondary" xstyle={styles.commandLabel}>
-          Astryx CLI
+          {t('Astryx CLI')}
         </Text>
         <Code
           xstyle={
@@ -242,7 +245,9 @@ function TemplatePreviewFooter({
           variant="ghost"
           isIconOnly
           size="lg"
-          label={copiedCommand === 'astryx' ? 'Copied!' : 'Copy Astryx command'}
+          label={t(
+            copiedCommand === 'astryx' ? 'Copied!' : 'Copy Astryx command',
+          )}
           icon={
             <Icon
               icon={copiedCommand === 'astryx' ? 'check' : 'copy'}
@@ -258,7 +263,7 @@ function TemplatePreviewFooter({
 
   const playgroundButton = (
     <Button
-      label="Open in Playground"
+      label={t('Open in Playground')}
       variant="primary"
       size="lg"
       href={playgroundHref}
@@ -295,6 +300,7 @@ export function TemplatePreviewDialog({
   onIndexChange,
   variant,
 }: TemplatePreviewDialogProps) {
+  const {t} = useLocale();
   const [copiedCommand, setCopiedCommand] = useState<CopiedCommand>(null);
   const [isPending, startTransition] = useTransition();
   const [pendingPreviewItem, setPendingPreviewItem] =
@@ -410,7 +416,7 @@ export function TemplatePreviewDialog({
       width={isFullscreen ? undefined : 1472}
       maxHeight={isFullscreen ? undefined : 'calc(100dvh - 32px)'}
       xstyle={isFullscreen ? undefined : styles.dialogDesktop}
-      aria-label={current.name}>
+      aria-label={t(current.name)}>
       <Layout
         height="fill"
         header={
@@ -461,7 +467,7 @@ export function TemplatePreviewDialog({
                 variant="secondary"
                 size="lg"
                 isIconOnly
-                label="Previous template"
+                label={t('Previous template')}
                 icon={<Icon icon="chevronLeft" color="inherit" />}
                 onClick={() => go(-1)}
                 xstyle={styles.navArrowButton}
@@ -476,7 +482,7 @@ export function TemplatePreviewDialog({
                 variant="secondary"
                 size="lg"
                 isIconOnly
-                label="Next template"
+                label={t('Next template')}
                 icon={<Icon icon="chevronRight" color="inherit" />}
                 onClick={() => go(1)}
                 xstyle={styles.navArrowButton}

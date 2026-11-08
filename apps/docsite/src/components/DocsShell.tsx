@@ -19,6 +19,7 @@ import {TextInput} from '@astryxdesign/core/TextInput';
 import {Icon} from '@astryxdesign/core/Icon';
 import {SharedTopNav} from './SharedTopNav';
 import {HeaderHeightSeed} from './HeaderHeightSeed';
+import {useLocale} from './LocaleProvider';
 import type {
   DocsNav,
   DocsNavEntry,
@@ -43,9 +44,10 @@ const styles = stylex.create({
 });
 
 function CanaryCategoryMarker() {
+  const {t} = useLocale();
   return (
     <span {...stylex.props(styles.canaryMarker)}>
-      <Icon icon={FlaskConical} label="Canary" size="sm" />
+      <Icon icon={FlaskConical} label={t('Canary')} size="sm" />
     </span>
   );
 }
@@ -64,6 +66,7 @@ const foundationsSort = (a: DocsNavTopic, b: DocsNavTopic) => {
 // ── Shell ──────────────────────────────────────────────────────────────
 
 export function DocsShell({children, nav}: DocsShellProps) {
+  const {t} = useLocale();
   const pathname = usePathname();
   const [componentQuery, setComponentQuery] = useState('');
 
@@ -71,6 +74,8 @@ export function DocsShell({children, nav}: DocsShellProps) {
     nav;
 
   const q = componentQuery.trim().toLowerCase();
+  const matches = (name: string) =>
+    name.toLowerCase().includes(q) || t(name).toLowerCase().includes(q);
 
   // When searching, flatten every readiness category to individual entries so
   // results are all at the same level with no nesting.
@@ -84,21 +89,19 @@ export function DocsShell({children, nav}: DocsShellProps) {
     ];
     return allItems.flatMap(item => {
       if (item.type === 'entry') {
-        return item.displayName.toLowerCase().includes(q) ? [item] : [];
+        return matches(item.displayName) ? [item] : [];
       }
-      return item.entries.filter(e => e.displayName.toLowerCase().includes(q));
+      return item.entries.filter(e => matches(e.displayName));
     });
-  }, [canaryCategories, componentItems, q]);
+  }, [canaryCategories, componentItems, q, t]);
 
   const filteredUtilities = useMemo(() => {
     const allUtilities = [
       ...utilities,
       ...canaryCategories.flatMap(category => category.utilities),
     ];
-    return q
-      ? allUtilities.filter(u => u.displayName.toLowerCase().includes(q))
-      : utilities;
-  }, [canaryCategories, utilities, q]);
+    return q ? allUtilities.filter(u => matches(u.displayName)) : utilities;
+  }, [canaryCategories, utilities, q, t]);
 
   // Classify packages
   const isTheme = (p: DocsNavPackage) => p.name.includes('theme-');
@@ -122,11 +125,11 @@ export function DocsShell({children, nav}: DocsShellProps) {
 
   const componentSearch = (
     <TextInput
-      label="Search components"
+      label={t('Search components')}
       isLabelHidden
       value={componentQuery}
       onChange={setComponentQuery}
-      placeholder="Search components…"
+      placeholder={t('Search components…')}
       startIcon={Search}
       hasClear
     />
@@ -137,21 +140,21 @@ export function DocsShell({children, nav}: DocsShellProps) {
       item.type === 'entry' ? (
         <SideNavItem
           key={`${item.packageName}:${item.name}`}
-          label={item.displayName}
+          label={t(item.displayName)}
           href={item.href}
           isSelected={pathname === item.href}
         />
       ) : (
         <SideNavItem
           key={`${item.packageName}:${item.label}`}
-          label={item.displayName}
+          label={t(item.displayName)}
           collapsible={{
             defaultIsCollapsed: !item.entries.some(e => pathname === e.href),
           }}>
           {item.entries.map(entry => (
             <SideNavItem
               key={`${entry.packageName}:${entry.name}`}
-              label={entry.displayName}
+              label={t(entry.displayName)}
               href={entry.href}
               isSelected={pathname === entry.href}
             />
@@ -176,28 +179,28 @@ export function DocsShell({children, nav}: DocsShellProps) {
           {!isOnComponentsRoute && (
             <>
               {/* Getting Started */}
-              <SideNavSection title="Documentation" isHeaderHidden>
+              <SideNavSection title={t('Documentation')} isHeaderHidden>
                 <SideNavItem
-                  label="Getting Started"
+                  label={t('Getting Started')}
                   href="/docs/getting-started"
                   isSelected={pathname === '/docs/getting-started'}
                 />
                 <SideNavItem
-                  label="What's New"
+                  label={t("What's New")}
                   href="/changelog"
                   isSelected={pathname === '/changelog'}
                 />
               </SideNavSection>
 
               {/* Guide */}
-              <SideNavSection title="Guide" isHeaderHidden>
+              <SideNavSection title={t('Guide')} isHeaderHidden>
                 <SideNavItem
-                  label="Guide"
+                  label={t('Guide')}
                   collapsible={{defaultIsCollapsed: false}}>
                   {guideTopics.map(d => (
                     <SideNavItem
                       key={d.topic}
-                      label={d.title}
+                      label={t(d.title)}
                       href={`/docs/${d.topic}`}
                       isSelected={pathname === `/docs/${d.topic}`}
                     />
@@ -206,14 +209,14 @@ export function DocsShell({children, nav}: DocsShellProps) {
               </SideNavSection>
 
               {/* Foundations */}
-              <SideNavSection title="Foundations" isHeaderHidden>
+              <SideNavSection title={t('Foundations')} isHeaderHidden>
                 <SideNavItem
-                  label="Foundations"
+                  label={t('Foundations')}
                   collapsible={{defaultIsCollapsed: false}}>
                   {foundationTopics.map(d => (
                     <SideNavItem
                       key={d.topic}
-                      label={d.title}
+                      label={t(d.title)}
                       href={`/docs/${d.topic}`}
                       isSelected={pathname === `/docs/${d.topic}`}
                     />
@@ -222,14 +225,14 @@ export function DocsShell({children, nav}: DocsShellProps) {
               </SideNavSection>
 
               {/* Stable libraries */}
-              <SideNavSection title="Libraries" isHeaderHidden>
+              <SideNavSection title={t('Libraries')} isHeaderHidden>
                 <SideNavItem
-                  label="Libraries"
+                  label={t('Libraries')}
                   collapsible={{defaultIsCollapsed: false}}>
                   {libraryPackages.map(p => (
                     <SideNavItem
                       key={p.name}
-                      label={p.name}
+                      label={t(p.name)}
                       href={`/docs/${p.name.replace('@astryxdesign/', '')}`}
                       isSelected={
                         pathname ===
@@ -241,11 +244,11 @@ export function DocsShell({children, nav}: DocsShellProps) {
               </SideNavSection>
 
               {canaryPackages.length > 0 && (
-                <SideNavSection title="Canary libraries" isHeaderHidden>
+                <SideNavSection title={t('Canary libraries')} isHeaderHidden>
                   {canaryPackages.map(p => (
                     <SideNavItem
                       key={p.name}
-                      label={p.displayName}
+                      label={t(p.displayName)}
                       endContent={<CanaryCategoryMarker />}
                       href={`/docs/${p.name.replace('@astryxdesign/', '')}`}
                       isSelected={
@@ -262,10 +265,10 @@ export function DocsShell({children, nav}: DocsShellProps) {
           {/* Components — only shown on /components routes */}
           {isOnComponentsRoute && (
             <>
-              <SideNavSection title="Components" isHeaderHidden>
+              <SideNavSection title={t('Components')} isHeaderHidden>
                 {!q && (
                   <SideNavItem
-                    label="Overview"
+                    label={t('Overview')}
                     href="/components"
                     isSelected={pathname === '/components'}
                   />
@@ -274,7 +277,7 @@ export function DocsShell({children, nav}: DocsShellProps) {
                   ? flatSearchResults.map(item => (
                       <SideNavItem
                         key={`${item.packageName}:${item.name}`}
-                        label={item.displayName}
+                        label={t(item.displayName)}
                         href={item.href}
                         isSelected={pathname === item.href}
                       />
@@ -287,19 +290,19 @@ export function DocsShell({children, nav}: DocsShellProps) {
                     filteredUtilities.map(comp => (
                       <SideNavItem
                         key={`${comp.packageName}:${comp.name}`}
-                        label={comp.displayName}
+                        label={t(comp.displayName)}
                         href={comp.href}
                         isSelected={pathname === comp.href}
                       />
                     ))
                   ) : (
                     <SideNavItem
-                      label="Utilities"
+                      label={t('Utilities')}
                       collapsible={{defaultIsCollapsed: true}}>
                       {utilities.map(comp => (
                         <SideNavItem
                           key={`${comp.packageName}:${comp.name}`}
-                          label={comp.displayName}
+                          label={t(comp.displayName)}
                           href={comp.href}
                           isSelected={pathname === comp.href}
                         />
@@ -309,11 +312,11 @@ export function DocsShell({children, nav}: DocsShellProps) {
               </SideNavSection>
 
               {!q && canaryCategories.length > 0 && (
-                <SideNavSection title="Canary components" isHeaderHidden>
+                <SideNavSection title={t('Canary components')} isHeaderHidden>
                   {canaryCategories.map(category => (
                     <SideNavItem
                       key={category.packageName}
-                      label={category.displayName}
+                      label={t(category.displayName)}
                       endContent={<CanaryCategoryMarker />}
                       collapsible={{
                         defaultIsCollapsed: ![
@@ -326,12 +329,12 @@ export function DocsShell({children, nav}: DocsShellProps) {
                       {renderComponentItems(category.componentItems)}
                       {category.utilities.length > 0 && (
                         <SideNavItem
-                          label="Utilities"
+                          label={t('Utilities')}
                           collapsible={{defaultIsCollapsed: true}}>
                           {category.utilities.map(comp => (
                             <SideNavItem
                               key={`${comp.packageName}:${comp.name}`}
-                              label={comp.displayName}
+                              label={t(comp.displayName)}
                               href={comp.href}
                               isSelected={pathname === comp.href}
                             />

@@ -25,6 +25,8 @@ import {useThemeMode} from '../app/providers';
 import {trackSearch, trackClickCta} from '../lib/analytics';
 import {useAppShellHeaderHeight} from '../lib/useAppShellHeaderHeight';
 import {warmSearch, whenIdle} from '../lib/searchWarmup';
+import {useLocale} from './LocaleProvider';
+import {LanguageSwitcher} from './LanguageSwitcher';
 
 type SearchPaletteModule = typeof import('./SearchPalette');
 let searchPaletteModule: Promise<SearchPaletteModule> | undefined;
@@ -129,6 +131,7 @@ const NAV_ITEMS = [
 ] as const;
 
 export function SharedTopNav() {
+  const {t} = useLocale();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [hasLoadedSearch, setHasLoadedSearch] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -206,7 +209,7 @@ export function SharedTopNav() {
     NAV_ITEMS.map(item => (
       <TopNavItem
         key={item.key}
-        label={item.label}
+        label={t(item.label)}
         href={item.href}
         isSelected={getActiveItem() === item.key}
         onClick={onNavigate}
@@ -217,28 +220,27 @@ export function SharedTopNav() {
     <>
       <TopNav
         ref={navRef}
-        label="MiYoo Design navigation"
-        heading={
-          <TopNavHeading
-            heading="MiYoo Design"
-            headingHref="/"
-          />
-        }
+        label={t('MiYoo Design navigation')}
+        heading={<TopNavHeading heading="MiYoo Design" headingHref="/" />}
         centerContent={
           renderMode === 'drawer' ? (
             // Bare items — AppShell's drawer supplies its own vertical list;
             // the desktopNav wrapper would hide them (display:none) here.
-            <>{navLinks(closeMobileNav)}</>
+            <>
+              {navLinks(closeMobileNav)}
+              <LanguageSwitcher onChange={closeMobileNav} />
+            </>
           ) : (
             <div {...stylex.props(styles.desktopNav)}>{navLinks()}</div>
           )
         }
         endContent={
           <HStack gap={2}>
+            <LanguageSwitcher />
             <HStack gap={0.5}>
               <Button
-                label="Search"
-                tooltip="Search"
+                label={t('Search')}
+                tooltip={t('Search')}
                 variant="ghost"
                 isIconOnly
                 icon={<Search size={20} />}
@@ -254,13 +256,13 @@ export function SharedTopNav() {
               <Button
                 label={
                   mode === 'light'
-                    ? 'Switch to dark mode'
-                    : 'Switch to light mode'
+                    ? t('Switch to dark mode')
+                    : t('Switch to light mode')
                 }
                 tooltip={
                   mode === 'light'
-                    ? 'Switch to dark mode'
-                    : 'Switch to light mode'
+                    ? t('Switch to dark mode')
+                    : t('Switch to light mode')
                 }
                 variant="ghost"
                 isIconOnly
@@ -291,8 +293,8 @@ export function SharedTopNav() {
                 onClick={toggleMode}
               />
               <Button
-                label="Community"
-                tooltip="Community"
+                label={t('Community')}
+                tooltip={t('Community')}
                 variant="ghost"
                 isIconOnly
                 icon={<HeartHandshake size={20} />}
@@ -309,7 +311,7 @@ export function SharedTopNav() {
               />
             </HStack>
             <Button
-              label="Get started"
+              label={t('Get started')}
               variant="primary"
               href="/docs/getting-started"
               onClick={() =>
@@ -319,8 +321,10 @@ export function SharedTopNav() {
             {(!isMobileNavEnabled || renderMode === 'default') && (
               <div {...stylex.props(styles.mobileToggle)}>
                 <Button
-                  label={isMobileNavEnabled ? 'Open navigation' : 'Open menu'}
-                  tooltip="Menu"
+                  label={t(
+                    isMobileNavEnabled ? 'Open navigation' : 'Open menu',
+                  )}
+                  tooltip={t('Menu')}
                   variant="ghost"
                   isIconOnly
                   icon={
@@ -359,11 +363,12 @@ export function SharedTopNav() {
           isOpen={isMenuOpen}
           onOpenChange={setIsMenuOpen}
           side="end"
-          label="MiYoo Design navigation"
+          label={t('MiYoo Design navigation')}
           header={<Text weight="bold">MiYoo Design</Text>}>
           <TopNavRenderContext value="drawer">
             <div {...stylex.props(styles.drawerItems)}>
               {navLinks(() => setIsMenuOpen(false))}
+              <LanguageSwitcher onChange={() => setIsMenuOpen(false)} />
             </div>
           </TopNavRenderContext>
         </MobileNav>

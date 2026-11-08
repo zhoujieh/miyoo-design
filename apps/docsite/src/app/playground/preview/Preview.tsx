@@ -37,6 +37,8 @@ import {
   readPreviewNonce,
 } from '../previewChannel';
 import {LinkProvider} from '@astryxdesign/core/Link';
+import {LocaleScope} from '../../../components/LocaleProvider';
+import {DEFAULT_LOCALE, type SiteLocale} from '../../../lib/i18n/locale';
 
 type SiteMode = 'light' | 'dark';
 
@@ -77,6 +79,7 @@ type PreviewMessage =
       post?: string;
     }
   | {type: 'preview-clear'}
+  | {type: 'preview-locale'; locale: SiteLocale}
   | {
       type: 'preview-theme';
       mode?: string;
@@ -130,11 +133,12 @@ export default function Preview({
   siteMode: providedSiteMode,
   compiler,
 }: PreviewProps) {
+  const [locale, setLocale] = useState<SiteLocale>(DEFAULT_LOCALE);
   const [Component, setComponent] = useState<React.ComponentType | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [themeMode, setThemeMode] = useState<ThemeMode>('system');
-  const [standaloneSiteMode, setStandaloneSiteMode] = useState<SiteMode>(
-    () => (typeof window === 'undefined' ? 'light' : systemSiteMode()),
+  const [standaloneSiteMode, setStandaloneSiteMode] = useState<SiteMode>(() =>
+    typeof window === 'undefined' ? 'light' : systemSiteMode(),
   );
   const [themeName, setThemeName] = useState(DEFAULT_PLAYGROUND_THEME);
   // A custom theme authored in the playground theme editor. When set it takes
@@ -358,6 +362,11 @@ export default function Preview({
       }
 
       switch (event.data.type) {
+        case 'preview-locale':
+          if (event.data.locale === 'zh-CN' || event.data.locale === 'en') {
+            setLocale(event.data.locale);
+          }
+          break;
         case 'preview-code':
           // Keep the clean source current for the badge popover, then refresh
           // any live badges so an open popover re-parses against it.
@@ -477,7 +486,8 @@ export default function Preview({
       return;
     }
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    const update = () => setStandaloneSiteMode(media.matches ? 'dark' : 'light');
+    const update = () =>
+      setStandaloneSiteMode(media.matches ? 'dark' : 'light');
     media.addEventListener('change', update);
     return () => media.removeEventListener('change', update);
   }, [providedSiteMode, themeMode]);
@@ -485,21 +495,23 @@ export default function Preview({
   // fill = full-page template (definite height so `height: 100%` resolves);
   // otherwise center the small example.
   return (
-    <Theme theme={theme} mode={themeMode}>
-      <div
-        ref={stageRef}
-        {...stylex.props(fill ? styles.stageFill : styles.stageCenter)}>
-        {error && <ErrorDisplay message={error} />}
-        {Component && (
-          <div ref={contentRef} {...stylex.props(fill && styles.contentFill)}>
-            <ErrorBoundary resetKey={resetKey} onError={handleBoundaryError}>
-              <LinkProvider component="a">
-                <Component />
-              </LinkProvider>
-            </ErrorBoundary>
-          </div>
-        )}
-      </div>
-    </Theme>
+    <LocaleScope locale={locale}>
+      <Theme theme={theme} mode={themeMode}>
+        <div
+          ref={stageRef}
+          {...stylex.props(fill ? styles.stageFill : styles.stageCenter)}>
+          {error && <ErrorDisplay message={error} />}
+          {Component && (
+            <div ref={contentRef} {...stylex.props(fill && styles.contentFill)}>
+              <ErrorBoundary resetKey={resetKey} onError={handleBoundaryError}>
+                <LinkProvider component="a">
+                  <Component />
+                </LinkProvider>
+              </ErrorBoundary>
+            </div>
+          )}
+        </div>
+      </Theme>
+    </LocaleScope>
   );
 }

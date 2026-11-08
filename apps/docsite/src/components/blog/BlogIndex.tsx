@@ -18,6 +18,7 @@ import {EmptyState} from '@astryxdesign/core/EmptyState';
 import type {BlogPost, BlogPostType} from '../../lib/blog/schema';
 import {POST_TYPE_LABELS} from '../../lib/blog/schema';
 import {BlogCard} from './BlogCard';
+import {useLocale} from '../LocaleProvider';
 
 const styles = stylex.create({
   typeFilter: {
@@ -40,6 +41,7 @@ export interface BlogIndexProps {
 }
 
 export function BlogIndex({posts, availableTypes}: BlogIndexProps) {
+  const {t} = useLocale();
   const [activeType, setActiveType] = useState<'all' | BlogPostType>('all');
 
   const filtered = useMemo(() => {
@@ -66,28 +68,29 @@ export function BlogIndex({posts, availableTypes}: BlogIndexProps) {
       <VStack gap={10}>
         <VStack gap={2}>
           <Heading level={1} type="display-1" justify="center">
-            Blog
+            {t('Blog')}
           </Heading>
           <Text weight="normal" color="secondary" justify="center">
-            Releases, guides, and stories on building Astryx for humans and
-            agents.
+            {t(
+              'Releases, guides, and stories on building Astryx for humans and agents.',
+            )}
           </Text>
         </VStack>
 
         {availableTypes.length > 1 ? (
           <ToggleButtonGroup
-            label="Filter posts by type"
+            label={t('Filter posts by type')}
             value={activeType}
             onChange={value =>
               setActiveType((value as 'all' | BlogPostType) ?? 'all')
             }
             xstyle={styles.typeFilter}>
-            <ToggleButton value="all" label={`All (${counts.all})`} />
-            {availableTypes.map(t => (
+            <ToggleButton value="all" label={`${t('All')} (${counts.all})`} />
+            {availableTypes.map(postType => (
               <ToggleButton
-                key={t}
-                value={t}
-                label={`${POST_TYPE_LABELS[t]} (${counts[t]})`}
+                key={postType}
+                value={postType}
+                label={`${t(POST_TYPE_LABELS[postType])} (${counts[postType]})`}
               />
             ))}
           </ToggleButtonGroup>
@@ -95,8 +98,10 @@ export function BlogIndex({posts, availableTypes}: BlogIndexProps) {
 
         {filtered.length === 0 ? (
           <EmptyState
-            title="No posts yet"
-            description="Check back soon for releases, guides, and stories."
+            title={t('No posts yet')}
+            description={t(
+              'Check back soon for releases, guides, and stories.',
+            )}
           />
         ) : (
           <VStack gap={10}>

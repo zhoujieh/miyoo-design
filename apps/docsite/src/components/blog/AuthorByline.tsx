@@ -15,6 +15,7 @@ import {Link} from '@astryxdesign/core/Link';
 import {HStack} from '@astryxdesign/core/Layout';
 import {Divider} from '@astryxdesign/core/Divider';
 import {resolveAuthor} from '../../content/blog/authors';
+import {LocalizedText} from '../LocaleProvider';
 
 export function formatDate(iso: string): string {
   // Parse as UTC to avoid off-by-one from local timezones.
@@ -102,7 +103,9 @@ export function AuthorByline({
         <>
           <Divider orientation="vertical" xstyle={styles.divider} />
           <Text type={textType} color="secondary">
-            Updated {formatDate(updatedAt)}
+            <LocalizedText values={{date: formatDate(updatedAt)}}>
+              {'Updated {date}'}
+            </LocalizedText>
           </Text>
         </>
       ) : null}
@@ -110,7 +113,9 @@ export function AuthorByline({
         <>
           <Divider orientation="vertical" xstyle={styles.divider} />
           <Text type={textType} color="secondary">
-            {readingTimeMinutes} min read
+            <LocalizedText values={{minutes: readingTimeMinutes}}>
+              {'{minutes} min read'}
+            </LocalizedText>
           </Text>
         </>
       ) : null}

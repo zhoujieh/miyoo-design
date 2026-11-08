@@ -7,6 +7,8 @@
  * @position Shared by the resolved theme explorer and its PPR fallback so both keep identical geometry
  */
 
+'use client';
+
 import type {ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Moon, Sun} from 'lucide-react';
@@ -15,6 +17,7 @@ import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {Button} from '@astryxdesign/core/Button';
 import {Skeleton} from '@astryxdesign/core/Skeleton';
+import {useLocale} from './LocaleProvider';
 
 const styles = stylex.create({
   titleRow: {
@@ -49,11 +52,12 @@ export function ThemeHeading({
   mode,
   onToggleMode,
 }: ThemeHeadingProps) {
+  const {t} = useLocale();
   const isCentered = align === 'center';
   const modeToggleLabel =
     mode === 'dark'
-      ? 'Switch preview to light mode'
-      : 'Switch preview to dark mode';
+      ? t('Switch preview to light mode')
+      : t('Switch preview to dark mode');
   const modeToggleIcon =
     mode === 'dark' ? <Sun size={16} /> : <Moon size={16} />;
   const modeControl: ReactNode = onToggleMode ? (
@@ -78,14 +82,15 @@ export function ThemeHeading({
           type={isMobile ? 'display-2' : 'display-3'}
           justify={align}
           xstyle={styles.titleText}>
-          Themes
+          {t('Themes')}
         </Heading>
         {modeControl}
       </HStack>
       <VStack gap={1} hAlign={isCentered ? 'center' : undefined}>
         <Text type="body" color="secondary" justify={align}>
-          Astryx comes with a default theme built in. To make it your own, copy
-          any theme you see here into a theme file you own.
+          {t(
+            'Astryx comes with a default theme built in. To make it your own, copy any theme you see here into a theme file you own.',
+          )}
         </Text>
         <Link
           type="body"
@@ -93,7 +98,7 @@ export function ThemeHeading({
           href="/docs/theme"
           hasUnderline
           tabIndex={isLoading ? -1 : undefined}>
-          Learn how theming works
+          {t('Learn how theming works')}
         </Link>
       </VStack>
     </VStack>

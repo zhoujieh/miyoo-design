@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../../components/LocaleProvider';
 import {useEffect, useRef, type Ref, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Heading, Text} from '@astryxdesign/core/Text';
@@ -178,6 +179,7 @@ function DarkScope({isDark, children}: {isDark: boolean; children: ReactNode}) {
 // Hero text block (wordmark, headline, CTAs, dots, collage). Inside
 // HeroReelProvider so it can read isDark and switch to light text on dark slides.
 function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
+  const {t} = useLocale();
   const isDark = useHeroReelIsDark();
   // Flag the body on dark slides so the transparent nav can go light (globals.css).
   useEffect(() => {
@@ -194,15 +196,24 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
       data-home-page="true"
       align="stretch"
       xstyle={[styles.heroContent, isDark && styles.heroTextDark]}>
-      <Text type="display-1" weight="bold" color={isDark ? 'inherit' : 'primary'}>MiYoo Design</Text>
+      <Text
+        type="display-1"
+        weight="bold"
+        color={isDark ? 'inherit' : 'primary'}>
+        MiYoo Design
+      </Text>
       <Heading
         level={1}
         type="display-1"
         color={isDark ? 'inherit' : 'primary'}
         xstyle={styles.heroHeadline}>
-        MiYoo Design（米由设计）基于 Astryx，提供{' '}
+        <LocalizedText>
+          {'Built on Astryx, MiYoo Design brings together'}
+        </LocalizedText>{' '}
         <Text as="span" type="inherit" color="inherit" weight="semibold">
-          组件、主题工具与完整模板
+          <LocalizedText>
+            {'components, theme tools, and complete templates'}
+          </LocalizedText>
         </Text>
       </Heading>
       <VStack gap={4} align="center">
@@ -211,19 +222,19 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
             <Button
               variant="primary"
               size="lg"
-              label="Get started"
+              label={t('Get started')}
               href="/docs/getting-started"
             />
             <Button
               variant="secondary"
               size="lg"
-              label="Browse components"
+              label={t('Browse components')}
               href="/components"
             />
           </Grid>
         </DarkScope>
         <Text display="block" color={isDark ? 'inherit' : 'secondary'}>
-          Currently in Beta · Built on{' '}
+          <LocalizedText>{'Currently in Beta · Built on'}</LocalizedText>{' '}
           <Link
             type="body"
             color="inherit"
@@ -233,7 +244,7 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
             hasUnderline>
             React 19+
           </Link>{' '}
-          and{' '}
+          <LocalizedText>{'and'}</LocalizedText>{' '}
           <Link
             type="body"
             color="inherit"

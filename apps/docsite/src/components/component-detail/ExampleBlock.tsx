@@ -9,6 +9,7 @@
  * @position Used by ComponentDetailClient's Examples section.
  */
 
+import {LocalizedText, useLocale} from '../LocaleProvider';
 import {useEffect, useState, type ComponentType, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Card} from '@astryxdesign/core/Card';
@@ -105,7 +106,7 @@ function LivePreview({
     return (
       <Center style={{minHeight: 200, width: '100%'}}>
         <Text type="supporting" color="secondary">
-          Preview not available
+          <LocalizedText>{'Preview not available'}</LocalizedText>
         </Text>
       </Center>
     );
@@ -155,6 +156,7 @@ interface ExampleBlockProps {
 }
 
 export function ExampleBlock({entry, componentName}: ExampleBlockProps) {
+  const {t} = useLocale();
   const [tab, setTab] = useState<string>('description');
 
   return (
@@ -166,7 +168,7 @@ export function ExampleBlock({entry, componentName}: ExampleBlockProps) {
               the example itself. */}
           <VStack gap={3}>
             <Text type="body" weight="medium">
-              {entry.name}
+              {t(entry.name)}
             </Text>
             <LivePreview entry={entry} componentName={componentName} />
           </VStack>
@@ -178,15 +180,15 @@ export function ExampleBlock({entry, componentName}: ExampleBlockProps) {
                 alignItems: 'center',
               }}>
               <TabList value={tab} onChange={setTab} size="sm">
-                <Tab value="description" label="Description" />
-                <Tab value="code" label="Code" />
+                <Tab value="description" label={t('Description')} />
+                <Tab value="code" label={t('Code')} />
                 {entry.registryItemPath && (
-                  <Tab value="install" label="Install" />
+                  <Tab value="install" label={t('Install')} />
                 )}
               </TabList>
               {entry.source && (
                 <Button
-                  label="Open in Playground"
+                  label={t('Open in Playground')}
                   variant="ghost"
                   size="sm"
                   // Real anchor (Button renders <a> with href) so right-click /
@@ -220,7 +222,9 @@ export function ExampleBlock({entry, componentName}: ExampleBlockProps) {
               <VStack gap={2}>
                 {shadcnRegistryIsPreview && (
                   <Text type="supporting" color="secondary">
-                    This install URL expires with the draft preview.
+                    <LocalizedText>
+                      {'This install URL expires with the draft preview.'}
+                    </LocalizedText>
                   </Text>
                 )}
                 <CodeExampleBlock

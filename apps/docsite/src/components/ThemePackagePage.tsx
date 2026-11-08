@@ -27,6 +27,7 @@ import {themeObjects} from '../generated/themeRegistry';
 import type {ThemeExplorerPackage} from './themeExplorerData';
 import {trackCopy, trackOpenPlayground, trackToggle} from '../lib/analytics';
 import {useThemeMode} from '../app/providers';
+import {useLocale} from './LocaleProvider';
 import {ThemeHeading} from './ThemeHeading';
 import {
   ThemeExplorerActions,
@@ -344,6 +345,7 @@ interface ThemeActionsProps {
 // Playground" is secondary. The preview mode toggle lives beside the page
 // title (ThemeHeading), not here.
 function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
+  const {t} = useLocale();
   const slug = packageNameToSlug(selectedPkgName);
   const command = themeScaffoldCommand(slug);
   // Capitalize the slug for the popover copy — some theme packages have no
@@ -354,12 +356,14 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
     <ThemeExplorerActions>
       <Popover
         width={300}
-        label="Use this theme"
+        label={t('Use this theme')}
         content={
           <VStack gap={2}>
             <Text type="body">
-              Run this in a terminal in your project to add {displayName} as a
-              theme file you can edit.
+              {t(
+                'Run this in a terminal in your project to add {name} as a theme file you can edit.',
+                {name: displayName},
+              )}
             </Text>
             <CodeBlock
               code={command}
@@ -387,7 +391,7 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
             {...triggerProps}
             variant="primary"
             size="lg"
-            label="Use this theme"
+            label={t('Use this theme')}
             xstyle={styles.actionButton}
           />
         )}
@@ -396,7 +400,7 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
       <Button
         variant="secondary"
         size="lg"
-        label="Try in Playground"
+        label={t('Try in Playground')}
         href={customizeHref}
         xstyle={styles.actionButton}
         onClick={() => {
@@ -427,6 +431,7 @@ export function ThemePackagePage({
   themePackages,
   showcaseSource,
 }: ThemePackagePageProps) {
+  const {t} = useLocale();
   // Preview color mode. `siteMode` is the docsite's already-resolved concrete
   // light/dark — the provider maps its default `system` to the OS preference
   // (falling back to light on the first paint), so the preview never sees
@@ -542,8 +547,8 @@ export function ThemePackagePage({
   // placements stay byte-identical — adding a button updates both.
   const modeToggleLabel =
     mode === 'light'
-      ? 'Switch preview to dark mode'
-      : 'Switch preview to light mode';
+      ? t('Switch preview to dark mode')
+      : t('Switch preview to light mode');
   const modeToggleIcon =
     mode === 'light' ? <Moon size={16} /> : <Sun size={16} />;
 
@@ -594,7 +599,7 @@ export function ThemePackagePage({
                   return (
                     <SelectableCard
                       key={pkg.name}
-                      label={`Preview ${label} theme`}
+                      label={t('Preview {name} theme', {name: label})}
                       isSelected={isActive}
                       onChange={() => handleSelectPkg(pkg.name)}
                       padding={0}
@@ -649,7 +654,7 @@ export function ThemePackagePage({
           isVisible={showMobileBar}
           selector={
             <Selector
-              label="Theme"
+              label={t('Theme')}
               isLabelHidden
               size="sm"
               placement="above"
@@ -697,7 +702,7 @@ export function ThemePackagePage({
               gap={3}
               hasButtons={false}
               hasSnap
-              aria-label="Themes"
+              aria-label={t('Themes')}
               xstyle={mobileCarouselStyle}>
               {themePackages.map(pkg => {
                 const cardTheme = themeObjects[pkg.name];
@@ -707,7 +712,7 @@ export function ThemePackagePage({
                 return (
                   <ThemeExplorerMobileCarouselItem key={pkg.name}>
                     <SelectableCard
-                      label={`Preview ${label} theme`}
+                      label={t('Preview {name} theme', {name: label})}
                       isSelected={isActive}
                       onChange={() => handleSelectPkg(pkg.name)}
                       padding={0}

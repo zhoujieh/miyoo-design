@@ -34,13 +34,11 @@ import {ThemesPreview} from '../_landing/ThemesPreview';
 import {pageMetadata} from '../../../lib/pageMetadata';
 import * as stylex from '@stylexjs/stylex';
 import {Card} from '@astryxdesign/core/Card';
-import {ClickableCard} from '@astryxdesign/core/ClickableCard';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
 import {Link} from '@astryxdesign/core/Link';
 import {List, ListItem} from '@astryxdesign/core/List';
 import {Section} from '@astryxdesign/core/Section';
 import {Heading, Text} from '@astryxdesign/core/Text';
-import {Button} from '@astryxdesign/core/Button';
 import {getKey} from '@astryxdesign/core/utils';
 import {
   AstryxLogo,
@@ -61,6 +59,11 @@ import {
   X_URL,
 } from '../../../constants';
 import {layout} from '../../../layout.stylex';
+import {LocalizedText} from '../../../components/LocaleProvider';
+import {
+  CommunityBlockCard,
+  CommunityButton,
+} from './CommunityLocalizedControls';
 
 const WIKI_BASE = `${GITHUB_REPO}/wiki`;
 
@@ -400,19 +403,20 @@ function WallCard({contributors}: {contributors: ReadonlyArray<Contributor>}) {
           {...stylex.props(styles.wallWordmark)}
         />
         <Text type="body" color="primary" xstyle={styles.wallDescription}>
-          A growing community of designers and engineers ship Astryx together.
+          <LocalizedText>
+            A growing community of designers and engineers ship Astryx together.
+          </LocalizedText>
           <br />
-          Your name could be next.
+          <LocalizedText>Your name could be next.</LocalizedText>
         </Text>
         <Link
-          label="See contributors"
           href={`${GITHUB_REPO}/graphs/contributors`}
           target="_blank"
           type="supporting"
           color="secondary"
           hasUnderline
           xstyle={styles.wallSeeContributors}>
-          See contributors
+          <LocalizedText>See contributors</LocalizedText>
         </Link>
       </div>
     </Card>
@@ -422,66 +426,6 @@ function WallCard({contributors}: {contributors: ReadonlyArray<Contributor>}) {
 // =============================================================================
 // BlockCard — color-blocked contribution-type card
 // =============================================================================
-
-interface BlockCardProps {
-  label: string;
-  description: string;
-  href: string;
-  badge?: string;
-  image?: {src: string; alt: string};
-  /** Live preview rendered in place of the image; takes precedence over it. */
-  preview?: ReactNode;
-}
-
-function BlockCard({
-  label,
-  description,
-  href,
-  badge,
-  image,
-  preview,
-}: BlockCardProps) {
-  const hasPreview = preview != null;
-  const hasImage = !hasPreview && image != null;
-  const hasMedia = hasPreview || hasImage;
-  return (
-    <ClickableCard
-      label={`Open ${label}`}
-      href={href}
-      variant="transparent"
-      padding={5}
-      xstyle={styles.blockCard}>
-      <VStack
-        gap={1}
-        align="start"
-        xstyle={hasMedia ? styles.blockCardStack : undefined}>
-        <Heading level={3} color="primary">
-          {label}
-        </Heading>
-        <Text type="body" color="primary">
-          {description}
-        </Text>
-        {badge && (
-          <Text type="supporting" color="secondary">
-            {badge}
-          </Text>
-        )}
-        {hasPreview && (
-          <div {...stylex.props(styles.blockCardPreview)}>{preview}</div>
-        )}
-        {hasImage && image && (
-          <div {...stylex.props(styles.blockCardImage)}>
-            <img
-              src={image.src}
-              alt={image.alt}
-              {...stylex.props(styles.blockCardImageImg)}
-            />
-          </div>
-        )}
-      </VStack>
-    </ClickableCard>
-  );
-}
 
 // =============================================================================
 // Data
@@ -775,25 +719,25 @@ export default async function CommunityPage() {
             <div {...stylex.props(styles.heroRow)}>
               <VStack gap={1} xstyle={styles.heroText}>
                 <Heading level={1} type="display-1" color="primary">
-                  Build with us
+                  <LocalizedText>Build with us</LocalizedText>
                 </Heading>
                 <Text type="body" size="base" color="secondary">
-                  A friendly community of designers and engineers shaping the
-                  system together.
+                  <LocalizedText>
+                    A friendly community of designers and engineers shaping the
+                    system together.
+                  </LocalizedText>
                 </Text>
               </VStack>
               <HStack gap={2} wrap="wrap">
-                <Button
-                  variant="secondary"
-                  size="md"
+                <CommunityButton
                   label="Browse Issues"
                   href={`${GITHUB_REPO}/issues`}
+                  variant="secondary"
                 />
-                <Button
-                  variant="primary"
-                  size="md"
+                <CommunityButton
                   label="Start Contributing"
                   href={`${WIKI_BASE}/Contributing`}
+                  variant="primary"
                 />
               </HStack>
             </div>
@@ -807,12 +751,14 @@ export default async function CommunityPage() {
             <div {...stylex.props(styles.contribProcess)}>
               <VStack gap={1}>
                 <Heading level={2} type="display-3">
-                  How we build together
+                  <LocalizedText>How we build together</LocalizedText>
                 </Heading>
                 <Text type="body" color="secondary">
-                  Contributing to Astryx means contributing to the system, not
-                  to a single component. Each step has a clear gate, so you
-                  always know what comes next.
+                  <LocalizedText>
+                    Contributing to Astryx means contributing to the system, not
+                    to a single component. Each step has a clear gate, so you
+                    always know what comes next.
+                  </LocalizedText>
                 </Text>
               </VStack>
               {RFC_STEPS.map(step => (
@@ -825,9 +771,11 @@ export default async function CommunityPage() {
                     {step.number}
                   </Text>
                   <VStack gap={1}>
-                    <Heading level={3}>{step.title}</Heading>
+                    <Heading level={3}>
+                      <LocalizedText>{step.title}</LocalizedText>
+                    </Heading>
                     <Text type="supporting" color="secondary">
-                      {step.description}
+                      <LocalizedText>{step.description}</LocalizedText>
                     </Text>
                   </VStack>
                 </div>
@@ -836,7 +784,7 @@ export default async function CommunityPage() {
             <div {...stylex.props(styles.contribTypes)}>
               <div {...stylex.props(styles.blockGrid)}>
                 {START_HERE.map(path => (
-                  <BlockCard
+                  <CommunityBlockCard
                     key={path.title}
                     label={path.title}
                     description={path.description}
@@ -858,7 +806,7 @@ export default async function CommunityPage() {
                 level={2}
                 type="display-2"
                 xstyle={styles.endBlockHeaderText}>
-                Resources
+                <LocalizedText>Resources</LocalizedText>
               </Heading>
               <div {...stylex.props(styles.endBlockResourcesGrid)}>
                 {RESOURCE_CATEGORIES.map(category => (
@@ -866,7 +814,7 @@ export default async function CommunityPage() {
                     key={category.label}
                     {...stylex.props(styles.resourceColumn)}>
                     <Heading level={4} color="primary">
-                      {category.label}
+                      <LocalizedText>{category.label}</LocalizedText>
                     </Heading>
                     <List xstyle={styles.resourceList}>
                       {category.items.map(resource => {
@@ -877,13 +825,17 @@ export default async function CommunityPage() {
                         return (
                           <ListItem
                             key={resource.title}
-                            label={resource.title}
+                            label={
+                              <LocalizedText>{resource.title}</LocalizedText>
+                            }
                             // Span (not a plain string) so ListItem skips its
                             // single-line truncation; clamped via the style.
                             description={
                               <span
                                 {...stylex.props(styles.resourceDescription)}>
-                                {resource.description}
+                                <LocalizedText>
+                                  {resource.description}
+                                </LocalizedText>
                               </span>
                             }
                             href={resource.href}

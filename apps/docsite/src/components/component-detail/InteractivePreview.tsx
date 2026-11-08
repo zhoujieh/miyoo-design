@@ -2,6 +2,7 @@
 
 'use client';
 
+import {LocalizedText, useLocale} from '../LocaleProvider';
 import {
   createElement,
   Suspense,
@@ -71,7 +72,8 @@ class PreviewErrorBoundary extends Component<
     if (this.state.error) {
       return (
         <Text type="supporting" color="secondary">
-          Render error: {this.state.error.message}
+          <LocalizedText>{'Render error: '}</LocalizedText>
+          {this.state.error.message}
         </Text>
       );
     }
@@ -247,6 +249,7 @@ export function InteractivePreviewStage({
   canControlOpenState?: boolean;
   embedded?: boolean;
 }) {
+  const {t} = useLocale();
   const [showCode, setShowCode] = useState(false);
   const Component = getComponent(name);
   const runtimeState = useMemo(
@@ -330,11 +333,15 @@ export function InteractivePreviewStage({
                 textAlign: 'center',
               }}>
               <Text type="supporting" color="secondary">
-                Interactive preview needs required props that cannot be
-                generated automatically.
+                <LocalizedText>
+                  {
+                    'Interactive preview needs required props that cannot be generated automatically.'
+                  }
+                </LocalizedText>
               </Text>
               <Text type="supporting" color="secondary">
-                Missing: {missingRequiredProps.join(', ')}
+                <LocalizedText>{'Missing: '}</LocalizedText>
+                {missingRequiredProps.join(', ')}
               </Text>
             </VStack>
           </Center>
@@ -356,10 +363,15 @@ export function InteractivePreviewStage({
                 textAlign: 'center',
               }}>
               <Text type="supporting" color="secondary">
-                Interactive preview not available for {name}.
+                <LocalizedText>
+                  {'Interactive preview not available for '}
+                </LocalizedText>
+                {name}.
               </Text>
               <Text type="supporting" color="secondary">
-                This component is not part of @astryxdesign/core.
+                <LocalizedText>
+                  {'This component is not part of @astryxdesign/core.'}
+                </LocalizedText>
               </Text>
             </VStack>
           </Center>
@@ -384,8 +396,8 @@ export function InteractivePreviewStage({
             zIndex: 2,
           }}>
           <Button
-            label="Show code"
-            tooltip="Show code"
+            label={t('Show code')}
+            tooltip={t('Show code')}
             icon={<Code size={16} />}
             isIconOnly
             variant={showCode ? 'secondary' : 'ghost'}
@@ -418,7 +430,7 @@ export function InteractivePreviewStage({
             <Suspense
               fallback={
                 <Text type="supporting" color="secondary">
-                  Loading preview…
+                  <LocalizedText>{'Loading preview…'}</LocalizedText>
                 </Text>
               }>
               <PreviewErrorBoundary
@@ -430,8 +442,11 @@ export function InteractivePreviewStage({
                       style={{alignItems: 'center', textAlign: 'center'}}>
                       {renderPreview(createElement(Component, runtimeState))}
                       <Text type="supporting" color="secondary">
-                        Simulated mobile AppShell — in an app this renders only
-                        below the mobile breakpoint.
+                        <LocalizedText>
+                          {
+                            'Simulated mobile AppShell — in an app this renders only below the mobile breakpoint.'
+                          }
+                        </LocalizedText>
                       </Text>
                     </VStack>
                   </AppShellMobilePreviewProvider>
@@ -448,15 +463,18 @@ export function InteractivePreviewStage({
                       textAlign: 'center',
                     }}>
                     <Text type="supporting" color="secondary">
-                      Opens as a full-screen overlay — nothing renders while it
-                      is closed.
+                      <LocalizedText>
+                        {
+                          'Opens as a full-screen overlay — nothing renders while it is closed.'
+                        }
+                      </LocalizedText>
                     </Text>
                     {onPropChange != null &&
                       overlayControl != null &&
                       (overlayControl.stateProp !== 'isOpen' ||
                         canControlOpenState) && (
                         <Button
-                          label="Open preview"
+                          label={t('Open preview')}
                           variant="secondary"
                           size="sm"
                           onClick={() =>

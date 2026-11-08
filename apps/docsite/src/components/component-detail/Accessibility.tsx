@@ -9,6 +9,7 @@
  * @position Component-detail tab content, selected by ComponentDetailClient
  */
 
+import {LocalizedText, useLocale} from '../LocaleProvider';
 import * as stylex from '@stylexjs/stylex';
 import {useState} from 'react';
 import {Badge} from '@astryxdesign/core/Badge';
@@ -132,6 +133,7 @@ function MeasurementBreakdownPopover({
   mode: AccessibilityThemeMode['mode'];
   variant: string;
 }) {
+  const {t} = useLocale();
   const [isOpen, setIsOpen] = useState(false);
   const isBadgeBreakdown = measurementLabel === 'Badges';
   const breakdownName = isBadgeBreakdown ? 'Badge' : measurementLabel;
@@ -151,10 +153,13 @@ function MeasurementBreakdownPopover({
           <VStack gap={1}>
             <HStack hAlign="between" vAlign="center" gap={3}>
               <Text weight="bold">
-                {mode} mode · {variant} {breakdownName} coverage
+                {mode}
+                <LocalizedText>{' mode · '}</LocalizedText>
+                {variant} {breakdownName}
+                <LocalizedText>{' coverage'}</LocalizedText>
               </Text>
               <IconButton
-                label="Close Badge coverage"
+                label={t('Close Badge coverage')}
                 icon={<Icon icon="close" color="inherit" />}
                 variant="ghost"
                 size="sm"
@@ -200,7 +205,8 @@ function MeasurementBreakdownPopover({
           {...triggerProps}
           aria-label={`View all ${triggerText} for ${mode} mode ${variant}`}
           {...stylex.props(styles.breakdownTrigger)}>
-          View all {triggerText}
+          <LocalizedText>{'View all '}</LocalizedText>
+          {triggerText}
         </button>
       )}
     </Popover>
@@ -240,6 +246,7 @@ function groupRequirements(requirements: AccessibilityRequirement[]) {
 }
 
 function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
+  const {t} = useLocale();
   const data = items.map(item => ({
     name: item.name as unknown,
     criterion: (item.criterion ?? '—') as unknown,
@@ -255,7 +262,7 @@ function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
         columns={[
           {
             key: 'name',
-            header: 'Requirement',
+            header: t('Requirement'),
             width: proportional(1.2, {minWidth: 0}),
             renderCell: (item: Record<string, unknown>) => (
               <Text weight="bold">{item.name as string}</Text>
@@ -263,7 +270,7 @@ function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
           },
           {
             key: 'requirement',
-            header: 'Ratio',
+            header: t('Ratio'),
             width: proportional(1, {minWidth: 0}),
             renderCell: (item: Record<string, unknown>) => (
               <Text>{item.requirement as string}</Text>
@@ -271,7 +278,7 @@ function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
           },
           {
             key: 'states',
-            header: 'Applies to',
+            header: t('Applies to'),
             width: proportional(1.1, {minWidth: 0}),
             renderCell: (item: Record<string, unknown>) => {
               const states = item.states as string[];
@@ -284,7 +291,7 @@ function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
           },
           {
             key: 'description',
-            header: 'Guidance',
+            header: t('Guidance'),
             width: proportional(4.5, {minWidth: 0}),
             renderCell: (item: Record<string, unknown>) => {
               const references = referencesFor(item.criterion as string);
@@ -328,6 +335,7 @@ function ThemeCoverageTable({
   mode: AccessibilityThemeMode;
   themeName: string;
 }) {
+  const {t} = useLocale();
   const accessibleName = `${componentName} ${themeName} theme ${mode.mode} mode contrast results`;
   const accessibilityLabelPlugin: TablePlugin<Record<string, unknown>> = {
     transformScrollWrapper: props => ({
@@ -360,7 +368,10 @@ function ThemeCoverageTable({
   return (
     <Card>
       <VStack gap={3}>
-        <Text weight="bold">{mode.mode} mode</Text>
+        <Text weight="bold">
+          {mode.mode}
+          <LocalizedText>{' mode'}</LocalizedText>
+        </Text>
         <Table
           aria-label={accessibleName}
           data={data}
@@ -368,7 +379,7 @@ function ThemeCoverageTable({
           columns={[
             {
               key: 'name',
-              header: 'Variant',
+              header: t('Variant'),
               width: proportional(1.2, {minWidth: 0}),
               renderCell: (item: Record<string, unknown>) => (
                 <Text weight="bold">{item.name as string}</Text>
@@ -382,7 +393,7 @@ function ThemeCoverageTable({
                 const status = item.status as 'Pass' | 'Fail' | 'Not tested';
                 return (
                   <Badge
-                    label={status}
+                    label={t(status)}
                     variant={
                       status === 'Pass'
                         ? 'success'
@@ -472,12 +483,15 @@ function ThemeCoverageSection({
         <VStack key={theme.theme} gap={4}>
           <VStack gap={2}>
             <Heading level={2} accessibilityLevel={3}>
-              {theme.theme} Theme
+              {theme.theme}
+              <LocalizedText>{' Theme'}</LocalizedText>
             </Heading>
             <Text color="secondary" weight="normal">
-              These tables show the required contrast checks that were measured.
-              Pass means every measured value meets its WCAG AA ratio. Items
-              under Not measured do not affect Pass or Fail.
+              <LocalizedText>
+                {
+                  'These tables show the required contrast checks that were measured. Pass means every measured value meets its WCAG AA ratio. Items under Not measured do not affect Pass or Fail.'
+                }
+              </LocalizedText>
             </Text>
           </VStack>
           {theme.tables.map((table, index) => (
@@ -504,7 +518,9 @@ function ThemeCoverageSection({
           ))}
           {(theme.notMeasured?.length ?? 0) > 0 && (
             <VStack gap={2}>
-              <Heading level={4}>Not measured</Heading>
+              <Heading level={4}>
+                <LocalizedText>{'Not measured'}</LocalizedText>
+              </Heading>
               <List density="compact" listStyle="disc">
                 {theme.notMeasured?.map(item => (
                   <ListItem
@@ -528,9 +544,11 @@ function ThemeCoverageSection({
 function ColorContrastIntro() {
   return (
     <Text color="secondary" weight="normal">
-      Components must meet WCAG 2.2 Level AA across variants, states, and
-      themes. Measure foreground and background colors as they appear together
-      on screen.
+      <LocalizedText>
+        {
+          'Components must meet WCAG 2.2 Level AA across variants, states, and themes. Measure foreground and background colors as they appear together on screen.'
+        }
+      </LocalizedText>
     </Text>
   );
 }
@@ -571,7 +589,7 @@ export function Accessibility({
         <VStack gap={8}>
           <VStack gap={3}>
             <Heading level={2} type="display-3">
-              Color contrast
+              <LocalizedText>{'Color contrast'}</LocalizedText>
             </Heading>
             <ColorContrastIntro />
           </VStack>

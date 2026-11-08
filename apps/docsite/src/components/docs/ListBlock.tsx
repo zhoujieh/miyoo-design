@@ -2,6 +2,7 @@
 
 'use client';
 
+import {useLocale} from '../LocaleProvider';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Table} from '@astryxdesign/core/Table';
 import {List, ListItem} from '@astryxdesign/core/List';
@@ -14,6 +15,7 @@ export function ListBlock({
   items: string[];
   listStyle?: string;
 }) {
+  const {t} = useLocale();
   if (listStyle === 'do-dont-merged') {
     const data = items.map((item, i) => {
       const isDo = item.startsWith('do:');
@@ -31,19 +33,19 @@ export function ListBlock({
         columns={[
           {
             key: 'guidance',
-            header: 'Guidance',
+            header: t('Guidance'),
             renderCell: (item: Record<string, unknown>) => (
               <Badge
-                label={item.guidance as string}
+                label={t(item.guidance as string)}
                 variant={(item.isDo as boolean) ? 'success' : 'error'}
               />
             ),
           },
           {
             key: 'text',
-            header: 'Practice',
+            header: t('Practice'),
             renderCell: (item: Record<string, unknown>) =>
-              renderInlineMarkdown(item.text as string),
+              renderInlineMarkdown(t(item.text as string)),
           },
         ]}
         density="spacious"
@@ -62,7 +64,7 @@ export function ListBlock({
   return (
     <List density="compact" listStyle={resolvedListStyle}>
       {items.map((item, i) => (
-        <ListItem key={i} label={renderInlineMarkdown(item)} />
+        <ListItem key={i} label={renderInlineMarkdown(t(item))} />
       ))}
     </List>
   );

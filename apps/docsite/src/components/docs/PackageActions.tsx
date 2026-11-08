@@ -2,6 +2,7 @@
 
 'use client';
 
+import {useLocale} from '../LocaleProvider';
 import {Text} from '@astryxdesign/core/Text';
 import {VStack, HStack} from '@astryxdesign/core/Layout';
 import {Popover} from '@astryxdesign/core/Popover';
@@ -33,6 +34,7 @@ export function PackageActions({
   installSteps,
   cta,
 }: PackageActionsProps) {
+  const {t} = useLocale();
   const steps = installSteps ?? [
     {label: 'Install the package', code: `npm install ${packageName}`},
     {
@@ -51,7 +53,7 @@ export function PackageActions({
             {steps.map((step, i) => (
               <VStack key={i} gap={1}>
                 <Text type="body" weight="bold">
-                  {i + 1}. {step.label}
+                  {i + 1}. {t(step.label)}
                 </Text>
                 <Card padding={0}>
                   <CodeExampleBlock
@@ -65,12 +67,12 @@ export function PackageActions({
           </VStack>
         }>
         <Button
-          label={version ? `Install v${version}` : 'Install'}
+          label={version ? t('Install v{version}', {version}) : t('Install')}
           variant="primary"
         />
       </Popover>
       {cta && (
-        <Button label={cta.label} href={cta.href} variant="secondary" />
+        <Button label={t(cta.label)} href={cta.href} variant="secondary" />
       )}
     </HStack>
   );

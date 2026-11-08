@@ -2,6 +2,7 @@
 
 'use client';
 
+import {useLocale} from '../LocaleProvider';
 import * as stylex from '@stylexjs/stylex';
 import {Text} from '@astryxdesign/core/Text';
 import {
@@ -52,6 +53,7 @@ export function TableBlock({
   headers: string[];
   rows: string[][];
 }) {
+  const {t} = useLocale();
   const data = rows.map((row, i) => {
     const obj: Record<string, unknown> = {_idx: i};
     headers.forEach((h, j) => {
@@ -62,14 +64,14 @@ export function TableBlock({
 
   const columns: TableColumn<Record<string, unknown>>[] = headers.map(h => ({
     key: h,
-    header: h,
+    header: t(h),
     // Every column gets an explicit width so it has a min-width floor. Without
     // one, text-heavy columns squish to near-zero and character-wrap on narrow
     // viewports; with a floor, the table's horizontal scroll wrapper takes over
     // on mobile instead. The `Name` column is a fixed reference column.
     width: h === 'Name' ? pixel(220) : proportional(1),
     renderCell: (item: Record<string, unknown>) =>
-      renderCellContent((item[h] as string) ?? '', h),
+      renderCellContent(t((item[h] as string) ?? ''), h),
   }));
 
   return (
