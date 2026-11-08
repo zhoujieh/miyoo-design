@@ -8,6 +8,7 @@ import {Popover} from '@astryxdesign/core/Popover';
 import {CodeExampleBlock} from '../CodeExampleBlock';
 import {Button} from '@astryxdesign/core/Button';
 import {Card} from '@astryxdesign/core/Card';
+import {useSiteLanguage} from '../../app/providers';
 
 export interface InstallStep {
   label: string;
@@ -33,6 +34,7 @@ export function PackageActions({
   installSteps,
   cta,
 }: PackageActionsProps) {
+  const {text} = useSiteLanguage();
   const steps = installSteps ?? [
     {label: 'Install the package', code: `npm install ${packageName}`},
     {
@@ -51,7 +53,7 @@ export function PackageActions({
             {steps.map((step, i) => (
               <VStack key={i} gap={1}>
                 <Text type="body" weight="bold">
-                  {i + 1}. {step.label}
+                  {i + 1}. {text(step.label)}
                 </Text>
                 <Card padding={0}>
                   <CodeExampleBlock
@@ -65,7 +67,7 @@ export function PackageActions({
           </VStack>
         }>
         <Button
-          label={version ? `Install v${version}` : 'Install'}
+          label={version ? `${text('Install')} v${version}` : text('Install')}
           variant="primary"
         />
       </Popover>
