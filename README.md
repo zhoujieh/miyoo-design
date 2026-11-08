@@ -4,6 +4,7 @@
 
 - 产品：[微柚相册](https://github.com/zhoujieh/miyoo-album)
 - Agent 入口：[AGENTS.md](AGENTS.md)
+- 品牌定位与视觉识别：[品牌规范文档](docs/brand/README.md)
 - 上游基线与许可：[UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE)、[MIYOO-NOTICE.md](MIYOO-NOTICE.md)
 - 自有包：[packages/miyoo-design](packages/miyoo-design)
 - 网站源码：[apps/docsite](apps/docsite)
