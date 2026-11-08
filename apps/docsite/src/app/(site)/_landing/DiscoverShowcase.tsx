@@ -13,6 +13,7 @@ import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {AstryxLogo} from '../../../components/logos';
 import {components} from '../../../generated/componentRegistry';
 import {layout} from '../../../layout.stylex';
+import {useSiteLanguage} from '../../../app/providers';
 
 // Public core component count, rounded down to the nearest 10 for marketing
 // copy. Sourced from the generated registry so it stays accurate as the library grows.
@@ -193,6 +194,7 @@ const styles = stylex.create({
 });
 
 export function DiscoverShowcase() {
+  const {t, text} = useSiteLanguage();
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [spread, setSpread] = useState(false);
 
@@ -266,21 +268,19 @@ export function DiscoverShowcase() {
           <VStack gap={6} align="center" xstyle={styles.cardContent}>
             <VStack gap={6} align="center">
               <Heading level={2} type="display-1" color="primary">
-                Discover the full
+                {t('Discover the full', '探索完整的')}
                 <AstryxLogo
                   role="img"
                   aria-label="Astryx"
                   {...stylex.props(styles.inlineWordmark)}
                 />
-                design system
+                {t('design system', '设计系统')}
               </Heading>
               <Text
                 type="body"
                 color="secondary"
                 xstyle={styles.supportingText}>
-                Browse {CORE_COMPONENT_COUNT_ROUNDED}+ components, explore
-                production-ready templates, and tune themes to match your brand;
-                pick a starting point and go.
+                {t(`Browse ${CORE_COMPONENT_COUNT_ROUNDED}+ components, explore production-ready templates, and tune themes to match your brand; pick a starting point and go.`, `浏览 ${CORE_COMPONENT_COUNT_ROUNDED} 多个组件、探索生产级页面模板，并调整主题以匹配品牌。选择一个起点即可开始。`)}
               </Text>
             </VStack>
             <Grid
@@ -290,13 +290,13 @@ export function DiscoverShowcase() {
               <Button
                 variant="primary"
                 size="lg"
-                label="Get started"
+                label={text('Get started')}
                 href="/docs/getting-started"
               />
               <Button
                 variant="secondary"
                 size="lg"
-                label="Browse components"
+                label={text('Browse components')}
                 href="/components"
               />
             </Grid>
