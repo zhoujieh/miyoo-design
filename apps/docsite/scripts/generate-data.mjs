@@ -2902,7 +2902,7 @@ async function main() {
       if (typeof translated !== 'string' || !/[一-龥]/u.test(translated)) {
         throw new Error('Missing Chinese template '+key+' for '+item.slug);
       }
-      authoredChinese.set(item[key].replace(/\\s+/g,' ').trim(), translated);
+      authoredChinese.set(item[key].replace(/\s+/g,' ').trim(), translated);
       if (key === 'category') {
         const rawGroup = item[key].split(' - ')[0];
         const translatedGroup = translated.split(' - ')[0];
@@ -2912,10 +2912,19 @@ async function main() {
       }
     }
   }
-  const unknownTemplateSlugs = Object.keys(templateCopy)
-    .filter(slug => !templates.some(item => item.slug === slug));
-  if (unknownTemplateSlugs.length) {
-    throw new Error('Stale Chinese template entries: '+unknownTemplateSlugs.join(', '));
+  // Starter scaffolds (e.g. 'blank') live in the CLI catalog but are not
+  // published in the site's interactive template gallery.
+  const staleTemplateSlugs = Object.keys(templateCopy)
+    .filter(slug => !templates.some(item => item.slug === slug))
+    .filter(slug => {
+      const docPath = path.join(
+        CLI_ROOT, 'assets/templates/pages', slug, 'template.doc.mjs',
+      );
+      return !fs.existsSync(docPath) ||
+        !/\\bscaffold:\\s*true\\b/.test(fs.readFileSync(docPath, 'utf8'));
+    });
+  if (staleTemplateSlugs.length) {
+    throw new Error('Stale Chinese template entries: '+staleTemplateSlugs.join(', '));
   }
   const {docTopics, docsCount} = await generateDocsRegistry();
   writeRegistry(
