@@ -122,10 +122,11 @@ export const astryxTheme = defineTheme({
   },
 
   components: {
-    // Fully-rounded (pill) buttons across all variants and sizes.
+    // Keep standalone buttons pill-shaped via the radius variable, not a
+    // theme-layer border-radius shorthand that defeats ButtonGroup edge rules.
     button: {
       base: {
-        borderRadius: 'var(--radius-full)',
+        '--_button-radius': 'var(--radius-full)',
       },
     },
     // TopNav items: remove the "pill" background on the selected state and

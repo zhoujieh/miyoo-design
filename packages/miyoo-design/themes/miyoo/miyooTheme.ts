@@ -160,6 +160,8 @@ export const miyooTheme = defineTheme({
     '--color-syntax-removed-marker': 'var(--color-syntax-punctuation)',
   },
   components: {
+    // Semantic radius tokens own the shape. Blanket borderRadius declarations
+    // at theme priority override connected edges and conditional corner rules.
     'heading': {
       'level:1': {
         'fontFamily': 'var(--font-family-heading)',
@@ -255,14 +257,8 @@ export const miyooTheme = defineTheme({
         'lineHeight': 'var(--text-display-3-leading)',
       },
     },
-    'button': {
-      'base': {
-        'borderRadius': 'var(--radius-element)',
-      },
-    },
     'card': {
       'base': {
-        'borderRadius': 'var(--radius-container)',
         'padding': 'var(--spacing-3)',
       },
     },
@@ -271,45 +267,9 @@ export const miyooTheme = defineTheme({
         'padding': 'var(--spacing-3)',
       },
     },
-    'banner': {
-      'base': {
-        'borderRadius': 'var(--radius-container)',
-      },
-    },
-    'text-input': {
-      'base': {
-        'borderRadius': 'var(--radius-element)',
-      },
-    },
-    'text-area': {
-      'base': {
-        'borderRadius': 'var(--radius-element)',
-      },
-    },
-    'selector': {
-      'base': {
-        'borderRadius': 'var(--radius-element)',
-      },
-    },
     'dialog': {
       'base': {
-        'borderRadius': 'var(--radius-container)',
         'padding': 'var(--spacing-4)',
-      },
-    },
-    'popover': {
-      'base': {
-        'borderRadius': 'var(--radius-element)',
-      },
-    },
-    'hover-card': {
-      'base': {
-        'borderRadius': 'var(--radius-container)',
-      },
-    },
-    'chat-composer': {
-      'base': {
-        'borderRadius': 'var(--radius-container)',
       },
     },
   },
