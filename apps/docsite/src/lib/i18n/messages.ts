@@ -6,6 +6,7 @@ import {landingZhCN} from './landing.zh-CN';
 import {referenceZhCN} from './reference.zh-CN';
 import {extrasZhCN} from './extras.zh-CN';
 import {authorZhCN} from '../../generated/authorTranslationsZhCN';
+import {accessibilityZhCN} from './accessibility.zh-CN';
 import {formatMessage, type MessageValues, type SiteLocale} from './locale';
 
 /** English source strings remain readable and serve as the fallback catalog. */
@@ -18,6 +19,7 @@ export const zhCN: Readonly<Record<string, string>> = {
   ...landingZhCN,
   ...referenceZhCN,
   ...extrasZhCN,
+  ...accessibilityZhCN,
 };
 
 export function translate(
