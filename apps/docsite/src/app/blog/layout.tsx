@@ -9,7 +9,6 @@
 import {AppShell} from '@astryxdesign/core/AppShell';
 import {SharedTopNav} from '../../components/SharedTopNav';
 import {HeaderHeightSeed} from '../../components/HeaderHeightSeed';
-import {DocsBanner} from '../../components/InternalDocsPrompt';
 import {SiteFooter} from '../../components/SiteFooter';
 import {getCopyrightYear} from '../../lib/copyrightYear';
 
@@ -25,7 +24,6 @@ export default async function BlogLayout({
       variant="surface"
       height="auto"
       mobileNav={false}
-      banner={<DocsBanner />}
       topNav={
         <>
           <SharedTopNav />

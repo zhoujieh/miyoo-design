@@ -19,7 +19,6 @@ import {TextInput} from '@astryxdesign/core/TextInput';
 import {Icon} from '@astryxdesign/core/Icon';
 import {SharedTopNav} from './SharedTopNav';
 import {HeaderHeightSeed} from './HeaderHeightSeed';
-import {DocsBanner} from './InternalDocsPrompt';
 import type {
   DocsNav,
   DocsNavEntry,
@@ -166,7 +165,6 @@ export function DocsShell({children, nav}: DocsShellProps) {
       className="astryx-docs-shell"
       variant="surface"
       height="auto"
-      banner={<DocsBanner />}
       topNav={
         <>
           <SharedTopNav />
