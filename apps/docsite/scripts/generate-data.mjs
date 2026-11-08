@@ -70,6 +70,12 @@ import {
 } from '../src/lib/integrationTargets.mjs';
 import {expandWorkspaceDirs} from '../../../scripts/lib/workspace-globs.mjs';
 import {componentStability} from './lib/component-stability.mjs';
+import {
+  collectComponentZh,
+  collectReferenceZh,
+} from './lib/zh-translations.mjs';
+
+const authoredChinese = new Map();
 import {projectThemingDoc} from './lib/theming-doc.mjs';
 import {searchLinkTables} from '../src/lib/searchLinks.mjs';
 import {exampleAnchorId} from '../src/lib/exampleAnchor.mjs';
@@ -692,6 +698,7 @@ async function generateComponentRegistry() {
           const mod = await import(pathToFileURL(docFile).href);
           doc = mod.docs;
           if (!doc) continue;
+          if (mod.docsZh) collectComponentZh(authoredChinese, doc, mod.docsZh);
           recordDocExampleOrder(doc);
         } catch (err) {
           console.warn(
@@ -1988,6 +1995,11 @@ async function generateDocsRegistry() {
       description = mod.docs?.description || '';
       category = mod.docs?.category || '';
       sections = mod.docs?.sections || [];
+      const translatedFile = docPath.replace(/\.doc\.mjs$/, '.doc.zh.mjs');
+      if (fs.existsSync(translatedFile)) {
+        const localized = await import(pathToFileURL(translatedFile).href);
+        collectReferenceZh(authoredChinese, mod.docs, localized.docsZh);
+      }
     } catch {
       const meta = readDocMeta(docPath);
       description = meta.description;
@@ -2824,6 +2836,13 @@ async function main() {
   generatePackageStyles(packages, blocks, allComponents);
   const {templates, templateCount} = await generateTemplateRegistry();
   const {docTopics, docsCount} = await generateDocsRegistry();
+  writeRegistry(
+    'authorTranslationsZhCN.ts',
+    '// Auto-generated from authored docsZh / .doc.zh.mjs — do not edit\n' +
+      'export const authorZhCN: Readonly<Record<string, string>> = ' +
+      JSON.stringify(Object.fromEntries(authoredChinese), null, 2) + ';\n',
+  );
+  console.log('  ' + authoredChinese.size + ' authored Chinese text translations');
   generateSearchLinks({docTopics, allComponents, templates, blocks, packages});
   const {blogPostCount} = await generateBlogRegistry();
   const shadcnCounts = generateShadcnRegistryForTarget({
