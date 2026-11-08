@@ -35,6 +35,7 @@ import type {
 } from '../../generated/componentRegistry';
 import {MarkdownText} from '../MarkdownText';
 import {useLiveNumberInput} from '@/lib/useLiveNumberInput';
+import {useSiteLanguage} from '../../app/providers';
 
 function formatType(type: string, defaultValue?: string): React.ReactNode {
   const parts = type.split(/\s*\|\s*/);
@@ -608,6 +609,7 @@ export function PlaygroundPropsTable({
   state,
   onPropChange,
 }: PlaygroundPropsTableProps) {
+  const {text} = useSiteLanguage();
   const isMobile = useMediaQuery('(max-width: 768px)');
   const required = props.filter(p => p.required);
   const optional = props.filter(p => !p.required);
@@ -619,7 +621,7 @@ export function PlaygroundPropsTable({
       {required.length > 0 && (
         <>
           <Heading level={4} color="secondary">
-            Required
+            {text('Required')}
           </Heading>
           {required
             .toSorted((a, b) => a.name.localeCompare(b.name))
@@ -641,7 +643,7 @@ export function PlaygroundPropsTable({
       {optional.length > 0 && (
         <>
           <Heading level={4} color="secondary" style={{marginTop: 8}}>
-            Optional
+            {text('Optional')}
           </Heading>
           {optional
             .toSorted((a, b) => a.name.localeCompare(b.name))
