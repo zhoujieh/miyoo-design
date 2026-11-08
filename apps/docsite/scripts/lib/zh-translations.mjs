@@ -14,6 +14,8 @@ function record(catalog, source, translated) {
     !chinese ||
     english === chinese ||
     !/[\u3400-\u9fff]/u.test(chinese) ||
+    // Raw CLI link macros are not supported by the site's markdown renderer.
+    chinese.includes('{@') ||
     catalog.has(english)
   ) {
     return;
