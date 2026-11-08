@@ -245,17 +245,13 @@ export function SharedTopNav() {
             // the desktopNav wrapper would hide them (display:none) here.
             <>
               {drawerNavLinks(closeMobileNav)}
-              <LanguageSwitcher onChange={closeMobileNav} />
             </>
           ) : (
             <div {...stylex.props(styles.desktopNav)}>{navLinks()}</div>
           )
         }
         endContent={
-          <HStack gap={2}>
-            <span {...stylex.props(styles.desktopOnly)}>
-              <LanguageSwitcher />
-            </span>
+          <HStack gap={1}>
             <HStack gap={0.5}>
               <Button
                 label={t('Search')}
@@ -311,6 +307,7 @@ export function SharedTopNav() {
                 }
                 onClick={toggleMode}
               />
+              <LanguageSwitcher compact />
               <span {...stylex.props(styles.desktopOnly)}>
                 <Button
                   label={t('Community')}
@@ -391,7 +388,6 @@ export function SharedTopNav() {
           <TopNavRenderContext value="drawer">
             <div {...stylex.props(styles.drawerItems)}>
               {drawerNavLinks(() => setIsMenuOpen(false))}
-              <LanguageSwitcher onChange={() => setIsMenuOpen(false)} />
             </div>
           </TopNavRenderContext>
         </MobileNav>

@@ -190,5 +190,9 @@ describe('SharedTopNav search lifecycle', () => {
       0,
     );
     expect(screen.getByRole('button', {name: '搜索'})).toBeTruthy();
+    const names = screen.getAllByRole('button').map(button => button.textContent);
+    const themeIndex = names.indexOf('切换到深色模式');
+    expect(themeIndex).toBeGreaterThan(-1);
+    expect(names[themeIndex + 1]).toBe('切换到英文');
   });
 });
