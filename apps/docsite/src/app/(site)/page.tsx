@@ -14,6 +14,7 @@ import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 // Built theme (__built:true) so <Theme> uses the pre-built CSS and skips
 // runtime style injection. Importing the source astryxTheme.ts re-triggers it.
 import {astryxTheme} from '@/themes/astryx';
+import {useSiteLanguage} from '@/app/providers';
 import {layout} from '../../layout.stylex';
 import {
   HeroReelProvider,
@@ -179,6 +180,7 @@ function DarkScope({isDark, children}: {isDark: boolean; children: ReactNode}) {
 // HeroReelProvider so it can read isDark and switch to light text on dark slides.
 function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
   const isDark = useHeroReelIsDark();
+  const {t, text} = useSiteLanguage();
   // Flag the body on dark slides so the transparent nav can go light (globals.css).
   useEffect(() => {
     if (isDark) {
@@ -200,9 +202,9 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
         type="display-1"
         color={isDark ? 'inherit' : 'primary'}
         xstyle={styles.heroHeadline}>
-        MiYoo Design（米由设计）基于 Astryx，提供{' '}
+        {t('MiYoo Design is built on Astryx, offering ', 'MiYoo Design（米由设计）基于 Astryx，提供 ')}
         <Text as="span" type="inherit" color="inherit" weight="semibold">
-          组件、主题工具与完整模板
+          {t('components, theme tools, and ready-to-use templates', '组件、主题工具与完整模板')}
         </Text>
       </Heading>
       <VStack gap={4} align="center">
@@ -211,19 +213,19 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
             <Button
               variant="primary"
               size="lg"
-              label="Get started"
+              label={text('Get started')}
               href="/docs/getting-started"
             />
             <Button
               variant="secondary"
               size="lg"
-              label="Browse components"
+              label={text('Browse components')}
               href="/components"
             />
           </Grid>
         </DarkScope>
         <Text display="block" color={isDark ? 'inherit' : 'secondary'}>
-          Currently in Beta · Built on{' '}
+          {t('Currently in Beta · Built on ', '目前为 Beta 版本 · 基于 ')}
           <Link
             type="body"
             color="inherit"
@@ -233,7 +235,7 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
             hasUnderline>
             React 19+
           </Link>{' '}
-          and{' '}
+          {t(' and ', ' 与 ')}
           <Link
             type="body"
             color="inherit"
