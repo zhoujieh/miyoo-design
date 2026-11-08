@@ -15,6 +15,7 @@ import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {Button} from '@astryxdesign/core/Button';
 import {Skeleton} from '@astryxdesign/core/Skeleton';
+import {useSiteLanguage} from '../app/providers';
 
 const styles = stylex.create({
   titleRow: {
@@ -49,6 +50,7 @@ export function ThemeHeading({
   mode,
   onToggleMode,
 }: ThemeHeadingProps) {
+  const {text, t} = useSiteLanguage();
   const isCentered = align === 'center';
   const modeToggleLabel =
     mode === 'dark'
@@ -56,13 +58,14 @@ export function ThemeHeading({
       : 'Switch preview to dark mode';
   const modeToggleIcon =
     mode === 'dark' ? <Sun size={16} /> : <Moon size={16} />;
+  const localizedModeToggleLabel = text(modeToggleLabel);
   const modeControl: ReactNode = onToggleMode ? (
     <Button
       variant="ghost"
       size="lg"
       isIconOnly
-      label={modeToggleLabel}
-      tooltip={modeToggleLabel}
+      label={localizedModeToggleLabel}
+      tooltip={localizedModeToggleLabel}
       icon={modeToggleIcon}
       onClick={onToggleMode}
     />
@@ -78,14 +81,13 @@ export function ThemeHeading({
           type={isMobile ? 'display-2' : 'display-3'}
           justify={align}
           xstyle={styles.titleText}>
-          Themes
+          {text('Themes')}
         </Heading>
         {modeControl}
       </HStack>
       <VStack gap={1} hAlign={isCentered ? 'center' : undefined}>
         <Text type="body" color="secondary" justify={align}>
-          Astryx comes with a default theme built in. To make it your own, copy
-          any theme you see here into a theme file you own.
+          {t('Astryx comes with a default theme built in. To make it your own, copy any theme you see here into a theme file you own.', 'Astryx 内置基础主题。你可以将这里的任意主题复制到自己的项目文件中，继续定制。')}
         </Text>
         <Link
           type="body"
@@ -93,7 +95,7 @@ export function ThemeHeading({
           href="/docs/theme"
           hasUnderline
           tabIndex={isLoading ? -1 : undefined}>
-          Learn how theming works
+          {t('Learn how theming works', '了解主题工作原理')}
         </Link>
       </VStack>
     </VStack>
