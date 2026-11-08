@@ -12,6 +12,7 @@ import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {components} from '../../../generated/componentRegistry';
 import {layout} from '../../../layout.stylex';
 import {ComponentsPreview} from './ComponentsPreview';
+import {useSiteLanguage} from '../../../app/providers';
 import {CliPreview} from './CliPreview';
 import {ThemesPreview} from './ThemesPreview';
 import {TemplatesPreview} from './TemplatesPreview';
@@ -452,6 +453,7 @@ function FeatureCard({
    */
   bottomPreview?: boolean;
 }) {
+  const {t, text} = useSiteLanguage();
   const hasImage = feature.image != null;
   const hasPreview = feature.preview != null;
   const hasMedia = hasImage || hasPreview;
@@ -486,10 +488,10 @@ function FeatureCard({
             : styles.innerPaddingText
         }>
         <Heading level={2} color="primary">
-          {feature.title}
+          {feature.title.startsWith('Over ') ? t(feature.title, `超过 ${CORE_COMPONENT_COUNT_ROUNDED} 个组件`) : text(feature.title)}
         </Heading>
         <Text type="body" color="primary">
-          {feature.description}
+          {text(feature.description)}
         </Text>
         <Link
           type="body"
@@ -497,7 +499,7 @@ function FeatureCard({
           href={feature.href}
           hasUnderline={false}
           xstyle={styles.exploreLink}>
-          Explore →
+          {text('Explore →')}
         </Link>
         {hasPreview ? (
           // vAlign="center" + hAlign="center" centers the preview in
@@ -564,18 +566,18 @@ function FeatureCard({
 // top padding so the heading and the adjacent card titles sit on
 // roughly the same vertical baseline at the top of the row.
 function HeadingBlock() {
+  const {t} = useSiteLanguage();
   return (
     <VStack gap={4} xstyle={styles.headingCell}>
       <Heading level={2} type="display-2" color="primary">
-        Start anywhere.
+        {t('Start anywhere.', '从任何地方开始。')}
         <br />
-        Change anything.
+        {t('Change anything.', '灵活定制。')}
         <br />
-        Ship faster.
+        {t('Ship faster.', '高效交付。')}
       </Heading>
       <Text display="block" type="large" weight="normal" color="secondary">
-        A design system that adapts to your workflow, not the other way around.
-        Built for speed, clarity, and creative freedom.
+        {t('A design system that adapts to your workflow, not the other way around. Built for speed, clarity, and creative freedom.', '让设计系统适应你的工作流，而不是让工作流迁就系统。兼顾效率、清晰度与创作自由。')}
       </Text>
     </VStack>
   );
