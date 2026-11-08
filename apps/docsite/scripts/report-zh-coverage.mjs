@@ -254,7 +254,10 @@ for(const area of Object.keys(scopes)){
   const examples=missing.filter(x=>x.area===area).slice(0,3);
   for(const item of examples)console.log('    MISSING '+JSON.stringify(item.source.slice(0,110))+' @ '+item.locations[0]?.path);
 }
-if(parseErrors.length)console.warn('i18n inventory scan warnings: '+parseErrors.length+' (see generated report)');
+if(parseErrors.length) {
+  console.warn('i18n inventory scan warnings: '+parseErrors.length);
+  for(const warning of parseErrors) console.warn('  '+warning);
+}
 // A production release cannot silently publish partial Chinese coverage.
 const strict = process.argv.includes('--strict') || process.env.VERCEL_ENV === 'production';
 if(strict&&(missing.length||parseErrors.length)) {
