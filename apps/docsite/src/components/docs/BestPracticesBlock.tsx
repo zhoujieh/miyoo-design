@@ -6,6 +6,7 @@ import {Badge} from '@astryxdesign/core/Badge';
 import {Card} from '@astryxdesign/core/Card';
 import {Table, pixel} from '@astryxdesign/core/Table';
 import {MarkdownText} from '../MarkdownText';
+import {useSiteLanguage} from '../../app/providers';
 
 interface BestPracticesItem {
   guidance: boolean;
@@ -13,6 +14,7 @@ interface BestPracticesItem {
 }
 
 export function BestPracticesBlock({items}: {items: BestPracticesItem[]}) {
+  const {text} = useSiteLanguage();
   const data = items.map(item => ({
     guidance: item.guidance as unknown,
     description: item.description as unknown,
@@ -25,18 +27,18 @@ export function BestPracticesBlock({items}: {items: BestPracticesItem[]}) {
         columns={[
           {
             key: 'guidance',
-            header: 'Guidance',
+            header: text('Guidance'),
             width: pixel(100),
             renderCell: (item: Record<string, unknown>) => (
               <Badge
-                label={item.guidance ? 'Do' : "Don't"}
+                label={text(item.guidance ? 'Do' : "Don't")}
                 variant={item.guidance ? 'success' : 'error'}
               />
             ),
           },
           {
             key: 'description',
-            header: 'Practices',
+            header: text('Practices'),
             renderCell: (item: Record<string, unknown>) => (
               <MarkdownText type="body">
                 {item.description as string}
