@@ -15,7 +15,6 @@ const LABELS_ZH: Record<string, string> = {
   'Page Template': '页面模板',
   'Foundation': '设计基础',
   'Reference': '参考文档',
-  'Guide': '指南',
   'Authoring': '内容编写',
   'Migration': '迁移',
   'Deprecated': '已弃用',
