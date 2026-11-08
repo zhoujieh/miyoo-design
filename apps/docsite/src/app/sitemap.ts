@@ -18,12 +18,10 @@
 import type {MetadataRoute} from 'next';
 import {cacheLife} from 'next/cache';
 import {SITE_URL} from '../lib/siteConfig';
-import {CHANGELOG_PAGE_TITLE} from '../lib/pageTitles';
 import {flattenComponentSidebarEntries} from '../components/componentSidebarData';
 import {docTopics} from '../generated/docsRegistry';
 import {packages} from '../generated/packageRegistry';
 import {templateMetadata as templates} from '../generated/templateMetadataRegistry';
-import {blogPosts} from '../generated/blogRegistry';
 
 export type SitemapPage = MetadataRoute.Sitemap[number] & {title: string};
 
@@ -71,22 +69,10 @@ export async function getSitemapPages(): Promise<SitemapPage[]> {
       priority: 0.8,
     },
     {
-      url: url('/blog'),
-      title: 'Blog',
-      changeFrequency: 'weekly',
-      priority: 0.8,
-    },
-    {
-      url: url('/changelog'),
-      title: CHANGELOG_PAGE_TITLE,
-      changeFrequency: 'weekly',
-      priority: 0.6,
-    },
-    {
-      url: url('/community'),
-      title: 'Community',
-      changeFrequency: 'monthly',
-      priority: 0.5,
+      url: url('/legal'),
+      title: 'Legal & licenses',
+      changeFrequency: 'yearly',
+      priority: 0.2,
     },
     {
       url: url('/playground'),
@@ -133,20 +119,12 @@ export async function getSitemapPages(): Promise<SitemapPage[]> {
     priority: 0.6,
   }));
 
-  const blogEntries: SitemapPage[] = blogPosts.map(post => ({
-    url: url(`/blog/${post.slug}`),
-    title: post.title,
-    lastModified: post.date ? new Date(post.date) : now,
-    changeFrequency: 'monthly',
-    priority: 0.6,
-  }));
 
   return [
     ...staticEntries,
     ...componentEntries,
     ...docTopicEntries,
     ...templateEntries,
-    ...blogEntries,
   ];
 }
 
