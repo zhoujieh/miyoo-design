@@ -52,6 +52,7 @@ import {
   shadcnRegistryOrigin,
 } from '../../generated/shadcnRegistry';
 import {trackNavigate} from '../../lib/analytics';
+import {useSiteLanguage} from '../../app/providers';
 import {exampleAnchorId} from '../../lib/exampleAnchor.mjs';
 import {
   shadcnComponentItemPath,
@@ -120,6 +121,7 @@ function OverviewContent({
   showcase,
   hasShowcase,
 }: ComponentDetailClientProps & {hasShowcase: boolean}) {
+  const {text, t} = useSiteLanguage();
   const isHook = comp.params != null;
   const importFrom = comp.importPath ?? `${pkg}/${comp.directory}`;
   const importPath = `import {${comp.moduleName}} from '${importFrom}'`;
@@ -140,7 +142,7 @@ function OverviewContent({
       {comp.usage && (
         <VStack gap={4}>
           <Heading level={2} type="display-3">
-            Usage
+            {text('Usage')}
           </Heading>
           <MarkdownText type="large" weight="normal">
             {comp.usage.description}
@@ -184,7 +186,7 @@ function OverviewContent({
               Examples
             </Heading>
             <Text type="large" weight="normal">
-              Common configurations, variations, and states.
+              {t('Common configurations, variations, and states.', '常见配置、变体和交互状态。')}
             </Text>
           </VStack>
           <VStack gap={10}>
@@ -251,6 +253,7 @@ function ComponentDetailTabs({
   hasAccessibilityTab,
   hasShowcase,
 }: ComponentDetailTabsProps) {
+  const {text} = useSiteLanguage();
   const searchParams = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -293,11 +296,11 @@ function ComponentDetailTabs({
   return (
     <>
       <TabList value={tab} onChange={setTab} hasDivider>
-        <Tab value="overview" label="Overview" />
-        {hasPlayground && <Tab value="properties" label="Properties" />}
-        {hasThemingTab && <Tab value="theming" label="Theming" />}
+        <Tab value="overview" label={text('Overview')} />
+        {hasPlayground && <Tab value="properties" label={text('Properties')} />}
+        {hasThemingTab && <Tab value="theming" label={text('Theming')} />}
         {hasAccessibilityTab && (
-          <Tab value="accessibility" label="Accessibility" />
+          <Tab value="accessibility" label={text('Accessibility')} />
         )}
       </TabList>
 
@@ -391,6 +394,7 @@ export function ComponentDetailClient({
   pkgVersion,
   showcase,
 }: ComponentDetailClientProps) {
+  const {text} = useSiteLanguage();
   const hasShowcase = comp.name in showcaseRegistry;
   const hasPlayground = hasInteractivePlayground(comp);
   const hasThemingTab =
@@ -424,7 +428,7 @@ export function ComponentDetailClient({
               <>
                 {' '}
                 <Badge
-                  label={stabilityBadge.label}
+                  label={text(stabilityBadge.label)}
                   variant={stabilityBadge.variant}
                 />
               </>
