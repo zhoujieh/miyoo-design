@@ -18,10 +18,10 @@ import {Button} from '@astryxdesign/core/Button';
 import {Icon} from '@astryxdesign/core/Icon';
 import {HStack} from '@astryxdesign/core/Layout';
 import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
-import {Search, HeartHandshake, Sun, Moon, Menu} from 'lucide-react';
+import {Search, HeartHandshake, Sun, Moon, Menu, Languages} from 'lucide-react';
 import {GITHUB_REPO} from '../constants';
 import {Text} from '@astryxdesign/core/Text';
-import {useThemeMode} from '../app/providers';
+import {useThemeMode, useSiteLanguage} from '../app/providers';
 import {trackSearch, trackClickCta} from '../lib/analytics';
 import {useAppShellHeaderHeight} from '../lib/useAppShellHeaderHeight';
 import {warmSearch, whenIdle} from '../lib/searchWarmup';
@@ -134,6 +134,7 @@ export function SharedTopNav() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const pathname = usePathname();
   const {mode, themeMode, toggleMode} = useThemeMode();
+  const {locale, setLocale, text, t} = useSiteLanguage();
   // Enabled describes drawer ownership, not whether its automatic hamburger
   // has rendered yet. During SSR AppShell still renders the desktop top bar.
   const {
@@ -206,7 +207,7 @@ export function SharedTopNav() {
     NAV_ITEMS.map(item => (
       <TopNavItem
         key={item.key}
-        label={item.label}
+        label={text(item.label)}
         href={item.href}
         isSelected={getActiveItem() === item.key}
         onClick={onNavigate}
@@ -217,7 +218,7 @@ export function SharedTopNav() {
     <>
       <TopNav
         ref={navRef}
-        label="MiYoo Design navigation"
+        label={t('MiYoo Design navigation', '米由设计导航')}
         heading={
           <TopNavHeading
             heading="MiYoo Design"
@@ -237,8 +238,8 @@ export function SharedTopNav() {
           <HStack gap={2}>
             <HStack gap={0.5}>
               <Button
-                label="Search"
-                tooltip="Search"
+                label={text('Search')}
+                tooltip={text('Search')}
                 variant="ghost"
                 isIconOnly
                 icon={<Search size={20} />}
@@ -254,13 +255,13 @@ export function SharedTopNav() {
               <Button
                 label={
                   mode === 'light'
-                    ? 'Switch to dark mode'
-                    : 'Switch to light mode'
+                    ? text('Switch to dark mode')
+                    : text('Switch to light mode')
                 }
                 tooltip={
                   mode === 'light'
-                    ? 'Switch to dark mode'
-                    : 'Switch to light mode'
+                    ? text('Switch to dark mode')
+                    : text('Switch to light mode')
                 }
                 variant="ghost"
                 isIconOnly
@@ -291,8 +292,16 @@ export function SharedTopNav() {
                 onClick={toggleMode}
               />
               <Button
-                label="Community"
-                tooltip="Community"
+                label={locale === 'zh-CN' ? 'English' : '中文'}
+                tooltip={t('Switch site language', '切换网站语言')}
+                variant="ghost"
+                size="sm"
+                icon={<Languages size={16} />}
+                onClick={() => setLocale(locale === 'zh-CN' ? 'en' : 'zh-CN')}
+              />
+              <Button
+                label={text('Community')}
+                tooltip={text('Community')}
                 variant="ghost"
                 isIconOnly
                 icon={<HeartHandshake size={20} />}
@@ -309,7 +318,7 @@ export function SharedTopNav() {
               />
             </HStack>
             <Button
-              label="Get started"
+              label={text('Get started')}
               variant="primary"
               href="/docs/getting-started"
               onClick={() =>
@@ -319,8 +328,8 @@ export function SharedTopNav() {
             {(!isMobileNavEnabled || renderMode === 'default') && (
               <div {...stylex.props(styles.mobileToggle)}>
                 <Button
-                  label={isMobileNavEnabled ? 'Open navigation' : 'Open menu'}
-                  tooltip="Menu"
+                  label={text(isMobileNavEnabled ? 'Open navigation' : 'Open menu')}
+                  tooltip={text('Menu')}
                   variant="ghost"
                   isIconOnly
                   icon={
@@ -359,7 +368,7 @@ export function SharedTopNav() {
           isOpen={isMenuOpen}
           onOpenChange={setIsMenuOpen}
           side="end"
-          label="MiYoo Design navigation"
+          label={t('MiYoo Design navigation', '米由设计导航')}
           header={<Text weight="bold">MiYoo Design</Text>}>
           <TopNavRenderContext value="drawer">
             <div {...stylex.props(styles.drawerItems)}>
