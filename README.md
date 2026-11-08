@@ -43,7 +43,9 @@ npx --yes pnpm@11.10.0 miyoo:pack
 
 ## 主题状态
 
-`0.1.0-alpha.2` 已接入用户提供的 `miyoo-theme.ts`，作为微柚相册主题。浅色、深色、字体、阴影、动效与组件覆盖均保留导出值；未覆盖的基础参数继承 Astryx Neutral。唯一源为 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`，JS/CSS 由同版本 CLI 构建。产品通过 `MiYooProvider` 应用主题，默认跟随系统，也支持显式浅色或深色。主题包可供设计网站引用；网站自身的界面主题配置独立维护。
+`0.1.0-rc.1` 延续 alpha.2 接入的用户提供的 `miyoo-theme.ts`，作为微柚相册主题。浅色、深色、字体、阴影、动效与组件覆盖均保留导出值；未覆盖的基础参数继承 Astryx Neutral。唯一源为 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`，JS/CSS 由同版本 CLI 构建。产品通过 `MiYooProvider` 应用主题，默认跟随系统，也支持显式浅色或深色。主题包可供设计网站引用；网站自身的界面主题配置独立维护。
+
+首个 RC 继续采用私有 tgz 交付，包含主线 `8bff37bf6` 的圆角级联修复：保留语义 radius token，由 Core 控制组合组件边缘及条件圆角。构建和自动检查不代替产品视觉验收。
 
 ## 工作约定
 

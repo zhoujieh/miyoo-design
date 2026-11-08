@@ -1,6 +1,6 @@
 {
   "name": "@zhoujieh/miyoo-design",
-  "version": "0.1.0-alpha.2",
+  "version": "0.1.0-rc.1",
   "displayName": "MiYoo Design",
   "private": true,
   "description": "MiYoo Design integration for Astryx with the user-provided MiYoo Album light and dark theme.",
