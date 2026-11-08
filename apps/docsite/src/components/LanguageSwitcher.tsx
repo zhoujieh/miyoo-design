@@ -15,11 +15,12 @@ export function LanguageSwitcher({
   const isChinese = locale === 'zh-CN';
   return (
     <Button
-      label={isChinese ? 'English' : '中文'}
+      label={compact ? (isChinese ? '切换到英文' : 'Switch to Chinese') : (isChinese ? 'English' : '中文')}
       tooltip={isChinese ? '切换到英文' : 'Switch to Chinese'}
       variant="ghost"
+      size="md"
       isIconOnly={compact}
-      icon={<Languages size={18} />}
+      icon={<Languages size={20} />}
       data-language-switcher
       onClick={() => {
         setLocale(isChinese ? 'en' : 'zh-CN');
