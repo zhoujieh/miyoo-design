@@ -10,6 +10,7 @@
  */
 
 import {useEffect, useState, type ComponentType, type ReactNode} from 'react';
+import {useSiteLanguage} from '../../app/providers';
 import * as stylex from '@stylexjs/stylex';
 import {Card} from '@astryxdesign/core/Card';
 import {Section} from '@astryxdesign/core/Section';
@@ -86,6 +87,7 @@ function LivePreview({
   entry: ExampleEntry;
   componentName: string;
 }) {
+  const {text} = useSiteLanguage();
   const [Component, setComponent] = useState<ComponentType | null>(null);
   const [error, setError] = useState(false);
 
@@ -105,7 +107,7 @@ function LivePreview({
     return (
       <Center style={{minHeight: 200, width: '100%'}}>
         <Text type="supporting" color="secondary">
-          Preview not available
+          {text('Preview not available')}
         </Text>
       </Center>
     );
@@ -155,6 +157,7 @@ interface ExampleBlockProps {
 }
 
 export function ExampleBlock({entry, componentName}: ExampleBlockProps) {
+  const {text} = useSiteLanguage();
   const [tab, setTab] = useState<string>('description');
 
   return (
@@ -178,15 +181,15 @@ export function ExampleBlock({entry, componentName}: ExampleBlockProps) {
                 alignItems: 'center',
               }}>
               <TabList value={tab} onChange={setTab} size="sm">
-                <Tab value="description" label="Description" />
-                <Tab value="code" label="Code" />
+                <Tab value="description" label={text('Description')} />
+                <Tab value="code" label={text('Code')} />
                 {entry.registryItemPath && (
-                  <Tab value="install" label="Install" />
+                  <Tab value="install" label={text('Install')} />
                 )}
               </TabList>
               {entry.source && (
                 <Button
-                  label="Open in Playground"
+                  label={text('Open in Playground')}
                   variant="ghost"
                   size="sm"
                   // Real anchor (Button renders <a> with href) so right-click /
@@ -206,7 +209,7 @@ export function ExampleBlock({entry, componentName}: ExampleBlockProps) {
           <Section variant="muted" padding={tab === 'code' ? 0 : 4}>
             {tab === 'description' ? (
               <MarkdownText type="body">
-                {entry.description || 'No description available.'}
+                {text(entry.description || 'No description available.')}
               </MarkdownText>
             ) : tab === 'code' ? (
               <CodeExampleBlock
