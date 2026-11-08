@@ -2927,6 +2927,27 @@ async function main() {
     throw new Error('Stale Chinese template entries: '+staleTemplateSlugs.join(', '));
   }
   const {docTopics, docsCount} = await generateDocsRegistry();
+  // The namespaced CLI docs tree has its own authored Chinese sidecars
+  // (for example tokens-color.doc.zh.mjs). Include those existing reviews.
+  const docsTreeDir = path.join(CLI_ROOT, 'assets/docs/tree');
+  if (fs.existsSync(docsTreeDir)) {
+    for (const filename of fs.readdirSync(docsTreeDir)) {
+      if (!filename.endsWith('.doc.zh.mjs')) continue;
+      const sourceFile = path.join(
+        docsTreeDir, filename.replace(/\.doc\.zh\.mjs$/, '.doc.mjs'),
+      );
+      if (!fs.existsSync(sourceFile)) continue;
+      const sourceModule = await import(pathToFileURL(sourceFile).href);
+      const translatedModule = await import(
+        pathToFileURL(path.join(docsTreeDir, filename)).href
+      );
+      collectReferenceZh(
+        authoredChinese,
+        sourceModule.docs,
+        translatedModule.docsZh,
+      );
+    }
+  }
   writeRegistry(
     'authorTranslationsZhCN.ts',
     '// Auto-generated from authored docsZh / .doc.zh.mjs — do not edit\n' +
