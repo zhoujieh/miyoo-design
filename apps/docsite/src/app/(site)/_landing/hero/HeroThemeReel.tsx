@@ -18,6 +18,7 @@
  */
 
 import {useLocale} from '../../../../components/LocaleProvider';
+import {getBrandCopy} from '../../../../lib/miyooBrand';
 import {
   createContext,
   useCallback,
@@ -395,6 +396,8 @@ export function HeroReelProvider({children}: {children: ReactNode}) {
 
 /** Theme-reactive temporary MiYoo lettering, until brand approval. */
 export function HeroReelWordmark() {
+  const {locale} = useLocale();
+  const displayName = getBrandCopy(locale).studioName;
   const reel = useHeroReel();
 
   if (!reel || reel.slides.length === 0) {
@@ -407,7 +410,7 @@ export function HeroReelWordmark() {
           dynamic.wordmarkColor('var(--color-text-accent)'),
         )}>
         <span aria-hidden="true" {...stylex.props(styles.wordmark)}>
-          MiYoo
+          {displayName}
         </span>
       </div>
     );
@@ -422,7 +425,7 @@ export function HeroReelWordmark() {
           dynamic.wordmarkColor(active.wordmarkColor),
         )}>
         <span aria-hidden="true" {...stylex.props(styles.wordmark)}>
-          MiYoo
+          {displayName}
         </span>
       </div>
     </Theme>

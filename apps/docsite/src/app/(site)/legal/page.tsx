@@ -18,10 +18,10 @@ export default function LegalPage() {
         <Text type="body">{copy.upstreamNotice}</Text>
         <Text type="body">{copy.ownNotice}</Text>
         <Link href="https://github.com/meta/astryx/blob/main/LICENSE" target="_blank" hasUnderline>
-          MIT License — Astryx
+          {locale === 'zh-CN' ? 'Astryx MIT 许可证' : 'Astryx MIT License'}
         </Link>
         <Link href="https://github.com/zhoujieh/miyoo-design/blob/main/MIYOO-NOTICE.md" target="_blank" hasUnderline>
-          MiYoo attribution notice
+          {locale === 'zh-CN' ? '米由内容归属说明' : 'MiYoo attribution notice'}
         </Link>
       </VStack>
     </main>
