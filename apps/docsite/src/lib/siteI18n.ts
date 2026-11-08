@@ -40,7 +40,6 @@ const LABELS_ZH: Record<string, string> = {
   'Previous template': '上一个模板',
   'Next template': '下一个模板',
   'Close preview': '关闭预览',
-  'Copy Astryx command': '复制 Astryx 命令',
   'Color Tokens': '颜色令牌',
   'Docs': '文档',
   'Documentation': '文档',

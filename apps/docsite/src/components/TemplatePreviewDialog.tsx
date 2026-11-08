@@ -245,7 +245,7 @@ function TemplatePreviewFooter({
           variant="ghost"
           isIconOnly
           size="lg"
-          label={copiedCommand === 'astryx' ? text('Copied!') : text('Copy Astryx command')}
+          label={copiedCommand === 'astryx' ? text('Copied!') : t('Copy Astryx command', '复制 Astryx 命令')}
           icon={
             <Icon
               icon={copiedCommand === 'astryx' ? 'check' : 'copy'}
