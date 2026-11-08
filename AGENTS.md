@@ -9,6 +9,17 @@
 - 自有资产写入 `packages/miyoo-design/`；网站在 `apps/docsite/`。产品接口、账号和业务跳转留在产品仓库。
 - 优先复用已有 MiYoo 资产，再用 Astryx，再组合；确认复用价值后新增通用组件。不要为每个业务页面提前设计一套组件体系。
 
+## 项目技能
+
+Codex 项目技能位于 `.agents/skills/<name>/SKILL.md`，包含 `name` 与 `description` 元数据，按任务需要读取：
+
+- `create-component`：创建或扩展 MiYoo 共享组件。
+- `create-theme`：创建或调整主题、token 和样式覆盖。
+- `writing-component-docs`：编写组件描述文件、示例与翻译。
+- `dense-compression-protocol`：按请求压缩组件文案为 `docsDense`。
+
+Claude 原入口引用上述共享技能，规则以这里及目标目录的 `AGENTS.md` 为准。新增技能可能需要新建会话才能出现在技能列表中。
+
 ## 资产与版本
 
 - `packages/core`、`packages/cli` 和上游主题等保留上游实现。先用 integration 扩展主题/组件/模板/文档；确需改 Core 时明确记录补丁，并让网站和产品消费同一派生版本。
