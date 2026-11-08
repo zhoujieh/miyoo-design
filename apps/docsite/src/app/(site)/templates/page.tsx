@@ -29,6 +29,7 @@ import {buildTemplatePreviewHref} from '../../../components/templatePreviewUrl';
 import {sortTemplatesByTitle} from '../../../components/templateGalleryOrder';
 import type {TemplatePreviewItem} from '../../../components/TemplatePreviewDialog';
 import {trackOpenPlayground, trackView} from '../../../lib/analytics';
+import {useSiteLanguage} from '../../../app/providers';
 
 const LazyTemplatePreviewDialog = lazy(() =>
   import('../../../components/TemplatePreviewDialog').then(module => ({
@@ -142,6 +143,7 @@ function TemplatePreviewURLSync({
 
 function TemplatesGallery() {
   const {isMobile} = useAppShellMobile();
+  const {t, text} = useSiteLanguage();
 
   // Flat, display-ordered list of available templates. Ordered by category
   // group (per GROUP_ORDER) then name, so the single grid stays stable.
@@ -254,19 +256,19 @@ function TemplatesGallery() {
         <VStack gap={6} align="stretch">
           <VStack gap={2}>
             <Heading level={1} type="display-1" justify="center">
-              Templates
+              {text('Templates')}
             </Heading>
             <Text type="body" color="secondary" justify="center">
-              Ready-to-use page templates to kickstart your project.
+              {t('Ready-to-use page templates to kickstart your project.', '开箱即用的页面模板，帮助你快速启动项目。')}
             </Text>
           </VStack>
           <ToggleButtonGroup
-            label="Filter templates by category"
+            label={text('Filter templates by category')}
             value={activeCategory}
             onChange={value => setActiveCategory(value ?? 'All')}
             xstyle={styles.categoryFilter}>
             {categories.map(category => (
-              <ToggleButton key={category} label={category} value={category} />
+              <ToggleButton key={category} label={text(category)} value={category} />
             ))}
           </ToggleButtonGroup>
         </VStack>
@@ -291,7 +293,7 @@ function TemplatesGallery() {
                 padding={0}
                 width="100%"
                 maxWidth="100%"
-                label={`Preview ${item.name}`}
+                label={t(`Preview ${item.name}`, `预览 ${item.name}`)}
                 onClick={() => openPreview(item.slug)}
                 style={CARD_STYLE}>
                 {isMobile ? (
@@ -316,12 +318,12 @@ function TemplatesGallery() {
                         </VStack>
                         <HStack gap={2}>
                           <Button
-                            label="Preview"
+                            label={text('Preview')}
                             variant="secondary"
                             onClick={() => openPreview(item.slug)}
                           />
                           <Button
-                            label="Open in Playground"
+                            label={text('Open in Playground')}
                             variant="secondary"
                             href={buildTemplatePlaygroundHref(item.slug)}
                             onClick={e => {
