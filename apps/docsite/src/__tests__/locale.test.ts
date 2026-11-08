@@ -1,3 +1,5 @@
+// Copyright (c) MiYoo.
+
 // @vitest-environment jsdom
 
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
@@ -81,9 +83,18 @@ describe('site language', () => {
     expect(translate('An untranslated source paragraph.', 'zh-CN')).toBe(
       'An untranslated source paragraph.',
     );
-    expect(translate('ButtonGroup joins related actions into a single connected control. Use it when multiple buttons represent related choices or operations that belong together visually, like copy/cut/paste, or undo/redo.', 'zh-CN')).toContain('ButtonGroup 将相关操作连接成一个控件');
-    expect(translate('Layout direction of the button group.', 'zh-CN')).toBe('按钮组的布局方向。');
-    expect(translate('Seven radius tokens, from 0px to 9999px.', 'zh-CN')).toBe('提供七级圆角令牌，范围从 0px 到 9999px。');
+    expect(
+      translate(
+        'ButtonGroup joins related actions into a single connected control. Use it when multiple buttons represent related choices or operations that belong together visually, like copy/cut/paste, or undo/redo.',
+        'zh-CN',
+      ),
+    ).toContain('ButtonGroup 将相关操作组合成一个连贯控件');
+    expect(translate('Layout direction of the button group.', 'zh-CN')).toBe(
+      '按钮组的布局方向。',
+    );
+    expect(translate('Seven radius tokens, from 0px to 9999px.', 'zh-CN')).toBe(
+      '提供七级圆角令牌，范围从 0px 到 9999px。',
+    );
   });
 
   it('lets Chinese component searches use the existing canonical search API', () => {

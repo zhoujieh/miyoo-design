@@ -69,3 +69,42 @@ ruleTester.run('copyright-header', copyrightHeaderRule, {
     },
   ],
 });
+
+ruleTester.run(
+  'copyright-header with configured ownership',
+  copyrightHeaderRule,
+  {
+    valid: [
+      {
+        code: '// Copyright (c) MiYoo.\n\nconst x = 1;',
+        options: [{copyright: 'Copyright (c) MiYoo.'}],
+      },
+    ],
+    invalid: [
+      {
+        code: 'const x = 1;',
+        options: [{copyright: 'Copyright (c) MiYoo.'}],
+        errors: [{messageId: 'missingHeader'}],
+        output: '// Copyright (c) MiYoo.\n\nconst x = 1;',
+      },
+      {
+        code: '\n// Copyright (c) MiYoo.\n\nconst x = 1;',
+        options: [{copyright: 'Copyright (c) MiYoo.'}],
+        errors: [{messageId: 'misplacedHeader'}],
+        output: '// Copyright (c) MiYoo.\n\nconst x = 1;',
+      },
+      {
+        code: '// Copyright (c) MiYoo.\n\n// Copyright (c) MiYoo.\n\nconst x = 1;',
+        options: [{copyright: 'Copyright (c) MiYoo.'}],
+        errors: [{messageId: 'duplicateHeader'}],
+        output: '// Copyright (c) MiYoo.\n\nconst x = 1;',
+      },
+      {
+        code: '// Copyright (c) MiYoo.\n\nconst x = 1;',
+        errors: [{messageId: 'missingHeader'}],
+        output:
+          '// Copyright (c) Meta Platforms, Inc. and affiliates.\n\n// Copyright (c) MiYoo.\n\nconst x = 1;',
+      },
+    ],
+  },
+);

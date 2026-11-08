@@ -25,7 +25,9 @@ npx --yes pnpm@11.10.0 miyoo:check
 npx --yes pnpm@11.10.0 miyoo:site
 ```
 
-默认本地入口为 `http://localhost:3000`。首次启动前需完成上面的 workspace build；网站会读取同一源码基线的组件、主题、模板和文档。MiYoo 网站脚本固定读取本仓库源码，避免正式构建切换到上游公开包快照而遗漏私有资产。当前没有自动部署或绑定生产域名。
+默认本地入口为 `http://localhost:3000`。首次启动前需完成上面的 workspace build；网站会读取同一源码基线的组件、主题、模板和文档。MiYoo 网站脚本固定读取本仓库源码，避免正式构建切换到上游公开包快照而遗漏私有资产。设计站通过 Vercel 的 Git 连接部署，`main` 对应正式站；域名与访问保护见 [部署与访问](docs/部署与访问.md)。
+
+开发验证、CI 范围和 AI 技能约定见 [开发说明](docs/development.md)；跟进 Astryx 版本见 [上游更新步骤](UPSTREAM.md#更新步骤)。
 
 ## 在产品中使用
 

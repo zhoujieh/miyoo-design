@@ -15,10 +15,14 @@ import {GITHUB_REPO} from '../constants';
 
 // GitHub profile base, derived from the repo URL (e.g. https://github.com).
 const GITHUB_HOST = new URL(GITHUB_REPO).origin;
+const UPSTREAM_REPO = 'https://github.com/meta/astryx';
 
 /** Turn `#1234` PR references into links to the GitHub PR. */
-export function linkifyPRs(markdown: string): string {
-  return markdown.replace(/(?<!\[)#(\d+)/g, `[#$1](${GITHUB_REPO}/pull/$1)`);
+export function linkifyPRs(
+  markdown: string,
+  repository = UPSTREAM_REPO,
+): string {
+  return markdown.replace(/(?<!\[)#(\d+)/g, `[#$1](${repository}/pull/$1)`);
 }
 
 /**

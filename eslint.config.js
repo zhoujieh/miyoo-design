@@ -1067,4 +1067,19 @@ export default defineConfig(
       '@eslint-react/no-unstable-default-props': 'warn',
     },
   },
+  // MiYoo-owned files keep their own notice; upstream files retain Meta's.
+  {
+    files: [
+      'packages/miyoo-design/**/*.{ts,tsx}',
+      'apps/docsite/src/__tests__/locale.test.ts',
+      'apps/docsite/e2e/site-footer.spec.ts',
+    ],
+    ignores: ['**/*.d.ts', '**/dist/**'],
+    rules: {
+      '@astryx/copyright-header': [
+        'error',
+        {copyright: 'Copyright (c) MiYoo.'},
+      ],
+    },
+  },
 );

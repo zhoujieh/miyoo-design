@@ -14,6 +14,7 @@ import * as fs from 'node:fs';
 import * as path from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {describe, it, expect} from 'vitest';
+import ts from 'typescript';
 import {docs as chatDocs} from '../../../../packages/core/src/Chat/Chat.doc.mjs';
 import {docs as drawerDocs} from '../../../../packages/core/src/Drawer/Drawer.doc.mjs';
 import {docs as drawerHeaderDocs} from '../../../../packages/core/src/Drawer/DrawerHeader.doc.mjs';
@@ -361,7 +362,11 @@ describe('componentRegistry', () => {
 
   it('components have all required fields', () => {
     for (const [pkgName, comps] of Object.entries(components)) {
-      expect(pkgName).toMatch(/^@astryxdesign\//);
+      expect(packages.some(pkg => pkg.name === pkgName)).toBe(true);
+      expect(
+        pkgName === '@astryxdesign/core' ||
+          CONFIGURED_INTEGRATION_PACKAGES.has(pkgName),
+      ).toBe(true);
       for (const comp of comps) {
         expect(comp.name).toBeTruthy();
         expect(comp.moduleName).toBeTruthy();
@@ -1072,8 +1077,38 @@ describe('blockRegistry', () => {
   it('showcase sources contain valid JSX', () => {
     const showcases = blocks.filter(b => b.isShowcase);
     for (const s of showcases) {
-      // Every showcase should have an export default function
-      expect(s.source).toMatch(/export default function/);
+      const source = ts.createSourceFile(
+        `${s.dirName}.tsx`,
+        s.source,
+        ts.ScriptTarget.Latest,
+        true,
+        ts.ScriptKind.TSX,
+      );
+      const {diagnostics = []} = ts.transpileModule(s.source, {
+        fileName: `${s.dirName}.tsx`,
+        reportDiagnostics: true,
+        compilerOptions: {
+          jsx: ts.JsxEmit.ReactJSX,
+          module: ts.ModuleKind.ESNext,
+        },
+      });
+      expect(
+        diagnostics.filter(d => d.category === ts.DiagnosticCategory.Error),
+        s.dirName,
+      ).toEqual([]);
+      expect(
+        source.statements.some(
+          statement =>
+            (ts.isExportAssignment(statement) && !statement.isExportEquals) ||
+            (ts.canHaveModifiers(statement) &&
+              ts
+                .getModifiers(statement)
+                ?.some(
+                  modifier => modifier.kind === ts.SyntaxKind.DefaultKeyword,
+                )),
+        ),
+        `${s.dirName} must export its preview as default`,
+      ).toBe(true);
     }
   });
 });
@@ -1197,26 +1232,40 @@ describe('themeRegistry', () => {
     import.meta.url,
   );
   const registrySource = fs.readFileSync(registryPath, 'utf-8');
+  const themePackages: Array<{
+    name: string;
+    themeName: string;
+    exportName: string;
+    themeSubpath: string;
+  }> = JSON.parse(
+    fs.readFileSync(
+      new URL('../generated/themePackages.json', import.meta.url),
+      'utf-8',
+    ),
+  );
 
   it('generates a themeRegistry file', () => {
     expect(registrySource).toContain('themeObjects');
   });
 
   it('has an import and entry for every theme package', () => {
-    const themePackages = packages.filter(p =>
-      p.name.startsWith('@astryxdesign/theme-'),
+    expect(themePackages.map(pkg => pkg.name)).toEqual(
+      expect.arrayContaining([
+        '@astryxdesign/theme-neutral',
+        '@zhoujieh/miyoo-design',
+      ]),
     );
     expect(themePackages.length).toBeGreaterThan(0);
     for (const pkg of themePackages) {
-      const slug = pkg.name.replace('@astryxdesign/theme-', '');
-      expect(registrySource).toContain(`from '${pkg.name}/built'`);
-      expect(registrySource).toContain(`'${pkg.name}': ${slug}Theme`);
+      expect(packages.some(entry => entry.name === pkg.name)).toBe(true);
+      expect(registrySource).toContain(`from '${pkg.name}${pkg.themeSubpath}'`);
+      expect(registrySource).toContain(`'${pkg.name}': ${pkg.exportName}`);
     }
   });
 
   it('has no entries for non-theme packages', () => {
     const nonTheme = packages.filter(
-      p => !p.name.startsWith('@astryxdesign/theme-'),
+      p => !themePackages.some(theme => theme.name === p.name),
     );
     for (const pkg of nonTheme) {
       expect(registrySource).not.toContain(`'${pkg.name}':`);

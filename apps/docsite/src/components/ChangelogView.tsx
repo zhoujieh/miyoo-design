@@ -18,6 +18,7 @@ import {TabList, Tab} from '@astryxdesign/core/TabList';
 import {Carousel} from '@astryxdesign/core/Carousel';
 import {typeScaleVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {layout} from '../layout.stylex';
+import {GITHUB_REPO} from '../constants';
 import {CHANGELOG_PAGE_TITLE} from '../lib/pageTitles';
 import {useLocale} from './LocaleProvider';
 import {
@@ -157,6 +158,9 @@ export function ChangelogView({
                   linkifyContributors(
                     linkifyPRs(
                       addEmptyReleasePlaceholders(stripTitle(active.content)),
+                      active.pkg.startsWith('@astryxdesign/')
+                        ? undefined
+                        : GITHUB_REPO,
                     ),
                   ),
                   componentNames,

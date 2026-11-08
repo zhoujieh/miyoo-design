@@ -1,5 +1,9 @@
 name: MiYoo foundation check
 on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
     inputs:
       build_site:
@@ -8,20 +12,47 @@ on:
         default: true
 permissions:
   contents: read
+concurrency:
+  group: miyoo-check-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
       NEXT_TELEMETRY_DISABLED: 1
+      DOCSITE_TARGET: canary
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
-          node-version: '24'
-      - run: npx --yes pnpm@11.10.0 install --frozen-lockfile
-      - run: npx --yes pnpm@11.10.0 miyoo:build
-      - run: npx --yes pnpm@11.10.0 miyoo:check
+          node-version-file: .nvmrc
+      - uses: pnpm/action-setup@v4
+        with:
+          run_install: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm miyoo:build
+      - run: pnpm miyoo:check
+      - name: Generate workspace documentation before its tests
+        run: pnpm --filter @astryxdesign/docsite generate
+      - name: Test the complete docsite suite
+        run: pnpm --filter @astryxdesign/docsite test
+      - name: Test affected workspace suites
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [[ -z "$BASE_SHA" || "$BASE_SHA" =~ ^0+$ ]]; then
+            BASE_SHA=$(git rev-parse HEAD^)
+          fi
+          git cat-file -e "$BASE_SHA^{commit}"
+          pnpm exec vitest run --changed "$BASE_SHA" --maxWorkers=2 --passWithNoTests
       - name: Build design website
-        if: inputs.build_site
-        run: npx --yes pnpm@11.10.0 miyoo:site:build
+        if: github.event_name != 'workflow_dispatch' || inputs.build_site
+        run: pnpm miyoo:site:build
+      - name: Check footer interactions in Chromium
+        if: github.event_name != 'workflow_dispatch' || inputs.build_site
+        run: |
+          pnpm exec playwright install --with-deps chromium
+          pnpm exec playwright test --config apps/docsite/playwright.config.ts site-footer.spec.ts

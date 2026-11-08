@@ -22,6 +22,15 @@ describe('linkifyPRs', () => {
     );
   });
 
+  it('can link a fork changelog without rewriting existing upstream links', () => {
+    const repository = 'https://github.com/zhoujieh/miyoo-design';
+    expect(linkifyPRs('Fix (#12)', repository)).toBe(
+      'Fix ([#12](https://github.com/zhoujieh/miyoo-design/pull/12))',
+    );
+    const upstream = '[#2717](https://github.com/meta/astryx/pull/2717)';
+    expect(linkifyPRs(upstream, repository)).toBe(upstream);
+  });
+
   it('leaves already-linked references untouched', () => {
     const already = '[#2717](https://github.com/meta/astryx/pull/2717)';
     expect(linkifyPRs(already)).toBe(already);
@@ -210,9 +219,7 @@ describe('full changelog pipeline', () => {
     ].join('\n');
 
     const out = linkifyContributors(linkifyPRs(md));
-    expect(out).toContain(
-      '[#2717](https://github.com/meta/astryx/pull/2717)',
-    );
+    expect(out).toContain('[#2717](https://github.com/meta/astryx/pull/2717)');
     expect(out).toContain('[@cixzhang](https://github.com/cixzhang)');
     expect(out).toContain('[@ejhammond](https://github.com/ejhammond)');
     // Scoped package bullet must remain a plain bullet.

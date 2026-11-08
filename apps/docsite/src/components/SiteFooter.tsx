@@ -3,6 +3,8 @@
 'use client';
 
 import * as stylex from '@stylexjs/stylex';
+import Image from 'next/image';
+import {HoverCard} from '@astryxdesign/core/HoverCard';
 import {Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {Button} from '@astryxdesign/core/Button';
@@ -12,22 +14,8 @@ import {Divider} from '@astryxdesign/core/Divider';
 import {Section} from '@astryxdesign/core/Section';
 import {DocsVersionFooterLink} from './DocsVersionFooterLink';
 import {useLocale} from './LocaleProvider';
-import {
-  GITHUB_REPO,
-  DISCORD_URL,
-  FACEBOOK_URL,
-  INSTAGRAM_URL,
-  THREADS_URL,
-  X_URL,
-} from '../constants';
-import {
-  GitHubLogo,
-  ThreadsLogo,
-  XLogo,
-  InstagramLogo,
-  FacebookLogo,
-  DiscordLogo,
-} from './logos';
+import {GITHUB_REPO} from '../constants';
+import {GitHubLogo, XLogo, WeChatLogo, XiaohongshuLogo} from './logos';
 
 const MOBILE = '@media (max-width: 768px)';
 
@@ -42,6 +30,12 @@ const styles = stylex.create({
     width: 'auto',
     display: 'block',
     color: 'var(--color-icon-secondary)',
+  },
+  qrCode: {
+    display: 'block',
+    width: 'min(258px, calc(100vw - var(--spacing-12)))',
+    maxWidth: '100%',
+    height: 'auto',
   },
   socialIcon: {
     width: 16,
@@ -123,18 +117,15 @@ const FOOTER_LINKS: ReadonlyArray<{
   {label: 'Changelog', href: '/changelog'},
 ];
 
-const SOCIAL_LINKS: ReadonlyArray<{
-  label: string;
-  href: string;
-  Icon: (props: React.SVGProps<SVGSVGElement>) => React.ReactElement;
-}> = [
-  {label: 'GitHub', href: GITHUB_REPO, Icon: GitHubLogo},
-  {label: 'Astryx Discord', href: DISCORD_URL, Icon: DiscordLogo},
-  {label: 'Astryx Facebook', href: FACEBOOK_URL, Icon: FacebookLogo},
-  {label: 'Astryx Instagram', href: INSTAGRAM_URL, Icon: InstagramLogo},
-  {label: 'Astryx Threads', href: THREADS_URL, Icon: ThreadsLogo},
-  {label: 'Astryx X', href: X_URL, Icon: XLogo},
-];
+const SOCIAL_LINKS = [
+  {label: 'GitHub', href: 'https://github.com/zhoujieh', Icon: GitHubLogo},
+  {label: 'X', href: 'https://x.com/Nickolas_Jee', Icon: XLogo},
+  {
+    label: '小红书',
+    href: 'https://xhslink.cn/o/AVqwQrfswZL',
+    Icon: XiaohongshuLogo,
+  },
+] as const;
 
 const LEGAL_LINKS: ReadonlyArray<{label: string; href: string}> = [
   {label: 'Source and license', href: `${GITHUB_REPO}/blob/main/UPSTREAM.md`},
@@ -163,27 +154,66 @@ function NavLinks() {
   );
 }
 
+function WeChatButton() {
+  return (
+    <HoverCard
+      label="微信公众号"
+      touchTrigger="tap"
+      focusTrigger="always"
+      content={
+        <VStack gap={2}>
+          <Text type="supporting" weight="bold">
+            微信公众号
+          </Text>
+          <Image
+            src="/images/miyoo-wechat-qr.jpg"
+            alt="微信公众号二维码"
+            width={430}
+            height={430}
+            unoptimized
+            {...stylex.props(styles.qrCode)}
+          />
+          <Text type="supporting" color="secondary">
+            微信扫一扫，关注公众号
+          </Text>
+        </VStack>
+      }>
+      <Button
+        label="微信公众号"
+        variant="secondary"
+        isIconOnly
+        icon={
+          <WeChatLogo aria-hidden="true" {...stylex.props(styles.socialIcon)} />
+        }
+      />
+    </HoverCard>
+  );
+}
+
 function SocialButtons() {
-  const {t} = useLocale();
   return (
     <>
-      {SOCIAL_LINKS.map(social => (
-        <Button
-          key={social.label}
-          label={t(social.label)}
-          tooltip={t(social.label)}
-          variant="secondary"
-          isIconOnly
-          icon={
-            <social.Icon
-              aria-hidden="true"
-              {...stylex.props(styles.socialIcon)}
-            />
-          }
-          href={social.href}
-        />
+      {SOCIAL_LINKS.slice(0, 2).map(social => (
+        <SocialLink key={social.label} {...social} />
       ))}
+      <WeChatButton />
+      <SocialLink {...SOCIAL_LINKS[2]} />
     </>
+  );
+}
+
+function SocialLink({label, href, Icon}: (typeof SOCIAL_LINKS)[number]) {
+  return (
+    <Button
+      label={label}
+      tooltip={label}
+      variant="secondary"
+      isIconOnly
+      icon={<Icon aria-hidden="true" {...stylex.props(styles.socialIcon)} />}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+    />
   );
 }
 
@@ -242,9 +272,11 @@ export function SiteFooter({year}: {year: number}) {
               <NavLinks />
             </HStack>
           </GridSpan>
-          <HStack gap={2} align="center" justify="end" xstyle={styles.social}>
-            <SocialButtons />
-          </HStack>
+          <nav aria-label="MiYoo 社交渠道">
+            <HStack gap={2} align="center" justify="end" xstyle={styles.social}>
+              <SocialButtons />
+            </HStack>
+          </nav>
         </Grid>
 
         <Divider />

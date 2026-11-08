@@ -1,7 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 const COPYRIGHT = 'Copyright (c) Meta Platforms, Inc. and affiliates.';
-const COMMENT_TEXT = `// ${COPYRIGHT}`;
 
 const rule = {
   meta: {
@@ -15,15 +14,28 @@ const rule = {
     fixable: 'code',
     messages: {
       duplicateHeader:
-        'File must contain exactly one copyright header: "// Copyright (c) Meta Platforms, Inc. and affiliates."',
-      missingHeader:
-        'File is missing the copyright header: "// Copyright (c) Meta Platforms, Inc. and affiliates."',
+        'File must contain exactly one copyright header: "{{header}}"',
+      missingHeader: 'File is missing the copyright header: "{{header}}"',
       misplacedHeader:
-        'Copyright header must be the first line of the file: "// Copyright (c) Meta Platforms, Inc. and affiliates."',
+        'Copyright header must be the first line of the file: "{{header}}"',
     },
-    schema: [],
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          copyright: {
+            type: 'string',
+            minLength: 1,
+            pattern: /^Copyright \(c\) [^\r\n]+\.$/.source,
+          },
+        },
+        additionalProperties: false,
+      },
+    ],
   },
   create(context) {
+    const copyright = context.options[0]?.copyright ?? COPYRIGHT;
+    const commentText = `// ${copyright}`;
     return {
       Program(node) {
         const source = context.sourceCode ?? context.getSourceCode();
@@ -31,7 +43,7 @@ const rule = {
         const firstToken = source.getFirstToken(node);
 
         const copyrightComments = comments.filter(
-          comment => comment.value.trim() === COPYRIGHT,
+          comment => comment.value.trim() === copyright,
         );
         const [copyrightComment] = copyrightComments;
 
@@ -47,6 +59,7 @@ const rule = {
             node,
             loc: {line: 1, column: 0},
             messageId: 'duplicateHeader',
+            data: {header: commentText},
             fix(fixer) {
               const canonicalHeader =
                 copyrightComments.find(comment =>
@@ -61,7 +74,12 @@ const rule = {
                   );
               }
 
-              return normalizeHeaderFixes(fixer, source, copyrightComments);
+              return normalizeHeaderFixes(
+                fixer,
+                source,
+                copyrightComments,
+                commentText,
+              );
             },
           });
           return;
@@ -72,8 +90,14 @@ const rule = {
             node,
             loc: {line: 1, column: 0},
             messageId: 'misplacedHeader',
+            data: {header: commentText},
             fix(fixer) {
-              return normalizeHeaderFixes(fixer, source, [copyrightComment]);
+              return normalizeHeaderFixes(
+                fixer,
+                source,
+                [copyrightComment],
+                commentText,
+              );
             },
           });
           return;
@@ -83,15 +107,16 @@ const rule = {
           node,
           loc: {line: 1, column: 0},
           messageId: 'missingHeader',
+          data: {header: commentText},
           fix(fixer) {
             const insertOffset = getHeaderInsertOffset(source);
             if (firstToken || insertOffset > 0) {
               return fixer.insertTextAfterRange(
                 [insertOffset, insertOffset],
-                getHeaderInsertionText(source, insertOffset),
+                getHeaderInsertionText(source, insertOffset, commentText),
               );
             }
-            return fixer.insertTextAfterRange([0, 0], `${COMMENT_TEXT}\n`);
+            return fixer.insertTextAfterRange([0, 0], `${commentText}\n`);
           },
         });
       },
@@ -108,7 +133,7 @@ function isCanonicalHeader(source, comment) {
   );
 }
 
-function normalizeHeaderFixes(fixer, source, copyrightComments) {
+function normalizeHeaderFixes(fixer, source, copyrightComments, commentText) {
   const [firstCopyrightComment, ...extraCopyrightComments] = copyrightComments;
   const insertOffset = getHeaderInsertOffset(source);
 
@@ -122,7 +147,7 @@ function normalizeHeaderFixes(fixer, source, copyrightComments) {
           insertOffset,
           getCommentRemovalRange(source, firstCopyrightComment)[1],
         ],
-        `${COMMENT_TEXT}\n\n`,
+        `${commentText}\n\n`,
       ),
       ...extraCopyrightComments.map(comment =>
         fixer.removeRange(getCommentRemovalRange(source, comment)),
@@ -133,7 +158,7 @@ function normalizeHeaderFixes(fixer, source, copyrightComments) {
   return [
     fixer.insertTextAfterRange(
       [insertOffset, insertOffset],
-      getHeaderInsertionText(source, insertOffset),
+      getHeaderInsertionText(source, insertOffset, commentText),
     ),
     ...copyrightComments.map(comment =>
       fixer.removeRange(getCommentRemovalRange(source, comment)),
@@ -159,11 +184,11 @@ function getHeaderInsertOffset(source) {
   return newlineIndex + 1;
 }
 
-function getHeaderInsertionText(source, insertOffset) {
+function getHeaderInsertionText(source, insertOffset, commentText) {
   const hasBlankLineAtInsertion = /^[ \t]*(?:\r\n|\n|\r)/.test(
     source.text.slice(insertOffset),
   );
-  return hasBlankLineAtInsertion ? `${COMMENT_TEXT}\n` : `${COMMENT_TEXT}\n\n`;
+  return hasBlankLineAtInsertion ? `${commentText}\n` : `${commentText}\n\n`;
 }
 
 function getCommentRemovalRange(source, comment) {

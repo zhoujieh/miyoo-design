@@ -9,6 +9,17 @@
 - 自有资产写入 `packages/miyoo-design/`；网站在 `apps/docsite/`。产品接口、账号和业务跳转留在产品仓库。
 - 优先复用已有 MiYoo 资产，再用 Astryx，再组合；确认复用价值后新增通用组件。不要为每个业务页面提前设计一套组件体系。
 
+## 项目技能
+
+Codex 项目技能位于 `.agents/skills/<name>/SKILL.md`，包含 `name` 与 `description` 元数据，按任务需要读取：
+
+- `create-component`：创建或扩展 MiYoo 共享组件。
+- `create-theme`：创建或调整主题、token 和样式覆盖。
+- `writing-component-docs`：编写组件描述文件、示例与翻译。
+- `dense-compression-protocol`：按请求压缩组件文案为 `docsDense`。
+
+Codex 技能引用原 Claude 协议，原文随上游保留；MiYoo 的范围和验证规则见 [开发说明](docs/development.md)。新增技能可能需要新建会话才能出现在技能列表中。
+
 ## 资产与版本
 
 - `packages/core`、`packages/cli` 和上游主题等保留上游实现。先用 integration 扩展主题/组件/模板/文档；确需改 Core 时明确记录补丁，并让网站和产品消费同一派生版本。
@@ -25,7 +36,7 @@
 
 1. 核对需求和实际资产，确定共享影响范围。
 2. 修改自有资产；涉及网站发现/预览时同步接入。
-3. 运行受影响包的构建、`integration check --strict`；公共入口或打包变化时验证外部消费者。涉及网站生成时运行网站构建。
+3. 按 [开发说明](docs/development.md) 运行受影响测试、包构建和 `integration check --strict`；新组件覆盖适用状态、键盘和焦点并提供可运行示例。公共入口或打包变化时验证外部消费者。网站变化先生成数据，再运行网站测试与构建。
 4. 汇报改动、必要验证和未验证项。产品视觉与交互由用户验收，构建成功不代替验收。
 
 上游完整贡献流程保留在 `docs/upstream/AGENTS.astryx.md` 供追溯，不作为 MiYoo 的每次迭代门槛。修改底层组件时按实际影响读取它的技术规格与测试，避免机械全量检查。新增流程只有在解决可复现问题时才沉淀。
@@ -34,7 +45,7 @@
 
 - `origin` 是私有 MiYoo 仓库；`upstream` 是只读 Astryx。禁止向上游推送。
 - 复用匹配分支；需隔离时使用清楚的主题名，不要求编号。Git 写操作串行，不强推或覆盖其他成果。按当前授权提交/同步，PR 按需。
-- 上游自动发布、外部服务和定时工作流已移到 `.github/upstream-workflows/`，不自动执行；MiYoo 只保留手动基础检查入口。
+- 上游自动发布、外部服务和定时工作流已移到 `.github/upstream-workflows/`，不自动执行；MiYoo 基础 CI 在主分支推送、PR 和手动操作时检查构建与测试，不发布包。
 - 网站独立部署在 Vercel 的 `weux / miyoo-design` 项目，生产分支为 `main`；同步到 `main` 会触发设计站构建与发布。只在当前任务授权内同步，核对提交、项目与环境，不误操作旧 WEUX 或产品站点。
 - 网站使用 `miyoo:site` / `miyoo:site:build` 固定读取本仓库资产，不切到上游 `latest` 公开包快照。生产与预览都保持 Vercel Authentication `All Deployments`；`noindex` 不是访问控制。域名、区域和环境配置见 `docs/部署与访问.md`。设计站发布与产品组件包升级、产品发布分别执行。
 - 子代理默认 Luna（`gpt-6-luna`），显式推理等级、任务自包含、按文件职责分工；主代理复核后统一同步。

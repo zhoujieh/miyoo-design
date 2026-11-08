@@ -82,6 +82,19 @@ describe('ChangelogView', () => {
     expect(html).not.toContain('CLI release notes');
   });
 
+  it('keeps upstream and MiYoo PR references on their owning repositories', () => {
+    const changelogs = [
+      {pkg: '@astryxdesign/core', content: '# Core\n\nFix (#2717)'},
+      {pkg: '@zhoujieh/miyoo-design', content: '# MiYoo\n\nFix (#12)'},
+    ];
+    expect(renderChangelog(changelogs, '@astryxdesign/core')).toContain(
+      'https://github.com/meta/astryx/pull/2717',
+    );
+    expect(renderChangelog(changelogs, '@zhoujieh/miyoo-design')).toContain(
+      'https://github.com/zhoujieh/miyoo-design/pull/12',
+    );
+  });
+
   it('orders core first, CLI second, and preserves the remaining order', () => {
     const html = renderChangelog([
       {
