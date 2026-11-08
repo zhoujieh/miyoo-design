@@ -9,6 +9,40 @@ export function isSiteLocale(value: unknown): value is SiteLocale {
 }
 
 const LABELS_ZH: Record<string, string> = {
+  'Component': '组件',
+  'Hook': 'Hook',
+  'Component Example': '组件示例',
+  'Page Template': '页面模板',
+  'Foundation': '设计基础',
+  'Reference': '参考文档',
+  'Guide': '指南',
+  'Authoring': '内容编写',
+  'Migration': '迁移',
+  'Deprecated': '已弃用',
+  'Storybook': '组件演示',
+  'Sandbox': '沙盒',
+  'Open': '打开',
+  'Desktop': '桌面端',
+  'Phone': '手机',
+  'Format code': '格式化代码',
+  'Share': '分享',
+  'Rebuild': '重新构建',
+  'Export': '导出',
+  'Expand': '展开',
+  'Target element': '选择元素',
+  'Viewport size': '视口尺寸',
+  'Preview controls': '预览控件',
+  'Theme name': '主题名称',
+  'Loading': '加载中',
+  'Building': '构建中',
+  'Build finished': '构建完成',
+  'Build error': '构建失败',
+  'Copied!': '已复制',
+  'Previous template': '上一个模板',
+  'Next template': '下一个模板',
+  'Close preview': '关闭预览',
+  'Copy Astryx command': '复制 Astryx 命令',
+  'Color Tokens': '颜色令牌',
   'Docs': '文档',
   'Documentation': '文档',
   'Components': '组件',
@@ -103,7 +137,6 @@ const LABELS_ZH: Record<string, string> = {
   'Practice': '做法',
   'Do': '推荐',
   "Don't": '避免',
-  'Color Tokens': '颜色令牌',
   'Spacing Tokens': '间距令牌',
   'Size Tokens': '尺寸令牌',
   'Radius Tokens': '圆角令牌',
@@ -207,6 +240,22 @@ const COMPONENT_ALIASES_ZH: Record<string, string> = {
   Layout: '布局', Icon: '图标', Heading: '标题', Text: '文本',
   ChatComposer: '聊天输入框', CodeBlock: '代码块', Skeleton: '骨架屏',
 };
+
+const SEARCH_ALIAS_ZH: Record<string, string> = {
+  '按钮': 'Button', '图标按钮': 'IconButton', '输入框': 'TextInput',
+  '文本输入框': 'TextInput', '日历': 'Calendar', '对话框': 'Dialog',
+  '表格': 'Table', '主题': 'theme', '模板': 'template',
+  '组件': 'component', '分页': 'Pagination', '抽屉': 'Drawer',
+  '选项卡': 'TabList', '颜色': 'color', '间距': 'spacing',
+  '设计令牌': 'tokens', '排版': 'typography', '动效': 'motion',
+  '无障碍': 'accessibility', '搜索': 'search',
+};
+
+/** Convert commonly searched Chinese terms to canonical API search terms. */
+export function siteSearchQuery(value: string): string {
+  const trimmed = value.trim();
+  return SEARCH_ALIAS_ZH[trimmed] ?? trimmed;
+}
 
 /** Localize UI labels; unknown strings remain unchanged, including API identifiers. */
 export function siteText(value: string, locale: SiteLocale): string {

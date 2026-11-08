@@ -5,6 +5,7 @@ import {
   isSiteLocale,
   siteText,
   componentSearchTerms,
+  siteSearchQuery,
 } from '../lib/siteI18n';
 
 describe('MiYoo website Chinese-English language', () => {
@@ -30,5 +31,8 @@ describe('MiYoo website Chinese-English language', () => {
     expect(componentSearchTerms('Button', 'Button')).toContain('button');
     expect(componentSearchTerms('Button', 'Button')).toContain('按钮');
     expect(componentSearchTerms('TextInput', 'Text Input')).toContain('文本输入框');
+    expect(siteSearchQuery('按钮')).toBe('Button');
+    expect(siteSearchQuery('theme')).toBe('theme');
+    expect(siteSearchQuery(' 主题 ')).toBe('theme');
   });
 });

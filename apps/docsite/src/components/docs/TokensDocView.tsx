@@ -6,7 +6,7 @@ import {Card} from '@astryxdesign/core/Card';
 import {VStack} from '@astryxdesign/core/Layout';
 import {Theme, useTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
-import {useThemeMode} from '../../app/providers';
+import {useThemeMode, useSiteLanguage} from '../../app/providers';
 import {AnchorHeading} from './AnchorHeading';
 import {
   ColorTokenTable,
@@ -92,11 +92,12 @@ function TokenSection({
   theme: TokenTableProps['theme'];
 }) {
   const {mode} = useThemeMode();
+  const {text} = useSiteLanguage();
   const prose = section.content.filter(block => block.type !== 'table');
   return (
     <VStack gap={4}>
       <AnchorHeading id={id} level={3} type="display-3">
-        {section.title}
+        {text(section.title)}
       </AnchorHeading>
       {prose.map((block, i) => (
         <ContentBlockRenderer key={i} block={block} />

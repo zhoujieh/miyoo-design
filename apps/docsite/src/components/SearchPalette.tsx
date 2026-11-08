@@ -19,6 +19,7 @@ import {Text} from '@astryxdesign/core/Text';
 import {trackSearch} from '../lib/analytics';
 import {createCliSearchSource, searchTarget} from '../lib/cliSearchSource';
 import {searchResultPresentation} from '../lib/cliSearchPresentation';
+import {useSiteLanguage} from '../app/providers';
 
 const styles = stylex.create({
   result: {
@@ -41,6 +42,7 @@ interface SearchPaletteProps {
  */
 export function SearchPalette({isOpen, onOpenChange}: SearchPaletteProps) {
   const router = useRouter();
+  const {text} = useSiteLanguage();
 
   const searchSource = useMemo(() => createCliSearchSource(), []);
 
@@ -77,13 +79,13 @@ export function SearchPalette({isOpen, onOpenChange}: SearchPaletteProps) {
                 {title}
               </Text>
               <Text type="supporting" color="secondary" maxLines={1}>
-                {context}
+                {context.split(' · ').map(part => text(part)).join(' · ')}
               </Text>
             </VStack>
           </HStack>
         );
       }}
-      label="Search docs, components, and templates"
+      label={text('Search docs, components, and templates')}
       value=""
       onValueChange={handleValueChange}
     />

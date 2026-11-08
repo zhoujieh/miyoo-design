@@ -230,7 +230,7 @@ export function DocPageLayout({
       {showAside ? (
         <aside {...stylex.props(styles.aside)}>
           <Outline
-            items={outline?.map(item => ({...item, label: text(item.label)}))}
+            items={(outline ?? []).map(item => ({...item, label: text(item.label)}))}
             label={text('On this page')}
             density="compact"
             onActiveIdChange={setActiveId}

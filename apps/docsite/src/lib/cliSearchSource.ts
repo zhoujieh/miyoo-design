@@ -13,6 +13,7 @@
 
 import type {SearchSource, SearchableItem} from '@astryxdesign/core/Typeahead';
 import type {SiteSearchResult} from './cliSearchTypes';
+import {siteSearchQuery} from './siteI18n';
 import {runningSearchWarmup} from './searchWarmup';
 
 export interface CliSearchItem extends SearchableItem<SiteSearchResult> {
@@ -152,7 +153,7 @@ export function createCliSearchSource(
           });
         });
         const response = await sendQuery(
-          `/api/search?q=${encodeURIComponent(query)}`,
+          `/api/search?q=${encodeURIComponent(siteSearchQuery(query))}`,
           controller.signal,
         );
         if (!response.ok) {

@@ -49,6 +49,7 @@ import {Tooltip} from '@astryxdesign/core/Tooltip';
 import {TemplatePreviewSurface} from './TemplatePreviewSurface';
 import {buildTemplatePlaygroundHref} from './playgroundLink';
 import {trackCopy, trackOpenPlayground, trackNavigate} from '../lib/analytics';
+import {useSiteLanguage} from '../app/providers';
 
 export interface TemplatePreviewItem {
   slug: string;
@@ -178,6 +179,7 @@ function TemplatePreviewHeader({
   isFullscreen,
   onClose,
 }: TemplatePreviewHeaderProps) {
+  const {t} = useSiteLanguage();
   const metadata = (
     <VStack
       gap={0.5}
@@ -197,7 +199,7 @@ function TemplatePreviewHeader({
     <Button
       variant="secondary"
       isIconOnly
-      label="Close preview"
+      label={t('Close preview', '关闭预览')}
       size="lg"
       icon={<Icon icon="close" color="inherit" />}
       onClick={onClose}
@@ -226,6 +228,7 @@ function TemplatePreviewFooter({
   copiedCommand,
   onCopyCommand,
 }: TemplatePreviewFooterProps) {
+  const {t, text} = useSiteLanguage();
   const playgroundHref = buildTemplatePlaygroundHref(item.slug);
 
   const installCommands = (
@@ -242,7 +245,7 @@ function TemplatePreviewFooter({
           variant="ghost"
           isIconOnly
           size="lg"
-          label={copiedCommand === 'astryx' ? 'Copied!' : 'Copy Astryx command'}
+          label={copiedCommand === 'astryx' ? text('Copied!') : text('Copy Astryx command')}
           icon={
             <Icon
               icon={copiedCommand === 'astryx' ? 'check' : 'copy'}
@@ -258,7 +261,7 @@ function TemplatePreviewFooter({
 
   const playgroundButton = (
     <Button
-      label="Open in Playground"
+      label={text('Open in Playground')}
       variant="primary"
       size="lg"
       href={playgroundHref}
@@ -295,6 +298,7 @@ export function TemplatePreviewDialog({
   onIndexChange,
   variant,
 }: TemplatePreviewDialogProps) {
+  const {text, t} = useSiteLanguage();
   const [copiedCommand, setCopiedCommand] = useState<CopiedCommand>(null);
   const [isPending, startTransition] = useTransition();
   const [pendingPreviewItem, setPendingPreviewItem] =
@@ -455,13 +459,13 @@ export function TemplatePreviewDialog({
         <>
           <div {...stylex.props(styles.navArrow, styles.navPrev)}>
             <Tooltip
-              content={`Previous: ${items[(index - 1 + count) % count]?.name}`}
+              content={t(`Previous: ${items[(index - 1 + count) % count]?.name}`, `上一个：${items[(index - 1 + count) % count]?.name}`)}
               placement="end">
               <Button
                 variant="secondary"
                 size="lg"
                 isIconOnly
-                label="Previous template"
+                label={text('Previous template')}
                 icon={<Icon icon="chevronLeft" color="inherit" />}
                 onClick={() => go(-1)}
                 xstyle={styles.navArrowButton}
@@ -470,13 +474,13 @@ export function TemplatePreviewDialog({
           </div>
           <div {...stylex.props(styles.navArrow, styles.navNext)}>
             <Tooltip
-              content={`Next: ${items[(index + 1) % count]?.name}`}
+              content={t(`Next: ${items[(index + 1) % count]?.name}`, `下一个：${items[(index + 1) % count]?.name}`)}
               placement="start">
               <Button
                 variant="secondary"
                 size="lg"
                 isIconOnly
-                label="Next template"
+                label={text('Next template')}
                 icon={<Icon icon="chevronRight" color="inherit" />}
                 onClick={() => go(1)}
                 xstyle={styles.navArrowButton}
