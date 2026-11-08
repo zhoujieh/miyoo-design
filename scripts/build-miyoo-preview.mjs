@@ -122,6 +122,12 @@ await build({
 // Astryx extracts and separates StyleX layers in writeBundle. Inline only
 // AFTER that hook has finished, including the stylesheet it adds to the HTML.
 let html = await readFile(path.join(outDir, 'index.html'), 'utf8');
+// Add document metadata before embedding registry examples: those JavaScript
+// strings can themselves contain a literal closing head tag.
+const sourceCommit = process.env.VERCEL_GIT_COMMIT_SHA;
+if (sourceCommit && /^[a-f0-9]{40}$/.test(sourceCommit)) {
+  html = html.replace('</head>', `<meta name="miyoo-preview-commit" content="${sourceCommit}" /></head>`);
+}
 const tags = [...html.matchAll(/<(?:script|link)\b[^>]*>/gi)].map(match => match[0]);
 for (const tag of tags) {
   const script = /^<script\b/i.test(tag);
@@ -171,10 +177,6 @@ for (const tag of markup.matchAll(/<link\b[^>]*>/gi)) {
   }
 }
 
-const sourceCommit = process.env.VERCEL_GIT_COMMIT_SHA;
-if (sourceCommit && /^[a-f0-9]{40}$/.test(sourceCommit)) {
-  html = html.replace('</head>', `<meta name="miyoo-preview-commit" content="${sourceCommit}" /></head>`);
-}
 await mkdir(path.join(appDir, 'public'), {recursive: true});
 await writeFile(path.join(appDir, 'public/miyoo-preview.html'), html);
 console.log(`MiYoo isolated preview: ${(Buffer.byteLength(html) / 1024 / 1024).toFixed(1)} MB, runtime and compiler inline.`);
