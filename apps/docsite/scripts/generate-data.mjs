@@ -2921,7 +2921,7 @@ async function main() {
         CLI_ROOT, 'assets/templates/pages', slug, 'template.doc.mjs',
       );
       return !fs.existsSync(docPath) ||
-        !/\\bscaffold:\\s*true\\b/.test(fs.readFileSync(docPath, 'utf8'));
+        !/\bscaffold:\s*true\b/.test(fs.readFileSync(docPath, 'utf8'));
     });
   if (staleTemplateSlugs.length) {
     throw new Error('Stale Chinese template entries: '+staleTemplateSlugs.join(', '));
