@@ -9,6 +9,7 @@ import {Heading, Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
 import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {layout} from '../../../layout.stylex';
+import {useSiteLanguage} from '../../../app/providers';
 
 // Editorial-style "about" section: a left-anchored heading block sits
 // alongside three feature columns. Each feature column leads with a
@@ -235,29 +236,30 @@ const columns: AboutColumn[] = [
 ];
 
 function AboutHeading() {
+  const {t} = useSiteLanguage();
   return (
     <VStack gap={4} xstyle={styles.headingBlock}>
       <Heading level={2} type="display-2" color="primary">
-        Astryx powers over 13,000 apps
+        {t('Astryx powers over 13,000 apps', 'Astryx 已服务超过 13,000 款应用')}
       </Heading>
       <Text type="large" weight="normal" color="secondary">
-        Astryx has grown inside Meta over the last eight years, shaped by the
-        engineers, designers, and product teams who depend on it every day.
+        {t('Astryx has grown inside Meta over the last eight years, shaped by the engineers, designers, and product teams who depend on it every day.', 'Astryx 在 Meta 内部历经八年发展，由每天使用它的工程师、设计师和产品团队共同打磨。')}
       </Text>
     </VStack>
   );
 }
 
 function AboutColumn({column}: {column: AboutColumn}) {
+  const {text} = useSiteLanguage();
   return (
     <VStack gap={3} xstyle={styles.column}>
       <span {...stylex.props(styles.shapeSlot)}>{column.shape}</span>
       <VStack gap={2}>
         <Heading level={2} color="primary">
-          {column.title}
+          {text(column.title)}
         </Heading>
         <Text type="body" color="primary">
-          {column.description}
+          {text(column.description)}
         </Text>
       </VStack>
       <Link
@@ -266,7 +268,7 @@ function AboutColumn({column}: {column: AboutColumn}) {
         href={column.ctaHref}
         hasUnderline={false}
         xstyle={styles.cta}>
-        {column.ctaLabel}
+        {text(column.ctaLabel)}
       </Link>
     </VStack>
   );
