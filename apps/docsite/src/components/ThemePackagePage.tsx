@@ -26,7 +26,7 @@ import {buildPlaygroundHref} from './playgroundLink';
 import {themeObjects} from '../generated/themeRegistry';
 import type {ThemeExplorerPackage} from './themeExplorerData';
 import {trackCopy, trackOpenPlayground, trackToggle} from '../lib/analytics';
-import {useThemeMode} from '../app/providers';
+import {useThemeMode, useSiteLanguage} from '../app/providers';
 import {ThemeHeading} from './ThemeHeading';
 import {
   ThemeExplorerActions,
@@ -344,6 +344,7 @@ interface ThemeActionsProps {
 // Playground" is secondary. The preview mode toggle lives beside the page
 // title (ThemeHeading), not here.
 function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
+  const {t, text} = useSiteLanguage();
   const slug = packageNameToSlug(selectedPkgName);
   const command = themeScaffoldCommand(slug);
   // Capitalize the slug for the popover copy — some theme packages have no
@@ -354,12 +355,11 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
     <ThemeExplorerActions>
       <Popover
         width={300}
-        label="Use this theme"
+        label={text('Use this theme')}
         content={
           <VStack gap={2}>
             <Text type="body">
-              Run this in a terminal in your project to add {displayName} as a
-              theme file you can edit.
+              {t(`Run this in a terminal in your project to add ${displayName} as a theme file you can edit.`, `在项目终端中运行以下命令，即可添加可编辑的 ${displayName} 主题文件。`)}
             </Text>
             <CodeBlock
               code={command}
@@ -387,7 +387,7 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
             {...triggerProps}
             variant="primary"
             size="lg"
-            label="Use this theme"
+            label={text('Use this theme')}
             xstyle={styles.actionButton}
           />
         )}
@@ -396,7 +396,7 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
       <Button
         variant="secondary"
         size="lg"
-        label="Try in Playground"
+        label={text('Try in Playground')}
         href={customizeHref}
         xstyle={styles.actionButton}
         onClick={() => {
@@ -427,6 +427,7 @@ export function ThemePackagePage({
   themePackages,
   showcaseSource,
 }: ThemePackagePageProps) {
+  const {text} = useSiteLanguage();
   // Preview color mode. `siteMode` is the docsite's already-resolved concrete
   // light/dark — the provider maps its default `system` to the OS preference
   // (falling back to light on the first paint), so the preview never sees
@@ -546,6 +547,7 @@ export function ThemePackagePage({
       : 'Switch preview to light mode';
   const modeToggleIcon =
     mode === 'light' ? <Moon size={16} /> : <Sun size={16} />;
+  const localizedModeToggleLabel = text(modeToggleLabel);
 
   // Open in Playground destination: the main /playground seeded with
   // the theme-showcase template in the code editor (#code) and the
@@ -649,7 +651,7 @@ export function ThemePackagePage({
           isVisible={showMobileBar}
           selector={
             <Selector
-              label="Theme"
+              label={text('Theme')}
               isLabelHidden
               size="sm"
               placement="above"
@@ -663,8 +665,8 @@ export function ThemePackagePage({
               variant="ghost"
               size="sm"
               isIconOnly
-              label={modeToggleLabel}
-              tooltip={modeToggleLabel}
+              label={localizedModeToggleLabel}
+              tooltip={localizedModeToggleLabel}
               icon={modeToggleIcon}
               onClick={handleToggleMode}
             />
