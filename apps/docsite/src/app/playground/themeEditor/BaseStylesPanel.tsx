@@ -440,7 +440,10 @@ export function BaseStylesPanel({
                 size="sm"
                 placeholder={t('Custom')}
                 controlXstyle={styles.fullWidthField}
-                options={FONT_OPTIONS}
+                options={FONT_OPTIONS.map(option => ({
+                  ...option,
+                  label: t(option.label),
+                }))}
                 value={fontValue(token)}
                 onChange={(val: string) => onTokenChange(token, val)}
               />

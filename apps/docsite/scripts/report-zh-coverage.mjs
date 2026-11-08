@@ -4,93 +4,60 @@
 // Strict mode is the release gate. Code examples, API identifiers and URLs
 // are excluded by source type, not auto-translated.
 import {readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync} from 'node:fs';
-import {dirname, join, relative, extname} from 'node:path';
+import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {parse} from '@babel/parser';
+import {
+  normalize, exclusionReason, translationProblem, readStaticValue,
+  loadRuntimeCatalog, scanUiSource, scanBrandSource,
+} from './lib/i18n-audit.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(root, '..', '..');
 const i18nDir = join(root, 'src/lib/i18n');
 const generatedDir = join(root, 'src/generated');
-const normalize = s => typeof s === 'string' ? s.replace(/\s+/g, ' ').trim() : '';
 const catalog = new Map();
 const occurrences = new Map();
 const parseErrors = [];
-const approvedOriginals = new Set([
-  'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML',
-  'StyleX', 'Tailwind', 'GitHub', 'MiYoo Design', 'MiYoo', '米由设计', 'Astryx',
-  'API', 'CLI', 'MCP', 'Vercel', 'Storybook', 'npm', 'pnpm',
-]);
-const keysOfText = new Set([
-  'label', 'title', 'description', 'placeholder', 'caption', 'heading',
-  'subheading', 'message', 'tooltip', 'helperText', 'emptyLabel',
-  'aria-label', 'ariaLabel', 'error', 'success', 'hint', 'text',
-]);
-const englishWord = /[a-z]{2,}/i;
+const excluded = [];
+const bindingReview = [];
+const dynamicCopy = [];
+const catalogOverrides = [];
 
-function human(value) {
-  const t = normalize(value);
-  if (!t || !englishWord.test(t) || approvedOriginals.has(t)) return false;
-  if (/^(?:https?:|\/|\.\/|@|--|#|var\(|[a-z_-]+\.(?:js|tsx?|css)|[A-Z][a-zA-Z]*\.[a-zA-Z]+)/.test(t)) return false;
-  if (!/[\s-]/.test(t) && /^[a-zA-Z0-9_\-./]+$/.test(t)) {
-    // PascalCase APIs and low-level property identifiers are not UI copy.
-    if (/^[a-z]+[A-Z]|^use[A-Z]|^[A-Z][a-z]+[A-Z]/.test(t)) return false;
-    if (/^[a-z0-9_]+$/.test(t)) return false;
-    return t.length >= 3 && /^[A-Z][a-z]+$/.test(t);
-  }
-  if (/^[\d\s.:/+\-|]+$/.test(t)) return false;
-  return true;
-}
-
-function add(area, path, field, value) {
+function add(area, path, field, value, extra = {}) {
   const source = normalize(value);
-  if (!human(source)) return;
-  const key = area + '\0' + source;
-  const item = occurrences.get(key) ?? {area, source, locations: []};
-  if (item.locations.length < 4) item.locations.push({path, field});
+  const reason = exclusionReason(value);
+  if (reason) {
+    if (!['empty', 'non-English', 'already-Chinese'].includes(reason)) {
+      excluded.push({area, source, reason, path, field, ...extra});
+    }
+    return;
+  }
+  const key = area + '\0' + source + (extra.translation != null ? '\0' + path + '\0' + field + '\0' + (extra.line ?? '') : '');
+  const item = occurrences.get(key) ?? {area, source, locations: [], occurrenceCount: 0};
+  item.occurrenceCount++;
+  if (item.locations.length < 4) item.locations.push({path, field, ...extra});
+  if (extra.translation != null) item.translation = extra.translation;
   occurrences.set(key, item);
 }
 
 function getRegistry(file, symbol) {
-  const src = readFileSync(join(generatedDir, file), 'utf8');
-  const match = src.match(new RegExp('export const ' + symbol + '(?::[^=\\n]+)?\\s*=\\s*'));
-  if (!match) throw new Error('Missing generated registry '+file+':'+symbol);
-  const from = match.index + match[0].length;
-  const to = src.indexOf(';\n', from);
-  if (to < 0) throw new Error('Could not parse generated registry ' + file);
-  return JSON.parse(src.slice(from, to));
+  return readStaticValue(readFileSync(join(generatedDir, file), 'utf8'), symbol, file);
 }
 
 function loadCatalog() {
-  for (const name of readdirSync(i18nDir)) {
-    if (!/\.zh-CN\.ts$/.test(name)) continue;
-    const source = readFileSync(join(i18nDir, name), 'utf8');
-    const ast = parse(source, {sourceType: 'module', plugins: ['typescript']});
-    function walk(node) {
-      if (!node || typeof node !== 'object') return;
-      if (node.type === 'ObjectProperty') {
-        const key = node.key?.value ?? node.key?.name;
-        const value = node.value?.value;
-        if (typeof key === 'string' && typeof value === 'string') {
-          const k = normalize(key);
-          if (catalog.has(k) && catalog.get(k) !== value) {
-            parseErrors.push('Conflicting translations of "' + k + '" in ' + name);
-          }
-          catalog.set(k, value);
-        }
-      }
-      for (const [k, v] of Object.entries(node)) {
-        if (k === 'loc' || k === 'extra' || k === 'comments' || k === 'tokens') continue;
-        if (Array.isArray(v)) v.forEach(walk);
-        else if (v && typeof v === 'object') walk(v);
-      }
-    }
-    walk(ast.program);
-  }
-  const authored = getRegistry('authorTranslationsZhCN.ts', 'authorZhCN');
-  for (const [key, value] of Object.entries(authored)) {
-    if (!catalog.has(normalize(key))) catalog.set(normalize(key), value);
-  }
+  const loaded = loadRuntimeCatalog(join(i18nDir, 'messages.ts'));
+  for (const [key, value] of loaded.catalog) catalog.set(key, value);
+  parseErrors.push(...loaded.errors);
+  catalogOverrides.push(...loaded.overrides);
+}
+
+function scanBrand() {
+  const path = 'apps/docsite/src/lib/miyooBrand.ts';
+  const result = scanBrandSource(readFileSync(join(repo, path), 'utf8'), path);
+  parseErrors.push(...result.errors);
+  for (const pair of result.pairs) add('brand', path, pair.field, pair.source, {
+    binding: 'bilingual-catalog', translation: pair.translation,
+  });
 }
 
 function contentProse(block, path) {
@@ -185,71 +152,70 @@ function scanTsx() {
       rel.includes('/src/app/(site)/_landing/BlogShowcase.tsx')
     ) continue;
     const source=readFileSync(file,'utf8');
-    let ast;
-    try {
-      ast=parse(source,{sourceType:'module',plugins:['typescript','jsx'],errorRecovery:true});
-    } catch (error) {
-      parseErrors.push('Unable to scan '+rel+': '+error.message); continue;
-    }
-    function walk(node) {
-      if(!node || typeof node!=='object')return;
-      if(node.type==='JSXText') add(area,rel,'JSX text',node.value);
-      if(node.type==='JSXAttribute') {
-        const name=node.name?.name;
-        if(keysOfText.has(name)) {
-          const v=node.value;
-          if(v?.type==='StringLiteral')add(area,rel,'attribute '+name,v.value);
-          if(v?.type==='JSXExpressionContainer' && v.expression?.type==='StringLiteral') add(area,rel,'attribute '+name,v.expression.value);
-        }
-      }
-      if(node.type==='CallExpression' && node.callee?.type==='Identifier' && node.callee.name==='t' && node.arguments[0]?.type==='StringLiteral') {
-        add(area,rel,'translation call',node.arguments[0].value);
-      }
-      if(node.type==='ObjectProperty') {
-        const key=node.key?.name??node.key?.value;
-        if(keysOfText.has(key)&&node.value?.type==='StringLiteral')add(area,rel,'object '+key,node.value.value);
-      }
-      for(const [k,v] of Object.entries(node)) {
-        if(k==='loc'||k==='extra'||k==='comments'||k==='tokens')continue;
-        if(Array.isArray(v))v.forEach(walk);
-        else if(v && typeof v==='object')walk(v);
+    const consumerFile = join(root, 'src/app/playground/themeEditor/BaseStylesPanel.tsx');
+    const context = rel.endsWith('/playground/themeEditor/constants.ts') && existsSync(consumerFile)
+      ? {themeConsumerSource: readFileSync(consumerFile, 'utf8')} : {};
+    const scan = scanUiSource(source, rel, context);
+    parseErrors.push(...scan.errors);
+    for (const entry of scan.entries) {
+      add(area, rel, entry.field, entry.source, {line: entry.line, binding: entry.binding, ...(entry.translation != null ? {translation: entry.translation} : {})});
+      if (entry.binding === 'raw' && !exclusionReason(entry.source)) {
+        bindingReview.push({area, path: rel, ...entry,
+          note: 'Raw JSX: a dictionary entry alone does not prove runtime localization.'});
       }
     }
-    walk(ast.program);
+    dynamicCopy.push(...scan.dynamic.map(entry => ({area, path: rel, ...entry})));
   }
 }
 
-loadCatalog();
-scanDocs();
-scanTsx();
+try {
+  loadCatalog();
+  scanDocs();
+  scanTsx();
+  scanBrand();
+} catch (error) {
+  parseErrors.push('Incomplete inventory: ' + error.message);
+}
 
 const scopes={};
 const missing=[];
 for(const x of occurrences.values()) {
-  const ok=catalog.has(x.source) && normalize(catalog.get(x.source))!==x.source;
+  const problem = translationProblem(x.source, x.translation ?? catalog.get(x.source));
+  const ok = problem == null;
   const s=scopes[x.area]??={translated:0,missing:0};
   s[ok?'translated':'missing']++;
-  if(!ok)missing.push(x);
+  if(!ok)missing.push({...x, reason: problem});
 }
 missing.sort((a,b)=>a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
 const total=Object.values(scopes).reduce((n,s)=>n+s.translated+s.missing,0);
 const translated=Object.values(scopes).reduce((n,s)=>n+s.translated,0);
+if (!total) parseErrors.push('Inventory unexpectedly empty; coverage cannot be certified.');
 const report={
   generatedAt:new Date().toISOString(),
-  model:'Unique English UI and documentation strings by content surface; code identifiers and snippets excluded',
-  totals:{total,translated,missing:total-translated,coverage:total?Number((100*translated/total).toFixed(2)):0},
+  model:'Static catalog coverage; not a measurement of rendered-page translation coverage',
+  metric:'catalog-availability',
+  runtimeVerified:false,
+  inventoryComplete:parseErrors.length===0,
+  totals:{total,translated,missing:total-translated,coverage:parseErrors.length?null:total?Number((100*translated/total).toFixed(2)):0},
   scopes,
   parseErrors,
   missing,
+  excluded,
+  bindingReview,
+  dynamicCopy,
+  catalogOverrides,
 };
 mkdirSync(generatedDir,{recursive:true});
 writeFileSync(join(generatedDir,'i18nCoverageReport.json'),JSON.stringify(report,null,2)+'\n');
-console.log('MiYoo i18n coverage: '+translated+'/'+total+' ('+report.totals.coverage+'%) — '+report.totals.missing+' untranslated entries.');
+console.log('MiYoo i18n catalog coverage (not rendered UI coverage): '+translated+'/'+total+' ('+report.totals.coverage+'%) — '+report.totals.missing+' untranslated entries.');
 for(const [area,s] of Object.entries(scopes))console.log('  '+area+': '+s.translated+' translated / '+s.missing+' missing');
 for(const area of Object.keys(scopes)){
   const examples=missing.filter(x=>x.area===area).slice(0,3);
   for(const item of examples)console.log('    MISSING '+JSON.stringify(item.source.slice(0,110))+' @ '+item.locations[0]?.path);
 }
+console.log('Raw JSX candidates needing runtime-binding review: ' + bindingReview.length);
+console.log('Dynamic text expressions needing review: ' + dynamicCopy.length);
+console.log('Auditable technical exclusions: ' + excluded.length);
 if(parseErrors.length) {
   console.warn('i18n inventory scan warnings: '+parseErrors.length);
   for(const warning of parseErrors) console.warn('  '+warning);
