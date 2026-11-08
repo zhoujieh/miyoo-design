@@ -10,7 +10,7 @@ export const normalize = value => typeof value === 'string'
 const technicalNames = new Set([
   'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML', 'StyleX',
   'Tailwind', 'GitHub', 'MiYoo', 'Astryx', 'API', 'CLI', 'MCP', 'Vercel',
-  'Storybook', 'npm', 'pnpm', 'Inter', 'Roboto', 'DM Sans', 'Figtree', 'Poppins',
+  'Storybook', 'Astryx CLI', 'npm', 'pnpm', 'Inter', 'Roboto', 'DM Sans', 'Figtree', 'Poppins',
   'IBM Plex Sans', 'Source Sans', 'Noto Sans', 'S', 'M', 'L', 'XL', 'XXL', 'px', 'rem', 'em',
 ]);
 const literal = `(?:'(?:[^'\\\\]|\\\\.)*'|"(?:[^"\\\\]|\\\\.)*"|true|false|null|undefined|[+-]?\\d+(?:\\.\\d+)?)`;
@@ -47,7 +47,9 @@ export function exclusionReason(value) {
 }
 
 export function placeholderNames(text) {
-  return [...new Set([...String(text).matchAll(/\{([A-Za-z_][\w]*)\}/g)]
+  // Markdown code contains JS imports/object syntax, not message placeholders.
+  const prose = String(text).replace(/(`+)[\s\S]*?\1/g, '');
+  return [...new Set([...prose.matchAll(/\{([A-Za-z_][\w]*)\}/g)]
     .map(m => m[1]))].sort();
 }
 export function translationProblem(source, target) {
@@ -230,7 +232,9 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
     if (ts.isJsxElement(node)) {
       const tag = node.openingElement.tagName.getText(tree);
       walk(node.openingElement);
-      if (!codeTags.has(tag)) for (const child of node.children) {
+      const codeText = tag === 'Text' && node.openingElement.attributes.properties.some(
+        attr => ts.isJsxAttribute(attr) && attr.name.text === 'type' && textOf(attr.initializer) === 'code');
+      if (!codeTags.has(tag) && !codeText) for (const child of node.children) {
         if (ts.isJsxText(child)) emit(child, child.text, 'JSX text', tag === 'LocalizedText' ? 'lookup' : 'raw');
         else if (ts.isJsxExpression(child) && child.expression) {
           directExpression(child.expression, 'JSX child', tag === 'LocalizedText' ? 'lookup' : 'raw');

@@ -1,7 +1,7 @@
 // MiYoo full-site language coverage inventory.
 // Run AFTER generate-data.mjs. It reports missing visible content rather than
 // treating a dictionary key count as a measure of site-wide completion.
-// Strict mode is the release gate. Code examples, API identifiers and URLs
+// Strict mode additionally requires complete translation coverage. Code examples, API identifiers and URLs
 // are excluded by source type, not auto-translated.
 import {readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync} from 'node:fs';
 import {dirname, join, relative} from 'node:path';
@@ -179,12 +179,28 @@ try {
 
 const scopes={};
 const missing=[];
+const fallback=[];
+const invalidTranslations=[];
+// Validate supplied catalogs even when a key is not currently used by a page.
+for (const [source, target] of catalog) {
+  const problem = translationProblem(source, target);
+  if (problem && (problem !== 'unchanged-translation' || !exclusionReason(source))) {
+    invalidTranslations.push({source, reason: problem});
+  }
+}
 for(const x of occurrences.values()) {
   const problem = translationProblem(x.source, x.translation ?? catalog.get(x.source));
   const ok = problem == null;
   const s=scopes[x.area]??={translated:0,missing:0};
   s[ok?'translated':'missing']++;
-  if(!ok)missing.push({...x, reason: problem});
+  if(!ok) {
+    const item = {...x, reason: problem};
+    missing.push(item);
+    // Only absent values can use the runtime's English fallback. An empty,
+    // unchanged or malformed supplied translation remains a quality error.
+    if (x.translation == null && !catalog.has(x.source)) fallback.push(item);
+    else invalidTranslations.push(item);
+  }
 }
 missing.sort((a,b)=>a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
 const total=Object.values(scopes).reduce((n,s)=>n+s.translated+s.missing,0);
@@ -198,6 +214,9 @@ const report={
   inventoryComplete:parseErrors.length===0,
   totals:{total,translated,missing:total-translated,coverage:parseErrors.length?null:total?Number((100*translated/total).toFixed(2)):0},
   scopes,
+  policy: {englishFallbackAllowed: true, completenessRequired: process.argv.includes('--strict')},
+  fallback,
+  invalidTranslations,
   parseErrors,
   missing,
   excluded,
@@ -220,9 +239,18 @@ if(parseErrors.length) {
   console.warn('i18n inventory scan warnings: '+parseErrors.length);
   for(const warning of parseErrors) console.warn('  '+warning);
 }
-// A production release cannot silently publish partial Chinese coverage.
-const strict = process.argv.includes('--strict') || process.env.VERCEL_ENV === 'production';
-if(strict&&(missing.length||parseErrors.length)) {
-  console.error('Missing site translations. See src/generated/i18nCoverageReport.json before publishing.');
-  process.exitCode=1;
+// English fallback is permitted by the current release policy. Keep the full
+// missing inventory and an explicit --strict gate for Chinese completion.
+const strict = process.argv.includes('--strict');
+console.log('English fallback entries: ' + fallback.length);
+console.log('Invalid supplied translations: ' + invalidTranslations.length);
+if (parseErrors.length || invalidTranslations.length || (strict && fallback.length)) {
+  console.error('Site translation check failed: ' + parseErrors.length + ' scan errors, ' +
+    invalidTranslations.length + ' invalid translations' +
+    (strict ? ', ' + fallback.length + ' missing translations (--strict)' : '') +
+    '. See src/generated/i18nCoverageReport.json.');
+  process.exitCode = 1;
+} else if (fallback.length) {
+  console.warn('Incomplete Chinese coverage: ' + fallback.length +
+    ' entries may fall back to English. This build does not certify full localization.');
 }

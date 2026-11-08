@@ -98,7 +98,7 @@ export const extrasZhCN: Record<string, string> = {
   'Astryx Library': 'Astryx 设计库',
   'Official Figma library, by Meta (@meta).':
     'Meta（@meta）提供的官方 Figma 设计库。',
-  'Astryx for Figma': 'Astryx for Figma',
+  'Astryx for Figma': 'Astryx 的 Figma 工具',
   'Community-built by AItoPeople (@aitopeople).':
     '由社区成员 AItoPeople（@aitopeople）制作。',
   'Astryx Design System for Figma v0.1': 'Astryx Figma 设计系统 v0.1',

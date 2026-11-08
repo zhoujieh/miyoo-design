@@ -31,7 +31,7 @@ for (const [value, reason] of [
   ['@astryxdesign/core/Button', 'package-name'], ['/docs/theme', 'path'],
   ['https://example.invalid/docs', 'URL'], ['tokens.stylex.ts', 'filename'],
   ['`isDisabled`', 'inline-code'], ['```ts\nconst x = 1;\n```', 'code-fence'],
-  ['Inter', 'technical-name'], ['TypeScript', 'technical-name'],
+  ['Astryx CLI', 'technical-name'], ['Inter', 'technical-name'], ['TypeScript', 'technical-name'],
 ]) {
   test(`technical exclusion has explicit reason: ${value}`, () => assert.equal(exclusionReason(value), reason));
 }
@@ -213,9 +213,11 @@ test('strict end-to-end: genuinely missing text fails', () => withTemp(root => {
   const {run,report} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'}, ['--strict']);
   assert.equal(run.status, 1); assert.ok(report.missing.some(x => x.source === 'Please sign in'));
 }));
-test('production end-to-end: untranslated content fails without --strict', () => withTemp(root => {
-  const {run} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'}, [], 'production');
-  assert.equal(run.status, 1);
+test('production end-to-end: absent translations allow English fallback without --strict', () => withTemp(root => {
+  const {run,report} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'}, [], 'production');
+  assert.equal(run.status, 0, run.stderr);
+  assert.ok(report.fallback.some(x => x.source === 'Please sign in'));
+  assert.equal(report.invalidTranslations.length, 0);
 }));
 test('preview end-to-end: reports missing entries without silently discarding them', () => withTemp(root => {
   const {run,report} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'});
@@ -288,3 +290,37 @@ test('inline locale pair cannot certify an unrelated untranslated occurrence', (
   assert.equal(run.status, 1);
   assert.ok(report.missing.some(e=>e.source==='Start'));
 }));
+
+test('Text code typography keeps API syntax verbatim while labels remain translatable', () => {
+  const r = scanUiSource('<><Text type="code" aria-label="API syntax">prop:value</Text><Text>base</Text><Text type="body">Read the guide</Text></>', 'a.tsx');
+  assert.deepEqual(r.entries.map(e => normalize(e.source)), ['API syntax', 'base', 'Read the guide']);
+});
+
+for (const [target, reason] of [['', 'missing-translation'], ['Save {count}', 'unchanged-translation'], ['保存', 'placeholder-mismatch']]) {
+  test(`production rejects supplied ${reason} even with English fallback`, () => withTemp(root => {
+    const {run,report} = runReport(root, {source:'<Text>{t("Save {count}")}</Text>', map:{'Save {count}':target}}, [], 'production');
+    assert.equal(run.status, 1);
+    assert.equal(report.fallback.length, 0);
+    assert.ok(report.invalidTranslations.some(x => x.reason === reason));
+  }));
+}
+test('production rejects a broken catalog entry even if the page never references it', () => withTemp(root => {
+  const {run,report} = runReport(root, {map:{Save:'保存', 'Unused {count}':'未使用'}}, [], 'production');
+  assert.equal(run.status, 1);
+  assert.ok(report.invalidTranslations.some(x => x.source === 'Unused {count}'));
+}));
+test('production rejects scan errors with English fallback enabled', () => withTemp(root => {
+  const {run,report} = runReport(root, {missingRegistry:true}, [], 'production');
+  assert.equal(run.status, 1);
+  assert.equal(report.inventoryComplete, false);
+}));
+test('production strict mode still requires zero missing translations', () => withTemp(root => {
+  const {run} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'}, ['--strict'], 'production');
+  assert.equal(run.status, 1);
+}));
+
+test('Markdown code imports are not message placeholders; prose placeholders stay required', () => {
+  assert.deepEqual(placeholderNames("Import `{Theme}` and set {count}"), ['count']);
+  assert.equal(translationProblem("See the guide", "参见指南：`import {Theme} from 'example'`"), null);
+  assert.equal(translationProblem("Set {count}", "设置 `{count}`"), 'placeholder-mismatch');
+});
