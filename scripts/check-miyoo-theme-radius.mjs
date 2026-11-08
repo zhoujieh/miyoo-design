@@ -43,9 +43,10 @@ assert(css.includes('--astryx-dialog-padding: var(--spacing-4);'), 'Dialog paddi
 
 const websiteButton = website.match(/button:\s*\{\s*base:\s*\{([^}]+)\}/)?.[1];
 assert(websiteButton, 'Website button theme missing');
-assert(websiteButton.includes("'--_button-radius': 'var(--radius-full)'"),
-  'Website standalone buttons must remain pill shaped');
-assert(!websiteButton.includes('borderRadius:'),
-  'Website theme must not defeat grouped button edge radii');
+assert.match(websiteButton,
+  /^\s*':not\(\.astryx-button-group \*, \.astryx-input-group \*\)':\s*\{\s*borderRadius:\s*'var\(--radius-full\)',?\s*$/,
+  'Website pills must use the public radius property only outside connected groups');
+assert(!websiteButton.includes('--_button-radius'),
+  'Website theme must not author private component variables');
 
 console.log('MiYoo theme radius cascade: OK (10 targets, built assets, website pills)');

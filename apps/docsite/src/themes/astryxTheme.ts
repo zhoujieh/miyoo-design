@@ -122,11 +122,13 @@ export const astryxTheme = defineTheme({
   },
 
   components: {
-    // Keep standalone buttons pill-shaped via the radius variable, not a
-    // theme-layer border-radius shorthand that defeats ButtonGroup edge rules.
+    // Keep standalone buttons pill-shaped with the public CSS property.
+    // Group members keep Core's connected-edge corner rules.
     button: {
       base: {
-        '--_button-radius': 'var(--radius-full)',
+        ':not(.astryx-button-group *, .astryx-input-group *)': {
+          borderRadius: 'var(--radius-full)',
+        },
       },
     },
     // TopNav items: remove the "pill" background on the selected state and
