@@ -185,11 +185,6 @@ export function DocsShell({children, nav}: DocsShellProps) {
                   href="/docs/getting-started"
                   isSelected={pathname === '/docs/getting-started'}
                 />
-                <SideNavItem
-                  label={t("What's New")}
-                  href="/changelog"
-                  isSelected={pathname === '/changelog'}
-                />
               </SideNavSection>
 
               {/* Guide */}

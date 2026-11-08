@@ -2,7 +2,8 @@
 
 'use client';
 
-import {LocalizedText, useLocale} from '../../../components/LocaleProvider';
+import {useLocale} from '../../../components/LocaleProvider';
+import {getBrandCopy, type BrandColumn} from '../../../lib/miyooBrand';
 import type {ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {VStack} from '@astryxdesign/core/Layout';
@@ -123,13 +124,7 @@ const styles = stylex.create({
   },
 });
 
-type AboutColumn = {
-  title: string;
-  description: string;
-  ctaLabel: string;
-  ctaHref: string;
-  shape: ReactNode;
-};
+type AboutColumn = BrandColumn & {shape: ReactNode};
 
 // All three decorative shapes are inherited verbatim from the
 // pre-redesign AboutShowcase (origin/main) — the original file
@@ -208,61 +203,38 @@ function YellowDiamondShape() {
   );
 }
 
-const columns: AboutColumn[] = [
-  {
-    title: 'Design for speed',
-    description:
-      'Foundations you can trust, speed you can feel. The system is built so teams stop reinventing the basics and start shipping the ideas that matter.',
-    ctaLabel: 'Get started in minutes →',
-    ctaHref: '/docs/getting-started',
-    shape: <PinkBlobShape />,
-  },
-  {
-    title: 'Built by the people who use it',
-    description:
-      'The system gets sharper when we put it to work in the real world. Using it in context strengthens the whole system for everyone.',
-    ctaLabel: 'Learn how to contribute →',
-    ctaHref: '/community',
-    shape: <LavenderCloudShape />,
-  },
-  {
-    title: "Ready for what's next",
-    description:
-      'The quality bar is accelerating. Astryx pairs opinionated foundations with flexible patterns so your system keeps pace, no matter how the craft evolves.',
-    ctaLabel: "See what's new →",
-    ctaHref: '/changelog',
-    shape: <YellowDiamondShape />,
-  },
+// Decorative shapes, not finalized brand symbols.
+const SHAPES: readonly ReactNode[] = [
+  <PinkBlobShape />,
+  <LavenderCloudShape />,
+  <YellowDiamondShape />,
 ];
 
 function AboutHeading() {
+  const {locale} = useLocale();
+  const brand = getBrandCopy(locale);
   return (
     <VStack gap={4} xstyle={styles.headingBlock}>
       <Heading level={2} type="display-2" color="primary">
-        <LocalizedText>{'Astryx powers over 13,000 apps'}</LocalizedText>
+        {brand.aboutTitle}
       </Heading>
       <Text type="large" weight="normal" color="secondary">
-        <LocalizedText>
-          {
-            'Astryx has grown inside Meta over the last eight years, shaped by the engineers, designers, and product teams who depend on it every day.'
-          }
-        </LocalizedText>
+        {brand.aboutDescription}
       </Text>
     </VStack>
   );
 }
 
 function AboutColumn({column}: {column: AboutColumn}) {
-  const {t} = useLocale();
   return (
     <VStack gap={3} xstyle={styles.column}>
       <span {...stylex.props(styles.shapeSlot)}>{column.shape}</span>
       <VStack gap={2}>
         <Heading level={2} color="primary">
-          {t(column.title)}
+          {column.title}
         </Heading>
         <Text type="body" color="primary">
-          {t(column.description)}
+          {column.description}
         </Text>
       </VStack>
       <Link
@@ -271,13 +243,18 @@ function AboutColumn({column}: {column: AboutColumn}) {
         href={column.ctaHref}
         hasUnderline={false}
         xstyle={styles.cta}>
-        {t(column.ctaLabel)}
+        {column.ctaLabel}
       </Link>
     </VStack>
   );
 }
 
 export function AboutShowcase() {
+  const {locale} = useLocale();
+  const columns: AboutColumn[] = getBrandCopy(locale).aboutColumns.map((column, index) => ({
+    ...column,
+    shape: SHAPES[index],
+  }));
   return (
     <VStack as="section" align="center" width="100%">
       {/* sectionLayout / grid / columnsGrid are kept as plain <div>s

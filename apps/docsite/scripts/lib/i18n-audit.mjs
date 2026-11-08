@@ -1,0 +1,306 @@
+// Static, non-executing helpers for MiYoo's localization inventory.
+// TypeScript is already a docsite devDependency; no new runtime dependency.
+import ts from 'typescript';
+import {readFileSync, existsSync} from 'node:fs';
+import {dirname, resolve, extname, sep} from 'node:path';
+
+export const normalize = value => typeof value === 'string'
+  ? value.replace(/\s+/g, ' ').trim() : '';
+
+const technicalNames = new Set([
+  'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML', 'StyleX',
+  'Tailwind', 'GitHub', 'MiYoo', 'Astryx', 'API', 'CLI', 'MCP', 'Vercel',
+  'Storybook', 'npm', 'pnpm', 'Inter', 'Roboto', 'DM Sans', 'Figtree', 'Poppins',
+  'IBM Plex Sans', 'Source Sans', 'Noto Sans', 'S', 'M', 'L', 'XL', 'XXL', 'px', 'rem', 'em',
+]);
+const literal = `(?:'(?:[^'\\\\]|\\\\.)*'|"(?:[^"\\\\]|\\\\.)*"|true|false|null|undefined|[+-]?\\d+(?:\\.\\d+)?)`;
+const literalUnion = new RegExp(`^${literal}(?:\\s*\\|\\s*${literal})+$`);
+const genericFonts = new Set(['serif', 'sans-serif', 'monospace', 'cursive',
+  'fantasy', 'system-ui', 'ui-serif', 'ui-sans-serif', 'ui-monospace']);
+
+/** Return a reason only for an entirely technical value, never a prose prefix. */
+export function exclusionReason(value) {
+  const s = normalize(value);
+  if (!s) return 'empty';
+  if (!/[A-Za-z]/.test(s)) return 'non-English';
+  if (technicalNames.has(s)) return 'technical-name';
+  if (/^(?:https?:\/\/|mailto:|tel:)[^\s<>]+$/.test(s)) return 'URL';
+  if (/^(?:\.\.?\/|\/)[^\s<>]+$/.test(s)) return 'path';
+  if (/^@[\w.-]+\/[\w./-]+$/.test(s)) return 'package-name';
+  if (/^--[a-z][\w-]*$/.test(s)) return 'CSS-variable';
+  if (/^\.[a-z_][\w-]*$/i.test(s)) return 'CSS-selector';
+  if (/^#[\da-f]{3,8}$/i.test(s)) return 'CSS-color';
+  if (/^var\(--[\w-]+(?:,\s*[^()]+)?\)$/.test(s)) return 'CSS-value';
+  if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:px|rem|em|ms|s|vh|vw|ch|fr|%)$/.test(s)) return 'CSS-dimension';
+  if (/^[\w./-]+\.(?:tsx?|jsx?|mjs|cjs|css|json|md)$/.test(s)) return 'filename';
+  if (literalUnion.test(s)) return 'literal-type-union';
+  if (/^`[^`\n]+`$/.test(s)) return 'inline-code';
+  if (/^```[^\n]*\n[\s\S]*\n```\s*$/.test(value)) return 'code-fence';
+  const fonts = s.split(',').map(v => v.trim());
+  if (fonts.length > 1 && genericFonts.has(fonts.at(-1)) && fonts.every(f =>
+    /^[\w-]+$/.test(f) || /^"[^"\n]+"$/.test(f) || /^'[^'\n]+'$/.test(f))) {
+    return 'CSS-font-stack';
+  }
+  // A Chinese sentence containing an API name is not an English source key.
+  if (/\p{Script=Han}/u.test(s)) return 'already-Chinese';
+  return null;
+}
+
+export function placeholderNames(text) {
+  return [...new Set([...String(text).matchAll(/\{([A-Za-z_][\w]*)\}/g)]
+    .map(m => m[1]))].sort();
+}
+export function translationProblem(source, target) {
+  if (typeof target !== 'string' || !normalize(target)) return 'missing-translation';
+  if (normalize(source) === normalize(target)) return 'unchanged-translation';
+  if (JSON.stringify(placeholderNames(source)) !== JSON.stringify(placeholderNames(target))) {
+    return 'placeholder-mismatch';
+  }
+  return null;
+}
+
+export function parseSource(source, file = 'source.tsx') {
+  const kind = extname(file) === '.tsx' ? ts.ScriptKind.TSX : ts.ScriptKind.TS;
+  const tree = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true, kind);
+  const errors = tree.parseDiagnostics.map(d => {
+    const loc = tree.getLineAndCharacterOfPosition(d.start ?? 0);
+    return `${file}:${loc.line + 1}:${loc.character + 1}: ${ts.flattenDiagnosticMessageText(d.messageText, ' ')}`;
+  });
+  return {tree, errors};
+}
+function nameOf(node) {
+  return node && (ts.isIdentifier(node) || ts.isStringLiteral(node)) ? node.text : null;
+}
+function unwrap(node) {
+  while (node && (ts.isAsExpression(node) || ts.isTypeAssertionExpression(node) ||
+    ts.isSatisfiesExpression(node) || ts.isParenthesizedExpression(node))) node = node.expression;
+  return node;
+}
+function textOf(node) {
+  node = unwrap(node);
+  return node && (ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node))
+    ? node.text : null;
+}
+
+/** Static export reader: does not import/eval repository code. */
+export function readStaticValue(source, symbol, file = 'registry.ts') {
+  const {tree, errors} = parseSource(source, file);
+  if (errors.length) throw new Error(errors.join('\n'));
+  const vars = new Map();
+  for (const statement of tree.statements) if (ts.isVariableStatement(statement)) {
+    for (const d of statement.declarationList.declarations) {
+      if (ts.isIdentifier(d.name)) vars.set(d.name.text, d.initializer);
+    }
+  }
+  const resolving = new Set();
+  function evaluate(node) {
+    node = unwrap(node);
+    if (!node) throw new Error(`Missing static value: ${symbol} in ${file}`);
+    const str = textOf(node);
+    if (str != null) return str;
+    if (ts.isNumericLiteral(node)) return Number(node.text);
+    if (node.kind === ts.SyntaxKind.TrueKeyword) return true;
+    if (node.kind === ts.SyntaxKind.FalseKeyword) return false;
+    if (node.kind === ts.SyntaxKind.NullKeyword) return null;
+    if (ts.isPrefixUnaryExpression(node) && node.operator === ts.SyntaxKind.MinusToken) return -evaluate(node.operand);
+    if (ts.isIdentifier(node) && vars.has(node.text)) {
+      if (resolving.has(node.text)) throw new Error(`Static cycle: ${node.text} in ${file}`);
+      resolving.add(node.text); const value = evaluate(vars.get(node.text)); resolving.delete(node.text);
+      return value;
+    }
+    if (ts.isArrayLiteralExpression(node)) return node.elements.map(evaluate);
+    if (ts.isObjectLiteralExpression(node)) {
+      const value = Object.create(null);
+      for (const property of node.properties) {
+        if (ts.isSpreadAssignment(property)) Object.assign(value, evaluate(property.expression));
+        else if (ts.isPropertyAssignment(property) && nameOf(property.name) != null) {
+          const key = nameOf(property.name);
+          if (Object.hasOwn(value, key)) throw new Error(`Duplicate static key ${key} in ${file}`);
+          value[key] = evaluate(property.initializer);
+        } else throw new Error(`Non-static property in ${file}`);
+      }
+      return value;
+    }
+    throw new Error(`Unsupported static expression ${ts.SyntaxKind[node.kind]} in ${file}`);
+  }
+  if (!vars.has(symbol)) throw new Error(`Missing registry export ${symbol} in ${file}`);
+  return evaluate(vars.get(symbol));
+}
+
+/** Follow the actual imports/spread order in messages.ts, not every loose file. */
+export function loadRuntimeCatalog(messagesPath) {
+  const source = readFileSync(messagesPath, 'utf8');
+  const {tree, errors} = parseSource(source, messagesPath);
+  const imports = new Map();
+  for (const s of tree.statements) if (ts.isImportDeclaration(s) && ts.isStringLiteral(s.moduleSpecifier)) {
+    const bindings = s.importClause?.namedBindings;
+    if (bindings && ts.isNamedImports(bindings)) for (const e of bindings.elements) {
+      imports.set(e.name.text, {symbol: e.propertyName?.text ?? e.name.text, path: s.moduleSpecifier.text});
+    }
+  }
+  let root;
+  for (const s of tree.statements) if (ts.isVariableStatement(s)) {
+    for (const d of s.declarationList.declarations) if (nameOf(d.name) === 'zhCN') root = unwrap(d.initializer);
+  }
+  const catalog = new Map(), owners = new Map(), overrides = [];
+  if (!root || !ts.isObjectLiteralExpression(root)) errors.push('Missing literal zhCN catalog in messages.ts');
+  for (const p of root?.properties ?? []) {
+    try {
+      if (!ts.isSpreadAssignment(p) || !ts.isIdentifier(p.expression)) throw new Error('Unsupported zhCN catalog entry');
+      const imported = imports.get(p.expression.text);
+      if (!imported || !imported.path.startsWith('.')) throw new Error('Catalog must use named local imports');
+      const base = resolve(dirname(messagesPath), imported.path);
+      const file = [base, base + '.ts', base + '.tsx', base + '.mjs'].find(existsSync);
+      if (!file) throw new Error(`Missing catalog module ${imported.path}`);
+      const entries = readStaticValue(readFileSync(file, 'utf8'), imported.symbol, file);
+      for (const [rawKey, value] of Object.entries(entries)) {
+        if (typeof value !== 'string') throw new Error(`Non-string translation for ${rawKey}`);
+        // Runtime normalizes the lookup, not dictionary keys. Preserve raw keys here.
+        const key = rawKey, previous = owners.get(key);
+        if (catalog.has(key) && catalog.get(key) !== value) {
+          if (previous?.includes(`${sep}generated${sep}`) || previous?.endsWith(`${sep}reviewed-fallback.zh-CN.ts`)) {
+            overrides.push({key, from: previous, to: file, reason: 'existing-translation-precedence'});
+          }
+          else errors.push(`Conflicting translations of "${key}" in ${previous} and ${file}`);
+        }
+        catalog.set(key, value); owners.set(key, file);
+      }
+    } catch (error) { errors.push(error.message); }
+  }
+  for (const key of [...catalog.keys()]) {
+    const canonical = normalize(key);
+    if (key === canonical) continue;
+    if (!catalog.has(canonical)) errors.push(`Unreachable whitespace key ${JSON.stringify(key)}; use ${JSON.stringify(canonical)}`);
+    else overrides.push({key, canonical, reason: 'unreachable-whitespace-alias'});
+    catalog.delete(key);
+  }
+  return {catalog, errors, overrides};
+}
+
+const visibleKeys = new Set(['label', 'title', 'description', 'placeholder', 'caption',
+  'heading', 'subheading', 'message', 'tooltip', 'helperText', 'emptyLabel',
+  'aria-label', 'ariaLabel', 'error', 'success', 'hint', 'text', 'alt']);
+const codeTags = new Set(['code', 'pre', 'Code', 'CodeBlock']);
+
+/** Return source candidates and raw JSX evidence separately from catalog coverage. */
+export function scanUiSource(source, file = 'source.tsx', context = {}) {
+  const {tree, errors} = parseSource(source, file);
+  const entries = [], dynamic = [];
+  function emit(node, value, field, binding = 'data', extra = {}) {
+    if (typeof value !== 'string') return;
+    const loc = tree.getLineAndCharacterOfPosition(node.getStart(tree));
+    entries.push({source: value, field, binding, line: loc.line + 1, ...extra});
+  }
+  function directExpression(node, field, binding) {
+    node = unwrap(node);
+    const text = textOf(node);
+    if (text != null) emit(node, text, field, binding);
+    else if (node && ts.isConditionalExpression(node)) {
+      const condition = unwrap(node.condition);
+      const left = condition && ts.isBinaryExpression(condition) ? condition.left : null;
+      const right = condition && ts.isBinaryExpression(condition) ? condition.right : null;
+      const isZh = condition && ts.isBinaryExpression(condition) &&
+        condition.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken &&
+        ((ts.isIdentifier(left) && left.text === 'locale' && textOf(right) === 'zh-CN') ||
+          (ts.isIdentifier(right) && right.text === 'locale' && textOf(left) === 'zh-CN'));
+      const zh = textOf(node.whenTrue), en = textOf(node.whenFalse);
+      if (isZh && zh != null && en != null && /\p{Script=Han}/u.test(zh)) {
+        emit(node, en, field, 'inline-bilingual', {translation: zh});
+      } else {
+        directExpression(node.whenTrue, field, binding); directExpression(node.whenFalse, field, binding);
+      }
+    } else if (node && ts.isTemplateExpression(node) && /[a-z]{2}/i.test(
+      node.head.text + node.templateSpans.map(s => s.literal.text).join(''))) {
+      dynamic.push({field, line: tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1,
+        expression: node.getText(tree)});
+    }
+  }
+  function walk(node) {
+    if (ts.isTypeNode(node) || ts.isImportDeclaration(node)) return;
+    if (ts.isCallExpression(node) && node.expression.getText(tree) === 'stylex.create') return;
+    if (ts.isJsxFragment(node)) {
+      for (const child of node.children) {
+        if (ts.isJsxText(child)) emit(child, child.text, 'JSX text', 'raw');
+        else if (ts.isJsxExpression(child) && child.expression) {
+          directExpression(child.expression, 'JSX child', 'raw'); walk(child.expression);
+        } else walk(child);
+      }
+      return;
+    }
+    if (ts.isJsxElement(node)) {
+      const tag = node.openingElement.tagName.getText(tree);
+      walk(node.openingElement);
+      if (!codeTags.has(tag)) for (const child of node.children) {
+        if (ts.isJsxText(child)) emit(child, child.text, 'JSX text', tag === 'LocalizedText' ? 'lookup' : 'raw');
+        else if (ts.isJsxExpression(child) && child.expression) {
+          directExpression(child.expression, 'JSX child', tag === 'LocalizedText' ? 'lookup' : 'raw');
+          walk(child.expression);
+        } else walk(child);
+      }
+      return;
+    }
+    if (ts.isJsxAttribute(node) && visibleKeys.has(node.name.text)) {
+      const value = node.initializer;
+      if (value && ts.isStringLiteral(value)) emit(value, value.text, 'attribute ' + node.name.text, 'raw');
+      else if (value && ts.isJsxExpression(value) && value.expression) directExpression(value.expression, 'attribute ' + node.name.text, 'raw');
+    }
+    if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 't') {
+      directExpression(node.arguments[0], 'translation call', 'lookup');
+    }
+    if (ts.isPropertyAssignment(node) && visibleKeys.has(nameOf(node.name))) {
+      const value = textOf(node.initializer);
+      if (value != null) {
+        let owner = node;
+        while (owner && !ts.isVariableDeclaration(owner)) owner = owner.parent;
+        const valueProperty = node.parent && ts.isObjectLiteralExpression(node.parent)
+          ? node.parent.properties.find(p => ts.isPropertyAssignment(p) && nameOf(p.name) === 'value') : null;
+        const number = valueProperty && ts.isNumericLiteral(valueProperty.initializer)
+          ? Number(valueProperty.initializer.text) : NaN;
+        const ratio = value.match(/^(\d+\.\d+) — (.+)$/);
+        // This one source adapter matches the actual BaseStylesPanel composition:
+        // numeric prefix is formatted, only its caption is passed to t().
+        const consumer = context.themeConsumerSource ?? '';
+        const composed = file.replace(/\\/g, '/').endsWith('/playground/themeEditor/constants.ts') &&
+          nameOf(owner?.name) === 'RATIO_OPTIONS' && nameOf(node.name) === 'label' &&
+          ratio && Number(ratio[1]) === number &&
+          consumer.includes('RATIO_OPTIONS.map(opt =>') &&
+          consumer.includes('opt.value.toFixed(3)') &&
+          consumer.includes("t(opt.label.split(' — ')[1] ?? opt.label)");
+        emit(node, composed ? ratio[2] : value,
+          composed ? 'formatted ratio caption' : 'object ' + nameOf(node.name),
+          composed ? 'lookup' : 'data');
+      }
+    }
+    ts.forEachChild(node, walk);
+  }
+  walk(tree);
+  return {entries, errors, dynamic};
+}
+
+/** Validate both sides of MiYoo's independent brand catalog, field by field. */
+export function scanBrandSource(source, file) {
+  const pairs = [], errors = [];
+  let content;
+  try { content = readStaticValue(source, 'CONTENT', file); }
+  catch (error) { return {pairs, errors: [error.message]}; }
+  function visit(en, zh, key) {
+    if (typeof en === 'string') {
+      if (typeof zh !== 'string') { errors.push(`Missing Chinese brand field ${key}`); return; }
+      if (!exclusionReason(en)) {
+        const problem = translationProblem(en, zh);
+        if (problem) errors.push(`${problem} in brand field ${key}`);
+        pairs.push({source: en, translation: zh, field: key});
+      }
+    } else if (Array.isArray(en)) {
+      if (!Array.isArray(zh) || en.length !== zh.length) { errors.push(`Brand array mismatch ${key}`); return; }
+      en.forEach((v, i) => visit(v, zh[i], `${key}[${i}]`));
+    } else if (en && typeof en === 'object') {
+      if (!zh || typeof zh !== 'object') { errors.push(`Missing brand object ${key}`); return; }
+      if (Object.keys(zh).some(k => !Object.hasOwn(en, k))) errors.push(`Extra Chinese brand field in ${key}`);
+      for (const [k, v] of Object.entries(en)) visit(v, zh[k], key ? `${key}.${k}` : k);
+    }
+  }
+  if (!content?.en || !content['zh-CN']) errors.push('Both en and zh-CN brand catalogs are required');
+  else visit(content.en, content['zh-CN'], '');
+  return {pairs, errors};
+}

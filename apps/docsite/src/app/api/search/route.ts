@@ -80,8 +80,7 @@ export async function GET(request: Request): Promise<Response> {
         result => result.package == null || DOCUMENTED.has(result.package),
       )
     : response.data.results;
-  const matchCount = FILTERED ? kept.length : response.data.matchCount;
-  const results = kept.slice(0, LIMIT).map(result => {
+  const enriched = kept.map(result => {
     const href = searchResultHref(result, links as SearchLinkTables);
     const siteTitle = searchResultTitle(
       result,
@@ -100,6 +99,13 @@ export async function GET(request: Request): Promise<Response> {
       ...(siteCategory ? {siteCategory} : {}),
     };
   });
+  // Do not surface archived upstream blogs or community pages in MiYoo search.
+  const brandedResults = enriched.filter(result =>
+    typeof result.href !== 'string' ||
+    !/^\/(blog|community|changelog)(\/|$)/.test(result.href),
+  );
+  const results = brandedResults.slice(0, LIMIT);
+  const matchCount = brandedResults.length;
   return Response.json(
     {...response, data: {...response.data, matchCount, results}},
     {

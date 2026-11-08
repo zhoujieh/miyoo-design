@@ -5,8 +5,8 @@ import {Suspense} from 'react';
 import {PlaygroundClient} from './PlaygroundClient';
 
 export const metadata: Metadata = {
-  title: 'Astryx Playground',
-  description: 'Interactive code playground for Astryx components',
+  title: 'MiYoo Playground',
+  description: 'Interactive playground for MiYoo Design components and themes',
 };
 
 export default function PlaygroundPage() {

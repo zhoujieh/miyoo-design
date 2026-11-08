@@ -5,29 +5,12 @@
 import * as stylex from '@stylexjs/stylex';
 import {Text} from '@astryxdesign/core/Text';
 import {Link} from '@astryxdesign/core/Link';
-import {Button} from '@astryxdesign/core/Button';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
 import {Grid, GridSpan} from '@astryxdesign/core/Grid';
 import {Divider} from '@astryxdesign/core/Divider';
 import {Section} from '@astryxdesign/core/Section';
-import {DocsVersionFooterLink} from './DocsVersionFooterLink';
 import {useLocale} from './LocaleProvider';
-import {
-  GITHUB_REPO,
-  DISCORD_URL,
-  FACEBOOK_URL,
-  INSTAGRAM_URL,
-  THREADS_URL,
-  X_URL,
-} from '../constants';
-import {
-  GitHubLogo,
-  ThreadsLogo,
-  XLogo,
-  InstagramLogo,
-  FacebookLogo,
-  DiscordLogo,
-} from './logos';
+import {getBrandCopy} from '../lib/miyooBrand';
 
 const MOBILE = '@media (max-width: 768px)';
 
@@ -118,30 +101,6 @@ const FOOTER_LINKS: ReadonlyArray<{
   {label: 'Playground', href: '/playground'},
   {label: 'Storybook', href: '/storybook/'},
   {label: 'Sandbox', href: '/sandbox/'},
-  {label: 'Blog', href: '/blog'},
-  {label: 'Community', href: '/community'},
-  {label: 'Changelog', href: '/changelog'},
-];
-
-const SOCIAL_LINKS: ReadonlyArray<{
-  label: string;
-  href: string;
-  Icon: (props: React.SVGProps<SVGSVGElement>) => React.ReactElement;
-}> = [
-  {label: 'GitHub', href: GITHUB_REPO, Icon: GitHubLogo},
-  {label: 'Astryx Discord', href: DISCORD_URL, Icon: DiscordLogo},
-  {label: 'Astryx Facebook', href: FACEBOOK_URL, Icon: FacebookLogo},
-  {label: 'Astryx Instagram', href: INSTAGRAM_URL, Icon: InstagramLogo},
-  {label: 'Astryx Threads', href: THREADS_URL, Icon: ThreadsLogo},
-  {label: 'Astryx X', href: X_URL, Icon: XLogo},
-];
-
-const LEGAL_LINKS: ReadonlyArray<{label: string; href: string}> = [
-  {label: 'Source and license', href: `${GITHUB_REPO}/blob/main/UPSTREAM.md`},
-  {
-    label: 'MiYoo content attribution',
-    href: `${GITHUB_REPO}/blob/main/MIYOO-NOTICE.md`,
-  },
 ];
 
 function NavLinks() {
@@ -158,80 +117,37 @@ function NavLinks() {
           {t(item.label)}
         </Link>
       ))}
-      <DocsVersionFooterLink />
-    </>
-  );
-}
-
-function SocialButtons() {
-  const {t} = useLocale();
-  return (
-    <>
-      {SOCIAL_LINKS.map(social => (
-        <Button
-          key={social.label}
-          label={t(social.label)}
-          tooltip={t(social.label)}
-          variant="secondary"
-          isIconOnly
-          icon={
-            <social.Icon
-              aria-hidden="true"
-              {...stylex.props(styles.socialIcon)}
-            />
-          }
-          href={social.href}
-        />
-      ))}
     </>
   );
 }
 
 function LegalLinks() {
-  const {t} = useLocale();
+  const {locale} = useLocale();
   return (
-    <>
-      {LEGAL_LINKS.map(link => (
-        <Link
-          key={link.label}
-          href={link.href}
-          type="supporting"
-          color="secondary"
-          isStandalone
-          target="_blank">
-          {t(link.label)}
-        </Link>
-      ))}
-    </>
+    <Link href="/legal" type="supporting" color="secondary" isStandalone>
+      {getBrandCopy(locale).legalNav}
+    </Link>
   );
 }
 
 export function SiteFooter({year}: {year: number}) {
-  const {t} = useLocale();
+  const {locale} = useLocale();
+  const brandName = getBrandCopy(locale).siteName;
   // The regex compliance check requires the year to immediately follow the
   // copyright mark — `©{year}`, no separating space. See PR description.
-  const copyright = `©${year} MiYoo Design`;
+  const copyright = `©${year} ${brandName}`;
 
-  const astryxLogo = (
-    <Link href="/" label={t('MiYoo Design')}>
-      <Text weight="bold">MiYoo Design</Text>
-    </Link>
-  );
-
-  const metaOpenSourceLink = (
-    <Link
-      href="https://opensource.fb.com"
-      label={t('Meta Open Source')}
-      target="_blank">
-      <Text type="supporting">{t('Based on Astryx · Meta MIT')}</Text>
+  const brandLink = (
+    <Link href="/" label={brandName}>
+      <Text weight="bold">{brandName}</Text>
     </Link>
   );
 
   return (
     <Section role="contentinfo" padding={6} xstyle={styles.siteFooter}>
       <VStack gap={4} xstyle={styles.stack}>
-        <Grid columns={5} align="center" xstyle={[styles.row, styles.navRow]}>
-          {astryxLogo}
+        <Grid columns={4} align="center" xstyle={[styles.row, styles.navRow]}>
+          {brandLink}
           <GridSpan columns={3}>
             <HStack
               gap={4}
@@ -242,25 +158,14 @@ export function SiteFooter({year}: {year: number}) {
               <NavLinks />
             </HStack>
           </GridSpan>
-          <HStack gap={2} align="center" justify="end" xstyle={styles.social}>
-            <SocialButtons />
-          </HStack>
         </Grid>
 
         <Divider />
 
-        <Grid columns={4} align="center" xstyle={[styles.row, styles.legalRow]}>
-          {metaOpenSourceLink}
-          <GridSpan columns={2}>
-            <HStack
-              gap={4}
-              wrap="wrap"
-              align="center"
-              hAlign="center"
-              width="100%">
-              <LegalLinks />
-            </HStack>
-          </GridSpan>
+        <Grid columns={2} align="center" xstyle={[styles.row, styles.legalRow]}>
+          <HStack gap={4} wrap="wrap" align="center" width="100%">
+            <LegalLinks />
+          </HStack>
           <Text
             type="supporting"
             color="secondary"

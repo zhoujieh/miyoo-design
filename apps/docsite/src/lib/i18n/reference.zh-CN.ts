@@ -322,6 +322,6 @@ export const referenceZhCN: Record<string, string> = {
     '`@astryxdesign/theme-y2k`：活泼的千禧年代流行风格',
   'Style overrides': '样式覆盖',
   Example: '示例',
-  Stack: '技术栈',
+  Stack: '堆叠布局',
   Path: '路径',
 };
