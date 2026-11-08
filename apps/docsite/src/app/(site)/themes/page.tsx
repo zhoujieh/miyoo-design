@@ -52,7 +52,7 @@ import {LocalizedText} from '../../../components/LocaleProvider';
 export const metadata: Metadata = pageMetadata({
   title: 'Themes',
   description:
-    'Browse and preview every Astryx theme and see how design tokens, type, and components restyle across the gallery.',
+    'Browse and preview themes available in MiYoo Design; compare design tokens, typography, and component styles.',
   path: '/themes',
 });
 

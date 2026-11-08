@@ -2,11 +2,11 @@
 
 'use client';
 
-import {LocalizedText, useLocale} from '../../components/LocaleProvider';
+import {useLocale} from '../../components/LocaleProvider';
+import {getBrandCopy} from '../../lib/miyooBrand';
 import {useEffect, useRef, type Ref, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Heading, Text} from '@astryxdesign/core/Text';
-import {Link} from '@astryxdesign/core/Link';
 import {VStack} from '@astryxdesign/core/Layout';
 import {Grid} from '@astryxdesign/core/Grid';
 import {Button} from '@astryxdesign/core/Button';
@@ -25,7 +25,6 @@ import {
 } from './_landing/hero/HeroThemeReel';
 import {FeaturesShowcase} from './_landing/FeaturesShowcase';
 import {AboutShowcase} from './_landing/AboutShowcase';
-import {BlogShowcase} from './_landing/BlogShowcase';
 import {DiscoverShowcase} from './_landing/DiscoverShowcase';
 
 const HERO_BAND_HEIGHT = 760;
@@ -179,7 +178,8 @@ function DarkScope({isDark, children}: {isDark: boolean; children: ReactNode}) {
 // Hero text block (wordmark, headline, CTAs, dots, collage). Inside
 // HeroReelProvider so it can read isDark and switch to light text on dark slides.
 function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
-  const {t} = useLocale();
+  const {t, locale} = useLocale();
+  const brand = getBrandCopy(locale);
   const isDark = useHeroReelIsDark();
   // Flag the body on dark slides so the transparent nav can go light (globals.css).
   useEffect(() => {
@@ -200,20 +200,16 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
         type="display-1"
         weight="bold"
         color={isDark ? 'inherit' : 'primary'}>
-        MiYoo Design
+        {brand.siteName}
       </Text>
       <Heading
         level={1}
         type="display-1"
         color={isDark ? 'inherit' : 'primary'}
         xstyle={styles.heroHeadline}>
-        <LocalizedText>
-          {'Built on Astryx, MiYoo Design brings together'}
-        </LocalizedText>{' '}
+        {brand.heroLead}{' '}
         <Text as="span" type="inherit" color="inherit" weight="semibold">
-          <LocalizedText>
-            {'components, theme tools, and complete templates'}
-          </LocalizedText>
+          {brand.heroEmphasis}
         </Text>
       </Heading>
       <VStack gap={4} align="center">
@@ -234,26 +230,7 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
           </Grid>
         </DarkScope>
         <Text display="block" color={isDark ? 'inherit' : 'secondary'}>
-          <LocalizedText>{'Currently in Beta · Built on'}</LocalizedText>{' '}
-          <Link
-            type="body"
-            color="inherit"
-            href="https://react.dev"
-            target="_blank"
-            rel="noopener noreferrer"
-            hasUnderline>
-            React 19+
-          </Link>{' '}
-          <LocalizedText>{'and'}</LocalizedText>{' '}
-          <Link
-            type="body"
-            color="inherit"
-            href="https://stylexjs.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            hasUnderline>
-            StyleX
-          </Link>
+          {brand.heroNote}
         </Text>
       </VStack>
       {/* Narrow-screen collage. The wrapper's gap is non-themed so it stays
@@ -350,7 +327,7 @@ export default function HomePage() {
   return (
     <div ref={heroScopeRef} {...stylex.props(styles.heroScope)}>
       {/* HeroReelProvider holds the shared cycling state for the cards, wordmark,
-          and dots. The headline/CTAs stay in stable Astryx brand style. */}
+          and dots. The headline/CTAs follow MiYoo's brand copy. */}
       <HeroReelProvider>
         {/* Desktop overlap cards layer (the gutters). */}
         <HeroReelCards />
@@ -361,7 +338,6 @@ export default function HomePage() {
       <VStack ref={showcaseRef} xstyle={styles.showcaseOverlay}>
         <FeaturesShowcase />
         <AboutShowcase />
-        <BlogShowcase />
         <DiscoverShowcase />
       </VStack>
     </div>

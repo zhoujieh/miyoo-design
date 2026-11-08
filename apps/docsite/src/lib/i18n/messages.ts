@@ -1,3 +1,4 @@
+import {reviewedFallbackZhCN} from './reviewed-fallback.zh-CN';
 import {chromeZhCN} from './chrome.zh-CN';
 import {galleryZhCN} from './gallery.zh-CN';
 import {playgroundZhCN} from './playground.zh-CN';
@@ -11,6 +12,8 @@ import {formatMessage, type MessageValues, type SiteLocale} from './locale';
 
 /** English source strings remain readable and serve as the fallback catalog. */
 export const zhCN: Readonly<Record<string, string>> = {
+  // Gap-fill only: existing authored translations keep precedence.
+  ...reviewedFallbackZhCN,
   ...authorZhCN,
   ...chromeZhCN,
   ...galleryZhCN,

@@ -35,11 +35,12 @@ async function checkChannels(page: Page) {
   ).toBeVisible();
   const footer = page.getByRole('contentinfo');
   await expect(
-    footer.getByRole('link', {name: 'MiYoo Design', exact: true}),
+    footer.getByRole('link', {name: /^(米由设计|MiYoo Design)$/}),
   ).toHaveAttribute('href', '/');
-  await expect(footer.locator('a[href$="/UPSTREAM.md"]')).toBeVisible();
-  await expect(footer.locator('a[href$="/MIYOO-NOTICE.md"]')).toBeVisible();
-  await expect(footer.getByText(/©\d{4} MiYoo Design/)).toBeVisible();
+  await expect(footer.locator('a[href="/legal"]')).toBeVisible();
+  await expect(
+    footer.getByText(/©\d{4} (米由设计|MiYoo Design)/),
+  ).toBeVisible();
 }
 
 async function checkQr(page: Page) {
@@ -173,7 +174,7 @@ for (const colorScheme of ['light', 'dark'] as const) {
         await page.screenshot({path: testInfo.outputPath('footer-qr.png')});
         await page
           .getByRole('contentinfo')
-          .getByText(/©\d{4} MiYoo Design/)
+          .getByText(/©\d{4} (米由设计|MiYoo Design)/)
           .tap();
         await expect(qrCard(page)).toBeHidden();
         await trigger.tap();

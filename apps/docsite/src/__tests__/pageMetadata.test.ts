@@ -47,8 +47,8 @@ describe('pageMetadata', () => {
   });
 
   it('re-states the branded social image on both cards', () => {
-    expect(JSON.stringify(meta.openGraph?.images)).toContain('Astryx-Banner');
-    expect(JSON.stringify(meta.twitter?.images)).toContain('Astryx-Banner');
+    expect(JSON.stringify(meta.openGraph?.images)).toContain('/miyoo-mark.svg');
+    expect(JSON.stringify(meta.twitter?.images)).toContain('/miyoo-mark.svg');
   });
 
   it('defaults the OpenGraph type to website', () => {

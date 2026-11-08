@@ -62,7 +62,7 @@ export const docsZh = {
       {type:'prose',text:'在 Core 以外的代码中调用 getExtendedIcon(key, fallback) 时应提供回退图标，确保不使用主题时仍能正常显示。'},
     ]},
     {section:'Component Icon Slots',title:'组件图标插槽',content:[
-      {type:'prose',text:'组件图标插槽描述图标出现的用途，例如 CodeBlock 复制按钮的 code-block-copy。主题可通过 defineTheme({componentIcons}) 将插槽映射到某个共享图标名称，从而只改变特定组件使用的图标，不影响该名称在其他组件中的图形。组件文档列出各插槽、状态与回退策略。'},
+      {type:'prose',text:'组件图标插槽描述图标出现的用途，例如 CodeBlock 复制按钮的 `code-block-copy`。主题可通过 `defineTheme({componentIcons})` 将插槽映射到某个共享图标名称，从而只改变特定组件使用的图标，不影响该名称在其他组件中的图形。组件文档列出各插槽、状态与回退策略。'},
       null,
       {type:'prose',text:'插槽值可以是共享图标名称、隐藏图标的 null，或仅包含 icon、variant、size 部分字段的请求。未填写的字段继续使用组件默认值。有状态的插槽也可以接受纯同步函数并返回请求；返回 null 隐藏图标，undefined 则保持原值。只设置请求的 size 不会改变外部控件尺寸。调用方显式传入的图标内容优先级最高。'},
       {type:'prose',text:'如果图标名称不存在、变体不在主题列表中或尺寸不属于 xsm/sm/md/lg，该字段会被忽略，并在开发模式给出一次警告。子主题会按插槽合并 componentIcons。theme.componentIcons 可读取静态名称、null 和静态请求，函数解析的插槽不包含在内。'},

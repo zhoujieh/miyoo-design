@@ -68,20 +68,17 @@ export async function GET(request: Request): Promise<Response> {
       {status: 400},
     );
   }
-  // When this build leaves out an integration, ask for every match, drop
-  // that integration's, then count and cut to the panel's 20; otherwise this
-  // is exactly `astryx search <query>`.
+  // Count after package and archived-route filtering, before limiting the panel.
   const response = await search(query, {
     cwd: process.cwd(),
-    ...(FILTERED ? {limit: Number.MAX_SAFE_INTEGER} : {}),
+    limit: Number.MAX_SAFE_INTEGER,
   });
   const kept = FILTERED
     ? response.data.results.filter(
         result => result.package == null || DOCUMENTED.has(result.package),
       )
     : response.data.results;
-  const matchCount = FILTERED ? kept.length : response.data.matchCount;
-  const results = kept.slice(0, LIMIT).map(result => {
+  const enriched = kept.map(result => {
     const href = searchResultHref(result, links as SearchLinkTables);
     const siteTitle = searchResultTitle(
       result,
@@ -100,6 +97,14 @@ export async function GET(request: Request): Promise<Response> {
       ...(siteCategory ? {siteCategory} : {}),
     };
   });
+  // Do not surface archived upstream blogs or community pages in MiYoo search.
+  const brandedResults = enriched.filter(
+    result =>
+      typeof result.href !== 'string' ||
+      !/^\/(blog|community|changelog)(\/|$)/.test(result.href),
+  );
+  const results = brandedResults.slice(0, LIMIT);
+  const matchCount = brandedResults.length;
   return Response.json(
     {...response, data: {...response.data, matchCount, results}},
     {

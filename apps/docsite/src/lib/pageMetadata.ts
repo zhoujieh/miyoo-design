@@ -12,7 +12,7 @@
  *    REPLACES the root objects wholesale (the default social image is NOT
  *    inherited), so we always re-state the branded banner.
  *  - The root layout's title template renders the plain `title` as
- *    "<title> · Astryx". That template does NOT apply to OpenGraph/Twitter
+ *    "<title> · MiYoo Design". That template does NOT apply to OpenGraph/Twitter
  *    titles, so we brand those explicitly to match the browser tab.
  */
 
@@ -21,10 +21,10 @@ import {SITE_NAME} from './siteConfig';
 
 /** Branded launch banner that matches the root layout + blog fallback card. */
 const DEFAULT_OG_IMAGE =
-  '/images/Astryx-Banner.png';
+  '/miyoo-mark.svg';
 
 export interface PageMetadataInput {
-  /** Plain page title; rendered as "<title> · Astryx" via the root template. */
+  /** Plain page title; rendered as "<title> · MiYoo Design" via the root template. */
   title: string;
   /** Meta description, reused for the social card description. */
   description: string;

@@ -40,15 +40,15 @@ describe('docsite sitemap', () => {
   });
 
   it('includes the primary static pages', () => {
-    for (const path of ['/', '/components', '/docs', '/templates', '/blog']) {
+    for (const path of ['/', '/components', '/docs', '/templates', '/legal']) {
       expect(urls).toContain(new URL(path, SITE_URL).toString());
     }
   });
 
   it('exports canonical page titles for route recovery', () => {
     expect(
-      pages.find(page => new URL(page.url).pathname === '/changelog')?.title,
-    ).toBe("What's New");
+      pages.find(page => new URL(page.url).pathname === '/legal')?.title,
+    ).toBe('Legal & licenses');
   });
 
   it('includes every component detail page', () => {
@@ -71,14 +71,19 @@ describe('docsite sitemap', () => {
     }
   });
 
-  it('includes every template and blog post', () => {
+  it('includes every template and excludes archived upstream promotion', () => {
     for (const t of templates) {
       expect(urls).toContain(
         new URL(`/templates/${t.slug}`, SITE_URL).toString(),
       );
     }
+    for (const route of ['/blog', '/community', '/changelog']) {
+      expect(urls).not.toContain(new URL(route, SITE_URL).toString());
+    }
     for (const p of blogPosts) {
-      expect(urls).toContain(new URL(`/blog/${p.slug}`, SITE_URL).toString());
+      expect(urls).not.toContain(
+        new URL(`/blog/${p.slug}`, SITE_URL).toString(),
+      );
     }
   });
 });

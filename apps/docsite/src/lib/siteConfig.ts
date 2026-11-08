@@ -15,6 +15,6 @@ export const SITE_URL =
   process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000';
 
 export const SITE_NAME = 'MiYoo Design';
-export const SITE_TITLE = 'MiYoo Design（米由设计）';
+export const SITE_TITLE = '米由设计';
 export const SITE_DESCRIPTION =
-  'MiYoo Design（米由设计）是基于 Astryx 构建的设计系统，提供组件、主题工具、模板与完整文档。';
+  '米由设计以真实产品实践为基础，提供统一的主题、可复用组件、页面模板与开发规范。';

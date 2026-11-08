@@ -1,0 +1,326 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {readFileSync, writeFileSync, mkdirSync, mkdtempSync, rmSync, cpSync, symlinkSync} from 'node:fs';
+import {tmpdir} from 'node:os';
+import {resolve, dirname, join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {spawnSync} from 'node:child_process';
+import ts from 'typescript';
+import {
+  normalize, exclusionReason, translationProblem, placeholderNames, parseSource,
+  readStaticValue, loadRuntimeCatalog, scanUiSource, scanBrandSource,
+} from '../lib/i18n-audit.mjs';
+
+const here = dirname(fileURLToPath(import.meta.url));
+const docsite = resolve(here, '../..');
+const require = createRequire(import.meta.url);
+const ratioConsumer = "RATIO_OPTIONS.map(opt => ({value: String(opt.value), label: `${opt.value.toFixed(3)} — ${t(opt.label.split(' — ')[1] ?? opt.label)}`}))";
+const ratioPath = 'apps/docsite/src/app/playground/themeEditor/constants.ts';
+
+for (const [value, reason] of [
+  ["'code' | 'config'", 'literal-type-union'],
+  ["'Action' | 'Chat' | 'Form Controls'", 'literal-type-union'],
+  ['true | false | null', 'literal-type-union'],
+  ['.astryx-', 'CSS-selector'], ['.astryx-button', 'CSS-selector'],
+  ['--color-accent', 'CSS-variable'], ['var(--radius-page)', 'CSS-value'],
+  ['var(--color-accent, #fff)', 'CSS-value'], ['#AABBCC', 'CSS-color'],
+  ['16px', 'CSS-dimension'], ['0.875rem', 'CSS-dimension'],
+  ['-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif', 'CSS-font-stack'],
+  ['Georgia, "Times New Roman", serif', 'CSS-font-stack'],
+  ['@astryxdesign/core/Button', 'package-name'], ['/docs/theme', 'path'],
+  ['https://example.invalid/docs', 'URL'], ['tokens.stylex.ts', 'filename'],
+  ['`isDisabled`', 'inline-code'], ['```ts\nconst x = 1;\n```', 'code-fence'],
+  ['Astryx CLI', 'technical-name'], ['Inter', 'technical-name'], ['TypeScript', 'technical-name'],
+]) {
+  test(`technical exclusion has explicit reason: ${value}`, () => assert.equal(exclusionReason(value), reason));
+}
+for (const value of [
+  'cancel', 'ok', 'OK', 'Go', 'No', 'save changes', 'MiYoo Design',
+  'API requests can fail. Try again.', 'React components need accessible labels.',
+  '@mentions notify the team', '--radius-page controls the corner radius.',
+  "'unified' shows one column with removed lines above their replacements.",
+  '`await` the promise before removing the element.',
+  'Use Arial, sans-serif', 'Dark, light, and system modes',
+  '1.067 — Minor Second', 'Set size to {value}px',
+]) {
+  test(`real prose stays in the inventory: ${value}`, () => assert.equal(exclusionReason(value), null));
+}
+
+test('placeholder sets are preserved and reordered placeholders are allowed', () => {
+  assert.deepEqual(placeholderNames('{value} {name} {value}'), ['name', 'value']);
+  assert.equal(translationProblem('Set {name} to {value}', '将 {name} 设为 {value}'), null);
+  assert.equal(translationProblem('Set {name} to {value}', '将 {name} 设为数值'), 'placeholder-mismatch');
+  assert.equal(translationProblem('Save changes', '保存 {value}'), 'placeholder-mismatch');
+});
+test('identical or empty target is not a completed translation', () => {
+  assert.equal(translationProblem('Save', 'Save'), 'unchanged-translation');
+  assert.equal(translationProblem('Save', '  '), 'missing-translation');
+});
+test('JSX expression children in LocalizedText are collected', () => {
+  const r = scanUiSource("const A = () => <LocalizedText>{'Keep these settings'}</LocalizedText>;", 'a.tsx');
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.entries.find(x => x.source === 'Keep these settings')?.binding, 'lookup');
+});
+test('lowercase accessibility labels and short UI text are not lost', () => {
+  const r = scanUiSource('<button aria-label="save">OK</button>', 'a.tsx');
+  assert.deepEqual(r.entries.map(e => normalize(e.source)), ['save', 'OK']);
+});
+test('code/pre body stays code, while code-block labels remain visible copy', () => {
+  const r = scanUiSource('<CodeBlock label="Example code"><pre>const x = "save";</pre></CodeBlock>', 'a.tsx');
+  assert.deepEqual(r.entries.map(e => e.source), ['Example code']);
+});
+test('type declaration literal members are not scanned as UI', () => {
+  const r = scanUiSource('type T = {label: "Internal option"}; const A=()=> <Text>Hello</Text>;', 'a.tsx');
+  assert.equal(r.entries.some(e => e.source === 'Internal option'), false);
+  assert.equal(r.entries.some(e => e.source === 'Hello'), true);
+});
+test('raw JSX and translated lookup evidence are distinguished', () => {
+  const r = scanUiSource('<><Text>Save</Text><Text>{t("Save")}</Text></>', 'a.tsx');
+  assert.deepEqual(r.entries.map(e => e.binding), ['raw', 'lookup']);
+});
+test('static template-literal messages are collected', () => {
+  const r = scanUiSource('const A=()=> <Text>{t(`Try again`)}</Text>;', 'a.tsx');
+  assert.equal(r.entries.find(e => e.source === 'Try again')?.binding, 'lookup');
+});
+test('dynamic copy is explicitly reported instead of being certified', () => {
+  const r = scanUiSource('const A=()=> <Text>{`You have ${count} items`}</Text>;', 'a.tsx');
+  assert.ok(r.dynamic.some(e => e.expression.includes('${count}')));
+});
+test('unrecoverable and recoverable parser diagnostics are captured', () => {
+  assert.ok(parseSource('const x = ;', 'bad.ts').errors.length);
+  assert.ok(parseSource('const A = () => <Text>Unclosed', 'bad.tsx').errors.length);
+});
+test('static registry parsing does not break at semicolon-newline inside text', () => {
+  const result = readStaticValue('export const rows: Readonly<Record<string,string>> = {"one":"Hello;\\nworld"};\n', 'rows');
+  assert.equal(result.one, 'Hello;\nworld');
+});
+test('static reader never executes a function call in repository text', () => {
+  assert.throws(() => readStaticValue('const rows = (() => {throw new Error("do not execute")})();', 'rows'), /Unsupported static expression/);
+});
+test('duplicate static catalog keys fail explicitly', () => {
+  assert.throws(() => readStaticValue('const rows = {Save: "保存", Save: "提交"};', 'rows'), /Duplicate static key/);
+});
+test('ratio prefix uses the consumer-confirmed translation key', () => {
+  const r = scanUiSource("export const RATIO_OPTIONS=[{value:1.067,label:'1.067 — Minor Second'}];", ratioPath, {themeConsumerSource: ratioConsumer});
+  assert.equal(r.entries[0].source, 'Minor Second');
+  assert.equal(r.entries[0].binding, 'lookup');
+});
+test('no consumer proof: do not silently omit or reinterpret a ratio label', () => {
+  const r = scanUiSource("export const RATIO_OPTIONS=[{value:1.067,label:'1.067 — Minor Second'}];", ratioPath);
+  assert.equal(r.entries[0].source, '1.067 — Minor Second');
+});
+test('ratio adapter cannot affect another options list or mismatched value', () => {
+  for (const src of ["const OPTIONS=[{value:1.067,label:'1.067 — Minor Second'}];", "const RATIO_OPTIONS=[{value:1.5,label:'1.067 — Minor Second'}];"]) {
+    assert.equal(scanUiSource(src, ratioPath, {themeConsumerSource: ratioConsumer}).entries[0].source, '1.067 — Minor Second');
+  }
+});
+test('brand locale pairs validate names and nested entries without touching APIs', () => {
+  const r = scanBrandSource(`const CONTENT={'zh-CN':{siteName:'米由设计', items:[{label:'开始',href:'/docs'}]},en:{siteName:'MiYoo Design',items:[{label:'Get started',href:'/docs'}]}};`, 'brand.ts');
+  assert.deepEqual(r.errors, []);
+  assert.deepEqual(r.pairs.map(p => p.source), ['MiYoo Design', 'Get started']);
+});
+test('brand mismatch and missing placeholders cannot pass', () => {
+  const r = scanBrandSource(`const CONTENT={'zh-CN':{siteName:'米由设计',note:'共计'},en:{siteName:'MiYoo Design',note:'Total {count}',missing:'Missing text'}};`, 'brand.ts');
+  assert.ok(r.errors.some(e => e.includes('placeholder-mismatch')));
+  assert.ok(r.errors.some(e => e.includes('Missing Chinese')));
+});
+
+function put(root, path, content) {
+  const file = join(root, path); mkdirSync(dirname(file), {recursive: true}); writeFileSync(file, content); return file;
+}
+function withTemp(fn) {
+  const root = mkdtempSync(join(tmpdir(), 'miyoo-i18n-'));
+  try { return fn(root); } finally { rmSync(root, {recursive: true, force: true}); }
+}
+function catalogFixture(root, first = "import {a} from './active.zh-CN';\nexport const zhCN={...a};") {
+  const p = put(root, 'messages.ts', first);
+  put(root, 'active.zh-CN.ts', 'export const a={Save:"保存"};');
+  return p;
+}
+test('unimported dictionary does not manufacture coverage', () => withTemp(root => {
+  const p = catalogFixture(root);
+  put(root, 'unused.zh-CN.ts', 'export const extra={Unwired:"未接入"};');
+  const r = loadRuntimeCatalog(p);
+  assert.equal(r.catalog.get('Save'), '保存');
+  assert.equal(r.catalog.has('Unwired'), false);
+}));
+test('actual runtime spread order wins; generated overrides are traceable', () => withTemp(root => {
+  const p = catalogFixture(root, "import {generated} from './generated/author'; import {a} from './active.zh-CN'; export const zhCN={...generated,...a};");
+  put(root, 'generated/author.ts', 'export const generated={Save:"存储"};');
+  const r = loadRuntimeCatalog(p);
+  assert.deepEqual(r.errors, []); assert.equal(r.catalog.get('Save'), '保存'); assert.equal(r.overrides.length, 1);
+}));
+test('reviewed gap-fill never overwrites existing project copy', () => withTemp(root => {
+  const p = catalogFixture(root, "import {fallback} from './reviewed-fallback.zh-CN'; import {a} from './active.zh-CN'; export const zhCN={...fallback,...a};");
+  put(root, 'reviewed-fallback.zh-CN.ts', 'export const fallback={Save:"存储",Cancel:"取消"};');
+  const r = loadRuntimeCatalog(p);
+  assert.deepEqual(r.errors, []); assert.equal(r.catalog.get('Save'), '保存'); assert.equal(r.catalog.get('Cancel'), '取消');
+}));
+test('conflicting handwritten catalogs still fail', () => withTemp(root => {
+  const p = catalogFixture(root, "import {a} from './active.zh-CN'; import {b} from './other.zh-CN'; export const zhCN={...a,...b};");
+  put(root, 'other.zh-CN.ts', 'export const b={Save:"提交"};');
+  assert.ok(loadRuntimeCatalog(p).errors.some(e => e.includes('Conflicting translations')));
+}));
+test('missing imported catalog fails closed', () => withTemp(root => {
+  const p = catalogFixture(root, "import {b} from './missing.zh-CN'; export const zhCN={...b};");
+  assert.ok(loadRuntimeCatalog(p).errors.length);
+}));
+
+const translationsPath = join(docsite, 'src/lib/i18n/reviewed-fallback.zh-CN.ts');
+const translations = readStaticValue(readFileSync(translationsPath, 'utf8'), 'reviewedFallbackZhCN', translationsPath);
+for (const [source, target] of Object.entries(translations)) {
+  test(`reviewed translation integrity: ${source.slice(0,65)}`, () => {
+    assert.match(target, /\p{Script=Han}/u);
+    assert.equal(translationProblem(source, target), null);
+    const code = text => [...text.matchAll(/`([^`]+)`/g)].map(m => m[1]).sort();
+    const imports = text => [...text.matchAll(/@astryxdesign\/[A-Za-z/]+/g)].map(m => m[0]).sort();
+    assert.deepEqual(code(target), code(source));
+    assert.deepEqual(imports(target), imports(source));
+  });
+}
+
+function makeReportFixture(root, {source = '<Text>{t("Save")}</Text>', map = {Save:'保存'}, missingRegistry = false} = {}) {
+  const site = 'apps/docsite';
+  cpSync(join(docsite, 'scripts'), join(root, site, 'scripts'), {recursive: true});
+  mkdirSync(join(root, 'node_modules'), {recursive: true});
+  symlinkSync(dirname(dirname(require.resolve('typescript'))), join(root, 'node_modules/typescript'), 'dir');
+  put(root, `${site}/src/lib/i18n/messages.ts`, "import {ui} from './ui.zh-CN'; export const zhCN={...ui};");
+  put(root, `${site}/src/lib/i18n/ui.zh-CN.ts`, `export const ui=${JSON.stringify(map)};`);
+  put(root, `${site}/src/lib/miyooBrand.ts`, `const CONTENT={en:{siteName:'MiYoo Design'},'zh-CN':{siteName:'米由设计'}};`);
+  put(root, `${site}/src/app/page.tsx`, 'export default function Page(){return (' + source + ')}');
+  for (const [file, symbol, data] of [
+    ['componentRegistry.ts','components',{}], ['docsRegistry.ts','docTopics',[]],
+    ['templateMetadataRegistry.ts','templateMetadata',[]], ['blockRegistry.ts','blocks',[]],
+  ]) if (!(missingRegistry && symbol === 'components')) put(root, `${site}/src/generated/${file}`, `export const ${symbol}=${JSON.stringify(data)};\n`);
+  return {site: join(root, site), reportPath: join(root, site, 'src/generated/i18nCoverageReport.json')};
+}
+function runReport(root, options, flags = [], environment = 'preview') {
+  const fixture = makeReportFixture(root, options);
+  const run = spawnSync(process.execPath, [join(fixture.site, 'scripts/report-zh-coverage.mjs'), ...flags], {
+    cwd: root, encoding:'utf8', env:{...process.env, VERCEL_ENV:environment},
+  });
+  let report;
+  try { report = JSON.parse(readFileSync(fixture.reportPath, 'utf8')); } catch { /* assertion below prints failure */ }
+  return {run, report};
+}
+test('strict end-to-end: known translated lookup succeeds, with runtime disclaimer', () => withTemp(root => {
+  const {run,report} = runReport(root, {}, ['--strict']);
+  assert.equal(run.status, 0, run.stdout + run.stderr); assert.equal(report.totals.missing, 0);
+  assert.equal(report.runtimeVerified, false); assert.equal(report.metric, 'catalog-availability');
+}));
+test('strict end-to-end: genuinely missing text fails', () => withTemp(root => {
+  const {run,report} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'}, ['--strict']);
+  assert.equal(run.status, 1); assert.ok(report.missing.some(x => x.source === 'Please sign in'));
+}));
+test('production end-to-end: absent translations allow English fallback without --strict', () => withTemp(root => {
+  const {run,report} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'}, [], 'production');
+  assert.equal(run.status, 0, run.stderr);
+  assert.ok(report.fallback.some(x => x.source === 'Please sign in'));
+  assert.equal(report.invalidTranslations.length, 0);
+}));
+test('preview end-to-end: reports missing entries without silently discarding them', () => withTemp(root => {
+  const {run,report} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'});
+  assert.equal(run.status, 0); assert.ok(report.totals.missing > 0);
+}));
+test('invalid placeholders block strict release', () => withTemp(root => {
+  const {run,report} = runReport(root, {source:'<Text>{t("Total {count}")}</Text>', map:{'Total {count}':'总计'}}, ['--strict']);
+  assert.equal(run.status, 1); assert.equal(report.missing.find(x => x.source === 'Total {count}').reason, 'placeholder-mismatch');
+}));
+test('raw visible text is explicitly separated from a dictionary match', () => withTemp(root => {
+  const {run,report} = runReport(root, {source:'<Text>Save</Text>'}, ['--strict']);
+  assert.equal(run.status, 0, run.stderr); assert.ok(report.bindingReview.some(x => x.source === 'Save'));
+  assert.equal(report.runtimeVerified, false);
+}));
+test('missing registry never yields a complete inventory', () => withTemp(root => {
+  const {run,report} = runReport(root, {missingRegistry:true}, ['--strict']);
+  assert.equal(run.status, 1); assert.equal(report.inventoryComplete, false); assert.equal(report.totals.coverage, null);
+}));
+test('technical exclusions remain auditable', () => withTemp(root => {
+  const {run,report} = runReport(root, {source:'<><Text>.astryx-</Text><Text>{t("Save")}</Text></>'}, ['--strict']);
+  assert.equal(run.status, 0, run.stderr);
+  assert.ok(report.excluded.some(x => x.source === '.astryx-' && x.reason === 'CSS-selector'));
+}));
+
+test('supplement and unchanged formatter can be transpiled with the local TypeScript compiler', () => {
+  for (const file of [translationsPath, join(docsite, 'src/lib/i18n/messages.ts'), join(docsite, 'src/lib/i18n/locale.ts')]) {
+    const r = ts.transpileModule(readFileSync(file, 'utf8'), {fileName:file, reportDiagnostics:true,
+      compilerOptions:{module:ts.ModuleKind.ESNext, target:ts.ScriptTarget.ES2022}});
+    assert.deepEqual((r.diagnostics ?? []).filter(d => d.category === ts.DiagnosticCategory.Error), []);
+  }
+});
+
+
+test('unreachable whitespace dictionary key cannot create false coverage', () => withTemp(root => {
+  const p = catalogFixture(root);
+  put(root, 'active.zh-CN.ts', 'export const a={"Save  changes":"保存更改"};');
+  const r=loadRuntimeCatalog(p);
+  assert.equal(r.catalog.has('Save changes'), false);
+  assert.ok(r.errors.some(e=>e.includes('Unreachable whitespace key')));
+}));
+test('an unused whitespace alias does not replace the actual runtime key', () => withTemp(root => {
+  const p = catalogFixture(root);
+  put(root, 'active.zh-CN.ts', 'export const a={preset:"预设","preset ":"预设"};');
+  const r=loadRuntimeCatalog(p);
+  assert.deepEqual(r.errors, []);
+  assert.equal(r.catalog.get('preset'), '预设');
+  assert.equal(r.catalog.has('preset '), false);
+}));
+
+
+test('JSX fragment expression strings are not missed', () => {
+  const r=scanUiSource('<>{"Continue"}</>', 'fragment.tsx');
+  assert.equal(r.entries[0].source, 'Continue');
+});
+test('verified inline locale branches are audited as local bilingual pairs', () => {
+  const r=scanUiSource('<Text>{locale === "zh-CN" ? "米由内容归属说明" : "MiYoo attribution notice"}</Text>', 'legal.tsx');
+  assert.equal(r.entries.length, 1);
+  assert.equal(r.entries[0].binding, 'inline-bilingual');
+  assert.equal(r.entries[0].translation, '米由内容归属说明');
+});
+test('unrelated boolean conditions never masquerade as locale pairs', () => {
+  const r=scanUiSource('<Text>{loading ? "Loading" : "Ready"}</Text>', 'busy.tsx');
+  assert.deepEqual(r.entries.map(e=>e.source), ['Loading','Ready']);
+  assert.ok(r.entries.every(e=>e.binding==='raw'));
+});
+test('inline locale pair cannot certify an unrelated untranslated occurrence', () => withTemp(root => {
+  const {run,report}=runReport(root, {
+    source:'<><Text>{locale === "zh-CN" ? "开始" : "Start"}</Text><Text>{t("Start")}</Text></>', map:{}
+  }, ['--strict']);
+  assert.equal(run.status, 1);
+  assert.ok(report.missing.some(e=>e.source==='Start'));
+}));
+
+test('Text code typography keeps API syntax verbatim while labels remain translatable', () => {
+  const r = scanUiSource('<><Text type="code" aria-label="API syntax">prop:value</Text><Text>base</Text><Text type="body">Read the guide</Text></>', 'a.tsx');
+  assert.deepEqual(r.entries.map(e => normalize(e.source)), ['API syntax', 'base', 'Read the guide']);
+});
+
+for (const [target, reason] of [['', 'missing-translation'], ['Save {count}', 'unchanged-translation'], ['保存', 'placeholder-mismatch']]) {
+  test(`production rejects supplied ${reason} even with English fallback`, () => withTemp(root => {
+    const {run,report} = runReport(root, {source:'<Text>{t("Save {count}")}</Text>', map:{'Save {count}':target}}, [], 'production');
+    assert.equal(run.status, 1);
+    assert.equal(report.fallback.length, 0);
+    assert.ok(report.invalidTranslations.some(x => x.reason === reason));
+  }));
+}
+test('production rejects a broken catalog entry even if the page never references it', () => withTemp(root => {
+  const {run,report} = runReport(root, {map:{Save:'保存', 'Unused {count}':'未使用'}}, [], 'production');
+  assert.equal(run.status, 1);
+  assert.ok(report.invalidTranslations.some(x => x.source === 'Unused {count}'));
+}));
+test('production rejects scan errors with English fallback enabled', () => withTemp(root => {
+  const {run,report} = runReport(root, {missingRegistry:true}, [], 'production');
+  assert.equal(run.status, 1);
+  assert.equal(report.inventoryComplete, false);
+}));
+test('production strict mode still requires zero missing translations', () => withTemp(root => {
+  const {run} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'}, ['--strict'], 'production');
+  assert.equal(run.status, 1);
+}));
+
+test('Markdown code imports are not message placeholders; prose placeholders stay required', () => {
+  assert.deepEqual(placeholderNames("Import `{Theme}` and set {count}"), ['count']);
+  assert.equal(translationProblem("See the guide", "参见指南：`import {Theme} from 'example'`"), null);
+  assert.equal(translationProblem("Set {count}", "设置 `{count}`"), 'placeholder-mismatch');
+});

@@ -24,7 +24,7 @@ export const docsZh = {
         ['Stone','astryx theme add stone','砂岩灵感的温暖中性色；使用 Montserrat 和 Figtree。'],
         ['Y2K','astryx theme add y2k','千禧年流行风格，淡紫蓝底色、虹彩强调与 Poppins、Crimson Text。'],
       ]},
-      {type:'prose',text:'每个官方主题包都会提供 @astryxdesign/theme-{name}/built 入口、/theme.css 生产样式表和 /fonts.css 字体样式表。theme add 会在生成的主题模块中写入这些导入。'},
+      {type:'prose',text:'每个官方主题包都会提供 `@astryxdesign/theme-{name}/built` 入口、`/theme.css` 生产样式表和 `/fonts.css` 字体样式表。`theme add` 会在生成的主题模块中写入这些导入。'},
     ]},
     {section:'Theme Props',title:'Theme 属性',content:[
       {type:'prose',text:'Theme 接收必需的 theme、默认值为 system 的 mode（也支持 light 和 dark），以及 children。完整属性说明可通过 component Theme 命令查询。'},

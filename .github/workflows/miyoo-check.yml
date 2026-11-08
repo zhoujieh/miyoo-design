@@ -37,6 +37,8 @@ jobs:
       - run: pnpm miyoo:check
       - name: Generate workspace documentation before its tests
         run: pnpm --filter @astryxdesign/docsite generate
+      - name: Check translation audit behavior
+        run: node --test apps/docsite/scripts/__tests__/i18n-audit.test.mjs
       - name: Test the complete docsite suite
         run: pnpm --filter @astryxdesign/docsite test
       - name: Test affected workspace suites

@@ -2,7 +2,8 @@
 
 'use client';
 
-import {LocalizedText, useLocale} from '../../../components/LocaleProvider';
+import {useLocale} from '../../../components/LocaleProvider';
+import {getBrandCopy} from '../../../lib/miyooBrand';
 import {useEffect, useRef, useState} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {VStack} from '@astryxdesign/core/Layout';
@@ -11,18 +12,7 @@ import {Card} from '@astryxdesign/core/Card';
 import {Heading, Text} from '@astryxdesign/core/Text';
 import {Button} from '@astryxdesign/core/Button';
 import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
-import {AstryxLogo} from '../../../components/logos';
-import {components} from '../../../generated/componentRegistry';
 import {layout} from '../../../layout.stylex';
-
-// Public core component count, rounded down to the nearest 10 for marketing
-// copy. Sourced from the generated registry so it stays accurate as the library grows.
-const CORE_COMPONENT_COUNT_ROUNDED =
-  Math.floor(
-    (components['@astryxdesign/core'] ?? []).filter(
-      c => !c.hidden && !c.name.startsWith('use'),
-    ).length / 10,
-  ) * 10;
 
 const styles = stylex.create({
   section: {
@@ -164,16 +154,6 @@ const styles = stylex.create({
     },
     transform: 'rotate(-6deg)',
   },
-  // Inline wordmark glyph in the heading. Sized in `em` so it scales with the
-  // heading font size; margin anchors to glyph metrics so it reads as one word.
-  inlineWordmark: {
-    display: 'inline-block',
-    verticalAlign: 'baseline',
-    height: '.75em',
-    width: 'auto',
-    marginInline: spacingVars['--spacing-4'],
-    color: 'var(--color-brand)',
-  },
   // maxWidth is a reading measure for the body paragraph, not a spacing token.
   cardContent: {
     maxWidth: 560,
@@ -194,7 +174,8 @@ const styles = stylex.create({
 });
 
 export function DiscoverShowcase() {
-  const {t} = useLocale();
+  const {t, locale} = useLocale();
+  const brand = getBrandCopy(locale);
   const stageRef = useRef<HTMLDivElement | null>(null);
   const [spread, setSpread] = useState(false);
 
@@ -268,25 +249,13 @@ export function DiscoverShowcase() {
           <VStack gap={6} align="center" xstyle={styles.cardContent}>
             <VStack gap={6} align="center">
               <Heading level={2} type="display-1" color="primary">
-                <LocalizedText>{'Discover the full'}</LocalizedText>
-                <AstryxLogo
-                  role="img"
-                  aria-label="Astryx"
-                  {...stylex.props(styles.inlineWordmark)}
-                />
-                <LocalizedText>{'design system'}</LocalizedText>
+                {brand.discoverTitle}
               </Heading>
               <Text
                 type="body"
                 color="secondary"
                 xstyle={styles.supportingText}>
-                <LocalizedText>{'Browse '}</LocalizedText>
-                {CORE_COMPONENT_COUNT_ROUNDED}
-                <LocalizedText>
-                  {
-                    '+ components, explore production-ready templates, and tune themes to match your brand; pick a starting point and go.'
-                  }
-                </LocalizedText>
+                {brand.discoverDescription}
               </Text>
             </VStack>
             <Grid

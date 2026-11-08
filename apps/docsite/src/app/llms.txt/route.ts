@@ -1,36 +1,26 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-/**
- * @file /llms.txt route
- *
- * Next.js serves this at /llms.txt (the llmstxt.org convention).
- *
- * @output text/plain
- */
-
+/** Agent-facing guidance for the independently maintained design system. */
 export function GET() {
-  const body = `# Astryx
+  const body = `# MiYoo Design · 米由设计
 
-An open source design system that's fully customizable and agent ready. Astryx
-has grown inside Meta over the last eight years, shaped by the engineers,
-designers, and product teams who depend on it every day, and now powers over
-13,000 apps. Built on React and StyleX.
+MiYoo Design is a private design system for real product work.
+It provides themes, reusable components, templates, and development guidance.
+The current product consumer is MiYoo Album (React 19).
 
-Everything on this docs site (component docs, props, variants, tokens, page
-templates, and design rules) is also available through the Astryx CLI, in a
-form built for agents to read. Instead of crawling these pages, use the CLI to
-learn about Astryx directly. Some examples:
+Before generating UI, read the current project's AGENTS.md and use the
+installed MiYoo asset package's manifest, components, and documentation.
+The underlying Astryx CLI is a technical dependency, not this site's brand.
+Query the actual installed-version APIs with:
 
-    npx @astryxdesign/cli search "<what you're looking for>"   # search components, hooks, docs, templates
-    npx @astryxdesign/cli docs                                 # list reference docs, then: docs <topic>
-    npx @astryxdesign/cli component <Name>                     # props, variants, examples for one component
-    npx @astryxdesign/cli component --list                     # every component
-    npx @astryxdesign/cli blog                                 # read the Astryx blog
+    npx @astryxdesign/cli component --list
+    npx @astryxdesign/cli component Button
+    npx @astryxdesign/cli docs theme
 
-Use the scoped name @astryxdesign/cli. Bare "npx astryx" resolves to an
-unrelated package until the CLI is installed as a dependency.
+Keep actual @astryxdesign/* import paths and other technical identifiers.
+Do not invent MiYoo replacements for upstream API paths.
+Upstream historical blogs and marketing are not MiYoo documentation.
 `;
-
   return new Response(body, {
     headers: {'content-type': 'text/plain; charset=utf-8'},
   });

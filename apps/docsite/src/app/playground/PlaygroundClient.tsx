@@ -96,7 +96,7 @@ import {
 import {templates} from '../../generated/templateRegistry';
 import {PreviewStage, type Viewport} from './PreviewStage';
 import {ConfirmDialog} from './ConfirmDialog';
-import {AstryxIcon} from '../../components/logos';
+import {getBrandCopy} from '../../lib/miyooBrand';
 import {annotateInstanceIds} from './propertyEditor/componentInstances';
 import {trackCopy} from '../../lib/analytics';
 import {ThemeEditor} from './themeEditor/ThemeEditor';
@@ -270,7 +270,8 @@ const s = stylex.create({
 });
 
 export function PlaygroundClient() {
-  const {t} = useLocale();
+  const {t, locale} = useLocale();
+  const brandName = getBrandCopy(locale).siteName;
   const isMobile = useMediaQuery(MOBILE_BREAKPOINT_QUERY);
   const toast = useToast();
   // The editor chrome follows the docsite's own light/dark mode, not the OS
@@ -824,14 +825,15 @@ export function PlaygroundClient() {
       heading={
         <TopNavHeading
           logo={
-            <AstryxIcon
+            <img
+              src="/miyoo-mark.svg"
               width={24}
               height={24}
-              role="img"
-              aria-label="Astryx"
-              style={{display: 'block', color: 'var(--color-brand)'}}
+              alt={brandName}
+              style={{display: 'block', borderRadius: 5}}
             />
           }
+          heading={brandName}
           headingHref="/"
         />
       }
@@ -888,15 +890,15 @@ export function PlaygroundClient() {
       header={
         <SideNavHeading
           icon={
-            <AstryxIcon
+            <img
+              src="/miyoo-mark.svg"
               width={24}
               height={24}
-              role="img"
-              aria-label="Astryx"
-              style={{display: 'block', color: 'var(--color-brand)'}}
+              alt={brandName}
+              style={{display: 'block', borderRadius: 5}}
             />
           }
-          heading={t('Home')}
+          heading={brandName}
           headingHref="/"
           xstyle={s.sideNavHeading}
         />

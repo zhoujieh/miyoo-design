@@ -12,9 +12,8 @@ import {HStack, VStack} from '@astryxdesign/core/Layout';
 import {Grid, GridSpan} from '@astryxdesign/core/Grid';
 import {Divider} from '@astryxdesign/core/Divider';
 import {Section} from '@astryxdesign/core/Section';
-import {DocsVersionFooterLink} from './DocsVersionFooterLink';
 import {useLocale} from './LocaleProvider';
-import {GITHUB_REPO} from '../constants';
+import {getBrandCopy} from '../lib/miyooBrand';
 import {GitHubLogo, XLogo, WeChatLogo, XiaohongshuLogo} from './logos';
 
 const MOBILE = '@media (max-width: 768px)';
@@ -112,9 +111,6 @@ const FOOTER_LINKS: ReadonlyArray<{
   {label: 'Playground', href: '/playground'},
   {label: 'Storybook', href: '/storybook/'},
   {label: 'Sandbox', href: '/sandbox/'},
-  {label: 'Blog', href: '/blog'},
-  {label: 'Community', href: '/community'},
-  {label: 'Changelog', href: '/changelog'},
 ];
 
 const SOCIAL_LINKS = [
@@ -126,14 +122,6 @@ const SOCIAL_LINKS = [
     Icon: XiaohongshuLogo,
   },
 ] as const;
-
-const LEGAL_LINKS: ReadonlyArray<{label: string; href: string}> = [
-  {label: 'Source and license', href: `${GITHUB_REPO}/blob/main/UPSTREAM.md`},
-  {
-    label: 'MiYoo content attribution',
-    href: `${GITHUB_REPO}/blob/main/MIYOO-NOTICE.md`,
-  },
-];
 
 function NavLinks() {
   const {t} = useLocale();
@@ -149,7 +137,6 @@ function NavLinks() {
           {t(item.label)}
         </Link>
       ))}
-      <DocsVersionFooterLink />
     </>
   );
 }
@@ -218,42 +205,24 @@ function SocialLink({label, href, Icon}: (typeof SOCIAL_LINKS)[number]) {
 }
 
 function LegalLinks() {
-  const {t} = useLocale();
+  const {locale} = useLocale();
   return (
-    <>
-      {LEGAL_LINKS.map(link => (
-        <Link
-          key={link.label}
-          href={link.href}
-          type="supporting"
-          color="secondary"
-          isStandalone
-          target="_blank">
-          {t(link.label)}
-        </Link>
-      ))}
-    </>
+    <Link href="/legal" type="supporting" color="secondary" isStandalone>
+      {getBrandCopy(locale).legalNav}
+    </Link>
   );
 }
 
 export function SiteFooter({year}: {year: number}) {
-  const {t} = useLocale();
+  const {locale} = useLocale();
+  const brandName = getBrandCopy(locale).siteName;
   // The regex compliance check requires the year to immediately follow the
   // copyright mark — `©{year}`, no separating space. See PR description.
-  const copyright = `©${year} MiYoo Design`;
+  const copyright = `©${year} ${brandName}`;
 
-  const astryxLogo = (
-    <Link href="/" label={t('MiYoo Design')}>
-      <Text weight="bold">MiYoo Design</Text>
-    </Link>
-  );
-
-  const metaOpenSourceLink = (
-    <Link
-      href="https://opensource.fb.com"
-      label={t('Meta Open Source')}
-      target="_blank">
-      <Text type="supporting">{t('Based on Astryx · Meta MIT')}</Text>
+  const brandLink = (
+    <Link href="/" label={brandName}>
+      <Text weight="bold">{brandName}</Text>
     </Link>
   );
 
@@ -261,7 +230,7 @@ export function SiteFooter({year}: {year: number}) {
     <Section role="contentinfo" padding={6} xstyle={styles.siteFooter}>
       <VStack gap={4} xstyle={styles.stack}>
         <Grid columns={5} align="center" xstyle={[styles.row, styles.navRow]}>
-          {astryxLogo}
+          {brandLink}
           <GridSpan columns={3}>
             <HStack
               gap={4}
@@ -281,18 +250,10 @@ export function SiteFooter({year}: {year: number}) {
 
         <Divider />
 
-        <Grid columns={4} align="center" xstyle={[styles.row, styles.legalRow]}>
-          {metaOpenSourceLink}
-          <GridSpan columns={2}>
-            <HStack
-              gap={4}
-              wrap="wrap"
-              align="center"
-              hAlign="center"
-              width="100%">
-              <LegalLinks />
-            </HStack>
-          </GridSpan>
+        <Grid columns={2} align="center" xstyle={[styles.row, styles.legalRow]}>
+          <HStack gap={4} wrap="wrap" align="center" width="100%">
+            <LegalLinks />
+          </HStack>
           <Text
             type="supporting"
             color="secondary"
