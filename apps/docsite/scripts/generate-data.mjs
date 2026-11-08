@@ -2887,6 +2887,36 @@ async function main() {
   const {blocks, blockCount} = await generateBlockRegistry();
   generatePackageStyles(packages, blocks, allComponents);
   const {templates, templateCount} = await generateTemplateRegistry();
+  // Site-only translations of template titles, categories and summaries.
+  // The canonical CLI source and copyable examples remain in English.
+  const templateCopyFile = path.join(
+    DOCSITE_ROOT, 'src/lib/i18n/templateMetadata.zh-CN.json',
+  );
+  const templateCopy = JSON.parse(fs.readFileSync(templateCopyFile, 'utf8'));
+  for (const item of templates) {
+    const localized = templateCopy[item.slug];
+    if (!localized) throw new Error('Missing Chinese template metadata for ' + item.slug);
+    for (const key of ['name', 'description', 'category']) {
+      if (typeof item[key] !== 'string' || !item[key]) continue;
+      const translated = localized[key];
+      if (typeof translated !== 'string' || !/[一-龥]/u.test(translated)) {
+        throw new Error('Missing Chinese template '+key+' for '+item.slug);
+      }
+      authoredChinese.set(item[key].replace(/\\s+/g,' ').trim(), translated);
+      if (key === 'category') {
+        const rawGroup = item[key].split(' - ')[0];
+        const translatedGroup = translated.split(' - ')[0];
+        if (rawGroup && translatedGroup && rawGroup !== translatedGroup) {
+          authoredChinese.set(rawGroup, translatedGroup);
+        }
+      }
+    }
+  }
+  const unknownTemplateSlugs = Object.keys(templateCopy)
+    .filter(slug => !templates.some(item => item.slug === slug));
+  if (unknownTemplateSlugs.length) {
+    throw new Error('Stale Chinese template entries: '+unknownTemplateSlugs.join(', '));
+  }
   const {docTopics, docsCount} = await generateDocsRegistry();
   writeRegistry(
     'authorTranslationsZhCN.ts',
