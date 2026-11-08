@@ -86,7 +86,7 @@ import {
 } from 'lucide-react';
 import githubLight from './codeEditorThemes/github-light.json';
 import githubDark from './codeEditorThemes/github-dark.json';
-import {useThemeMode} from '../providers';
+import {useThemeMode, useSiteLanguage} from '../providers';
 import {
   DEFAULT_PLAYGROUND_THEME,
   PLAYGROUND_THEME_OPTIONS,
@@ -273,6 +273,7 @@ export function PlaygroundClient() {
   // The editor chrome follows the docsite's own light/dark mode, not the OS
   // (operator) color-scheme preference.
   const {mode: siteMode} = useThemeMode();
+  const {locale, setLocale, t, text} = useSiteLanguage();
   const editorTheme = siteMode === 'dark' ? 'github-dark' : 'github-light';
   const [code, setCode] = useState(getInitialCode);
   // Mirror of `code` for event handlers with stable identities (the frame
@@ -811,9 +812,19 @@ export function PlaygroundClient() {
     setIsFullscreen(true);
   }, []);
 
+  const languageSwitch = (
+    <Button
+      label={locale === 'zh-CN' ? 'EN' : '中文'}
+      tooltip={t('Switch site language', '切换网站语言')}
+      variant="ghost"
+      size="sm"
+      onClick={() => setLocale(locale === 'zh-CN' ? 'en' : 'zh-CN')}
+    />
+  );
+
   const mobileTopNav = isMobile ? (
     <TopNav
-      label="Playground navigation"
+      label={t('Playground navigation', '代码实验室导航')}
       heading={
         <TopNavHeading
           logo={
@@ -835,31 +846,34 @@ export function PlaygroundClient() {
           size="sm">
           <Tab
             value="preview"
-            label="Preview"
+            label={text('Preview')}
             icon={<Monitor size={14} />}
             isLabelHidden
           />
           <Tab
             value="code"
-            label="Code"
+            label={text('Code')}
             icon={<Code2 size={14} />}
             isLabelHidden
           />
           <Tab
             value="theme"
-            label="Theme"
+            label={text('Theme')}
             icon={<Palette size={14} />}
             isLabelHidden
           />
         </TabList>
       }
       endContent={
-        <Button
-          label={copied ? '✓ Copied' : 'Share'}
-          variant="primary"
-          size="md"
-          onClick={handleShare}
-        />
+        <HStack gap={1} vAlign="center">
+          {languageSwitch}
+          <Button
+            label={copied ? text('Copied') : t('Share', '分享')}
+            variant="primary"
+            size="md"
+            onClick={handleShare}
+          />
+        </HStack>
       }
     />
   ) : undefined;
@@ -877,16 +891,16 @@ export function PlaygroundClient() {
               style={{display: 'block', color: 'var(--color-brand)'}}
             />
           }
-          heading="Home"
+          heading={t('Home', '首页')}
           headingHref="/"
           xstyle={s.sideNavHeading}
         />
       }
       collapsible={{isCollapsed: true, hasButton: false}}
       xstyle={s.desktopCollapsedSideNav}>
-      <SideNavSection title="Playground views" isHeaderHidden>
+      <SideNavSection title={t('Playground views', '代码实验室视图')} isHeaderHidden>
         <SideNavItem
-          label="Code Editor"
+          label={text('Code Editor')}
           icon={Code2}
           isSelected={activeView === 'code'}
           onClick={() => {
@@ -895,7 +909,7 @@ export function PlaygroundClient() {
           }}
         />
         <SideNavItem
-          label="Theme Editor"
+          label={text('Theme Editor')}
           icon={Palette}
           isSelected={activeView === 'theme'}
           onClick={() => {
@@ -941,10 +955,11 @@ export function PlaygroundClient() {
               justify={isMobile ? 'end' : 'between'}
               align="center"
               xstyle={s.leftPanelHeader}>
-              {!isMobile && <Heading level={3}>Playground</Heading>}
+              {!isMobile && <Heading level={3}>{text('Playground')}</Heading>}
               <HStack gap={2} align="center">
+                {!isMobile && languageSwitch}
                 <Button
-                  label="Format code"
+                  label={text('Format code')}
                   tooltip={formatTooltip}
                   variant="secondary"
                   size="md"
@@ -1006,7 +1021,7 @@ export function PlaygroundClient() {
 
         {!isMobile && (
           <ResizeHandle
-            label="Resize editor panel"
+            label={text('Resize editor panel')}
             resizable={editorPanel.props}
             pillPlacement="center"
             hasDivider
@@ -1017,10 +1032,10 @@ export function PlaygroundClient() {
         <VStack xstyle={[s.rightPanel, !showPreviewPanel && s.hidden]}>
           {!isMobile && (
             <Toolbar
-              label="Preview controls"
+              label={text('Preview controls')}
               startContent={
                 <ToggleButton
-                  label="Target element"
+                  label={text('Target element')}
                   tooltip={
                     isTargeting
                       ? 'Exit targeting (Esc)'
@@ -1043,7 +1058,7 @@ export function PlaygroundClient() {
                     label={
                       mode === 'light' ? 'Switch to dark' : 'Switch to light'
                     }
-                    tooltip={mode === 'light' ? 'Dark mode' : 'Light mode'}
+                    tooltip={mode === 'light' ? t('Dark mode', '深色模式') : t('Light mode', '浅色模式')}
                     variant="ghost"
                     size="md"
                     isIconOnly
@@ -1053,25 +1068,25 @@ export function PlaygroundClient() {
                     onClick={togglePreviewMode}
                   />
                   <SegmentedControl
-                    label="Viewport size"
+                    label={text('Viewport size')}
                     size="md"
                     value={viewport}
                     onChange={v => setViewport(v as Viewport)}>
                     <SegmentedControlItem
                       value="desktop"
-                      label="Desktop"
+                      label={text('Desktop')}
                       isLabelHidden
                       icon={<Monitor size={20} />}
                     />
                     <SegmentedControlItem
                       value="phone"
-                      label="Phone"
+                      label={text('Phone')}
                       isLabelHidden
                       icon={<Smartphone size={20} />}
                     />
                   </SegmentedControl>
                   <Button
-                    label="Expand"
+                    label={text('Expand')}
                     tooltip="Fullscreen preview"
                     variant="ghost"
                     size="md"
@@ -1093,15 +1108,15 @@ export function PlaygroundClient() {
                       ]}>
                       <StatusDot
                         variant={BUILD_STATUS_META[buildStatus].variant}
-                        label={BUILD_STATUS_META[buildStatus].label}
+                        label={text(BUILD_STATUS_META[buildStatus].label)}
                         isPulsing={buildStatus === 'building'}
                       />
                       <Text type="supporting" color="secondary">
-                        {BUILD_STATUS_META[buildStatus].label}
+                        {text(BUILD_STATUS_META[buildStatus].label)}
                       </Text>
                       {buildStatus === 'error' && (
                         <Button
-                          label="Rebuild"
+                          label={text('Rebuild')}
                           tooltip="Rebuild"
                           variant="ghost"
                           size="sm"
@@ -1113,7 +1128,7 @@ export function PlaygroundClient() {
                     </HStack>
                   )}
                   <Popover
-                    label="Share template"
+                    label={text('Share template')}
                     placement="below"
                     alignment="end"
                     xstyle={s.popoverPadding}
@@ -1133,7 +1148,7 @@ export function PlaygroundClient() {
                           </Text>
                           <HStack gap={2} vAlign="center" width="100%">
                             <TextInput
-                              label="Share URL"
+                              label={text('Share URL')}
                               isLabelHidden
                               isDisabled
                               value={shareUrl}
@@ -1141,8 +1156,8 @@ export function PlaygroundClient() {
                               controlXstyle={s.shareInput}
                             />
                             <Button
-                              label={copied ? 'Copied' : 'Copy URL'}
-                              tooltip={copied ? 'Copied' : 'Copy URL'}
+                              label={copied ? text('Copied') : t('Copy URL', '复制链接')}
+                              tooltip={copied ? text('Copied') : t('Copy URL', '复制链接')}
                               variant="secondary"
                               size="md"
                               isIconOnly
@@ -1163,9 +1178,9 @@ export function PlaygroundClient() {
                           </Text>
                           <HStack gap={2} vAlign="center" width="100%">
                             <TextInput
-                              label="Theme name"
+                              label={text('Theme name')}
                               isLabelHidden
-                              placeholder="Enter theme name"
+                              placeholder={t('Enter theme name', '输入主题名称')}
                               value={themeName}
                               onChange={v =>
                                 setThemeName(v.replace(/[\s-]/g, ''))
@@ -1173,7 +1188,7 @@ export function PlaygroundClient() {
                               controlXstyle={s.shareInput}
                             />
                             <Button
-                              label="Download theme"
+                              label={text('Download theme')}
                               tooltip="Download theme"
                               variant="secondary"
                               size="md"
@@ -1201,7 +1216,7 @@ export function PlaygroundClient() {
                       </VStack>
                     }>
                     <Button
-                      label="Export"
+                      label={text('Export')}
                       variant="primary"
                       size="md"
                       endContent={<ExternalLink size={16} />}
