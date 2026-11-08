@@ -7,6 +7,7 @@ import {AnchorHeading} from './AnchorHeading';
 import {ContentBlockRenderer} from './ContentBlockRenderer';
 import {BestPracticesBlock} from './BestPracticesBlock';
 import {DocPageLayout} from './DocPageLayout';
+import {useSiteLanguage} from '../../app/providers';
 import {buildOutline, normalizeHeadingLevel} from './docOutline';
 import type {DocSection} from '../../generated/docsRegistry';
 import type {ReactNode} from 'react';
@@ -33,6 +34,7 @@ function BestPracticesSection({
   section: DocSection;
   id: string;
 }) {
+  const {text} = useSiteLanguage();
   const items: {guidance: boolean; description: string}[] = [];
   for (const block of section.content) {
     if (
@@ -48,7 +50,7 @@ function BestPracticesSection({
   return (
     <VStack gap={4}>
       <AnchorHeading id={id} level={2} type="display-3">
-        {section.title}
+        {text(section.title)}
       </AnchorHeading>
       <BestPracticesBlock items={items} />
     </VStack>
@@ -66,10 +68,11 @@ export function ReferenceDocView({
   sections: DocSection[];
   sectionOverrides?: SectionOverrides;
 }) {
+  const {text} = useSiteLanguage();
   const {sectionIds, blockIds, outline} = buildOutline(sections);
 
   return (
-    <DocPageLayout title={title} description={description} outline={outline}>
+    <DocPageLayout title={text(title)} description={text(description)} outline={outline}>
       {sections.map((section, i) => {
         const id = sectionIds[i];
         const override = sectionOverrides?.[section.title];
@@ -82,7 +85,7 @@ export function ReferenceDocView({
             ) : (
               <>
                 <AnchorHeading id={id} level={2} type="display-3">
-                  {section.title}
+                  {text(section.title)}
                 </AnchorHeading>
                 {section.content.map((block, blockIndex) => {
                   if (block.type === 'heading') {
@@ -93,7 +96,7 @@ export function ReferenceDocView({
                           key={blockIndex}
                           id={blockId}
                           level={normalizeHeadingLevel(block.level)}>
-                          {block.text ?? ''}
+                          {text(block.text ?? '')}
                         </AnchorHeading>
                       );
                     }
