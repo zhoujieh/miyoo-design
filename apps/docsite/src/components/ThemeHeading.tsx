@@ -1,5 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+'use client';
+
 /**
  * @file ThemeHeading.tsx
  * @input Receives responsive alignment plus optional preview-mode state
