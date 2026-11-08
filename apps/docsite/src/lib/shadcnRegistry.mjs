@@ -20,7 +20,10 @@ export const SHADCN_CLI_VERSION = '4.19.0';
 export function resolveShadcnRegistryOrigin(env = process.env) {
   const explicitOrigin = env.NEXT_PUBLIC_ASTRYX_REGISTRY_ORIGIN;
   if (explicitOrigin) {
-    return explicitOrigin.replace(/\/$/, '');
+    const normalizedOrigin = explicitOrigin.replace(/\/+$/, '');
+    return new URL(normalizedOrigin).pathname === '/'
+      ? `${normalizedOrigin}/shadcn`
+      : normalizedOrigin;
   }
 
   const siteOrigin =
