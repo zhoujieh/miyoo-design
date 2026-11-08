@@ -185,6 +185,9 @@ importers:
 
   apps/docsite:
     dependencies:
+      '@babel/runtime':
+        specifier: ^7.29.7
+        version: 7.29.7
       '@astryxdesign/charts':
         specifier: '*'
         version: link:../../packages/charts

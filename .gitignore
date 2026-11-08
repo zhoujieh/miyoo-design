@@ -109,3 +109,6 @@ apps/storybook/.storybook/lab-readiness/
 # MiYoo verification scratch and generated docsite declaration
 /packages/miyoo-design/.tmp/
 /apps/docsite/src/themes/astryx.css.d.ts
+
+# Authenticated, self-contained Playground runtime (generated at build time)
+/apps/docsite/public/miyoo-preview.html

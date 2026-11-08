@@ -88,6 +88,12 @@ const nextConfig = {
   // Sandbox path maps only to its own absent index.html, never to the root.
   async rewrites() {
     return {
+      // The first navigation carries the Vercel session. An opaque preview
+      // cannot rely on that cookie for later script/style requests, so the
+      // deployed runner carries its complete runtime in the same document.
+      beforeFiles: stagesStaticApps
+        ? [{source: '/playground/preview', destination: '/miyoo-preview.html'}]
+        : [],
       afterFiles: [
         {source: '/blog/:slug.txt', destination: '/blog/txt/:slug'},
         {source: '/storybook', destination: '/storybook/index.html'},
@@ -138,8 +144,8 @@ const nextConfig = {
           {key: 'Content-Security-Policy', value: "frame-ancestors 'self'"},
         ],
       },
-      {
-        source: '/playground/preview',
+      ...['/playground/preview', '/miyoo-preview.html'].map(source => ({
+        source,
         headers: [
           {key: 'X-Frame-Options', value: 'SAMEORIGIN'},
           {
@@ -155,7 +161,7 @@ const nextConfig = {
             ].join('; '),
           },
         ],
-      },
+      })),
     ];
   },
   webpack: (config, {isServer, webpack}) => {
