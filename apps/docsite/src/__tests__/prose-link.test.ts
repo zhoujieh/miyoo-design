@@ -129,13 +129,12 @@ describe('authored docs links', () => {
 describe('prop-description links', () => {
   it('route through Link with the shared treatment', () => {
     const html = renderToStaticMarkup(
-      createElement(
-        LocaleScope,
-        {locale: 'en'},
-        createElement(MarkdownText, {
+      createElement(LocaleScope, {
+        locale: 'en',
+        children: createElement(MarkdownText, {
           children: 'see [theming](/docs/theme)',
         }),
-      ),
+      }),
     );
     expect(html).toContain('href="/docs/theme"');
     expect(html).toContain('theming');

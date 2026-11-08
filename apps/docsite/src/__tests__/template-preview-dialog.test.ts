@@ -120,10 +120,9 @@ function PreviewProbe({slug}: {slug: string}) {
 }
 
 function preview(index: number, isOpen = true, variant?: 'fullscreen') {
-  return createElement(
-    LocaleScope,
-    {locale: 'en'},
-    createElement(TemplatePreviewDialog, {
+  return createElement(LocaleScope, {
+    locale: 'en',
+    children: createElement(TemplatePreviewDialog, {
       items,
       index,
       isOpen,
@@ -131,11 +130,11 @@ function preview(index: number, isOpen = true, variant?: 'fullscreen') {
       onOpenChange: vi.fn(),
       onIndexChange: vi.fn(),
     }),
-  );
+  });
 }
 
 function renderEnglish(node: ReactNode) {
-  return render(createElement(LocaleScope, {locale: 'en'}, node));
+  return render(createElement(LocaleScope, {locale: 'en', children: node}));
 }
 
 function expectOnlyVisible(slug: string) {
