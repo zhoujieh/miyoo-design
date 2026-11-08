@@ -13,7 +13,7 @@
 
 - `packages/core`、`packages/cli` 和上游主题等保留上游实现。先用 integration 扩展主题/组件/模板/文档；确需改 Core 时明确记录补丁，并让网站和产品消费同一派生版本。
 - 主题只有一个 authoring 源：`packages/miyoo-design/themes/miyoo/miyooTheme.ts`。生成的 JS/CSS 由脚本产出；网站和 MiYooProvider 消费同一构建主题。
-- 当前 Neutral 只是待用户真实主题配置接入的临时基线。Playground 页面示例不等于主题参数，不把浏览器主题选择推断为用户确认。
+- 微柚相册主题已接入用户提供的 `miyoo-theme.ts`。保留其显式参数，未覆盖的基础值继承 Neutral；后续修改继续维护唯一主题源，不从 Playground 选择状态推断新的设计决定。
 - 可发现资产使用 Astryx 规定的同名 `.doc.mjs` 和对应类型；manifest 定位目录，不另建一份手工资产目录。
 - 主题、公共组件和模板要包含适用说明及必要状态。模板复制进产品后由产品维护；共享组件依赖通过包版本升级生效。
 - 包必须带公共 JS/types/CSS，消费者不得引用本机路径或 workspace 内部文件。React/ReactDOM 由消费者提供，限定 React 19，避免重复运行时。

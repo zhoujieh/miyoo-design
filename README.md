@@ -40,7 +40,7 @@ npx --yes pnpm@11.10.0 miyoo:pack
 
 ## 主题状态
 
-当前 `miyoo` 主题继承 Astryx Neutral，用于接入验证。用户上传的分享链接解析为页面示例，未包含主题参数，因此品牌主题尚未确认。后续把主题工具导出的主题定义合入唯一源 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`，再运行构建；产品和网站消费同一生成结果。
+`0.1.0-alpha.2` 已接入用户提供的 `miyoo-theme.ts`，作为微柚相册主题。浅色、深色、字体、阴影、动效与组件覆盖均保留导出值；未覆盖的基础参数继承 Astryx Neutral。唯一源为 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`，JS/CSS 由同版本 CLI 构建。产品通过 `MiYooProvider` 应用主题，默认跟随系统，也支持显式浅色或深色。主题包可供设计网站引用；网站自身的界面主题配置独立维护。
 
 ## 工作约定
 

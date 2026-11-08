@@ -1,9 +1,9 @@
 {
   "name": "@zhoujieh/miyoo-design",
-  "version": "0.1.0-alpha.1",
+  "version": "0.1.0-alpha.2",
   "displayName": "MiYoo Design",
   "private": true,
-  "description": "MiYoo integration package for Astryx. The neutral theme is a temporary baseline pending approved MiYoo design tokens.",
+  "description": "MiYoo Design integration for Astryx with the user-provided MiYoo Album light and dark theme.",
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": [

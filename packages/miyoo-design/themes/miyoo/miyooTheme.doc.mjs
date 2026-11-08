@@ -4,8 +4,8 @@
 export default {
   type: 'theme',
   name: 'miyoo',
-  displayName: 'MiYoo Design (pending)',
+  displayName: '微柚相册 · MiYoo',
   description:
-    'Temporary neutral baseline for integration work. MiYoo visual tokens are pending design approval.',
+    'User-provided MiYoo Album theme with light and dark palettes. Preserves exported tokens and component overrides while inheriting unspecified foundation defaults from Astryx Neutral.',
   maintained: true,
 };

@@ -2,8 +2,8 @@ MiYoo-authored integration files are marked with the MiYoo copyright header.
 
 Astryx Core and @astryxdesign/theme-neutral are separate peer dependencies
 owned by their respective upstream authors and retain their own licenses and
-notices. This package does not relicense those dependencies. The temporary
-MiYoo theme extends the official Neutral theme at runtime.
+notices. This package does not relicense those dependencies. The MiYoo Album
+theme extends the official Neutral theme with the user-provided overrides.
 
 Generated theme artifacts derive from Astryx Neutral. The upstream MIT
 copyright and permission notice is included in LICENSE.astryx.

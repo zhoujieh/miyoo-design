@@ -7,7 +7,7 @@ export const docs = {
   category: 'guide',
   keywords: ['MiYoo', 'integration', 'theme', 'provider', 'React'],
   description:
-    'Install and use the MiYoo Astryx integration, including its temporary theme baseline.',
+    'Install and use the MiYoo Astryx integration and the user-provided MiYoo Album theme.',
   sections: [
     {
       id: 'install',
@@ -16,7 +16,7 @@ export const docs = {
         {
           type: 'code',
           lang: 'bash',
-          code: '{@pm install /path/to/zhoujieh-miyoo-design-0.1.0-alpha.1.tgz}',
+          code: '{@pm install /path/to/zhoujieh-miyoo-design-0.1.0-alpha.2.tgz}',
         },
         {
           type: 'code',
@@ -30,12 +30,12 @@ export const docs = {
       ],
     },
     {
-      id: 'pending-theme',
+      id: 'album-theme',
       title: 'Theme status',
       content: [
         {
           type: 'prose',
-          text: 'The packaged theme currently extends Astryx Neutral as an integration baseline. MiYoo-specific design tokens have not been supplied or approved. The neutral theme picker tab in a playground is not a selection. Replace the extension only after the MiYoo visual direction and tokens are approved.',
+          text: 'The packaged theme uses the user-provided miyoo-theme.ts for MiYoo Album. Explicit tokens and component overrides are preserved; unspecified foundation defaults inherit from Astryx Neutral. Edit only themes/miyoo/miyooTheme.ts, then rebuild and version the package before updating consumers. The provider defaults to system color mode.',
         },
       ],
     },

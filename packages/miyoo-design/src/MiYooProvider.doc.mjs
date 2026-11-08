@@ -10,7 +10,7 @@ export const docs = {
   keywords: ['theme', 'provider', 'MiYoo', 'color mode'],
   usage: {
     description:
-      'Applies the MiYoo integration theme to an application subtree. The current theme extends Astryx Neutral as a temporary baseline while MiYoo design tokens remain pending.',
+      'Applies the user-provided MiYoo Album theme to an application subtree. Explicit theme values override Astryx Neutral foundation defaults, with light, dark and system modes.',
     bestPractices: [
       {
         guidance: true,
