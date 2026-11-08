@@ -11,6 +11,7 @@ import {Grid, GridSpan} from '@astryxdesign/core/Grid';
 import {Divider} from '@astryxdesign/core/Divider';
 import {Section} from '@astryxdesign/core/Section';
 import {DocsVersionFooterLink} from './DocsVersionFooterLink';
+import {useSiteLanguage} from '../app/providers';
 import {
   GITHUB_REPO,
   DISCORD_URL,
@@ -141,6 +142,7 @@ const LEGAL_LINKS: ReadonlyArray<{label: string; href: string}> = [
 ];
 
 function NavLinks() {
+  const {text} = useSiteLanguage();
   return (
     <>
       {FOOTER_LINKS.map(item => (
@@ -150,7 +152,7 @@ function NavLinks() {
           type="supporting"
           color="secondary"
           isStandalone>
-          {item.label}
+          {text(item.label)}
         </Link>
       ))}
       <DocsVersionFooterLink />
@@ -182,6 +184,7 @@ function SocialButtons() {
 }
 
 function LegalLinks() {
+  const {locale} = useSiteLanguage();
   return (
     <>
       {LEGAL_LINKS.map(link => (
@@ -192,7 +195,7 @@ function LegalLinks() {
           color="secondary"
           isStandalone
           target="_blank">
-          {link.label}
+          {locale === 'en' ? (link.label === '来源与许可' ? 'Sources and licenses' : 'MiYoo content ownership') : link.label}
         </Link>
       ))}
     </>
@@ -200,6 +203,7 @@ function LegalLinks() {
 }
 
 export function SiteFooter({year}: {year: number}) {
+  const {t} = useSiteLanguage();
   // The regex compliance check requires the year to immediately follow the
   // copyright mark — `©{year}`, no separating space. See PR description.
   const copyright = `©${year} MiYoo Design`;
@@ -215,7 +219,7 @@ export function SiteFooter({year}: {year: number}) {
       href="https://opensource.fb.com"
       label="Meta Open Source"
       target="_blank">
-      <Text type="supporting">基于 Astryx · Meta MIT</Text>
+      <Text type="supporting">{t('Powered by Astryx · Meta MIT', '基于 Astryx · Meta MIT')}</Text>
     </Link>
   );
 
