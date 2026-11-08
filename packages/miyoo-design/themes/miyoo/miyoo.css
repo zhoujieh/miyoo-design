@@ -430,11 +430,6 @@
     color: var(--color-on-error-muted);
   }
 
-  .astryx-button {
-    border-radius: var(--radius-element);
-    --_button-radius: var(--radius-element);
-  }
-
   .astryx-badge[data-variant="neutral"] {
     background-color: var(--color-background-gray);
     color: var(--color-text-gray);
@@ -520,51 +515,15 @@
   }
 
   .astryx-card {
-    border-radius: var(--radius-container);
     --astryx-card-padding: var(--spacing-3);
-    --_card-radius: var(--radius-container);
   }
 
   .astryx-section {
     --astryx-section-padding: var(--spacing-3);
   }
 
-  .astryx-banner {
-    border-radius: var(--radius-container);
-    --_banner-radius: var(--radius-container);
-  }
-
-  .astryx-text-input {
-    border-radius: var(--radius-element);
-  }
-
-  .astryx-text-area {
-    border-radius: var(--radius-element);
-  }
-
-  .astryx-selector {
-    border-radius: var(--radius-element);
-  }
-
   .astryx-dialog {
-    border-radius: var(--radius-container);
     --astryx-dialog-padding: var(--spacing-4);
-    --_dialog-radius: var(--radius-container);
-  }
-
-  .astryx-popover {
-    border-radius: var(--radius-element);
-    --_popover-radius: var(--radius-element);
-  }
-
-  .astryx-hover-card {
-    border-radius: var(--radius-container);
-    --_hovercard-radius: var(--radius-container);
-  }
-
-  .astryx-chat-composer {
-    border-radius: var(--radius-container);
-    --_chat-composer-radius: var(--radius-container);
   }
 
   .astryx-text[data-color="primary"] { color: var(--color-text-primary); }

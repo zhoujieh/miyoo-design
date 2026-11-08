@@ -347,9 +347,6 @@ export const miyooTheme = {
       "variant:destructive": {
         "backgroundColor": "var(--color-error-muted)",
         "color": "var(--color-on-error-muted)"
-      },
-      "base": {
-        "borderRadius": "var(--radius-element)"
       }
     },
     "badge": {
@@ -429,8 +426,7 @@ export const miyooTheme = {
     },
     "card": {
       "base": {
-        "padding": "var(--spacing-3)",
-        "borderRadius": "var(--radius-container)"
+        "padding": "var(--spacing-3)"
       }
     },
     "section": {
@@ -438,45 +434,9 @@ export const miyooTheme = {
         "padding": "var(--spacing-3)"
       }
     },
-    "banner": {
-      "base": {
-        "borderRadius": "var(--radius-container)"
-      }
-    },
-    "text-input": {
-      "base": {
-        "borderRadius": "var(--radius-element)"
-      }
-    },
-    "text-area": {
-      "base": {
-        "borderRadius": "var(--radius-element)"
-      }
-    },
-    "selector": {
-      "base": {
-        "borderRadius": "var(--radius-element)"
-      }
-    },
     "dialog": {
       "base": {
-        "borderRadius": "var(--radius-container)",
         "padding": "var(--spacing-4)"
-      }
-    },
-    "popover": {
-      "base": {
-        "borderRadius": "var(--radius-element)"
-      }
-    },
-    "hover-card": {
-      "base": {
-        "borderRadius": "var(--radius-container)"
-      }
-    },
-    "chat-composer": {
-      "base": {
-        "borderRadius": "var(--radius-container)"
       }
     }
   },
