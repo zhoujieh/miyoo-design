@@ -18,7 +18,7 @@ const occurrences = new Map();
 const parseErrors = [];
 const approvedOriginals = new Set([
   'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML',
-  'StyleX', 'Tailwind', 'GitHub', 'MiYoo Design', 'Astryx',
+  'StyleX', 'Tailwind', 'GitHub', 'MiYoo Design', 'MiYoo', '米由设计', 'Astryx',
   'API', 'CLI', 'MCP', 'Vercel', 'Storybook', 'npm', 'pnpm',
 ]);
 const keysOfText = new Set([
@@ -156,17 +156,8 @@ function scanDocs() {
     const loc='/components/'+(x.exampleFor ?? x.name ?? x.dirName);
     for(const k of ['name','displayName','description']) add('demo metadata',loc,k,x[k]);
   }
-  const posts=getRegistry('blogRegistry.ts','blogPosts');
-  for(const x of posts) {
-    const loc='/blog/'+x.slug;
-    for(const k of ['title','description','dek','coverAlt']) add('blog',loc,k,x[k]);
-    for(const v of x.tags ?? []) add('blog',loc,'tag',v);
-    for(const v of x.relatedDocs ?? []) add('blog',loc,'related link',v.title);
-    // A full article needs a reviewed translation of its complete Markdown,
-    // rather than sentence-by-sentence replacements that can break live fences.
-    const file = join(root,'src/content/blog/zh-CN',x.slug+'.md');
-    if (!existsSync(file)) add('blog body',loc,'complete post ('+x.slug+')','Untranslated article: '+x.slug);
-  }
+  // The imported historical Astryx blog is not published as MiYoo content.
+  // Do not report those posts as missing MiYoo translations.
 }
 
 function walkDirectory(dir, result=[]) {
@@ -188,6 +179,15 @@ function scanTsx() {
   ];
   for(const [area,dir] of roots) for(const file of walkDirectory(dir)) {
     const rel=relative(repo,file).replace(/\\/g,'/');
+    // Legacy Astryx marketing, blog, release notes and community are archived.
+    // Keep component/docs/Playground content in the strict translation gate.
+    if (
+      rel.includes('/src/components/blog/') ||
+      rel.includes('/src/app/blog/') ||
+      rel.includes('/src/app/(site)/community/') ||
+      rel.includes('/src/app/(docs)/changelog/') ||
+      rel.includes('/src/app/(site)/_landing/BlogShowcase.tsx')
+    ) continue;
     const source=readFileSync(file,'utf8');
     let ast;
     try {
