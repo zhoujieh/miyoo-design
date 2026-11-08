@@ -40,7 +40,7 @@ export const galleryZhCN: Record<string, string> = {
   'Previous template': '上一个模板',
   'Next template': '下一个模板',
   'Copied!': '已复制！',
-  'Copy Astryx command': '复制 Astryx 命令',
+  'Copy {name} command': '复制 {name} 命令',
   'A live preview isn’t available for this template yet.':
     '此模板暂时无法提供实时预览。',
   "A live preview isn't available for this template yet.":

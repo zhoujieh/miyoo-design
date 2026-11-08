@@ -245,9 +245,11 @@ function TemplatePreviewFooter({
           variant="ghost"
           isIconOnly
           size="lg"
-          label={t(
-            copiedCommand === 'astryx' ? 'Copied!' : 'Copy Astryx command',
-          )}
+          label={
+            copiedCommand === 'astryx'
+              ? t('Copied!')
+              : t('Copy {name} command', {name: 'Astryx'})
+          }
           icon={
             <Icon
               icon={copiedCommand === 'astryx' ? 'check' : 'copy'}
