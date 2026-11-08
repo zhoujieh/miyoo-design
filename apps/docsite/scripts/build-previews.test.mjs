@@ -71,7 +71,7 @@ test('stages complete Storybook under a stable /storybook/ asset base', () => {
   assert.match(index, /<base href="\/storybook\/" \/>/);
   assert.match(
     index,
-    /<link rel="canonical" href="https:\/\/astryx\.atmeta\.com\/storybook\/" \/>/,
+    /<link rel="canonical" href="https:\/\/miyoo-design\.vercel\.app\/storybook\/" \/>/,
   );
   assert.match(
     fs.readFileSync(path.join(destination, 'iframe.html'), 'utf8'),
@@ -108,7 +108,7 @@ test('stages physical Sandbox routes, embeds and assets without a fallback', () 
     assert.match(
       fs.readFileSync(path.join(destination, relative), 'utf8'),
       new RegExp(
-        `<link rel="canonical" href="https://astryx\\.atmeta\\.com${canonical}" />`,
+        `<link rel="canonical" href="https://miyoo-design\\.vercel\\.app${canonical}" />`,
       ),
     );
   }

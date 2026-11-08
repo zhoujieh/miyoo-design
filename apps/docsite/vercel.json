@@ -1,4 +1,14 @@
 {
   "installCommand": "cd ../.. && node scripts/clean-workspace-node-modules.mjs && pnpm install --force --frozen-lockfile",
-  "buildCommand": "cd ../.. && pnpm miyoo:build && DOCSITE_TARGET=canary node apps/docsite/scripts/build-previews.mjs && pnpm miyoo:site:build"
+  "buildCommand": "cd ../.. && pnpm miyoo:build && DOCSITE_TARGET=canary node apps/docsite/scripts/build-previews.mjs && pnpm miyoo:site:build",
+  "framework": "nextjs",
+  "regions": ["hkg1"],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        {"key": "X-Robots-Tag", "value": "noindex, nofollow"}
+      ]
+    }
+  ]
 }

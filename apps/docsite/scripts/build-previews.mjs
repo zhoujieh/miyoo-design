@@ -12,7 +12,9 @@ import fs from 'node:fs';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
-const CANONICAL_ORIGIN = 'https://astryx.atmeta.com';
+const CANONICAL_ORIGIN = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL || 'https://miyoo-design.vercel.app',
+).origin;
 const DEPLOYED_ENVIRONMENTS = new Set(['preview', 'production']);
 
 function documentMetadata(deploymentEnv, canonicalPath) {
