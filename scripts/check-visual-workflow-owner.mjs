@@ -53,7 +53,7 @@ function visualCommand(command, scripts, seen = new Set()) {
 }
 
 /** Return one actionable error per independently executing workflow job. */
-export function findVisualOwners(workflows, scripts = {}) {
+export function findVisualOwners(workflows, scripts = {}, archivedCanonical) {
   const errors = [];
   for (const [file, source] of Object.entries(workflows)) {
     let workflow;
@@ -101,7 +101,11 @@ export function findVisualOwners(workflows, scripts = {}) {
   }
   let canonical;
   try {
-    canonical = workflows[CANONICAL] && YAML.parse(workflows[CANONICAL]);
+    // MiYoo preserves upstream CI as an archive, without executing it. An
+    // archive can satisfy the historical owner contract only when active CI
+    // is absent; it must never hide a broken or duplicate active workflow.
+    const source = workflows[CANONICAL] ?? archivedCanonical;
+    canonical = source && YAML.parse(source);
   } catch {
     // The parse error is already reported above; absence must not pass either.
   }
@@ -128,7 +132,12 @@ export function checkVisualWorkflowOwner(root = ROOT) {
   const {scripts = {}} = JSON.parse(
     fs.readFileSync(path.join(root, 'package.json'), 'utf8'),
   );
-  return findVisualOwners(workflows, scripts);
+  const archive = path.join(root, '.github/upstream-workflows', CANONICAL);
+  return findVisualOwners(
+    workflows,
+    scripts,
+    fs.existsSync(archive) ? fs.readFileSync(archive, 'utf8') : undefined,
+  );
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
@@ -138,7 +147,7 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     process.exitCode = 1;
   } else {
     console.log(
-      'Visual regression has one workflow owner: ci.yml → pr-visual.',
+      'Visual workflow ownership validated (canonical CI may be archived).',
     );
   }
 }

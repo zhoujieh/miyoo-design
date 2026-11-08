@@ -24,6 +24,8 @@ MIT 来源内容继续按原许可使用；保留版权与许可文本。字体�
 
 `internal/eslint-plugin-astryx/copyright-header.js` 增加可选的版权声明配置，默认仍严格检查 Meta 原声明。`eslint.config.js` 仅对明确的 MiYoo 自有路径选择 MiYoo 声明；不关闭版权检查、不改写上游署名。原默认行为和可配置行为都有测试。升级时优先采用上游等价能力，再移除本地补丁。
 
+`scripts/check-visual-workflow-owner.mjs` 在活动 `ci.yml` 不存在时，核验 `.github/upstream-workflows/ci.yml` 中保留的 canonical visual owner，适配 MiYoo 的上游 CI 归档方式；不启用归档工作流。活动 CI 优先，缺失/无效的 owner 和活动目录中的重复视觉任务仍失败，并有对应回归测试。
+
 ## 更新步骤
 
 在正常开发 checkout 的干净更新分支进行，先保存已有改动。云任务已有隔离环境，不额外创建 worktree，除非用户明确要求。本次维护只准备更新流程，不拉取并升级到未知的最新版本。

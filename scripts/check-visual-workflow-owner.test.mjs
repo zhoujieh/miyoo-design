@@ -212,4 +212,53 @@ describe('single visual workflow owner', () => {
       'node scripts/check-visual-workflow-owner.mjs',
     );
   });
+
+  it('accepts preserved upstream ownership without activating archived CI', () => {
+    expect(
+      findVisualOwners(
+        {
+          'miyoo-check.yml': YAML.stringify({
+            jobs: {validate: {steps: [{run: 'pnpm miyoo:check'}]}},
+          }),
+        },
+        {},
+        YAML.stringify(canonical),
+      ),
+    ).toEqual([]);
+  });
+
+  it('still rejects an independent active visual runner with archived CI', () => {
+    expect(
+      findVisualOwners(
+        {
+          'another.yml': YAML.stringify({
+            jobs: {check: {steps: [{run: 'pnpm visual:check'}]}},
+          }),
+        },
+        {},
+        YAML.stringify(canonical),
+      ),
+    ).toEqual([expect.stringContaining('another.yml → check')]);
+  });
+
+  it.each(['jobs: [broken', YAML.stringify({jobs: {}})])(
+    'fails closed on an invalid archived canonical workflow: %s',
+    archive => {
+      expect(findVisualOwners({}, {}, archive)).toEqual([
+        expect.stringContaining('canonical Storybook visual check is missing'),
+      ]);
+    },
+  );
+
+  it('does not use an archive to hide a broken active canonical workflow', () => {
+    expect(
+      findVisualOwners(
+        {'ci.yml': YAML.stringify({jobs: {}})},
+        {},
+        YAML.stringify(canonical),
+      ),
+    ).toEqual([
+      expect.stringContaining('canonical Storybook visual check is missing'),
+    ]);
+  });
 });
