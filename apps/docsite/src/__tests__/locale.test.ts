@@ -18,6 +18,18 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('site language', () => {
+  it('does not reinterpret interpolated API names or user values as interface labels', () => {
+    expect(translate('Open Home', 'zh-CN')).toBe('打开Home');
+    expect(translate('Open Button', 'zh-CN')).toBe('打开Button');
+  });
+  it('keeps object-array types unchanged in prose tables', () => {
+    expect(translate('{ code: number; when: string }[]', 'zh-CN')).toBe(
+      '{ code: number; when: string }[]',
+    );
+    expect(translate('{ label?: string; code: string }[]', 'zh-CN')).toBe(
+      '{ label?: string; code: string }[]',
+    );
+  });
   it('defaults to Chinese regardless of browser language or invalid persisted values', async () => {
     vi.spyOn(window.navigator, 'language', 'get').mockReturnValue('en-US');
     window.localStorage.setItem(LOCALE_STORAGE_KEY, 'fr');

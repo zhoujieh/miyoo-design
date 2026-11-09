@@ -85,13 +85,7 @@
       "name": "公共界面与基础页面",
       "status": "validated",
       "userAcceptance": null,
-      "reviewRoutes": [
-        "/",
-        "/legal",
-        "/components",
-        "/templates",
-        "/themes"
-      ],
+      "reviewRoutes": ["/", "/legal", "/components", "/templates", "/themes"],
       "checks": [
         "首页与导航中英切换",
         "版权许可正文与默认中文元信息",
@@ -123,13 +117,50 @@
     {
       "id": 2,
       "name": "文档与指南",
-      "status": "in-progress",
-      "userAcceptance": null
+      "status": "validated",
+      "userAcceptance": null,
+      "reviewRoutes": [
+        "/docs/getting-started",
+        "/docs/authoring",
+        "/docs/internationalization",
+        "/docs/theme",
+        "/docs/styling"
+      ],
+      "checks": [
+        "文档标题、导航和长说明译文修订",
+        "表格技术列保留名称、类型、默认值和命令",
+        "语言切换前后原始示例源码一致",
+        "手机目录与深色阅读",
+        "共享界面、预览、图片和输入回归"
+      ],
+      "validation": {
+        "productionBuild": "passed",
+        "docsiteTests": {
+          "passed": 822,
+          "skipped": 7
+        },
+        "i18nAuditTests": {
+          "passed": 639
+        },
+        "finalLocaleTests": {
+          "passed": 8
+        },
+        "browserTests": {
+          "passed": 12
+        }
+      },
+      "artifacts": [
+        "artifacts/i18n/batch-2/getting-started-chinese.png",
+        "artifacts/i18n/batch-2/theme-chinese.png",
+        "artifacts/i18n/batch-2/docs-phone-dark.png",
+        "artifacts/i18n/batch-2/internationalization-chinese.png",
+        "artifacts/i18n/batch-2/authoring-chinese.png"
+      ]
     },
     {
       "id": 3,
       "name": "组件、属性说明及演示",
-      "status": "pending",
+      "status": "in-progress",
       "userAcceptance": null
     },
     {

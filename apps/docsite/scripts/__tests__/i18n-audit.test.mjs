@@ -30,6 +30,8 @@ for (const [value, reason] of [
   ["'code' | 'config'", 'literal-type-union'],
   ["'Action' | 'Chat' | 'Form Controls'", 'literal-type-union'],
   ['true | false | null', 'literal-type-union'],
+  ['{ code: number; when: string }[]', 'TypeScript-object'],
+  ['{ label?: string; code: string }[]', 'TypeScript-object'],
   ['.astryx-', 'CSS-selector'], ['.astryx-button', 'CSS-selector'],
   ['--color-accent', 'CSS-variable'], ['var(--radius-page)', 'CSS-value'],
   ['var(--color-accent, #fff)', 'CSS-value'], ['#AABBCC', 'CSS-color'],

@@ -1,0 +1,18 @@
+{
+  "purpose": "统一说明文字的译法。代码、API 标识和引用中的实际字面值仍保留原文。",
+  "terms": {
+    "controlled": "受控",
+    "uncontrolled": "非受控",
+    "prop": "属性",
+    "field": "字段",
+    "variant": "样式变体",
+    "muted": "弱化",
+    "popover": "浮层",
+    "bottom sheet": "底部面板",
+    "slot": "插槽",
+    "peer dependency": "peer 依赖",
+    "supporting text": "辅助文本",
+    "supporting description": "辅助说明",
+    "sentiment": "语义状态"
+  }
+}

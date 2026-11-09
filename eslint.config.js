@@ -1088,6 +1088,7 @@ export default defineConfig(
       'apps/docsite/e2e/site-footer.spec.ts',
       'apps/docsite/e2e/preview-localization.spec.ts',
       'apps/docsite/e2e/public-localization.spec.ts',
+      'apps/docsite/e2e/docs-localization.spec.ts',
     ],
     ignores: ['**/*.d.ts', '**/dist/**'],
     rules: {

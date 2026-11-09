@@ -27,6 +27,29 @@ const semanticIconNames = new Set<IconName>(
   Object.keys(getIconRegistry()) as IconName[],
 );
 
+// The header is display copy; values in these columns are reference identifiers.
+const identifierHeaders = new Set([
+  'Name',
+  'Field',
+  'Property',
+  'Prop',
+  'Key',
+  'Type',
+  'Default',
+  'Value',
+  'Command',
+  'Flag',
+  'Path',
+  'Package',
+  'Export',
+  'Identifier',
+  'Token',
+  'CSS variable',
+  'CSS property',
+  'Signature',
+  'Code',
+]);
+
 function isIconName(value: string): value is IconName {
   return semanticIconNames.has(value as IconName);
 }
@@ -70,8 +93,10 @@ export function TableBlock({
     // viewports; with a floor, the table's horizontal scroll wrapper takes over
     // on mobile instead. The `Name` column is a fixed reference column.
     width: h === 'Name' ? pixel(220) : proportional(1),
-    renderCell: (item: Record<string, unknown>) =>
-      renderCellContent(t((item[h] as string) ?? ''), h),
+    renderCell: (item: Record<string, unknown>) => {
+      const value = (item[h] as string) ?? '';
+      return renderCellContent(identifierHeaders.has(h) ? value : t(value), h);
+    },
   }));
 
   return (

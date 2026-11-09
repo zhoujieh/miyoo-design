@@ -1,3 +1,5 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+
 import {reviewedFallbackZhCN} from './reviewed-fallback.zh-CN';
 import {machineFallbackZhCN} from './machine-fallback.zh-CN';
 import {previewLabelsZhCN} from './preview-labels.zh-CN';
@@ -33,11 +35,14 @@ const dynamicMessages = Object.entries(zhCN)
   .filter(([source]) => /\{\w+\}/.test(source))
   .map(([source, translation]) => {
     const names: string[] = [];
-    const pattern = new RegExp(`^${source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-      .replace(/\\\{(\w+)\\\}/g, (_placeholder, name: string) => {
-        names.push(name);
-        return '(.+?)';
-      })}$`);
+    const pattern = new RegExp(
+      `^${source
+        .replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+        .replace(/\\\{(\w+)\\\}/g, (_placeholder, name: string) => {
+          names.push(name);
+          return '(.+?)';
+        })}$`,
+    );
     return {pattern, names, translation};
   })
   .sort((a, b) => b.pattern.source.length - a.pattern.source.length);
@@ -48,6 +53,10 @@ export function translate(
   values?: MessageValues,
 ): string {
   const key = message.replace(/\s+/g, ' ').trim();
+  // Type/table values are code even when a legacy catalog happened to contain them.
+  if (/^\{[^{}]+\}(?:\[\])*$/.test(key) && /[:;?]/.test(key)) {
+    return message;
+  }
   let translated = message;
   if (locale === 'zh-CN') {
     translated = zhCN[key] ?? translatePattern(key) ?? message;
@@ -58,12 +67,14 @@ export function translate(
 function translatePattern(message: string): string | undefined {
   for (const {pattern, names, translation} of dynamicMessages) {
     const match = message.match(pattern);
-    if (!match) continue;
-    const values = Object.fromEntries(names.map((name, index) => [name, match[index + 1]]));
-    const localizedValues = Object.fromEntries(
-      Object.entries(values).map(([name, value]) => [name, zhCN[value] ?? value]),
+    if (!match) {
+      continue;
+    }
+    const values = Object.fromEntries(
+      names.map((name, index) => [name, match[index + 1]]),
     );
-    return formatMessage(translation, localizedValues);
+    // Captured names may be user data or API identifiers, not interface copy.
+    return formatMessage(translation, values);
   }
   return undefined;
 }

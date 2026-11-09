@@ -74,7 +74,7 @@ export function exclusionReason(value) {
   if (/^(?:[A-Z][A-Za-z0-9]*\[\])+$/.test(s)) return 'TypeScript-type';
   if (/^[A-Za-z][A-Za-z0-9]*(?:\[\]\.[A-Za-z][A-Za-z0-9]*)+$/.test(s)) return 'field-path';
   if (/^[A-Z][A-Za-z0-9]*(?:\s*\+\s*[A-Z][A-Za-z0-9]*)+$/.test(s)) return 'API-composition';
-  if (/^\{[^{}]+\}$/.test(s) && /[:;?]/.test(s)) return 'TypeScript-object';
+  if (/^\{[^{}]+\}(?:\[\])*$/.test(s) && /[:;?]/.test(s)) return 'TypeScript-object';
   if (/^@[^\s]+\s*\+\s*@[^\s]+$/.test(s)) return 'package-name';
   if (/^@[\w.-]+\/[\w./{}*-]+$/.test(s)) return 'package-name';
   if (/^inset\s+\d+px\b[\s\S]*rgba\([\d., ]+\)$/.test(s)) return 'CSS-shadow';
