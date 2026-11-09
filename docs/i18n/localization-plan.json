@@ -397,19 +397,39 @@
         },
         "interfaceValidation": "passed",
         "pendingBuiltinDataDecision": {
-          "status": "awaiting-user",
+          "status": "confirmed",
           "question": "普通交互示例的默认富文本、聊天样本文字和搜索选项是否按进入页面时的语言初始化，并同步适配搜索及导出？",
-          "recommended": "内置示例文案也汉化；用户编辑后的内容、技术值和复制的原始示例源码保持原样。"
+          "recommended": "内置示例文案也汉化；用户编辑后的内容、技术值和复制的原始示例源码保持原样。",
+          "answer": "用户确认按推荐方案处理，并要求保证译文质量、功能正常，避免误判。",
+          "confirmedOn": "2026-11-09"
         },
         "notes": [
           "Sandbox 等待页面 Suspense 水合完成后再启用译文；默认中文、预存英文及手机深色模式均已抽测。",
           "搜索同时匹配中文展示名和英文原值；用户输入、自定义 Controls 参数及文件名保持原样。",
           "Storybook 原始 play 断言先运行，之后呈现当前语言；专用技术用例不挂接正文翻译观察器。",
           "代码差异视图源码区及路径明确排除；性能工具固定测量语料保留原文，外侧自有操作界面汉化。",
-          "静态词典覆盖不代表所有交互数据已中文化；内置模型初始化、搜索及导出一致性依赖待确认边界。",
           "截图复核发现固定问候语中的 Andrew 被音译，已改为保留名字并增加单元断言；最终数据范围确认后需重新构建并复验此文案。",
-          "未推送或部署。"
-        ]
+          "未推送或部署。",
+          "内置交互数据范围已获确认，进入逐项模型适配；完成后重新构建并运行共享回归，再统一推送及部署。"
+        ],
+        "interactiveDataReview": {
+          "status": "in-progress",
+          "initialReferenceCandidates": 146,
+          "initialCandidateFiles": 64,
+          "byArea": {
+            "storybook": 92,
+            "sandbox": 4,
+            "templates": 50
+          },
+          "countMeaning": "首轮 defaultValue/searchSource 引用定位，包含空值、数字、技术用例及重复引用，不等于剩余漏译数，也不构成所有 useState 和聊天模型的完整清单。",
+          "artifact": "artifacts/i18n/batch-8/interactive-data-inventory.json",
+          "acceptance": [
+            "中文与英文搜索均可命中内置选项，选中值及 ID 稳定",
+            "编辑器只在初始化时应用内置中文，切换语言不重置输入、撤销或草稿",
+            "富文本、聊天模型与展示、导出一致；复制的原始示例源码保持原样",
+            "技术验证数据、代码、用户编辑内容与自定义参数不翻译"
+          ]
+        }
       },
       "artifacts": [
         "artifacts/i18n/batch-7/storybook-manager-chinese.png",
