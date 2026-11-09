@@ -23,7 +23,8 @@
     "用户输入、自定义代码及文件名",
     "品牌、人名与许可证原文",
     "内部文档和上游历史文章及发布记录",
-    "Storybook 官方第三方调试器外壳（用户确认保留英文）；其自有工具栏、示例和参数说明继续汉化。"
+    "Storybook 官方第三方调试器外壳（用户确认保留英文）；其自有工具栏、示例和参数说明继续汉化。",
+    "Monaco 使用官方语言包：首次加载时确定菜单语言，页面内切换保留代码、撤销记录和草稿，下一次完整加载页面后菜单跟随语言。用户已确认此边界。"
   ],
   "acceptancePolicy": {
     "unitOfWork": "每模块独立提交，由助手阶段性抽测、复查后继续推进；仅遇到需要用户决策的问题时暂停确认。机器翻译仅为草稿。",
@@ -327,13 +328,42 @@
     {
       "id": 6,
       "name": "实验室",
-      "status": "in-progress",
-      "userAcceptance": null
+      "status": "validated",
+      "userAcceptance": null,
+      "confirmedBoundary": "用户确认 Monaco 使用官方中文语言包，首次加载时确定内置菜单语言，不通过重新挂载编辑器响应语言切换。",
+      "reviewRoutes": [
+        "/playground?template=ai-chat-landing",
+        "/playground?template=classic-gallery"
+      ],
+      "checks": [
+        "官方中文菜单及首次选择英文菜单",
+        "语言切换保留代码原文与撤销记录",
+        "导出弹层文案切换，主题名称与分享链接不被翻译",
+        "桌面与手机深色预览、图片访问保护和 iframe 隔离回归",
+        "中文语言资源失败时仍可进入编辑器，回退官方英文"
+      ],
+      "validation": {
+        "productionBuild": "passed",
+        "docsiteTests": {
+          "passed": 829,
+          "skipped": 7
+        },
+        "languageBootstrapTests": {
+          "passed": 3
+        },
+        "browserTests": {
+          "passed": 7
+        }
+      },
+      "artifacts": [
+        "artifacts/i18n/batch-6/playground-chinese.png",
+        "artifacts/i18n/batch-6/playground-export-chinese.png"
+      ]
     },
     {
       "id": 7,
       "name": "Storybook 与 Sandbox",
-      "status": "pending",
+      "status": "in-progress",
       "userAcceptance": null,
       "confirmedBoundary": "用户于 2026-11-09 确认保留 Storybook 官方调试器外壳英文，汉化自有工具栏、示例和参数说明。保留 story ID、API 名和原始源码。"
     }

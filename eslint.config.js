@@ -1072,6 +1072,7 @@ export default defineConfig(
     files: [
       'packages/miyoo-design/**/*.{ts,tsx}',
       'apps/docsite/src/__tests__/locale.test.ts',
+      'apps/docsite/src/__tests__/monaco-locale.test.ts',
       'apps/docsite/src/__tests__/localized-preview.test.tsx',
       'apps/docsite/src/__tests__/preview-assets.test.ts',
       'apps/docsite/src/app/playground/previewAssets.ts',
@@ -1081,6 +1082,7 @@ export default defineConfig(
       'apps/docsite/src/lib/i18n/component-labels.zh-CN.ts',
       'apps/docsite/src/lib/i18n/rendered-preview.zh-CN.ts',
       'apps/docsite/src/lib/i18n/theme-tools.zh-CN.ts',
+      'apps/docsite/src/app/playground/monacoLocale.ts',
       'apps/docsite/scripts/lib/rendered-markdown.mjs',
       'apps/docsite/src/__tests__/component-runtime.test.tsx',
       'apps/docsite/src/__tests__/localized-metadata.test.tsx',

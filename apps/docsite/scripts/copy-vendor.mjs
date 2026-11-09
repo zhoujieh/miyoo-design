@@ -49,6 +49,17 @@ if (!monacoPkg) {
   console.log('monaco: copied min/vs -> public/monaco/vs');
 }
 
+// Monaco's official NLS bootstrap must execute before editor.main. Keep the
+// installed release's plain browser script; do not rewrite third-party messages.
+if (monacoPkg) {
+  const nlsSource = join(dirname(monacoPkg), 'esm', 'nls.messages.zh-cn.js');
+  const nlsDest = join(publicDir, 'monaco', 'nls.messages.zh-cn.js');
+  if (existsSync(nlsSource)) {
+    mkdirSync(dirname(nlsDest), {recursive: true});
+    copyFileSync(nlsSource, nlsDest);
+  }
+}
+
 // --- TypeScript (browser UMD) ---
 const tsLib = tryResolve('typescript/lib/typescript.js');
 const tsDest = join(publicDir, 'vendor', 'typescript.js');

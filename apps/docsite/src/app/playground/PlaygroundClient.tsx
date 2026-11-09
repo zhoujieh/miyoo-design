@@ -90,6 +90,7 @@ import githubDark from './codeEditorThemes/github-dark.json';
 import {useThemeMode} from '../providers';
 import {useLocale} from '../../components/LocaleProvider';
 import {LanguageSwitcher} from '../../components/LanguageSwitcher';
+import {prepareMonacoLocale} from './monacoLocale';
 import {
   DEFAULT_PLAYGROUND_THEME,
   PLAYGROUND_THEME_OPTIONS,
@@ -126,10 +127,16 @@ function EditorLoading() {
   );
 }
 
-const MonacoEditor = dynamic(() => import('@monaco-editor/react'), {
-  ssr: false,
-  loading: EditorLoading,
-});
+const MonacoEditor = dynamic(
+  async () => {
+    await prepareMonacoLocale();
+    return import('@monaco-editor/react');
+  },
+  {
+    ssr: false,
+    loading: EditorLoading,
+  },
+);
 
 function getInitialCode(): string {
   if (typeof window === 'undefined') {
