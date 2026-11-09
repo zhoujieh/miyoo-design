@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import preservedNames from './preserved-names.json';
+import {themeToolsZhCN} from './theme-tools.zh-CN';
 import {renderedPreviewZhCN} from './rendered-preview.zh-CN';
 import {reviewedFallbackZhCN} from './reviewed-fallback.zh-CN';
 import {machineFallbackZhCN} from './machine-fallback.zh-CN';
@@ -32,6 +33,7 @@ export const zhCN: Readonly<Record<string, string>> = {
   ...referenceZhCN,
   ...extrasZhCN,
   ...renderedPreviewZhCN,
+  ...themeToolsZhCN,
   ...componentLabelsZhCN,
   ...accessibilityZhCN,
 };

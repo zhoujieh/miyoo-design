@@ -281,13 +281,53 @@
     {
       "id": 5,
       "name": "主题与设计工具",
-      "status": "in-progress",
-      "userAcceptance": null
+      "status": "validated",
+      "userAcceptance": null,
+      "reviewRoutes": [
+        "/themes?theme=matcha",
+        "/themes?theme=butter",
+        "/docs/typography",
+        "/playground?template=ai-chat-landing"
+      ],
+      "checks": [
+        "真实主题商店挂接到已有预览节点，补齐商品名、规格、库位及付款区域",
+        "设计令牌表头和字体示例接入语言切换，CSS 名称和值保持原样",
+        "桌面中英切换、手机深色预览及图片加载",
+        "主题编辑器修改字号、展开比例选项、切换语言及高级令牌面板"
+      ],
+      "validation": {
+        "productionBuild": "passed",
+        "docsiteTests": {
+          "passed": 828,
+          "skipped": 7
+        },
+        "finalLocaleTests": {
+          "passed": 11
+        },
+        "i18nAuditTests": {
+          "passed": 643
+        },
+        "catalogScan": {
+          "missing": 0,
+          "invalid": 0,
+          "dynamicReview": 0
+        },
+        "browserTests": {
+          "passed": 4
+        },
+        "repositoryChecks": "passed"
+      },
+      "artifacts": [
+        "artifacts/i18n/batch-5/theme-matcha-chinese.png",
+        "artifacts/i18n/batch-5/token-tables-chinese.png",
+        "artifacts/i18n/batch-5/theme-phone-dark.png",
+        "artifacts/i18n/batch-5/theme-editor-chinese.png"
+      ]
     },
     {
       "id": 6,
       "name": "实验室",
-      "status": "pending",
+      "status": "in-progress",
       "userAcceptance": null
     },
     {

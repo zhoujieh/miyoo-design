@@ -28,6 +28,7 @@ import type {ThemeExplorerPackage} from './themeExplorerData';
 import {trackCopy, trackOpenPlayground, trackToggle} from '../lib/analytics';
 import {useThemeMode} from '../app/providers';
 import {useLocale} from './LocaleProvider';
+import {useLocalizedPreview} from './LocalizedPreview';
 import {ThemeHeading} from './ThemeHeading';
 import {
   ThemeExplorerActions,
@@ -432,6 +433,7 @@ export function ThemePackagePage({
   showcaseSource,
 }: ThemePackagePageProps) {
   const {t} = useLocale();
+  const localizePreview = useLocalizedPreview(undefined, 'theme-showcase');
   // Preview color mode. `siteMode` is the docsite's already-resolved concrete
   // light/dark — the provider maps its default `system` to the OS preference
   // (falling back to light on the first paint), so the preview never sees
@@ -764,7 +766,7 @@ export function ThemePackagePage({
             own backgrounds (top nav, sections) to the card's radius.
             LinkProvider keeps demo href="#" clicks from scrolling the
             page to the top (see PreviewAnchor). */}
-        <ThemeExplorerPreview>
+        <ThemeExplorerPreview previewRef={localizePreview}>
           <Card padding={0} xstyle={styles.showcaseCard}>
             <Theme theme={selectedTheme} mode={mode}>
               <LinkProvider component={PreviewAnchor}>

@@ -364,7 +364,9 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
     if (ts.isVariableDeclaration(node) && /Message$/.test(nameOf(node.name) ?? '') && node.initializer && ts.isArrowFunction(node.initializer)) {
       directExpression(node.initializer.body, 'message helper', 'data');
     }
-    if (ts.isPropertyAssignment(node) && visibleKeys.has(nameOf(node.name))) {
+    const showcaseCopy = file.replace(/\\/g, '/').endsWith('/components/themeShowcaseContent.ts') &&
+      ['name', 'meta', 'location'].includes(nameOf(node.name));
+    if (ts.isPropertyAssignment(node) && (visibleKeys.has(nameOf(node.name)) || showcaseCopy)) {
       const value = textOf(node.initializer);
       if (value != null) {
         let owner = node;

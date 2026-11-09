@@ -18,6 +18,24 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('site language', () => {
+  it('translates storefront products and keeps design-tool technical values original', () => {
+    expect(translate('Strawberry Matcha', 'zh-CN')).toBe('草莓抹茶');
+    expect(translate('Stack of three', 'zh-CN')).toBe('三片叠装');
+    expect(translate('Glow-in-the-dark, pack of 3', 'zh-CN')).toBe(
+      '夜光设计，3 枚装',
+    );
+    expect(
+      translate('One peach bloom, cut fresh each morning.', 'zh-CN'),
+    ).toContain('玫瑰');
+    for (const value of [
+      '--font-family-heading',
+      'var(--spacing-4)',
+      '0.875rem',
+      'const x = 42;',
+    ]) {
+      expect(translate(value, 'zh-CN')).toBe(value);
+    }
+  });
   it('localizes finite validation phrases while preserving unknown parameters verbatim', () => {
     expect(
       translate(

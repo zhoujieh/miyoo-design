@@ -7,7 +7,7 @@
  * @position Single source of truth for Themes desktop/mobile composition
  */
 
-import type {ReactNode} from 'react';
+import type {ReactNode, Ref} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type {StyleXStyles} from '@stylexjs/stylex';
 import {Skeleton} from '@astryxdesign/core/Skeleton';
@@ -269,8 +269,18 @@ export function ThemeExplorerMobileCarouselItem({
 }
 
 /** Width, clipping, and centering shared by real and skeleton previews. */
-export function ThemeExplorerPreview({children}: {children: ReactNode}) {
-  return <div {...stylex.props(styles.preview)}>{children}</div>;
+export function ThemeExplorerPreview({
+  children,
+  previewRef,
+}: {
+  children: ReactNode;
+  previewRef?: Ref<HTMLDivElement>;
+}) {
+  return (
+    <div ref={previewRef} {...stylex.props(styles.preview)}>
+      {children}
+    </div>
+  );
 }
 
 /** Shared responsive loading surface for the selected-theme preview. */

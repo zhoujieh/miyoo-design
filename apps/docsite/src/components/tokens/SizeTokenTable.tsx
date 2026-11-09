@@ -2,6 +2,8 @@
 
 'use client';
 
+import {LocalizedText} from '../LocaleProvider';
+
 import * as stylex from '@stylexjs/stylex';
 import {HStack} from '@astryxdesign/core/Layout';
 import {Text} from '@astryxdesign/core/Text';
@@ -29,10 +31,14 @@ export function SizeTokenTable({theme}: TokenTableProps) {
     <Table
       data={data as Record<string, unknown>[]}
       columns={[
-        {key: 'tokenName', header: 'Token', width: pixel(200)},
+        {
+          key: 'tokenName',
+          header: <LocalizedText>Token</LocalizedText>,
+          width: pixel(200),
+        },
         {
           key: 'value',
-          header: 'Value',
+          header: <LocalizedText>Value</LocalizedText>,
           renderCell: (item: Record<string, unknown>) => (
             <HStack gap={2} vAlign="center">
               <div

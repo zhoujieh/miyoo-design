@@ -107,7 +107,7 @@ export const reviewedFallbackZhCN: Readonly<Record<string, string>> = {
   "Interactive playground for MiYoo Design components and themes": "用于体验米由设计组件与主题的交互实验室",
   "Lowest result for each built-in Badge across Rest, Hover, Pointer down, Page background, and Surface background combinations.": "每种内置 Badge 在默认、悬停和指针按下状态，以及页面背景与表面背景的所有组合中的最低结果。",
   "No results. Try: a component name (Button, Table, Dialog), a topic (theming, spacing, color), or a template (dashboard, settings).": "没有结果。请尝试组件名（Button、Table、Dialog）、主题（theming、spacing、color）或模板（dashboard、settings）。",
-  "One peach bloom, cut fresh each morning.": "一枝桃花，每日清晨新剪。",
+  "One peach bloom, cut fresh each morning.": "一枝蜜桃色玫瑰，每天清晨新鲜剪取。",
   "Reactive matte glaze in a soft olive tone.": "柔和橄榄色的窑变哑光釉面。",
   "Ready-to-use page templates to kickstart your project: dashboards, settings, forms, AI chat, and more.": "开箱即用的页面模板，助你快速启动项目，涵盖仪表盘、设置、表单、AI 聊天等场景。",
   "Stacked tall with a melting pat of butter.": "层层叠起，顶着一块渐融的黄油。",

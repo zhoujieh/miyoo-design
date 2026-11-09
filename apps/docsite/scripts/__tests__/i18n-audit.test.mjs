@@ -114,6 +114,11 @@ test('table headings, summaries and empty or error states remain in the UI inven
   const result = scanUiSource('const row = {header: "Location", summary: "Annual inspection", emptyTitle: "Nothing here", emptyDescription: "Add an item", errorMessage: "Try again", successMessage: "Saved"};');
   assert.deepEqual(result.entries.map(entry => entry.source), ['Location', 'Annual inspection', 'Nothing here', 'Add an item', 'Try again', 'Saved']);
 });
+test('theme storefront product names and metadata are inventoried without treating API names as prose', () => {
+  const source = 'const content = [{name: "Strawberry Matcha", meta: "Real fruit purée", location: "Bar 2"}];';
+  assert.equal(scanUiSource(source, '/apps/docsite/src/components/themeShowcaseContent.ts').entries.length, 3);
+  assert.equal(scanUiSource(source, '/api.ts').entries.length, 0);
+});
 test('dynamic copy is explicitly reported instead of being certified', () => {
   const r = scanUiSource('const A=()=> <Text>{`You have ${count} items`}</Text>;', 'a.tsx');
   assert.ok(r.dynamic.some(e => e.expression.includes('${count}')));

@@ -38,10 +38,14 @@ export function RadiusTokenTable({theme}: TokenTableProps) {
     <Table
       data={data as Record<string, unknown>[]}
       columns={[
-        {key: 'tokenName', header: 'Token', width: pixel(200)},
+        {
+          key: 'tokenName',
+          header: <LocalizedText>Token</LocalizedText>,
+          width: pixel(200),
+        },
         {
           key: 'value',
-          header: 'Value',
+          header: <LocalizedText>Value</LocalizedText>,
           width: pixel(200),
           renderCell: (item: Record<string, unknown>) => (
             <Text type="code" color="secondary">
@@ -51,7 +55,7 @@ export function RadiusTokenTable({theme}: TokenTableProps) {
         },
         {
           key: 'example',
-          header: 'Example',
+          header: <LocalizedText>Example</LocalizedText>,
           width: proportional(1, {minWidth: 120}),
           renderCell: (item: Record<string, unknown>) => (
             <div
@@ -82,10 +86,14 @@ export function BorderTokenTable({theme}: TokenTableProps) {
     <Table
       data={data as Record<string, unknown>[]}
       columns={[
-        {key: 'tokenName', header: 'Token', width: pixel(200)},
+        {
+          key: 'tokenName',
+          header: <LocalizedText>Token</LocalizedText>,
+          width: pixel(200),
+        },
         {
           key: 'value',
-          header: 'Value',
+          header: <LocalizedText>Value</LocalizedText>,
           width: pixel(200),
           renderCell: (item: Record<string, unknown>) => (
             <Text type="code" color="secondary">
@@ -95,7 +103,7 @@ export function BorderTokenTable({theme}: TokenTableProps) {
         },
         {
           key: 'example',
-          header: 'Example',
+          header: <LocalizedText>Example</LocalizedText>,
           width: proportional(1, {minWidth: 120}),
           renderCell: (item: Record<string, unknown>) => (
             <div
@@ -115,11 +123,15 @@ export function ShapeTokenTable({theme}: TokenTableProps) {
   return (
     <VStack gap={6}>
       <VStack gap={3}>
-        <Heading level={3}><LocalizedText>{'Radius'}</LocalizedText></Heading>
+        <Heading level={3}>
+          <LocalizedText>{'Radius'}</LocalizedText>
+        </Heading>
         <RadiusTokenTable theme={theme} />
       </VStack>
       <VStack gap={3}>
-        <Heading level={3}><LocalizedText>{'Border'}</LocalizedText></Heading>
+        <Heading level={3}>
+          <LocalizedText>{'Border'}</LocalizedText>
+        </Heading>
         <BorderTokenTable theme={theme} />
       </VStack>
     </VStack>

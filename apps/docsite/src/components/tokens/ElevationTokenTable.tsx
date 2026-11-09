@@ -2,6 +2,8 @@
 
 'use client';
 
+import {LocalizedText} from '../LocaleProvider';
+
 import * as stylex from '@stylexjs/stylex';
 import {Table, pixel} from '@astryxdesign/core/Table';
 import type {TokenTableProps} from './types';
@@ -29,10 +31,14 @@ export function ElevationTokenTable({theme}: TokenTableProps) {
     <Table
       data={data as Record<string, unknown>[]}
       columns={[
-        {key: 'tokenName', header: 'Token', width: pixel(220)},
+        {
+          key: 'tokenName',
+          header: <LocalizedText>Token</LocalizedText>,
+          width: pixel(220),
+        },
         {
           key: 'preview',
-          header: 'Preview',
+          header: <LocalizedText>Preview</LocalizedText>,
           width: pixel(80),
           renderCell: (item: Record<string, unknown>) => (
             <div

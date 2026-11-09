@@ -191,10 +191,14 @@ export function DurationTokenTable({theme}: TokenTableProps) {
     <Table
       data={data as Record<string, unknown>[]}
       columns={[
-        {key: 'tokenName', header: 'Token', width: pixel(200)},
+        {
+          key: 'tokenName',
+          header: <LocalizedText>Token</LocalizedText>,
+          width: pixel(200),
+        },
         {
           key: 'value',
-          header: 'Value',
+          header: <LocalizedText>Value</LocalizedText>,
           renderCell: (item: Record<string, unknown>) => (
             <HStack gap={2} vAlign="center">
               <DurationBar value={item.value as string} />
@@ -222,10 +226,14 @@ export function EasingTokenTable({theme}: TokenTableProps) {
     <Table
       data={data as Record<string, unknown>[]}
       columns={[
-        {key: 'tokenName', header: 'Token', width: pixel(200)},
+        {
+          key: 'tokenName',
+          header: <LocalizedText>Token</LocalizedText>,
+          width: pixel(200),
+        },
         {
           key: 'value',
-          header: 'Value',
+          header: <LocalizedText>Value</LocalizedText>,
           renderCell: (item: Record<string, unknown>) => (
             <HStack gap={2} vAlign="center">
               <EasingCurve value={item.value as string} />
@@ -246,11 +254,15 @@ export function MotionTokenTable({theme}: TokenTableProps) {
   return (
     <VStack gap={6}>
       <VStack gap={3}>
-        <Heading level={3}><LocalizedText>{'Duration'}</LocalizedText></Heading>
+        <Heading level={3}>
+          <LocalizedText>{'Duration'}</LocalizedText>
+        </Heading>
         <DurationTokenTable theme={theme} />
       </VStack>
       <VStack gap={3}>
-        <Heading level={3}><LocalizedText>{'Easing'}</LocalizedText></Heading>
+        <Heading level={3}>
+          <LocalizedText>{'Easing'}</LocalizedText>
+        </Heading>
         <EasingTokenTable theme={theme} />
       </VStack>
     </VStack>

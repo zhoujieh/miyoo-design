@@ -1,3 +1,5 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+
 export const landingZhCN: Record<string, string> = {
   'Over {count} components': '提供超过 {count} 个组件',
   'Accessible and themeable React components with built-in spacing, dark mode, and flexible styling.':
@@ -39,7 +41,8 @@ export const landingZhCN: Record<string, string> = {
   Pancakes: '松饼',
   'Stacked tall with melting butter.': '层层堆叠，搭配融化的黄油。',
   Matcha: '抹茶',
-  'Stone-ground ceremonial matcha over cold milk.': '石磨仪式抹茶搭配冰牛奶。',
+  'Stone-ground ceremonial matcha over cold milk.':
+    '石磨茶道级抹茶，搭配冰牛奶。',
   'Strawberry matcha': '草莓抹茶',
   'Ube matcha': '紫薯抹茶',
   'Ube and cream matcha.': '紫薯奶油抹茶。',

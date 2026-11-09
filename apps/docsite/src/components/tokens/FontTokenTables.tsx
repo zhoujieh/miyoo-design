@@ -2,6 +2,8 @@
 
 'use client';
 
+import {LocalizedText} from '../LocaleProvider';
+
 import * as stylex from '@stylexjs/stylex';
 import {Text} from '@astryxdesign/core/Text';
 import {Table, pixel, proportional} from '@astryxdesign/core/Table';
@@ -48,10 +50,14 @@ export function FontFamilyTokenTable({theme}: TokenTableProps) {
     <Table
       data={data as Record<string, unknown>[]}
       columns={[
-        {key: 'tokenName', header: 'Token', width: pixel(200)},
+        {
+          key: 'tokenName',
+          header: <LocalizedText>Token</LocalizedText>,
+          width: pixel(200),
+        },
         {
           key: 'value',
-          header: 'Value',
+          header: <LocalizedText>Value</LocalizedText>,
           width: pixel(200),
           renderCell: (item: Record<string, unknown>) => (
             <Text type="code" color="secondary">
@@ -61,13 +67,13 @@ export function FontFamilyTokenTable({theme}: TokenTableProps) {
         },
         {
           key: 'example',
-          header: 'Example',
+          header: <LocalizedText>Example</LocalizedText>,
           width: proportional(1, {minWidth: 200}),
           renderCell: (item: Record<string, unknown>) => (
             <span
               {...stylex.props(styles.fontSample)}
               style={{fontFamily: item.value as string}}>
-              {FONT_SAMPLE}
+              <LocalizedText>{FONT_SAMPLE}</LocalizedText>
             </span>
           ),
         },
@@ -89,10 +95,14 @@ export function FontWeightTokenTable({theme}: TokenTableProps) {
     <Table
       data={data as Record<string, unknown>[]}
       columns={[
-        {key: 'tokenName', header: 'Token', width: pixel(200)},
+        {
+          key: 'tokenName',
+          header: <LocalizedText>Token</LocalizedText>,
+          width: pixel(200),
+        },
         {
           key: 'value',
-          header: 'Value',
+          header: <LocalizedText>Value</LocalizedText>,
           width: pixel(200),
           renderCell: (item: Record<string, unknown>) => (
             <Text type="code" color="secondary">
@@ -102,13 +112,13 @@ export function FontWeightTokenTable({theme}: TokenTableProps) {
         },
         {
           key: 'example',
-          header: 'Example',
+          header: <LocalizedText>Example</LocalizedText>,
           width: proportional(1, {minWidth: 200}),
           renderCell: (item: Record<string, unknown>) => (
             <span
               {...stylex.props(styles.fontSample)}
               style={{fontWeight: item.value as string}}>
-              {FONT_SAMPLE}
+              <LocalizedText>{FONT_SAMPLE}</LocalizedText>
             </span>
           ),
         },
@@ -130,10 +140,14 @@ export function FontSizeTokenTable({theme}: TokenTableProps) {
     <Table
       data={data as Record<string, unknown>[]}
       columns={[
-        {key: 'tokenName', header: 'Token', width: pixel(200)},
+        {
+          key: 'tokenName',
+          header: <LocalizedText>Token</LocalizedText>,
+          width: pixel(200),
+        },
         {
           key: 'value',
-          header: 'Value',
+          header: <LocalizedText>Value</LocalizedText>,
           width: pixel(200),
           renderCell: (item: Record<string, unknown>) => (
             <Text type="code" color="secondary">
@@ -143,13 +157,13 @@ export function FontSizeTokenTable({theme}: TokenTableProps) {
         },
         {
           key: 'example',
-          header: 'Example',
+          header: <LocalizedText>Example</LocalizedText>,
           width: proportional(1, {minWidth: 200}),
           renderCell: (item: Record<string, unknown>) => (
             <span
               {...stylex.props(styles.fontSample)}
               style={{fontSize: item.value as string}}>
-              {FONT_SAMPLE}
+              <LocalizedText>{FONT_SAMPLE}</LocalizedText>
             </span>
           ),
         },

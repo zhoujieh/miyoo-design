@@ -2,6 +2,8 @@
 
 'use client';
 
+import {LocalizedText} from '../LocaleProvider';
+
 import * as stylex from '@stylexjs/stylex';
 import {VStack} from '@astryxdesign/core/Layout';
 import {Text} from '@astryxdesign/core/Text';
@@ -122,7 +124,7 @@ export function TypographyTokenTable({theme}: TokenTableProps) {
       columns={[
         {
           key: 'label',
-          header: 'Sample',
+          header: <LocalizedText>Sample</LocalizedText>,
           width: pixel(200),
           renderCell: (item: Record<string, unknown>) => (
             <span
@@ -133,13 +135,13 @@ export function TypographyTokenTable({theme}: TokenTableProps) {
                 fontWeight: item.fontWeight as string,
                 lineHeight: (item.leading as string)?.split(' ')[0],
               }}>
-              {item.label as string}
+              <LocalizedText>{item.label as string}</LocalizedText>
             </span>
           ),
         },
         {
           key: 'tokens',
-          header: 'Tokens',
+          header: <LocalizedText>Tokens</LocalizedText>,
           width: proportional(1, {minWidth: 280}),
           renderCell: (item: Record<string, unknown>) => (
             <VStack gap={1}>
