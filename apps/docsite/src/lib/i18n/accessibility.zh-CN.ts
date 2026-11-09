@@ -1,21 +1,34 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+
 /** Reviewed accessibility translations used across component reference pages. */
 export const accessibilityZhCN: Record<string, string> = {
+  '{component} {theme} theme {mode} mode contrast results':
+    '{component} 在 {theme} 主题{mode}模式下的对比度结果',
+  'View all {results} for {mode} mode {variant}':
+    '查看{mode}模式下 {variant} 的全部{results}',
+  'Detailed results for {label}.': '{label}的详细结果。',
+  '{mode} mode {variant} {name} contrast details':
+    '{mode}模式下 {variant} {name}的对比度详情',
+  '{count} results': '{count} 项结果',
+  '{count} badge results': '{count} 项徽标结果',
+  'Foreground {foreground} on background {background}':
+    '前景色 {foreground}，背景色 {background}',
   'Text label': '文本标签',
   'Essential icon or spinner arc': '关键图标或加载指示器弧线',
   'Visible control boundary': '控件可见边界',
   'Keyboard focus indicator': '键盘焦点指示器',
   'Disabled appearance': '禁用状态外观',
-  'Rest': '默认状态',
-  'Hover': '悬停',
+  Rest: '默认状态',
+  Hover: '悬停',
   'Pointer down': '按下指针',
   'Icon only': '仅图标',
-  'Loading': '加载中',
+  Loading: '加载中',
   'Focus visible': '焦点可见',
-  'Disabled': '禁用',
+  Disabled: '禁用',
   'Color contrast': '颜色对比度',
-  'Keyboard': '键盘操作',
-  'Semantics': '语义',
-  'Content': '内容',
+  Keyboard: '键盘操作',
+  Semantics: '语义',
+  Content: '内容',
   'Not required': '无要求',
   '3:1 if needed': '必要时达到 3:1',
   'Text in each button must have at least 4.5:1 contrast with its background in every state. For Hover and Pointer down, measure the final background after the overlay is applied.':

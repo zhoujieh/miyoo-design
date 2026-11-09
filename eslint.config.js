@@ -1078,6 +1078,8 @@ export default defineConfig(
       'apps/docsite/src/app/playground/previewLocalization.ts',
       'apps/docsite/src/components/LocalizedMetadata.tsx',
       'apps/docsite/src/lib/i18n/component-runtime.zh-CN.ts',
+      'apps/docsite/src/lib/i18n/component-labels.zh-CN.ts',
+      'apps/docsite/src/__tests__/component-runtime.test.tsx',
       'apps/docsite/src/__tests__/localized-metadata.test.tsx',
       'apps/docsite/src/app/(site)/legal/layout.tsx',
       'apps/docsite/src/__tests__/preview-localization-source.test.ts',
@@ -1089,6 +1091,7 @@ export default defineConfig(
       'apps/docsite/e2e/preview-localization.spec.ts',
       'apps/docsite/e2e/public-localization.spec.ts',
       'apps/docsite/e2e/docs-localization.spec.ts',
+      'apps/docsite/e2e/components-localization.spec.ts',
     ],
     ignores: ['**/*.d.ts', '**/dist/**'],
     rules: {

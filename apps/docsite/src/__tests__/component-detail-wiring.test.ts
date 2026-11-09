@@ -164,8 +164,11 @@ describe('component detail wiring', () => {
       'utf8',
     );
     expect(accessibilitySource).toContain(
-      '`${componentName} ${themeName} theme ${mode.mode} mode contrast results`',
+      '{component} {theme} theme {mode} mode contrast results',
     );
+    expect(accessibilitySource).toContain('component: componentName');
+    expect(accessibilitySource).toContain('theme: themeName');
+    expect(accessibilitySource).toContain('mode: modeLabel');
     expect(accessibilitySource).not.toContain(
       'Neutral Button contrast results',
     );

@@ -7,6 +7,14 @@ import {
 } from '../components/component-detail/anatomyHelpers';
 
 describe('anatomy description', () => {
+  it('accepts a localized lead-in without joining it to an untranslated lookup key', () => {
+    expect(
+      anatomyDescription(
+        {name: 'Label', required: true, description: '日期字段说明。'},
+        '**必需：**',
+      ),
+    ).toBe('**必需：** 日期字段说明。');
+  });
   it('marks a required element with a bold lead-in on its description', () => {
     expect(
       anatomyDescription({

@@ -22,7 +22,8 @@
     "复制和导出的原始示例源码及注释",
     "用户输入、自定义代码及文件名",
     "品牌、人名与许可证原文",
-    "内部文档和上游历史文章及发布记录"
+    "内部文档和上游历史文章及发布记录",
+    "Storybook 官方第三方调试器外壳（用户确认保留英文）；其自有工具栏、示例和参数说明继续汉化。"
   ],
   "acceptancePolicy": {
     "unitOfWork": "每模块独立提交，由助手阶段性抽测、复查后继续推进；仅遇到需要用户决策的问题时暂停确认。机器翻译仅为草稿。",
@@ -85,7 +86,13 @@
       "name": "公共界面与基础页面",
       "status": "validated",
       "userAcceptance": null,
-      "reviewRoutes": ["/", "/legal", "/components", "/templates", "/themes"],
+      "reviewRoutes": [
+        "/",
+        "/legal",
+        "/components",
+        "/templates",
+        "/themes"
+      ],
       "checks": [
         "首页与导航中英切换",
         "版权许可正文与默认中文元信息",
@@ -160,13 +167,67 @@
     {
       "id": 3,
       "name": "组件、属性说明及演示",
-      "status": "in-progress",
-      "userAcceptance": null
+      "status": "validated",
+      "userAcceptance": null,
+      "reviewRoutes": [
+        "/components/DateInput",
+        "/components/AlertDialog",
+        "/components/Markdown",
+        "/components/Tokenizer",
+        "/components/Comments",
+        "/components/RichTextEditor",
+        "/components/Button?tab=accessibility",
+        "/components/TextInput?tab=properties",
+        "/components/DropdownMenu"
+      ],
+      "checks": [
+        "长说明及短文案修订，补齐按段落渲染的翻译键",
+        "366 条结构与无障碍标签人工译文",
+        "250 条组件运行时消息补充，615 条英文键均有中文资源",
+        "中英切换保留导入与示例源码",
+        "桌面菜单与触屏深色菜单展开状态",
+        "手机属性调试保留用户输入",
+        "用户提交内容与 translate=no 标记保持原样",
+        "字段表列策略与扫描器共享，保留 API、类型、命令和数据值",
+        "演示控件内日期、消息、菜单及状态等 65 条短文案复核"
+      ],
+      "validation": {
+        "productionBuild": "passed",
+        "docsiteTests": {
+          "passed": 826,
+          "skipped": 7
+        },
+        "i18nAuditTests": {
+          "passed": 640
+        },
+        "browserTests": {
+          "passed": 10
+        },
+        "remainingCatalogGaps": {
+          "templatePreview": 10
+        },
+        "sharedBrowserTests": {
+          "passed": 22
+        },
+        "repositoryChecks": "passed"
+      },
+      "artifacts": [
+        "artifacts/i18n/batch-3/accessibility-chinese.png",
+        "artifacts/i18n/batch-3/DateInput-chinese.png",
+        "artifacts/i18n/batch-3/AlertDialog-chinese.png",
+        "artifacts/i18n/batch-3/menu-desktop.png",
+        "artifacts/i18n/batch-3/menu-phone-dark.png",
+        "artifacts/i18n/batch-3/Tokenizer-chinese.png",
+        "artifacts/i18n/batch-3/Markdown-chinese.png",
+        "artifacts/i18n/batch-3/component-phone-dark.png",
+        "artifacts/i18n/batch-3/RichTextEditor-chinese.png",
+        "artifacts/i18n/batch-3/Comments-chinese.png"
+      ]
     },
     {
       "id": 4,
       "name": "模板、分类及预览",
-      "status": "pending",
+      "status": "in-progress",
       "userAcceptance": null
     },
     {
@@ -185,7 +246,8 @@
       "id": 7,
       "name": "Storybook 与 Sandbox",
       "status": "pending",
-      "userAcceptance": null
+      "userAcceptance": null,
+      "confirmedBoundary": "用户于 2026-11-09 确认保留 Storybook 官方调试器外壳英文，汉化自有工具栏、示例和参数说明。保留 story ID、API 名和原始源码。"
     }
   ]
 }

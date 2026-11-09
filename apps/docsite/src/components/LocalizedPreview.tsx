@@ -18,6 +18,8 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
   const renderedRef = useRef(
     new WeakMap<Text | Element, Map<string, string>>(),
   );
+  const userValuesRef = useRef(new Set<string>());
+  const userNodesRef = useRef(new WeakSet<Text>());
   const {locale, t} = useLocale();
 
   return useCallback(
@@ -43,7 +45,16 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
             : t(value);
 
       const translateText = (node: Text) => {
+        if (userNodesRef.current.has(node)) {
+          return;
+        }
         const current = node.data;
+        const previous = rendered.get(node)?.get('text');
+        // Input values are data, including newly rendered tokens or submitted text.
+        if (current !== previous && userValuesRef.current.has(current.trim())) {
+          userNodesRef.current.add(node);
+          return;
+        }
         const currentRendered = rendered.get(node)?.get('text');
         let original = originals.get(node)?.get('text');
         if (original === undefined || current !== currentRendered) {
@@ -72,6 +83,12 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
           return;
         }
         const currentRendered = rendered.get(element)?.get(name);
+        if (
+          current !== currentRendered &&
+          userValuesRef.current.has(current.trim())
+        ) {
+          return;
+        }
         let values = originals.get(element);
         let original = values?.get(name);
         if (original === undefined || current !== currentRendered) {
@@ -95,7 +112,7 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
           if (
             parent &&
             !parent.closest(
-              'code, pre, script, style, textarea, [contenteditable]:not([contenteditable="false"])',
+              'code, pre, script, style, textarea, [translate="no"], [contenteditable]:not([contenteditable="false"])',
             )
           ) {
             translateText(node as Text);
@@ -107,7 +124,7 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
         }
         if (
           node.matches(
-            'code, pre, script, style, textarea, [contenteditable]:not([contenteditable="false"])',
+            'code, pre, script, style, textarea, [translate="no"], [contenteditable]:not([contenteditable="false"])',
           )
         ) {
           return;
@@ -118,6 +135,30 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
         node.childNodes.forEach(scan);
       };
 
+      const rememberInput = (event: Event) => {
+        const target = event.target;
+        if (
+          target instanceof HTMLInputElement ||
+          target instanceof HTMLTextAreaElement ||
+          target instanceof HTMLSelectElement
+        ) {
+          if (target.value.trim()) {
+            userValuesRef.current.add(target.value.trim());
+          }
+          if (target instanceof HTMLInputElement && target.files) {
+            for (const file of target.files) {
+              userValuesRef.current.add(file.name);
+            }
+          }
+        } else if (target instanceof HTMLElement && target.isContentEditable) {
+          const value = target.textContent?.trim();
+          if (value) {
+            userValuesRef.current.add(value);
+          }
+        }
+      };
+      root.addEventListener('input', rememberInput, true);
+      root.addEventListener('change', rememberInput, true);
       scan(root);
       const observer = new MutationObserver(records => {
         for (const record of records) {
@@ -139,6 +180,8 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
       });
       return () => {
         observer.disconnect();
+        root.removeEventListener('input', rememberInput, true);
+        root.removeEventListener('change', rememberInput, true);
         if (hostRef?.current === root) {
           hostRef.current = null;
         }

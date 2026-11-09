@@ -102,7 +102,11 @@ function ColorPairPreview({
   foreground: string;
   background: string;
 }) {
-  const label = `Foreground ${foreground} on background ${background}`;
+  const {t} = useLocale();
+  const label = t('Foreground {foreground} on background {background}', {
+    foreground,
+    background,
+  });
   return (
     <span
       role="img"
@@ -138,8 +142,9 @@ function MeasurementBreakdownPopover({
   const isBadgeBreakdown = measurementLabel === 'Badges';
   const breakdownName = isBadgeBreakdown ? 'Badge' : measurementLabel;
   const triggerText = isBadgeBreakdown
-    ? `${breakdown.length} badge results`
-    : `${breakdown.length} results`;
+    ? t('{count} badge results', {count: breakdown.length})
+    : t('{count} results', {count: breakdown.length});
+  const modeLabel = t(mode);
 
   return (
     <Popover
@@ -147,15 +152,19 @@ function MeasurementBreakdownPopover({
       onOpenChange={setIsOpen}
       hasCloseButton={false}
       width="min(560px, calc(100vw - 32px))"
-      label={`${mode} mode ${variant} ${breakdownName} contrast details`}
+      label={t('{mode} mode {variant} {name} contrast details', {
+        mode: modeLabel,
+        variant,
+        name: t(breakdownName),
+      })}
       content={
         <VStack gap={3}>
           <VStack gap={1}>
             <HStack hAlign="between" vAlign="center" gap={3}>
               <Text weight="bold">
-                {mode}
+                {modeLabel}
                 <LocalizedText>{' mode · '}</LocalizedText>
-                {variant} {breakdownName}
+                {variant} {t(breakdownName)}
                 <LocalizedText>{' coverage'}</LocalizedText>
               </Text>
               <IconButton
@@ -168,8 +177,12 @@ function MeasurementBreakdownPopover({
             </HStack>
             <Text type="supporting" color="secondary">
               {isBadgeBreakdown
-                ? t('Lowest result for each built-in Badge across Rest, Hover, Pointer down, Page background, and Surface background combinations.')
-                : `Detailed results for ${measurementLabel}.`}
+                ? t(
+                    'Lowest result for each built-in Badge across Rest, Hover, Pointer down, Page background, and Surface background combinations.',
+                  )
+                : t('Detailed results for {label}.', {
+                    label: t(measurementLabel),
+                  })}
             </Text>
           </VStack>
           <div {...stylex.props(styles.breakdownGrid)}>
@@ -183,14 +196,14 @@ function MeasurementBreakdownPopover({
                   xstyle={styles.breakdownItem}>
                   <ColorPairPreview {...item.colorPair} />
                   <VStack gap={0}>
-                    <Text weight="bold">{item.label}</Text>
+                    <Text weight="bold">{t(item.label)}</Text>
                     <Text
                       type="supporting"
                       style={
                         failed ? {color: 'var(--color-text-red)'} : undefined
                       }>
-                      {item.value}
-                      {item.detail ? ` · ${item.detail}` : ''}
+                      {t(item.value)}
+                      {item.detail ? ` · ${t(item.detail)}` : ''}
                     </Text>
                   </VStack>
                 </HStack>
@@ -203,7 +216,11 @@ function MeasurementBreakdownPopover({
         <button
           type="button"
           {...triggerProps}
-          aria-label={`View all ${triggerText} for ${mode} mode ${variant}`}
+          aria-label={t('View all {results} for {mode} mode {variant}', {
+            results: triggerText,
+            mode: modeLabel,
+            variant,
+          })}
           {...stylex.props(styles.breakdownTrigger)}>
           <LocalizedText>{'View all '}</LocalizedText>
           {triggerText}
@@ -265,7 +282,7 @@ function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
             header: t('Requirement'),
             width: proportional(1.2, {minWidth: 0}),
             renderCell: (item: Record<string, unknown>) => (
-              <Text weight="bold">{item.name as string}</Text>
+              <Text weight="bold">{t(item.name as string)}</Text>
             ),
           },
           {
@@ -273,7 +290,7 @@ function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
             header: t('Ratio'),
             width: proportional(1, {minWidth: 0}),
             renderCell: (item: Record<string, unknown>) => (
-              <Text>{item.requirement as string}</Text>
+              <Text>{t(item.requirement as string)}</Text>
             ),
           },
           {
@@ -284,7 +301,9 @@ function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
               const states = item.states as string[];
               return (
                 <Text color="secondary">
-                  {states.length > 0 ? states.join(', ') : '—'}
+                  {states.length > 0
+                    ? states.map(state => t(state)).join(', ')
+                    : '—'}
                 </Text>
               );
             },
@@ -297,7 +316,7 @@ function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
               const references = referencesFor(item.criterion as string);
               return (
                 <VStack gap={2}>
-                  <Text>{item.description as string}</Text>
+                  <Text>{t(item.description as string)}</Text>
                   {references.length > 0 && (
                     <HStack gap={3} wrap="wrap">
                       {references.map(reference => (
@@ -308,7 +327,7 @@ function RequirementsTable({items}: {items: AccessibilityRequirement[]}) {
                           color="secondary"
                           hasUnderline
                           target="_blank">
-                          {reference.label}
+                          {t(reference.label)}
                         </Link>
                       ))}
                     </HStack>
@@ -336,7 +355,11 @@ function ThemeCoverageTable({
   themeName: string;
 }) {
   const {t} = useLocale();
-  const accessibleName = `${componentName} ${themeName} theme ${mode.mode} mode contrast results`;
+  const modeLabel = t(mode.mode);
+  const accessibleName = t(
+    '{component} {theme} theme {mode} mode contrast results',
+    {component: componentName, theme: themeName, mode: modeLabel},
+  );
   const accessibilityLabelPlugin: TablePlugin<Record<string, unknown>> = {
     transformScrollWrapper: props => ({
       ...props,
@@ -369,7 +392,7 @@ function ThemeCoverageTable({
     <Card>
       <VStack gap={3}>
         <Text weight="bold">
-          {mode.mode}
+          {modeLabel}
           <LocalizedText>{' mode'}</LocalizedText>
         </Text>
         <Table
@@ -407,7 +430,7 @@ function ThemeCoverageTable({
             },
             ...measurementLabels.map(label => ({
               key: label,
-              header: label,
+              header: t(label),
               width: proportional(label === 'Badges' ? 1.6 : 1, {minWidth: 0}),
               renderCell: (item: Record<string, unknown>) => {
                 const failed = item[`${label}Status`] === 'Fail';
@@ -433,7 +456,7 @@ function ThemeCoverageTable({
                         style={
                           failed ? {color: 'var(--color-text-red)'} : undefined
                         }>
-                        {(item[label] as string | undefined) ?? '—'}
+                        {t((item[label] as string | undefined) ?? '—')}
                       </Text>
                       {(applicability || detail) && (
                         <Text
@@ -444,7 +467,10 @@ function ThemeCoverageTable({
                               ? {color: 'var(--color-text-red)'}
                               : undefined
                           }>
-                          {[applicability, detail].filter(Boolean).join(' · ')}
+                          {[applicability, detail]
+                            .filter((part): part is string => Boolean(part))
+                            .map(part => t(part))
+                            .join(' · ')}
                         </Text>
                       )}
                       {breakdown && (
@@ -477,6 +503,7 @@ function ThemeCoverageSection({
   componentName: string;
   items: AccessibilityThemeCoverage[];
 }) {
+  const {t} = useLocale();
   return (
     <VStack gap={5}>
       {items.map(theme => (
@@ -498,10 +525,10 @@ function ThemeCoverageSection({
             <VStack key={table.title ?? `${theme.theme}-${index}`} gap={4}>
               {(table.title || table.description) && (
                 <VStack gap={2}>
-                  {table.title && <Heading level={4}>{table.title}</Heading>}
+                  {table.title && <Heading level={4}>{t(table.title)}</Heading>}
                   {table.description && (
                     <Text color="secondary" weight="normal">
-                      {table.description}
+                      {t(table.description)}
                     </Text>
                   )}
                 </VStack>
@@ -527,7 +554,7 @@ function ThemeCoverageSection({
                     key={item}
                     label={
                       <Text color="secondary" weight="normal">
-                        {item}
+                        {t(item)}
                       </Text>
                     }
                   />
@@ -562,6 +589,7 @@ export function Accessibility({
   requirements: AccessibilityRequirement[];
   themeCoverage: AccessibilityThemeCoverage[];
 }) {
+  const {t} = useLocale();
   const hasColorContrastRequirements = requirements.some(
     requirement => requirement.category === 'Color contrast',
   );
@@ -572,7 +600,7 @@ export function Accessibility({
         <VStack key={category} gap={8}>
           <VStack gap={3}>
             <Heading level={2} type="display-3">
-              {category}
+              {t(category)}
             </Heading>
             {category === 'Color contrast' && <ColorContrastIntro />}
             <RequirementsTable items={items} />

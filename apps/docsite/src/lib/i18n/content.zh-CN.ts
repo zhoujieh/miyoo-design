@@ -1,3 +1,5 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+
 export const contentZhCN: Record<string, string> = {
   Guidance: '使用建议',
   Practices: '最佳实践',
@@ -61,12 +63,15 @@ export const contentZhCN: Record<string, string> = {
     '以全屏浮层打开，关闭时不显示内容。',
   'Open preview': '打开预览',
   '(default:': '（默认：',
+  '(default)': '（默认）',
+  Charts: '图表',
   'Syntax theme': '代码配色',
   None: '无',
   'Remove item': '移除项目',
   'Add item': '添加项目',
   value: '值',
   Required: '必填',
+  'Required:': '必需：',
   Optional: '可选',
   Prop: '属性',
   'Data attrs:': '数据属性：',

@@ -41,12 +41,15 @@ export function anatomyNameSegments(name: string): string[] {
  * bold `Required:` lead-in rather than a separate badge column, keeping the flag
  * inline with the prose it qualifies.
  */
-export function anatomyDescription(element: AnatomyElement): string {
+export function anatomyDescription(
+  element: AnatomyElement,
+  requiredLeadIn = REQUIRED_LEAD_IN,
+): string {
   const description = element.description.trim();
 
   if (!element.required) {
     return description;
   }
 
-  return description ? `${REQUIRED_LEAD_IN} ${description}` : REQUIRED_LEAD_IN;
+  return description ? `${requiredLeadIn} ${description}` : requiredLeadIn;
 }

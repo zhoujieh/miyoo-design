@@ -2,6 +2,7 @@
 
 'use client';
 
+import referenceTableColumns from '../../lib/i18n/reference-table-columns.json';
 import {useLocale} from '../LocaleProvider';
 import * as stylex from '@stylexjs/stylex';
 import {Text} from '@astryxdesign/core/Text';
@@ -28,27 +29,7 @@ const semanticIconNames = new Set<IconName>(
 );
 
 // The header is display copy; values in these columns are reference identifiers.
-const identifierHeaders = new Set([
-  'Name',
-  'Field',
-  'Property',
-  'Prop',
-  'Key',
-  'Type',
-  'Default',
-  'Value',
-  'Command',
-  'Flag',
-  'Path',
-  'Package',
-  'Export',
-  'Identifier',
-  'Token',
-  'CSS variable',
-  'CSS property',
-  'Signature',
-  'Code',
-]);
+const identifierHeaders = new Set(referenceTableColumns);
 
 function isIconName(value: string): value is IconName {
   return semanticIconNames.has(value as IconName);

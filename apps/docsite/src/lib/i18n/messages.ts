@@ -11,6 +11,7 @@ import {landingZhCN} from './landing.zh-CN';
 import {referenceZhCN} from './reference.zh-CN';
 import {extrasZhCN} from './extras.zh-CN';
 import {authorZhCN} from '../../generated/authorTranslationsZhCN';
+import {componentLabelsZhCN} from './component-labels.zh-CN';
 import {accessibilityZhCN} from './accessibility.zh-CN';
 import {formatMessage, type MessageValues, type SiteLocale} from './locale';
 
@@ -28,6 +29,7 @@ export const zhCN: Readonly<Record<string, string>> = {
   ...landingZhCN,
   ...referenceZhCN,
   ...extrasZhCN,
+  ...componentLabelsZhCN,
   ...accessibilityZhCN,
 };
 

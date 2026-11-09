@@ -15,6 +15,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const repo = join(root, '..', '..');
 const i18nDir = join(root, 'src/lib/i18n');
 const generatedDir = join(root, 'src/generated');
+const referenceTableColumns = new Set(JSON.parse(readFileSync(join(i18nDir, 'reference-table-columns.json'), 'utf8')));
 const catalog = new Map();
 const occurrences = new Map();
 const parseErrors = [];
@@ -47,6 +48,13 @@ function visibleTermWithTechnicalName(area, field, source) {
 }
 
 function add(area, path, field, value, extra = {}) {
+  // MarkdownText looks up each paragraph independently; audit those real keys.
+  if (area === 'component' && typeof value === 'string' && !extra.paragraph) {
+    const paragraphs = value.trim().split(/\n{2,}/).filter(Boolean);
+    if (paragraphs.length > 1) for (const paragraph of paragraphs) {
+      add(area, path, field + ' paragraph', paragraph, {...extra, paragraph: true});
+    }
+  }
   const source = normalize(value);
   const reason = exclusionReason(value);
   const visibleTechnicalName = reason === 'technical-name' &&
@@ -94,7 +102,11 @@ function contentProse(block, path) {
     for (const x of block.items ?? []) add('guide', path, 'list', x);
   } else if (kind === 'table') {
     for (const x of block.headers ?? []) add('guide', path, 'table heading', x);
-    for (const row of block.rows ?? []) for (const x of row) add('guide', path, 'table cell', x);
+    for (const row of block.rows ?? []) for (const [index, value] of row.entries()) {
+      if (referenceTableColumns.has(block.headers?.[index])) {
+        excluded.push({area: 'guide', source: normalize(value), reason: 'reference-table-value', path, field: block.headers[index]});
+      } else add('guide', path, 'table cell', value);
+    }
   }
 }
 
@@ -121,6 +133,15 @@ function scanDocs() {
       for(const k of ['name','description','criterion','requirement','category']) add('component',loc,'a11y '+k,p[k]);
       for(const s of p.states ?? []) add('component',loc,'a11y state',s);
     }
+    const scanCoverage = value => {
+      if (Array.isArray(value)) { for (const item of value) scanCoverage(item); }
+      else if (value && typeof value === 'object') for (const [key, item] of Object.entries(value)) {
+        if (['label', 'title', 'description', 'detail', 'applicability', 'status'].includes(key)) add('component', loc, 'a11y coverage ' + key, item);
+        else if (key === 'notMeasured') for (const text of item ?? []) add('component', loc, 'a11y not measured', text);
+        if (item && typeof item === 'object') scanCoverage(item);
+      }
+    };
+    scanCoverage(usage.accessibilityThemeCoverage);
     for(const v of c.theming?.vars ?? []) add('component',loc,'theming variable',v.description);
     for(const v of c.theming?.componentIcons ?? []) add('component',loc,'icon slot',v.description);
   }

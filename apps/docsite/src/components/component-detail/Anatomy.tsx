@@ -24,8 +24,11 @@ export function Anatomy({elements}: AnatomyProps) {
   }
 
   const data = elements.map(el => ({
-    name: el.name as unknown,
-    description: anatomyDescription(el) as unknown,
+    name: t(el.name) as unknown,
+    description: anatomyDescription(
+      {...el, description: t(el.description)},
+      `**${t('Required:')}**`,
+    ) as unknown,
   })) as Record<string, unknown>[];
 
   return (

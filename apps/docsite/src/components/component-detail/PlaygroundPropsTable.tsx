@@ -50,7 +50,7 @@ function formatType(type: string, defaultValue?: string): React.ReactNode {
             <span key={i}>
               {'| '}
               {isDefault ? <b>{trimmed}</b> : trimmed}
-              {isDefault && ' (default)'}
+              {isDefault && <LocalizedText>{' (default)'}</LocalizedText>}
               {i < parts.length - 1 && <br />}
             </span>
           );

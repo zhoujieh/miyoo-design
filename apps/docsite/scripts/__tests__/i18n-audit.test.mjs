@@ -18,6 +18,12 @@ const require = createRequire(import.meta.url);
 const ratioConsumer = "RATIO_OPTIONS.map(opt => ({value: String(opt.value), label: `${opt.value.toFixed(3)} — ${t(opt.label.split(' — ')[1] ?? opt.label)}`}))";
 const ratioPath = 'apps/docsite/src/app/playground/themeEditor/constants.ts';
 
+test('keeps nested anatomy names in scope while preserving real component exports', () => {
+  assert.equal(exclusionReason('Text input'), null);
+  assert.equal(exclusionReason('Calendar popover'), null);
+  assert.equal(exclusionReason('Button'), 'technical-name');
+});
+
 test('audits rendered JSX entities while preserving literal expression strings', () => {
   const result = scanUiSource(`<><p>That&apos;s &quot;fine&quot; &amp; safe&#33;</p><img alt="Home &amp; garden" /><p>{'That&apos;s literal'}</p></>`, 'entities.tsx');
   assert.deepEqual(result.errors, []);
@@ -205,6 +211,7 @@ function makeReportFixture(root, {source = '<Text>{t("Save")}</Text>', map = {Sa
   symlinkSync(dirname(dirname(require.resolve('typescript'))), join(root, 'node_modules/typescript'), 'dir');
   put(root, `${site}/src/lib/i18n/messages.ts`, "import {ui} from './ui.zh-CN'; export const zhCN={...ui};");
   put(root, `${site}/src/lib/i18n/ui.zh-CN.ts`, `export const ui=${JSON.stringify(map)};`);
+  put(root, `${site}/src/lib/i18n/reference-table-columns.json`, readFileSync(join(docsite, 'src/lib/i18n/reference-table-columns.json'), 'utf8'));
   put(root, `${site}/src/lib/miyooBrand.ts`, `const CONTENT={en:{siteName:'MiYoo Design'},'zh-CN':{siteName:'米由设计'}};`);
   put(root, `${site}/src/app/page.tsx`, 'export default function Page(){return (' + source + ')}');
   for (const [file, symbol, data] of [

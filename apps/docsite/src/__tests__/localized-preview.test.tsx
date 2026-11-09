@@ -130,3 +130,53 @@ it('leaves custom rendered copy and its subsequent updates in the authored langu
     expect(screen.getByRole('button').textContent).toBe('No'),
   );
 });
+
+function EditableSample() {
+  const localize = useLocalizedPreview<HTMLElement>();
+  const [draft, setDraft] = useState('');
+  const [submitted, setSubmitted] = useState<string | null>(null);
+  return (
+    <section ref={localize}>
+      <span data-testid="static-label">Home</span>
+      <input
+        aria-label="Draft"
+        value={draft}
+        onChange={event => setDraft(event.target.value)}
+      />
+      <button onClick={() => setSubmitted(draft)}>Add</button>
+      {submitted !== null && <output>{submitted}</output>}
+      <span translate="no" data-testid="authored-original">
+        Save
+      </span>
+    </section>
+  );
+}
+
+it('preserves submitted user values even when they match an interface translation', async () => {
+  const view = render(
+    <LocaleScope locale="zh-CN">
+      <EditableSample />
+    </LocaleScope>,
+  );
+  fireEvent.change(screen.getByRole('textbox'), {target: {value: 'Home'}});
+  fireEvent.click(screen.getByRole('button'));
+  await Promise.resolve();
+  await waitFor(() =>
+    expect(screen.getByRole('status').textContent).toBe('Home'),
+  );
+  expect(screen.getByTestId('static-label').textContent).toBe('首页');
+  expect(screen.getByTestId('authored-original').textContent).toBe('Save');
+  view.rerender(
+    <LocaleScope locale="en">
+      <EditableSample />
+    </LocaleScope>,
+  );
+  expect(screen.getByRole('status').textContent).toBe('Home');
+  view.rerender(
+    <LocaleScope locale="zh-CN">
+      <EditableSample />
+    </LocaleScope>,
+  );
+  expect(screen.getByRole('status').textContent).toBe('Home');
+  expect(screen.getByTestId('static-label').textContent).toBe('首页');
+});

@@ -17,7 +17,7 @@ const technicalNames = new Set([
   'EN', 'FR', 'ISO', 'SMS', 'CDN', 'CSV', 'CTA', 'CVC', 'DAU / MAU', 'USD', 'ZIP',
   'GPT-4o', 'GraphQL', 'SolidJS', 'Next.js 15', 'A-Z', 'COLORFUL',
   'iPhone 15 · Safari', 'MacBook Pro · Chrome', 'SEV1', 'SEV2', 'SEV3', '18K',
-  'edge-cdn', '2.4 MB', 'Button (onClick)',
+  'edge-cdn', '2.4 MB', 'Button (onClick)', 'src',
   'iOS', 'Safari', 'Chrome', 'MMLU-Pro', 'lg', 'xsm', 'sm', 'md',
   'Node.js 18+', 'p99', 'SSO / SAML', 'SW1A 1AA', 'xds',
   'v1', 'v2', 'v2.4.0', 'v2.14.0', 'Z-A', 'none',
@@ -33,8 +33,13 @@ const componentRegistryPath = resolve(
 );
 if (existsSync(componentRegistryPath)) {
   const componentRegistry = readFileSync(componentRegistryPath, 'utf8');
-  for (const match of componentRegistry.matchAll(/"(?:name|moduleName|directory)":\s*"([^"\n]+)"/g)) {
-    technicalNames.add(match[1]);
+  const groups = readStaticValue(componentRegistry, 'components', componentRegistryPath);
+  // Only exported component identifiers are technical names. Nested anatomy
+  // names and labels are user-facing prose, not API declarations.
+  for (const entries of Object.values(groups)) for (const component of entries) {
+    for (const key of ['name', 'moduleName', 'directory']) {
+      if (typeof component[key] === 'string') technicalNames.add(component[key]);
+    }
   }
 }
 const samplePeople = new Set([
