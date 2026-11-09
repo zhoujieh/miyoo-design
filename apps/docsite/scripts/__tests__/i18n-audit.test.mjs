@@ -18,6 +18,17 @@ const require = createRequire(import.meta.url);
 const ratioConsumer = "RATIO_OPTIONS.map(opt => ({value: String(opt.value), label: `${opt.value.toFixed(3)} — ${t(opt.label.split(' — ')[1] ?? opt.label)}`}))";
 const ratioPath = 'apps/docsite/src/app/playground/themeEditor/constants.ts';
 
+test('audits rendered Markdown fragments from literal arrays without translating inline code', () => {
+  const source = 'const text = ["Hello **world** and `read()`", "", "- First item"].join("\\n"); <Markdown>{text}</Markdown>';
+  const result = scanUiSource(source, 'sample.tsx');
+  assert.deepEqual(result.errors, []);
+  const parts = result.entries.filter(x => x.field === 'Markdown text').map(x => normalize(x.source));
+  assert.ok(parts.includes('Hello'));
+  assert.ok(parts.includes('world'));
+  assert.ok(parts.includes('First item'));
+  assert.ok(!parts.includes('read()'));
+});
+
 test('keeps nested anatomy names in scope while preserving real component exports', () => {
   assert.equal(exclusionReason('Text input'), null);
   assert.equal(exclusionReason('Calendar popover'), null);
@@ -98,6 +109,10 @@ test('raw JSX and translated lookup evidence are distinguished', () => {
 test('static template-literal messages are collected', () => {
   const r = scanUiSource('const A=()=> <Text>{t(`Try again`)}</Text>;', 'a.tsx');
   assert.equal(r.entries.find(e => e.source === 'Try again')?.binding, 'lookup');
+});
+test('table headings, summaries and empty or error states remain in the UI inventory', () => {
+  const result = scanUiSource('const row = {header: "Location", summary: "Annual inspection", emptyTitle: "Nothing here", emptyDescription: "Add an item", errorMessage: "Try again", successMessage: "Saved"};');
+  assert.deepEqual(result.entries.map(entry => entry.source), ['Location', 'Annual inspection', 'Nothing here', 'Add an item', 'Try again', 'Saved']);
 });
 test('dynamic copy is explicitly reported instead of being certified', () => {
   const r = scanUiSource('const A=()=> <Text>{`You have ${count} items`}</Text>;', 'a.tsx');
@@ -209,8 +224,11 @@ function makeReportFixture(root, {source = '<Text>{t("Save")}</Text>', map = {Sa
   cpSync(join(docsite, 'scripts'), join(root, site, 'scripts'), {recursive: true});
   mkdirSync(join(root, 'node_modules'), {recursive: true});
   symlinkSync(dirname(dirname(require.resolve('typescript'))), join(root, 'node_modules/typescript'), 'dir');
+  mkdirSync(join(root, 'node_modules/@astryxdesign'), {recursive: true});
+  symlinkSync(dirname(dirname(require.resolve('@astryxdesign/core'))), join(root, 'node_modules/@astryxdesign/core'), 'dir');
   put(root, `${site}/src/lib/i18n/messages.ts`, "import {ui} from './ui.zh-CN'; export const zhCN={...ui};");
   put(root, `${site}/src/lib/i18n/ui.zh-CN.ts`, `export const ui=${JSON.stringify(map)};`);
+  put(root, `${site}/src/lib/i18n/preserved-names.json`, readFileSync(join(docsite, 'src/lib/i18n/preserved-names.json'), 'utf8'));
   put(root, `${site}/src/lib/i18n/reference-table-columns.json`, readFileSync(join(docsite, 'src/lib/i18n/reference-table-columns.json'), 'utf8'));
   put(root, `${site}/src/lib/miyooBrand.ts`, `const CONTENT={en:{siteName:'MiYoo Design'},'zh-CN':{siteName:'米由设计'}};`);
   put(root, `${site}/src/app/page.tsx`, 'export default function Page(){return (' + source + ')}');

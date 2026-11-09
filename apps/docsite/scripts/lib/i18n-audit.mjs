@@ -1,6 +1,7 @@
 // Static, non-executing helpers for MiYoo's localization inventory.
 // TypeScript is already a docsite devDependency; no new runtime dependency.
 import ts from 'typescript';
+import {scanRenderedMarkdown} from './rendered-markdown.mjs';
 import {readFileSync, existsSync} from 'node:fs';
 import {dirname, resolve, extname, sep} from 'node:path';
 import {fileURLToPath} from 'node:url';
@@ -11,7 +12,7 @@ export const normalize = value => typeof value === 'string'
 const technicalNames = new Set([
   'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML', 'StyleX',
   'Tailwind', 'GitHub', 'MiYoo', 'Astryx', 'API', 'CLI', 'MCP', 'Vercel',
-  'Storybook', 'Astryx CLI', 'npm', 'pnpm', 'Inter', 'Roboto', 'DM Sans', 'Figtree', 'Poppins',
+  'Storybook', 'Virtual DOM', 'markdown', 'canvas-editor', 'Astryx CLI', 'npm', 'pnpm', 'Inter', 'Roboto', 'DM Sans', 'Figtree', 'Poppins',
   'IBM Plex Sans', 'Source Sans', 'Noto Sans', 'S', 'M', 'L', 'XL', 'XXL', 'px', 'rem', 'em', 's', 'Aa', 'X',
   'Android', 'Linux', 'macOS', 'Windows', 'UTC', 'APAC', 'EMEA', 'AMER', 'ARR', 'MRR',
   'EN', 'FR', 'ISO', 'SMS', 'CDN', 'CSV', 'CTA', 'CVC', 'DAU / MAU', 'USD', 'ZIP',
@@ -42,9 +43,10 @@ if (existsSync(componentRegistryPath)) {
     }
   }
 }
-const samplePeople = new Set([
-  'Ada Lovelace', 'Alice Johnson', 'Bob Smith', 'Charlie Brown', 'Diana Prince',
-]);
+const originalNames = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../src/lib/i18n/preserved-names.json'), 'utf8'));
+const samplePeople = new Set(originalNames.people);
+const sampleBrands = new Set(originalNames.brands);
+const fontNames = new Set(originalNames.fonts);
 const literal = `(?:'(?:[^'\\\\]|\\\\.)*'|"(?:[^"\\\\]|\\\\.)*"|true|false|null|undefined|[+-]?\\d+(?:\\.\\d+)?)`;
 const literalUnion = new RegExp(`^${literal}(?:\\s*\\|\\s*${literal})+$`);
 const genericFonts = new Set(['serif', 'sans-serif', 'monospace', 'cursive',
@@ -59,6 +61,8 @@ export function exclusionReason(value) {
   if (/^#[\da-f]{3,8}$/i.test(s)) return 'CSS-color';
   if (/^[\w./-]+\.(?:tsx?|jsx?|mjs|cjs|css|json|md|txt|ya?ml)$/.test(s)) return 'filename';
   if (/^[A-Za-z]$/.test(s)) return 'single-letter-token';
+  if (sampleBrands.has(s)) return 'sample-brand-name';
+  if (fontNames.has(s)) return 'font-name';
   if (samplePeople.has(s)) return 'sample-person-name';
   if (technicalNames.has(s)) return 'technical-name';
   if (/^'[A-Za-z_$][\w$.-]*'$/.test(s)) return 'code-literal';
@@ -87,7 +91,7 @@ export function exclusionReason(value) {
   if (/^[⌘⇧⌥⌃⌫⌦⇪]+[A-Za-z0-9]$/.test(s)) return 'keyboard-shortcut';
   if (/^\(GMT[+-]\d{2}:\d{2}\) UTC$/.test(s)) return 'timezone';
   if (/^(?:[\w-]+\.)+[A-Za-z]{2,}(?:\/[\w./?#=&%-]*)?$/.test(s)) return 'URL';
-  if (/^[+-]?(?:\d+\.?\d*|\.\d+)\s?(?:KB|MB|GB|TB)$/i.test(s)) return 'data-size';
+  if (/^[~≈]?[+-]?(?:\d+\.?\d*|\.\d+)\s?(?:KB|MB|GB|TB)$/i.test(s)) return 'data-size';
   if (/^[A-Z]{2,}(?:[-/ ][A-Z0-9]+)*$/.test(s)) return 'acronym';
   if (/^(?:https?:\/\/|mailto:|tel:)[^\s<>]+$/.test(s)) return 'URL';
   if (/^(?:\.\.?\/|\/)[^\s<>]+$/.test(s)) return 'path';
@@ -273,7 +277,8 @@ function decodeJsxEntities(value) {
 
 const visibleKeys = new Set(['label', 'title', 'description', 'placeholder', 'caption',
   'heading', 'subheading', 'message', 'tooltip', 'helperText', 'emptyLabel',
-  'aria-label', 'ariaLabel', 'error', 'success', 'hint', 'text', 'alt']);
+  'aria-label', 'ariaLabel', 'error', 'success', 'hint', 'text', 'alt',
+  'summary', 'header', 'emptyTitle', 'emptyDescription', 'errorMessage', 'successMessage']);
 const codeTags = new Set(['code', 'pre', 'Code', 'CodeBlock']);
 
 /** Return source candidates and raw JSX evidence separately from catalog coverage. */
@@ -305,11 +310,15 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
       }
     } else if (node && ts.isTemplateExpression(node) && /[a-z]{2}/i.test(
       node.head.text + node.templateSpans.map(s => s.literal.text).join(''))) {
-      let pattern = node.head.text;
+      let patterns = [node.head.text];
       for (let i = 0; i < node.templateSpans.length; i++) {
-        pattern += `{${i}}${node.templateSpans[i].literal.text}`;
+        const span = node.templateSpans[i], expression = unwrap(span.expression);
+        const alternatives = expression && ts.isConditionalExpression(expression)
+          ? [textOf(expression.whenTrue), textOf(expression.whenFalse)] : [];
+        const parts = alternatives.length && alternatives.every(value => value != null) ? alternatives : [`{${i}}`];
+        patterns = patterns.flatMap(pattern => parts.map(part => pattern + part + span.literal.text));
       }
-      dynamic.push({field, line: tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1,
+      for (const pattern of new Set(patterns)) dynamic.push({field, line: tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1,
         expression: node.getText(tree), pattern});
     }
   }
@@ -347,6 +356,14 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 't') {
       directExpression(node.arguments[0], 'translation call', 'lookup');
     }
+    if (ts.isBinaryExpression(node) && node.operatorToken.kind === ts.SyntaxKind.EqualsToken && ts.isPropertyAccessExpression(node.left)) {
+      let owner = node.parent;
+      while (owner && !ts.isVariableDeclaration(owner)) owner = owner.parent;
+      if (/error/i.test(nameOf(owner?.name) ?? '')) directExpression(node.right, 'validation message', 'data');
+    }
+    if (ts.isVariableDeclaration(node) && /Message$/.test(nameOf(node.name) ?? '') && node.initializer && ts.isArrowFunction(node.initializer)) {
+      directExpression(node.initializer.body, 'message helper', 'data');
+    }
     if (ts.isPropertyAssignment(node) && visibleKeys.has(nameOf(node.name))) {
       const value = textOf(node.initializer);
       if (value != null) {
@@ -374,6 +391,7 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
     ts.forEachChild(node, walk);
   }
   walk(tree);
+  try { scanRenderedMarkdown(tree, emit); } catch (error) { errors.push(`${file}: Markdown inventory: ${error.message}`); }
   return {entries, errors, dynamic};
 }
 

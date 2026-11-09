@@ -227,13 +227,61 @@
     {
       "id": 4,
       "name": "模板、分类及预览",
-      "status": "in-progress",
-      "userAcceptance": null
+      "status": "validated",
+      "userAcceptance": null,
+      "reviewRoutes": [
+        "/templates?preview=classic-gallery",
+        "/templates?preview=settings-sidebar",
+        "/templates?preview=ai-chat",
+        "/templates?preview=product-detail",
+        "/templates?preview=checkout-wizard"
+      ],
+      "checks": [
+        "51 个可见模板首屏巡检：无页面脚本错误，出现的图片全部加载",
+        "聊天 Markdown 渲染片段、任务摘要、表头、空态和表单校验补齐",
+        "语言切换保留代码字节、Markdown 锚点和输入草稿",
+        "人名、品牌、日期数据、文件名、API、命令与源码保留原样",
+        "模板切换提示与复制安装命令验证",
+        "手机深色结账校验与双向语言切换"
+      ],
+      "validation": {
+        "productionBuild": "passed",
+        "docsiteTests": {
+          "passed": 828,
+          "skipped": 7
+        },
+        "i18nAuditTests": {
+          "passed": 642
+        },
+        "catalogScan": {
+          "missing": 0,
+          "invalid": 0,
+          "dynamicReview": 0
+        },
+        "browserTests": {
+          "passed": 5
+        },
+        "templateSweep": {
+          "templates": 51,
+          "pageErrors": 0,
+          "failedImages": 0
+        },
+        "sharedBrowserTests": {
+          "passed": 17
+        }
+      },
+      "artifacts": [
+        "artifacts/i18n/batch-4/gallery-chinese.png",
+        "artifacts/i18n/batch-4/settings-privacy-chinese.png",
+        "artifacts/i18n/batch-4/ai-transcript-chinese.png",
+        "artifacts/i18n/batch-4/template-controls-chinese.png",
+        "artifacts/i18n/batch-4/checkout-phone-dark.png"
+      ]
     },
     {
       "id": 5,
       "name": "主题与设计工具",
-      "status": "pending",
+      "status": "in-progress",
       "userAcceptance": null
     },
     {

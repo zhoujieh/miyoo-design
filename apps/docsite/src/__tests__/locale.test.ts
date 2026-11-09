@@ -18,6 +18,36 @@ beforeEach(() => {
 afterEach(() => vi.restoreAllMocks());
 
 describe('site language', () => {
+  it('localizes finite validation phrases while preserving unknown parameters verbatim', () => {
+    expect(
+      translate(
+        'You are inviting 3 people plus yourself, so you need at least 4 seats.',
+        'zh-CN',
+      ),
+    ).toBe('加上你自己及邀请的 3 人，至少需要 4 个席位。');
+    expect(translate('terrace.app/Home is already taken.', 'zh-CN')).toBe(
+      'terrace.app/Home 已被使用。',
+    );
+    expect(translate('Accept the Home to continue.', 'zh-CN')).toBe(
+      '请接受Home后继续。',
+    );
+    expect(
+      translate('Accept the Content Policy to continue.', 'zh-CN'),
+    ).not.toContain('Content Policy');
+  });
+  it('preserves original person names and translates built-in missing-value states', () => {
+    for (const name of [
+      'Alex Johnson',
+      'Sarah Chen',
+      'Alan Turing',
+      'Acme Corp',
+      'Northwind',
+    ]) {
+      expect(translate(name, 'zh-CN')).toBe(name);
+    }
+    expect(translate('Not provided', 'zh-CN')).toBe('未提供');
+    expect(translate('Provided', 'zh-CN')).toBe('已提供');
+  });
   it('does not reinterpret interpolated API names or user values as interface labels', () => {
     expect(translate('Open Home', 'zh-CN')).toBe('打开Home');
     expect(translate('Open Button', 'zh-CN')).toBe('打开Button');

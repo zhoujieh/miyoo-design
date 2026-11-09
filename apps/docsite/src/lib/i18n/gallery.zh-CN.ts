@@ -1,3 +1,5 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+
 export const galleryZhCN: Record<string, string> = {
   'Browse the library': '浏览组件库',
   'Every component, with copy-ready examples for every variant, state, and pattern.':
@@ -26,7 +28,7 @@ export const galleryZhCN: Record<string, string> = {
   Tools: '工具',
   'AI Chat': 'AI 聊天',
   Gallery: '图库',
-  Shell: '外壳',
+  Shell: '应用框架',
   Deprecated: '已弃用',
   Templates: '模板',
   'Ready-to-use page templates to kickstart your project.':
@@ -38,6 +40,8 @@ export const galleryZhCN: Record<string, string> = {
   'Open in Playground': '在实验室中打开',
   'Close preview': '关闭预览',
   'Previous template': '上一个模板',
+  'Previous: {name}': '上一个：{name}',
+  'Next: {name}': '下一个：{name}',
   'Next template': '下一个模板',
   'Copied!': '已复制！',
   'Copy {name} command': '复制 {name} 命令',

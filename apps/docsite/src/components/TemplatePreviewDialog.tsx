@@ -463,7 +463,9 @@ export function TemplatePreviewDialog({
         <>
           <div {...stylex.props(styles.navArrow, styles.navPrev)}>
             <Tooltip
-              content={`Previous: ${items[(index - 1 + count) % count]?.name}`}
+              content={t('Previous: {name}', {
+                name: t(items[(index - 1 + count) % count]?.name ?? ''),
+              })}
               placement="end">
               <Button
                 variant="secondary"
@@ -478,7 +480,9 @@ export function TemplatePreviewDialog({
           </div>
           <div {...stylex.props(styles.navArrow, styles.navNext)}>
             <Tooltip
-              content={`Next: ${items[(index + 1) % count]?.name}`}
+              content={t('Next: {name}', {
+                name: t(items[(index + 1) % count]?.name ?? ''),
+              })}
               placement="start">
               <Button
                 variant="secondary"

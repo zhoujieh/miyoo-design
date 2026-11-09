@@ -1,5 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+import preservedNames from './preserved-names.json';
+import {renderedPreviewZhCN} from './rendered-preview.zh-CN';
 import {reviewedFallbackZhCN} from './reviewed-fallback.zh-CN';
 import {machineFallbackZhCN} from './machine-fallback.zh-CN';
 import {previewLabelsZhCN} from './preview-labels.zh-CN';
@@ -29,9 +31,16 @@ export const zhCN: Readonly<Record<string, string>> = {
   ...landingZhCN,
   ...referenceZhCN,
   ...extrasZhCN,
+  ...renderedPreviewZhCN,
   ...componentLabelsZhCN,
   ...accessibilityZhCN,
 };
+
+const originalNames = new Set([
+  ...preservedNames.people,
+  ...preservedNames.brands,
+  ...preservedNames.fonts,
+]);
 
 const dynamicMessages = Object.entries(zhCN)
   .filter(([source]) => /\{\w+\}/.test(source))
@@ -45,9 +54,19 @@ const dynamicMessages = Object.entries(zhCN)
           return '(.+?)';
         })}$`,
     );
-    return {pattern, names, translation};
+    return {
+      pattern,
+      names,
+      translation,
+      literalLength: source.replace(/\{\w+\}/g, '').length,
+    };
   })
-  .sort((a, b) => b.pattern.source.length - a.pattern.source.length);
+  .sort(
+    (a, b) =>
+      b.literalLength - a.literalLength ||
+      a.names.length - b.names.length ||
+      b.pattern.source.length - a.pattern.source.length,
+  );
 
 export function translate(
   message: string,
@@ -55,6 +74,9 @@ export function translate(
   values?: MessageValues,
 ): string {
   const key = message.replace(/\s+/g, ' ').trim();
+  if (originalNames.has(key)) {
+    return message;
+  }
   // Type/table values are code even when a legacy catalog happened to contain them.
   if (/^\{[^{}]+\}(?:\[\])*$/.test(key) && /[:;?]/.test(key)) {
     return message;
