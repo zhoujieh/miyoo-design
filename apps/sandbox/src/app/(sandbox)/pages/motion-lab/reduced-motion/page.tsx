@@ -2,6 +2,8 @@
 
 'use client';
 
+import {useSandboxLocale} from '@/Localization';
+
 /**
  * @file page.tsx
  * @input The generated audit, the published guidance, the lab store
@@ -174,6 +176,7 @@ export function useReducedMotion(): boolean {
 }`;
 
 export default function ReducedMotionPage() {
+  const {t} = useSandboxLocale();
   const {reducedMotion} = useMotionLab();
   const conflict = GUIDANCE_CONFLICTS.find(
     c => c.id === 'reduced-motion-delete',
@@ -188,7 +191,7 @@ export default function ReducedMotionPage() {
           <Badge variant="error" label="Criterion 10 — Blocker" />
           <Badge
             variant="warning"
-            label={`Rail: ${MODE_LABEL[reducedMotion]}`}
+            label={t('Rail: {0}', {'0': t(MODE_LABEL[reducedMotion])})}
           />
         </>
       }

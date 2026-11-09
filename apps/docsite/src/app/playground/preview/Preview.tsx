@@ -38,6 +38,7 @@ import {
 } from '../previewChannel';
 import {LinkProvider} from '@astryxdesign/core/Link';
 import {LocaleScope} from '../../../components/LocaleProvider';
+import {LocalizedFeedback} from '../../../components/LocalizedFeedback';
 import {useLocalizedPreview} from '../../../components/LocalizedPreview';
 import {DEFAULT_LOCALE, type SiteLocale} from '../../../lib/i18n/locale';
 
@@ -529,6 +530,7 @@ export default function Preview({
   // otherwise center the small example.
   return (
     <LocaleScope locale={locale}>
+      {localize && <LocalizedFeedback />}
       <Theme theme={theme} mode={themeMode}>
         <div
           ref={stageRef}

@@ -443,7 +443,7 @@ async function scoutPartition({storyIds, browser, origin, theme, viewport, onSto
     for (const storyId of storyIds) {
       try {
         await page.goto(
-          `${origin}/iframe.html?id=${encodeURIComponent(storyId)}&viewMode=story&globals=astryxTheme:${theme};colorMode:light`,
+          `${origin}/iframe.html?id=${encodeURIComponent(storyId)}&viewMode=story&globals=siteLocale:en;astryxTheme:${theme};colorMode:light`,
           {waitUntil: 'load', timeout: 30000},
         );
         await page.waitForSelector('#storybook-root > *', {timeout: 20000});
@@ -539,7 +539,7 @@ async function capturePartition({
   const playStories = new Set();
   let currentStory = null;
   const loadStory = async (shot, globals) => {
-    const globalsParam = `astryxTheme:${globals.astryxTheme};colorMode:${globals.colorMode}`;
+    const globalsParam = `siteLocale:en;astryxTheme:${globals.astryxTheme};colorMode:${globals.colorMode}`;
     await page.goto(
       `${origin}/iframe.html?id=${encodeURIComponent(shot.storyId)}&viewMode=story&globals=${globalsParam}`,
       {waitUntil: 'load', timeout: 30000},

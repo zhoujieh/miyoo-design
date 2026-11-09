@@ -6,6 +6,9 @@
     // dist-only `./vite` export in an unbuilt worktree (#5128).
     "allowImportingTsExtensions": true,
     "paths": {
+      "@astryxdesign/core/locales/*.generated.js": [
+        "../../packages/core/src/i18n/generated-locales/*.generated.ts"
+      ],
       "@astryxdesign/core": [
         "../../packages/core/src/index.ts"
       ],

@@ -3,7 +3,7 @@
 'use client';
 
 import {useCallback, useRef, type ReactNode, type RefObject} from 'react';
-import {useLocale} from './LocaleProvider';
+import {useLocale} from './LocaleContext';
 import {previewTemplateLabelsZhCN} from '../lib/i18n/preview-labels.zh-CN';
 
 /** Translate preview copy on its existing host, without adding layout nodes. */
@@ -11,6 +11,7 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
   hostRef?: RefObject<T | null>,
   templateName?: string,
   enabled = true,
+  preservedValues?: ReadonlySet<string>,
 ) {
   const originalsRef = useRef(
     new WeakMap<Text | Element, Map<string, string>>(),
@@ -33,6 +34,20 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
       const originals = originalsRef.current;
       const rendered = renderedRef.current;
       const attributes = ['aria-label', 'alt', 'placeholder', 'title'];
+      const explicitDateExample =
+        templateName?.startsWith('Core/Internationalization/') ||
+        templateName?.includes('InternationalizationProvider');
+      const excludedSelector = [
+        'code, pre, script, style, time, [translate="no"], [data-i18n-preserve]',
+        // DiffViewer paints code and annotations in div/td cells, not <pre>.
+        '.astryx-diff-viewer > div[id], .astryx-diff-viewer-path',
+        ...(explicitDateExample ? ['[role="grid"]', '.astryx-calendar'] : []),
+        ...(templateName === 'Core/CalendarHydration'
+          ? ['[data-testid="host"]']
+          : []),
+      ].join(', ');
+      const editableSelector =
+        'textarea, [contenteditable], [data-lexical-editor]';
       const labels =
         templateName && Object.hasOwn(previewTemplateLabelsZhCN, templateName)
           ? previewTemplateLabelsZhCN[templateName]
@@ -51,7 +66,11 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
         const current = node.data;
         const previous = rendered.get(node)?.get('text');
         // Input values are data, including newly rendered tokens or submitted text.
-        if (current !== previous && userValuesRef.current.has(current.trim())) {
+        if (
+          current !== previous &&
+          (userValuesRef.current.has(current.trim()) ||
+            preservedValues?.has(current.trim()))
+        ) {
           userNodesRef.current.add(node);
           return;
         }
@@ -71,8 +90,8 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
           return;
         }
         const next = `${leading}${translateLabel(value)}${trailing}`;
+        rendered.set(node, new Map([['text', next]]));
         if (next !== current) {
-          rendered.set(node, new Map([['text', next]]));
           node.data = next;
         }
       };
@@ -85,7 +104,8 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
         const currentRendered = rendered.get(element)?.get(name);
         if (
           current !== currentRendered &&
-          userValuesRef.current.has(current.trim())
+          (userValuesRef.current.has(current.trim()) ||
+            preservedValues?.has(current.trim()))
         ) {
           return;
         }
@@ -98,10 +118,10 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
           originals.set(element, values);
         }
         const next = translateLabel(original);
+        const translated = rendered.get(element) ?? new Map<string, string>();
+        translated.set(name, next);
+        rendered.set(element, translated);
         if (next !== current) {
-          const translated = rendered.get(element) ?? new Map<string, string>();
-          translated.set(name, next);
-          rendered.set(element, translated);
           element.setAttribute(name, next);
         }
       };
@@ -111,9 +131,8 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
           const parent = node.parentElement;
           if (
             parent &&
-            !parent.closest(
-              'code, pre, script, style, textarea, [translate="no"], [contenteditable]:not([contenteditable="false"])',
-            )
+            !parent.closest(excludedSelector) &&
+            !parent.closest(editableSelector)
           ) {
             translateText(node as Text);
           }
@@ -122,21 +141,29 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
         if (!(node instanceof Element)) {
           return;
         }
-        if (
-          node.matches(
-            'code, pre, script, style, textarea, [translate="no"], [contenteditable]:not([contenteditable="false"])',
-          )
-        ) {
+        if (node.closest(excludedSelector)) {
+          return;
+        }
+        const editableRoot = node.closest(editableSelector);
+        if (editableRoot && editableRoot !== node) {
           return;
         }
         for (const attribute of attributes) {
           translateAttribute(node, attribute);
         }
-        node.childNodes.forEach(scan);
+        if (!editableRoot) {
+          node.childNodes.forEach(scan);
+        }
       };
 
       const rememberInput = (event: Event) => {
         const target = event.target;
+        if (
+          target instanceof Element &&
+          target.closest('[data-i18n-preserve]')
+        ) {
+          return;
+        }
         if (
           target instanceof HTMLInputElement ||
           target instanceof HTMLTextAreaElement ||
@@ -187,7 +214,7 @@ export function useLocalizedPreview<T extends HTMLElement = HTMLDivElement>(
         }
       };
     },
-    [hostRef, locale, t, templateName, enabled],
+    [hostRef, locale, t, templateName, enabled, preservedValues],
   );
 }
 

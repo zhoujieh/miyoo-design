@@ -47,7 +47,7 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
   const [Component, setComponent] = useState<ComponentType | null>(null);
   const [error, setError] = useState(false);
   const {locale} = useLocale();
-  const localizePreview = useLocalizedPreview();
+  const localizePreview = useLocalizedPreview(undefined, name);
   const isSmall = useMediaQuery('(max-width: 768px)');
 
   useEffect(() => {

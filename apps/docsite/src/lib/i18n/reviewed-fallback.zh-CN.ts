@@ -7,6 +7,10 @@
 // prettier-ignore
 export const reviewedFallbackZhCN: Readonly<Record<string, string>> = {
   "Auto": "自动",
+  "Destructive": "危险操作",
+  "Checked": "已勾选",
+  "Spacious": "宽松",
+  "Pending": "待处理",
   "Ask anything": "尽管提问",
   "Moody home horizontal": "温馨家居（横版）",
   "Moody home vertical": "温馨家居（竖版）",
@@ -68,7 +72,7 @@ export const reviewedFallbackZhCN: Readonly<Record<string, string>> = {
   "1:1 square aspect ratio, ideal for avatars and Instagram-style images.": "1:1 正方形宽高比，适用于头像和 Instagram 风格图片。",
   "`horizontal` wraps the cards in rows; `vertical` stacks them.": "`horizontal` 将卡片按行排列并换行；`vertical` 将卡片纵向堆叠。",
   "`await` the promise before removing an element you animate out, and call `destroy` once it is gone.": "移除正在执行退出动画的元素前，先 `await` 对应的 promise；元素移除后再调用 `destroy`。",
-  "Bold": "醒目",
+  "Bold": "粗体",
   "Classic": "经典",
   "Cute": "可爱",
   "Fresh": "清新",

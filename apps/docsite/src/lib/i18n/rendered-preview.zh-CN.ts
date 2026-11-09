@@ -2,6 +2,7 @@
 
 /** Reviewed text fragments observed in built-in previews; code and source IDs stay original. */
 export const renderedPreviewZhCN: Readonly<Record<string, string>> = {
+  '{count} result': '{count} 项结果',
   "Can you review these auth files? The JWT refresh logic seems broken — tokens expire but the middleware doesn't catch it.":
     '能帮我审查这些鉴权文件吗？JWT 刷新逻辑似乎有问题：令牌过期后，中间件没有正确处理。',
   'Found the issue. In': '找到问题了。在',

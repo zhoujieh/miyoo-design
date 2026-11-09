@@ -71,3 +71,15 @@ export const ThemeSheet: Story = {
 | `package.json`                   | Config        | Package dependencies and scripts                                                   |
 | `tsconfig.json`                  | Config        | TypeScript compiler configuration                                                  |
 | `vite.config.ts`                 | Config        | Vite bundler configuration with path aliases                                       |
+
+## MiYoo 站内语言适配
+
+- 官方 Storybook 调试器外壳保持英文。自有工具栏、示例内容、可读的示例名称和渲染后的参数说明使用共享站点词典；story ID、组件路径、API、类型、默认值和示例源码保留原文。
+- `.storybook/localization.tsx` 复用原有预览容器，不插入布局节点。用户在 Controls 中改写字符串参数后，保守地保留自定义文案。原始 `play` 函数按其英文断言运行，完成后才呈现当前语言，保留组件状态。
+- `.storybook/LocalizedDocs.tsx` 通过官方 DocsContainer 入口适配说明文字，不改 API／默认值／控件列，也不改标题锚点和源码。选择器与当前固定的 Storybook 版本一起维护，升级时需复验。
+- `.storybook/manager.tsx` 使用官方 `sidebar.renderLabel` 入口改变显示名称，不改变索引路径。中英选择与同源站点同步。
+- 中文 Core 运行时使用公开的 locale 导出；Vite 与 TypeScript 将该导出映射到仓库对应源文件，具体 locale 别名置于通用包别名之前。独立应用只读取源码词典，不依赖主站生成注册表。
+- 构建并在本地启动静态服务后，运行 `node apps/storybook/scripts/collect-localization.mjs http://127.0.0.1:6006 artifacts/i18n/batch-7/storybook-content.json`，收集实际 CSF 和派生名称，并按与展示适配相同的选择器读取全部可达 Docs 页的真实文字节点；代码块和 API 列不进入正文清单。无内置浏览器时通过 `CHROMIUM_EXECUTABLE_PATH` 指定浏览器。
+- 运行主站翻译审计时附加 `--storybook-content=artifacts/i18n/batch-7/storybook-content.json`，将这些自动生成内容纳入缺口清单。词典覆盖率不能替代浏览器抽测。
+- 专用技术验证用例按已确认边界保留原文：A11y 组、CalendarHydration、ChartStreamPerf／CodeEditorPerf、Markdown parity 渲染一致性测量、Readiness 验证、RTL 行为探针和明确的视觉基线。`storybookPolicy.mjs` 同时供展示和审计使用；普通示例的 `play` 或 `no-visual` 标签本身不构成排除依据。共享 helper 仍按普通示例审校，专用用例的源数据和断言不改写。
+- 常规构建扫描可读取 `dist/index.json` 区分这些技术用例；这不构成渲染完成证明。完整内容清单仍需上面的浏览器收集命令及 `--storybook-content` 参数。

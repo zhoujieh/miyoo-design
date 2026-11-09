@@ -22,6 +22,7 @@ import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {categories} from '../sandboxPages';
 import {ProjectCard} from '../ProjectCard';
 import {SearchIcon} from '../icons';
+import {matchesPreviewQuery} from '../../../../docsite/src/lib/i18n/previewSearch';
 
 const homeCategories = categories.filter(
   category => category.slug !== 'templates',
@@ -62,11 +63,8 @@ export default function Home() {
         ? allPages
         : allPages.filter(p => p.category === activeTab);
     if (search.trim()) {
-      const q = search.toLowerCase();
-      items = items.filter(
-        p =>
-          p.name.toLowerCase().includes(q) ||
-          p.description.toLowerCase().includes(q),
+      items = items.filter(p =>
+        matchesPreviewQuery(search, [p.name, p.description]),
       );
     }
     return items;

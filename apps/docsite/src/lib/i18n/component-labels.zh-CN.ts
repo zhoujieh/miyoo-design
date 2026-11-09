@@ -43,7 +43,7 @@ export const componentLabelsZhCN: Readonly<Record<string, string>> = {
   'Comment list': '评论列表',
   'Compact readout': '紧凑数值展示',
   'Compact summary': '紧凑摘要',
-  Composer: '编辑器',
+  Composer: '输入区',
   'Composer body': '编辑器正文',
   'Composer frame': '编辑器框架',
   Connector: '连接线',

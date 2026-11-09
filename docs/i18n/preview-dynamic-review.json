@@ -1,0 +1,2113 @@
+[
+  {
+    "path": "apps/storybook/stories/AspectRatio.stories.tsx",
+    "expression": "`Gallery image ${i + 1}`",
+    "pattern": "Gallery image {0}",
+    "decision": "画廊图片 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/AspectRatio.stories.tsx",
+    "expression": "`${label} at a fixed height`",
+    "pattern": "{0} at a fixed height",
+    "decision": "固定高度的 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/BottomSheet.stories.tsx",
+    "expression": "`Background clicks: ${count}`",
+    "pattern": "Background clicks: {0}",
+    "decision": "背景点击次数：{0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/BottomSheetStacking.stories.tsx",
+    "expression": "`Order ${order.id}`",
+    "pattern": "Order {0}",
+    "decision": "订单 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ButtonGroup.stories.tsx",
+    "expression": "`Pressed: ${log.join(', ')}`",
+    "pattern": "Pressed: {0}",
+    "decision": "已按下：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Calendar.stories.tsx",
+    "expression": "`${rangeValue.start} to ${rangeValue.end}`",
+    "pattern": "{0} to {1}",
+    "decision": "KEEP:ISO 日期范围值，保留技术数据",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ChartCoordinated.stories.tsx",
+    "expression": "` Showing ${filteredData.length} cars with ${Math.round(brushRange[0])}\\u2013${Math.round(brushRange[1])} HP.`",
+    "pattern": " Showing {0} cars with {1}–{2} HP.",
+    "decision": "显示 {0} 辆汽车，马力 {1}–{2} HP。",
+    "numericParameters": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/ChartCoordinated.stories.tsx",
+    "expression": "` Showing all ${allData.length} cars.`",
+    "pattern": " Showing all {0} cars.",
+    "decision": "显示全部 {0} 辆汽车。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/ChartInteractions.stories.tsx",
+    "expression": "`${count} points selected.`",
+    "pattern": "{0} points selected.",
+    "decision": "已选中 {0} 个点。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/ChartThemingColorPicker.stories.tsx",
+    "expression": "`${option.label} chart color`",
+    "pattern": "{0} chart color",
+    "decision": "{0} 图表颜色",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Chat.stories.tsx",
+    "expression": "`Density controls **spacing** at every level:\n\n- **Default gap** between messages\n- **Padding** inside bubbles\n- **Gap** between child elements\n\nUse gap when top-level rows need different spacing from density.\n\nThis is the **${density}** density. ${density === 'compact' ? 'Great for sidebars and panels where space is limited.' : density === 'spacious' ? 'Ideal for long-form reading where breathing room helps comprehension.' : 'The default — works well for most full-page chat interfaces.'}`",
+    "pattern": "Density controls **spacing** at every level:\n\n- **Default gap** between messages\n- **Padding** inside bubbles\n- **Gap** between child elements\n\nUse gap when top-level rows need different spacing from density.\n\nThis is the **{0}** density. {1}",
+    "decision": "KEEP:动态 Markdown 原文，实际渲染的文字片段单独翻译",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ChatAdditions.stories.tsx",
+    "expression": "`Pick emoji ${selected}`",
+    "pattern": "Pick emoji {0}",
+    "decision": "选择表情 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ChatAutoScroll.stories.tsx",
+    "expression": "`Tool call ${counterRef.current}/10`",
+    "pattern": "Tool call {0}/10",
+    "decision": "工具调用 {0}/10",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/ChatAutoScroll.stories.tsx",
+    "expression": "`${messages.length - 1} messages`",
+    "pattern": "{0} messages",
+    "decision": "{0} 条消息",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/ChatComposerInput.stories.tsx",
+    "expression": "`Click to view ${item.label}'s profile`",
+    "pattern": "Click to view {0}'s profile",
+    "decision": "点击查看 {0} 的资料",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+    "expression": "`Theme: ${theme}`",
+    "pattern": "Theme: {0}",
+    "decision": "主题：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ComplexSelector.stories.tsx",
+    "expression": "`Search ${label}`",
+    "pattern": "Search {0}",
+    "decision": "搜索 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/DateLocaleConsistency.stories.tsx",
+    "expression": "`${locale} date examples`",
+    "pattern": "{0} date examples",
+    "decision": "{0} 日期示例",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/DiffViewer.stories.tsx",
+    "expression": "`Comment on ${comment.side} line ${comment.lineNumber}`",
+    "pattern": "Comment on {0} line {1}",
+    "decision": "评论 {0} 侧第 {1} 行",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Drawer.stories.tsx",
+    "expression": "`Filters (${side ?? 'end'})`",
+    "pattern": "Filters ({0})",
+    "decision": "筛选（{0}）",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Drawer.stories.tsx",
+    "expression": "`Open self-directed RTL ${side} drawer`",
+    "pattern": "Open self-directed RTL {0} drawer",
+    "decision": "打开自行指定方向的 RTL {0} 抽屉",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Drawer.stories.tsx",
+    "expression": "`Purpose: ${purpose ?? 'info'}`",
+    "pattern": "Purpose: {0}",
+    "decision": "用途：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Layer.stories.tsx",
+    "expression": "`FR6, FR8 — The app floats a ${inset}px bar over the bottom edge and declares it once: <LayerProvider inset={{blockEnd: ${inset}}}>. The layer's bottom gutter becomes ${inset + 16}px, so a layer that would end under the bar flips above its trigger instead. (Storybook already mounts the root provider, so this one is nested and narrows the inset for the layers in this story; an app declares it on its root provider and its toasts rise too.) Change the inset while the layer is open: the layer and the bar move in the same frame.`",
+    "pattern": "FR6, FR8 — The app floats a {0}px bar over the bottom edge and declares it once: <LayerProvider inset={{blockEnd: {1}}}>. The layer's bottom gutter becomes {2}px, so a layer that would end under the bar flips above its trigger instead. (Storybook already mounts the root provider, so this one is nested and narrows the inset for the layers in this story; an app declares it on its root provider and its toasts rise too.) Change the inset while the layer is open: the layer and the bar move in the same frame.",
+    "decision": "FR6、FR8：应用在底边上方悬浮 {0}px 栏，并声明一次：<LayerProvider inset={{blockEnd: {1}}}>。浮层底部边距变为 {2}px，原本落在栏下方的浮层会翻转至触发控件上方。（Storybook 已挂载根提供器，此处嵌套以限定本示例浮层的内缩；应用在根提供器声明时，通知也会抬高。）浮层打开时改变内缩，浮层和栏同帧移动。",
+    "numericParameters": [
+      0,
+      1,
+      2
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Layer.stories.tsx",
+    "expression": "`FR6, FR8 — The bar's height is measured by the app (${measured}px) and declared on LayerProvider. The runtime measures nothing: it renders at whatever the provider declares, in the same frame the declaration changes.`",
+    "pattern": "FR6, FR8 — The bar's height is measured by the app ({0}px) and declared on LayerProvider. The runtime measures nothing: it renders at whatever the provider declares, in the same frame the declaration changes.",
+    "decision": "FR6、FR8：应用测量栏高（{0}px）并在 LayerProvider 上声明。运行时不测量，按提供器声明渲染，并在声明变化同帧更新。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/LayerDismissal.stories.tsx",
+    "expression": "`close requests: ${requests}`",
+    "pattern": "close requests: {0}",
+    "decision": "关闭请求：{0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/LayerDismissal.stories.tsx",
+    "expression": "`close requests: ${requests}`",
+    "pattern": "close requests: {0}",
+    "decision": "关闭请求：{0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/LayerDismissal.stories.tsx",
+    "expression": "`close requests: ${requests}`",
+    "pattern": "close requests: {0}",
+    "decision": "关闭请求：{0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/LinkNavigation.stories.tsx",
+    "expression": "`[Markdown link](${href})`",
+    "pattern": "[Markdown link]({0})",
+    "decision": "KEEP:动态 Markdown 链接源码，链接文字独立翻译",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/List.stories.tsx",
+    "expression": "`edge=\"${edge}\"`",
+    "pattern": "edge=\"{0}\"",
+    "decision": "KEEP:布局属性与枚举值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Markdown.stories.tsx",
+    "expression": "`Streaming... ${charIndex}/${text.length}`",
+    "pattern": "Streaming... {0}/{1}",
+    "decision": "流式输出中… {0}/{1}",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Markdown.stories.tsx",
+    "expression": "`Formula: ${value}`",
+    "pattern": "Formula: {0}",
+    "decision": "公式：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Markdown.stories.tsx",
+    "expression": "`Host code renderer: ${language ?? 'plaintext'}`",
+    "pattern": "Host code renderer: {0}",
+    "decision": "宿主代码渲染器：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/MarkdownCitations.stories.tsx",
+    "expression": "`Streaming... ${charIndex}/${text.length}`",
+    "pattern": "Streaming... {0}/{1}",
+    "decision": "流式输出中… {0}/{1}",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/MultiSelector.stories.tsx",
+    "expression": "`Compact ${size} ${state}`",
+    "pattern": "Compact {0} {1}",
+    "decision": "紧凑 {0} {1}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/NavigationStack.stories.tsx",
+    "expression": "`${title} has nothing deeper.`",
+    "pattern": "{0} has nothing deeper.",
+    "decision": "{0} 没有更深层内容。",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/NavigationStack.stories.tsx",
+    "expression": "`Setting ${i + 1}`",
+    "pattern": "Setting {0}",
+    "decision": "设置 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/NavigationStack.stories.tsx",
+    "expression": "`Display option ${i + 1}`",
+    "pattern": "Display option {0}",
+    "decision": "显示选项 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/NavigationStack.stories.tsx",
+    "expression": "`${title}, line ${index + 1}`",
+    "pattern": "{0}, line {1}",
+    "decision": "{0}，第 {1} 行",
+    "numericParameters": [
+      1
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Outline.stories.tsx",
+    "expression": "`Sticky header (${STICKY_HEADER_HEIGHT}px)`",
+    "pattern": "Sticky header ({0}px)",
+    "decision": "吸顶页头（{0}px）",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/OverflowList.stories.tsx",
+    "expression": "`Item ${i + 1}`",
+    "pattern": "Item {0}",
+    "decision": "条目 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/PressFeedback.stories.tsx",
+    "expression": "`Conversation ${index + 1}`",
+    "pattern": "Conversation {0}",
+    "decision": "对话 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/PressFeedback.stories.tsx",
+    "expression": "`Action ${index + 1}`",
+    "pattern": "Action {0}",
+    "decision": "操作 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/PullToRefresh.stories.tsx",
+    "expression": "`Inbox (refreshed ${count} times)`",
+    "pattern": "Inbox (refreshed {0} times)",
+    "decision": "收件箱（已刷新 {0} 次）",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/PullToRefresh.stories.tsx",
+    "expression": "`Message ${index + 1}`",
+    "pattern": "Message {0}",
+    "decision": "消息 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/PullToRefresh.stories.tsx",
+    "expression": "`Refresh ${count}`",
+    "pattern": "Refresh {0}",
+    "decision": "刷新 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/PullToRefresh.stories.tsx",
+    "expression": "`Updated ${count} times`",
+    "pattern": "Updated {0} times",
+    "decision": "已更新 {0} 次",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/PullToRefresh.stories.tsx",
+    "expression": "`Updated ${count} times`",
+    "pattern": "Updated {0} times",
+    "decision": "已更新 {0} 次",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Resizable.stories.tsx",
+    "expression": "`Resize the ${minutes}-minute event`",
+    "pattern": "Resize the {0}-minute event",
+    "decision": "调整 {0} 分钟事件的大小",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Resizable.stories.tsx",
+    "expression": "`Detail line ${index + 1}`",
+    "pattern": "Detail line {0}",
+    "decision": "详情第 {0} 行",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/RichTextEditor.imagePlugin.tsx",
+    "expression": "`This image could not be loaded: ${altText}`",
+    "pattern": "This image could not be loaded: {0}",
+    "decision": "无法加载此图片：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/RichTextEditor.markdownParity.tsx",
+    "expression": "`Anchor ${where} has no paired block in this mode; ${scroll}.`",
+    "pattern": "Anchor {0} has no paired block in this mode; {1}.",
+    "decision": "此模式中锚点 {0} 没有配对区块；{1}。",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/RichTextEditor.markdownParity.tsx",
+    "expression": "`Anchor ${where} moved ${formatDelta(shift.delta)} px; ${scroll}.`",
+    "pattern": "Anchor {0} moved {1} px; {2}.",
+    "decision": "锚点 {0} 移动了 {1}px；{2}。",
+    "numericParameters": [
+      1
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/RichTextEditor.playground.tsx",
+    "expression": "`${stats.images} images`",
+    "pattern": "{0} images",
+    "decision": "{0} 张图片",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/RichTextEditor.playground.tsx",
+    "expression": "`${OUTPUT_TABS.find(t => t.value === tab)?.label} output`",
+    "pattern": "{0} output",
+    "decision": "{0} 输出",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/RichTextEditor.playground.tsx",
+    "expression": "`${stats.images} images are`",
+    "pattern": "{0} images are",
+    "decision": "{0} 张图片",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/ScrollableArea.stories.tsx",
+    "expression": "`${policy} outer activity`",
+    "pattern": "{0} outer activity",
+    "decision": "{0} 外层活动",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ScrollableArea.stories.tsx",
+    "expression": "`${policy} fitting nested area`",
+    "pattern": "{0} fitting nested area",
+    "decision": "{0} 可容纳的嵌套区域",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ScrollableArea.stories.tsx",
+    "expression": "`${policy} overflowing nested area`",
+    "pattern": "{0} overflowing nested area",
+    "decision": "{0} 溢出的嵌套区域",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/SelectableCardGroup.stories.tsx",
+    "expression": "`First ${p.name}`",
+    "pattern": "First {0}",
+    "decision": "第一个 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/SelectableCardGroup.stories.tsx",
+    "expression": "`Second ${p.name}`",
+    "pattern": "Second {0}",
+    "decision": "第二个 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Selector.stories.tsx",
+    "expression": "`Compact ${size} ${state}`",
+    "pattern": "Compact {0} {1}",
+    "decision": "紧凑 {0} {1}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Selector.stories.tsx",
+    "expression": "`Compact ${size} multiline`",
+    "pattern": "Compact {0} multiline",
+    "decision": "紧凑 {0} 多行",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Selector.stories.tsx",
+    "expression": "`Wide spacing ${size} ${state}`",
+    "pattern": "Wide spacing {0} {1}",
+    "decision": "宽松间距 {0} {1}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Selector.stories.tsx",
+    "expression": "`Wide spacing ${size} multiline`",
+    "pattern": "Wide spacing {0} multiline",
+    "decision": "宽松间距 {0} 多行",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Slider.stories.tsx",
+    "expression": "`Channel ${index + 1}`",
+    "pattern": "Channel {0}",
+    "decision": "通道 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Switch.stories.tsx",
+    "expression": "`Setting ${i + 1}`",
+    "pattern": "Setting {0}",
+    "decision": "设置 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/TabList.stories.tsx",
+    "expression": "`Tabs (${size})`",
+    "pattern": "Tabs ({0})",
+    "decision": "标签（{0}）",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/TabList.stories.tsx",
+    "expression": "`Tabs (${size})`",
+    "pattern": "Tabs ({0})",
+    "decision": "标签（{0}）",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/TablePagination.stories.tsx",
+    "expression": "`Table pagination (${variant}, ${position}, ${align})`",
+    "pattern": "Table pagination ({0}, {1}, {2})",
+    "decision": "表格分页（{0}、{1}、{2}）",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/TableRowExpansion.stories.tsx",
+    "expression": "`[data-testid=\"gliding-rows\"] tr[data-expansion-key=\"${sevenOrders[3].id}\"] { border-bottom: 3px solid rgb(22, 163, 74); }`",
+    "pattern": "[data-testid=\"gliding-rows\"] tr[data-expansion-key=\"{0}\"] { border-bottom: 3px solid rgb(22, 163, 74); }",
+    "decision": "KEEP:CSS 验证规则",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/TableRowExpansion.stories.tsx",
+    "expression": "`[data-testid=\"gliding-rows\"] tr[data-expansion-key=\"${sevenOrders[4].id}\"] td { border-top: 3px solid rgb(22, 163, 74); }`",
+    "pattern": "[data-testid=\"gliding-rows\"] tr[data-expansion-key=\"{0}\"] td { border-top: 3px solid rgb(22, 163, 74); }",
+    "decision": "KEEP:CSS 验证规则",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ThemeMotionTempo.stories.tsx",
+    "expression": "`Details at tempo ${tempo}`",
+    "pattern": "Details at tempo {0}",
+    "decision": "节奏 {0} 下的详情",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+    "expression": "`Cc (${copies})`",
+    "pattern": "Cc ({0})",
+    "decision": "抄送（{0}）",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Toolbar.stories.tsx",
+    "expression": "`Tab navigation (${size})`",
+    "pattern": "Tab navigation ({0})",
+    "decision": "标签导航（{0}）",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Toolbar.stories.tsx",
+    "expression": "`Tab navigation (${size})`",
+    "pattern": "Tab navigation ({0})",
+    "decision": "标签导航（{0}）",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`size=\"${size}\"`",
+    "pattern": "size=\"{0}\"",
+    "decision": "KEEP:尺寸属性与枚举值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`Ghost buttons ${size}`",
+    "pattern": "Ghost buttons {0}",
+    "decision": "透明按钮 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`size=\"${size}\"`",
+    "pattern": "size=\"{0}\"",
+    "decision": "KEEP:尺寸属性与枚举值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`Solid buttons ${size}`",
+    "pattern": "Solid buttons {0}",
+    "decision": "实心按钮 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`size=\"${size}\"`",
+    "pattern": "size=\"{0}\"",
+    "decision": "KEEP:尺寸属性与枚举值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`Mixed ${size}`",
+    "pattern": "Mixed {0}",
+    "decision": "混合 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`size=\"${size}\"`",
+    "pattern": "size=\"{0}\"",
+    "decision": "KEEP:尺寸属性与枚举值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`Mixed ${size}`",
+    "pattern": "Mixed {0}",
+    "decision": "混合 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`size=\"${size}\"`",
+    "pattern": "size=\"{0}\"",
+    "decision": "KEEP:尺寸属性与枚举值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`Heading ${size}`",
+    "pattern": "Heading {0}",
+    "decision": "标题 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`size=\"${size}\"`",
+    "pattern": "size=\"{0}\"",
+    "decision": "KEEP:尺寸属性与枚举值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`Three slot ${size}`",
+    "pattern": "Three slot {0}",
+    "decision": "三插槽 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`size=\"${size}\"`",
+    "pattern": "size=\"{0}\"",
+    "decision": "KEEP:尺寸属性与枚举值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`Tab toolbar ${size}`",
+    "pattern": "Tab toolbar {0}",
+    "decision": "标签工具栏 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ToolbarEdgeCompensation.stories.tsx",
+    "expression": "`Tab toolbar tabs (${size})`",
+    "pattern": "Tab toolbar tabs ({0})",
+    "decision": "标签工具栏标签（{0}）",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Tooltip.stories.tsx",
+    "expression": "`Trigger ${generation + 1}`",
+    "pattern": "Trigger {0}",
+    "decision": "触发控件 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Tooltip.stories.tsx",
+    "expression": "`Trigger ${generation + 1}`",
+    "pattern": "Trigger {0}",
+    "decision": "触发控件 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Tooltip.stories.tsx",
+    "expression": "`Line ${i + 1}`",
+    "pattern": "Line {0}",
+    "decision": "第 {0} 行",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/UseContainerReveal.stories.tsx",
+    "expression": "`file-${String(i + 1).padStart(2, '0')}.txt`",
+    "pattern": "file-{0}.txt",
+    "decision": "KEEP:文件名",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/UseContainerReveal.stories.tsx",
+    "expression": "`file-${i + 1}.txt`",
+    "pattern": "file-{0}.txt",
+    "decision": "KEEP:文件名",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/UseContainerReveal.stories.tsx",
+    "expression": "`forceState: ${forced ?? 'unset (hover drives it)'}`",
+    "pattern": "forceState: {0}",
+    "decision": "KEEP:诊断属性和状态值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/VisuallyHidden.stories.tsx",
+    "expression": "`${count} item${count === 1 ? '' : 's'} added`",
+    "pattern": "{0} item added",
+    "decision": "已添加 {0} 项",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/VisuallyHidden.stories.tsx",
+    "expression": "`${count} item${count === 1 ? '' : 's'} added`",
+    "pattern": "{0} items added",
+    "decision": "已添加 {0} 项",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/useCombobox.stories.tsx",
+    "expression": "`Opened ${picked}`",
+    "pattern": "Opened {0}",
+    "decision": "已打开 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/useCombobox.stories.tsx",
+    "expression": "`Shared with ${shared.join(', ')}`",
+    "pattern": "Shared with {0}",
+    "decision": "已与 {0} 共享",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/useResizable.stories.tsx",
+    "expression": "` · ${Math.round(resolvedBound)}px resolved bound`",
+    "pattern": " · {0}px resolved bound",
+    "decision": " · 已解析边界 {0}px",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/useResizable.stories.tsx",
+    "expression": "`Resize structured percent ${kind} example`",
+    "pattern": "Resize structured percent {0} example",
+    "decision": "调整结构化百分比 {0} 示例",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/useResizable.stories.tsx",
+    "expression": "`Structured percent ${kind.replaceAll('-', ' ')} details`",
+    "pattern": "Structured percent {0} details",
+    "decision": "结构化百分比 {0} 详情",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/codeblock-perf/page.tsx",
+    "expression": "`${lineCount.toLocaleString()} lines`",
+    "pattern": "{0} lines",
+    "decision": "{0} 行",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/diffviewer-perf/page.tsx",
+    "expression": "`${shown.changedLines.toLocaleString()} changed lines`",
+    "pattern": "{0} changed lines",
+    "decision": "{0} 行变更",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/diffviewer-perf/page.tsx",
+    "expression": "`largest file ${shown.largestFileChangedLines.toLocaleString()} changed`",
+    "pattern": "largest file {0} changed",
+    "decision": "最大文件 {0} 行变更",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/diffviewer-perf/page.tsx",
+    "expression": "`${shown.totalLines.toLocaleString()} file lines`",
+    "pattern": "{0} file lines",
+    "decision": "{0} 行文件内容",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/diffviewer-perf/page.tsx",
+    "expression": "`${diffLines.toLocaleString()} diff lines`",
+    "pattern": "{0} diff lines",
+    "decision": "{0} 行差异",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/diffviewer-perf/page.tsx",
+    "expression": "`Scroll (fps / dropped / long tasks), ${describeView(scroll)}`",
+    "pattern": "Scroll (fps / dropped / long tasks), {0}",
+    "decision": "滚动（帧率 / 丢帧 / 长任务），{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/markdown-perf/page.tsx",
+    "expression": "`${value} chars`",
+    "pattern": "{0} chars",
+    "decision": "{0} 字符",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/markdown-perf/page.tsx",
+    "expression": "`${claimDensity} claims`",
+    "pattern": "{0} claims",
+    "decision": "{0} 项主张",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/markdown-perf/page.tsx",
+    "expression": "`${Number(sectionCount).toLocaleString()} sections`",
+    "pattern": "{0} sections",
+    "decision": "{0} 个区块",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/markdown-perf/page.tsx",
+    "expression": "`${fixture.length.toLocaleString()} characters`",
+    "pattern": "{0} characters",
+    "decision": "{0} 个字符",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/markdown-perf/page.tsx",
+    "expression": "`${progress}% received`",
+    "pattern": "{0}% received",
+    "decision": "已接收 {0}%",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx",
+    "expression": "`List row ${i + 1}`",
+    "pattern": "List row {0}",
+    "decision": "列表行 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx",
+    "expression": "`Result ${i + 1}`",
+    "pattern": "Result {0}",
+    "decision": "结果 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx",
+    "expression": "`Place ${i + 1}`",
+    "pattern": "Place {0}",
+    "decision": "地点 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx",
+    "expression": "`Apply${draft.length ? ` (${draft.length})` : ''}`",
+    "pattern": "Apply{0}",
+    "decision": "应用{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx",
+    "expression": "`No people match “${q}”.`",
+    "pattern": "No people match “{0}”.",
+    "decision": "没有匹配“{0}”的人员。",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/color-studio/page.tsx",
+    "expression": "`${ch.name} (default)`",
+    "pattern": "{0} (default)",
+    "decision": "{0}（默认）",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/component-scores/page.tsx",
+    "expression": "`Actions for ${row.component} (${row.package})`",
+    "pattern": "Actions for {0} ({1})",
+    "decision": "{0}（{1}）的操作",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx",
+    "expression": "`Valid · ${check.form}`",
+    "pattern": "Valid · {0}",
+    "decision": "有效 · {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx",
+    "expression": "`${check.errors.length} error${check.errors.length === 1 ? '' : 's'}`",
+    "pattern": "{0} error",
+    "decision": "{0} 个错误",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx",
+    "expression": "`${check.errors.length} error${check.errors.length === 1 ? '' : 's'}`",
+    "pattern": "{0} errors",
+    "decision": "{0} 个错误",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx",
+    "expression": "`${check.warnings.length} warning`",
+    "pattern": "{0} warning",
+    "decision": "{0} 个警告",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx",
+    "expression": "`XLE input · ${encoder}`",
+    "pattern": "XLE input · {0}",
+    "decision": "XLE 输入 · {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx",
+    "expression": "`Output TSX · ${encoder}`",
+    "pattern": "Output TSX · {0}",
+    "decision": "输出 TSX · {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx",
+    "expression": "` — did you mean: ${e.suggestions.join(', ')}?`",
+    "pattern": " — did you mean: {0}?",
+    "decision": "，你是否指：{0}？",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx",
+    "expression": "` · ${expanded.states} state hooks`",
+    "pattern": " · {0} state hooks",
+    "decision": " · {0} 个状态钩子",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx",
+    "expression": "` · ${expanded.todos.length} TODO`",
+    "pattern": " · {0} TODO",
+    "decision": " · {0} 项待办",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/mobile-spacing/page.tsx",
+    "expression": "`${row.role} mobile value`",
+    "pattern": "{0} mobile value",
+    "decision": "{0} 移动端值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/LabPrimitives.tsx",
+    "expression": "`Easing curve ${formatBezier(points)}`",
+    "pattern": "Easing curve {0}",
+    "decision": "缓动曲线 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/LabPrimitives.tsx",
+    "expression": "`Control point ${handle + 1}`",
+    "pattern": "Control point {0}",
+    "decision": "控制点 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/bugs/page.tsx",
+    "expression": "`The panel is removed at ${Math.round(completed)}% of its travel. ${Math.round(\n              100 - completed,\n            )}% of the exit never runs.`",
+    "pattern": "The panel is removed at {0}% of its travel. {1}% of the exit never runs.",
+    "decision": "面板在完成 {0}% 行程时移除，退出动画的 {1}% 从未执行。",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/bugs/page.tsx",
+    "expression": "`${AUDIT_COUNTS.durationWithoutCurve} durations with no declared curve`",
+    "pattern": "{0} durations with no declared curve",
+    "decision": "{0} 个时长未声明曲线",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/bugs/page.tsx",
+    "expression": "`${TRANSITION_ALL.length} today`",
+    "pattern": "{0} today",
+    "decision": "当前 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/bugs/page.tsx",
+    "expression": "`Audit, fixed: ${AUDIT_COUNTS.transformTransitions} sites / ${AUDIT_COUNTS.transformTransitionComponents} components`",
+    "pattern": "Audit, fixed: {0} sites / {1} components",
+    "decision": "修正后的审计：{0} 处 / {1} 个组件",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx",
+    "expression": "`${changes.length} changed`",
+    "pattern": "{0} changed",
+    "decision": "{0} 已变更",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx",
+    "expression": "`The sweep is ${AUDIT_COUNTS.hardcodedTotal} sites, not ${BRIEF_HARDCODED_BUDGET}`",
+    "pattern": "The sweep is {0} sites, not {1}",
+    "decision": "扫描范围为 {0} 处，而非 {1} 处",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/library/page.tsx",
+    "expression": "`Astryx should not ship Motion: ~${MOTION_BUNDLE_KB}KB and a runtime on every consumer, to fix nothing the CSS path is failing at. But a consumer who installs it themselves should find that Astryx composes cleanly, and today three things stop that. Two of the three are already on the roadmap under other names.`",
+    "pattern": "Astryx should not ship Motion: ~{0}KB and a runtime on every consumer, to fix nothing the CSS path is failing at. But a consumer who installs it themselves should find that Astryx composes cleanly, and today three things stop that. Two of the three are already on the roadmap under other names.",
+    "decision": "Astryx 不应内置 Motion：它为每个使用方增加约 {0}KB 和运行时，却没有修复 CSS 路径的实际缺陷。但自行安装的使用方应能顺畅组合 Astryx，目前有三项阻碍，其中两项已以其他名称列入路线图。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/library/page.tsx",
+    "expression": "`Measured: ${AUDIT_COUNTS.transformTransitions} sites across ${AUDIT_COUNTS.transformTransitionComponents} components — the brief's \"20+\" was right`",
+    "pattern": "Measured: {0} sites across {1} components — the brief's \"20+\" was right",
+    "decision": "测量结果：{0} 处，涉及 {1} 个组件，需求中的“20+”是正确的",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/library/page.tsx",
+    "expression": "`Button is in the list, at ${button.transformSites\n                            .map(site => `${site.file}:${site.line}`)\n                            .join(\n                              ', ',\n                            )}: it declares transform in its transition property list and takes scale(0.98) on :active. The brief calls it the worst case because it is the most-wrapped component, and the measurement agrees. Two earlier versions of the audit script reported far fewer sites and no Button at all — a wrapped value and a nested StyleX rule each hid matches. The brief was closer than the tool twice.`",
+    "pattern": "Button is in the list, at {0}: it declares transform in its transition property list and takes scale(0.98) on :active. The brief calls it the worst case because it is the most-wrapped component, and the measurement agrees. Two earlier versions of the audit script reported far fewer sites and no Button at all — a wrapped value and a nested StyleX rule each hid matches. The brief was closer than the tool twice.",
+    "decision": "Button 在列表中，位于 {0}：transition 属性列表声明了 transform，并在 :active 使用 scale(0.98)。需求将它视为最差情况，因为它是最常被包裹的组件，测量结果也一致。早期两版审计报告的数量少得多，且完全漏掉 Button，换行值和嵌套 StyleX 规则分别隐藏了匹配。两次都是需求比工具更接近事实。",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/library/page.tsx",
+    "expression": "`${transformComponents.size} components, and the shape of the list is chevrons and menus rather than roots: ${[...transformComponents].join(', ')}. A consumer animating a chevron is rare; a consumer animating a Button is not, which is why the brief's framing mattered and why the correction changes the priority.`",
+    "pattern": "{0} components, and the shape of the list is chevrons and menus rather than roots: {1}. A consumer animating a chevron is rare; a consumer animating a Button is not, which is why the brief's framing mattered and why the correction changes the priority.",
+    "decision": "共 {0} 个组件，列表主要是折叠箭头和菜单，而非根元素：{1}。使用方给箭头加动画很少，给 Button 加动画很常见，因此需求的表述会影响优先级，修正后也应调整。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/page.tsx",
+    "expression": "`core@${CORE_VERSION}`",
+    "pattern": "core@{0}",
+    "decision": "KEEP:包名与版本",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/page.tsx",
+    "expression": "`${reversals.length} of the proposals reverse guidance Astryx publishes today`",
+    "pattern": "{0} of the proposals reverse guidance Astryx publishes today",
+    "decision": "{0} 项提案与 Astryx 当前发布的指导相反",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/plan/page.tsx",
+    "expression": "`${OPEN_QUESTIONS.length} open questions`",
+    "pattern": "{0} open questions",
+    "decision": "{0} 个待定问题",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/plan/page.tsx",
+    "expression": "`${blocking.length} decisions sit above the first line of code`",
+    "pattern": "{0} decisions sit above the first line of code",
+    "decision": "{0} 项决策必须先于第一行代码",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/plan/page.tsx",
+    "expression": "`Committed is what should be true at the end of H2 whatever else slips: ${committed.length} items. Stretch is ${stretch.length} more that are worth doing and safe to drop, because nothing in the committed list depends on them.`",
+    "pattern": "Committed is what should be true at the end of H2 whatever else slips: {0} items. Stretch is {1} more that are worth doing and safe to drop, because nothing in the committed list depends on them.",
+    "decision": "承诺项是在 H2 结束时无论其他进度如何都应实现的，共 {0} 项。另有 {1} 项争取完成，值得做且可安全放弃，因为承诺列表没有任何内容依赖它们。",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/plan/page.tsx",
+    "expression": "`Found while building the lab, alongside the measurement corrections on the overview — the sweep is ${AUDIT_COUNTS.hardcodedTotal} sites rather than 28, and the transform blocker is ${AUDIT_COUNTS.transformTransitions} sites rather than \"20+\".`",
+    "pattern": "Found while building the lab, alongside the measurement corrections on the overview — the sweep is {0} sites rather than 28, and the transform blocker is {1} sites rather than \"20+\".",
+    "decision": "构建实验室时，与概览中的测量修正一起发现：扫描为 {0} 处，而非 28 处；transform 阻碍为 {1} 处，而非“20+”。",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/preview-plan/page.tsx",
+    "expression": "`built · ${row.rig ?? ''}`",
+    "pattern": "built · {0}",
+    "decision": "已构建 · {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/preview-plan/page.tsx",
+    "expression": "`${COST_LABEL[row.motionCost]} idle cost`",
+    "pattern": "{0} idle cost",
+    "decision": "{0} 空闲开销",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/preview-plan/page.tsx",
+    "expression": "`Today: ${row.today}`",
+    "pattern": "Today: {0}",
+    "decision": "当前：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/preview-plan/page.tsx",
+    "expression": "`${COST_LABEL[row.motionCost]} idle cost: `",
+    "pattern": "{0} idle cost: ",
+    "decision": "{0} 空闲开销：",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/preview-plan/page.tsx",
+    "expression": "`Gap: ${row.gap}`",
+    "pattern": "Gap: {0}",
+    "decision": "缺口：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/preview-plan/page.tsx",
+    "expression": "`${PREVIEW_PLAN.length} rows`",
+    "pattern": "{0} rows",
+    "decision": "{0} 行",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/preview-plan/page.tsx",
+    "expression": "`${disagreements.length} verdicts do not survive the measurement`",
+    "pattern": "{0} verdicts do not survive the measurement",
+    "decision": "{0} 项结论未通过测量验证",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/preview-plan/page.tsx",
+    "expression": "`${filtered.length} of ${PREVIEW_PLAN.length}`",
+    "pattern": "{0} of {1}",
+    "decision": "{0} / {1}",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/preview-plan/page.tsx",
+    "expression": "`The ${specified.length} specified previews in priority order. P1 rows each settle an open question, so they are worth building before the decision meeting rather than after it.`",
+    "pattern": "The {0} specified previews in priority order. P1 rows each settle an open question, so they are worth building before the decision meeting rather than after it.",
+    "decision": "按优先级列出 {0} 个已定义预览。每个 P1 条目都解决一个待定问题，因此值得在决策会议前构建。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/published/page.tsx",
+    "expression": "`${reversals.length} reversals`",
+    "pattern": "{0} reversals",
+    "decision": "{0} 项反向指导",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/published/page.tsx",
+    "expression": "`${reversals.length} of the ${GUIDANCE_CONFLICTS.length} conflicts reverse published guidance`",
+    "pattern": "{0} of the {1} conflicts reverse published guidance",
+    "decision": "{1} 项冲突中，有 {0} 项与已发布指导相反",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/published/page.tsx",
+    "expression": "`${reversals.length} reversals`",
+    "pattern": "{0} reversals",
+    "decision": "{0} 项反向指导",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/published/page.tsx",
+    "expression": "`${extensions.length} extensions`",
+    "pattern": "{0} extensions",
+    "decision": "{0} 项扩展",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/published/page.tsx",
+    "expression": "`${aligned.length} aligned`",
+    "pattern": "{0} aligned",
+    "decision": "{0} 项一致",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/published/page.tsx",
+    "expression": "`${noted.length} of the ${PUBLISHED_SECTIONS.length} sections of the live page need something. Two of them are the reversals above and cannot be deferred: the rubric has no authority while the page contradicts it. The rest are additions — the page is accurate about what exists, and silent about how to choose.`",
+    "pattern": "{0} of the {1} sections of the live page need something. Two of them are the reversals above and cannot be deferred: the rubric has no authority while the page contradicts it. The rest are additions — the page is accurate about what exists, and silent about how to choose.",
+    "decision": "线上页面 {1} 个部分中，有 {0} 个需要处理。其中两个是上述反向指导，不可延后，因为页面与规则矛盾时，规则没有权威。其余为补充：页面准确描述现有实现，但没有说明如何选择。",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/reduced-motion/page.tsx",
+    "expression": "`Rail: ${MODE_LABEL[reducedMotion]}`",
+    "pattern": "Rail: {0}",
+    "decision": "轨道：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/rubric/page.tsx",
+    "expression": "`${RUBRIC_CRITERIA.length} criteria`",
+    "pattern": "{0} criteria",
+    "decision": "{0} 条准则",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/springs/page.tsx",
+    "expression": "`Spring position over time, duration ${duration} seconds, bounce ${bounce}`",
+    "pattern": "Spring position over time, duration {0} seconds, bounce {1}",
+    "decision": "弹簧位置随时间变化，时长 {0} 秒，回弹 {1}",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/springs/page.tsx",
+    "expression": "`bounce ${tuned.bounce.toFixed(2)} — past crisp`",
+    "pattern": "bounce {0} — past crisp",
+    "decision": "回弹 {0}，超出利落范围",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/springs/page.tsx",
+    "expression": "`${Math.round(tuned.duration * 1000)}ms · bounce ${tuned.bounce.toFixed(2)}`",
+    "pattern": "{0}ms · bounce {1}",
+    "decision": "{0}ms · 回弹 {1}",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/springs/page.tsx",
+    "expression": "`${bouncy.length} spring(s) tuned past bounce 0.3`",
+    "pattern": "{0} spring(s) tuned past bounce 0.3",
+    "decision": "{0} 个弹簧的回弹调节超过 0.3",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/springs/page.tsx",
+    "expression": "`${escapeHatch} — CSS fallback, sampled from the spring`",
+    "pattern": "{0} — CSS fallback, sampled from the spring",
+    "decision": "{0}：从弹簧采样的 CSS 回退",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/violations/page.tsx",
+    "expression": "`${AUDIT_COUNTS.hardcodedTotal} measured`",
+    "pattern": "{0} measured",
+    "decision": "已测量 {0} 处",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/violations/page.tsx",
+    "expression": "`The brief says 28. The measured number is ${AUDIT_COUNTS.hardcodedTotal}.`",
+    "pattern": "The brief says 28. The measured number is {0}.",
+    "decision": "需求写的是 28，实际测量为 {0}。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/violations/page.tsx",
+    "expression": "`${count} sites`",
+    "pattern": "{0} sites",
+    "decision": "{0} 处",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/navigation/page.tsx",
+    "expression": "`${alignment}-aligned navigation`",
+    "pattern": "{0}-aligned navigation",
+    "decision": "{0} 对齐的导航",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/palette-generator/page.tsx",
+    "expression": "` · ratio ${diagnostic.chromaRatio.toFixed(2)}×`",
+    "pattern": " · ratio {0}×",
+    "decision": " · 比例 {0}×",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/palette-generator/page.tsx",
+    "expression": "`${family.name} family name`",
+    "pattern": "{0} family name",
+    "decision": "{0} 色族名称",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/palette-generator/page.tsx",
+    "expression": "`${family.name} seed color`",
+    "pattern": "{0} seed color",
+    "decision": "{0} 种子颜色",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/palette-generator/page.tsx",
+    "expression": "`${family.name} seed`",
+    "pattern": "{0} seed",
+    "decision": "{0} 种子",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/palette-generator/page.tsx",
+    "expression": "`${family.name} kind`",
+    "pattern": "{0} kind",
+    "decision": "{0} 类型",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/palette-generator/page.tsx",
+    "expression": "`Add ${family.name} anchor`",
+    "pattern": "Add {0} anchor",
+    "decision": "添加 {0} 锚点",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/palette-generator/page.tsx",
+    "expression": "`Remove ${family.name} anchor ${anchorIndex + 1}`",
+    "pattern": "Remove {0} anchor {1}",
+    "decision": "移除 {0} 锚点 {1}",
+    "numericParameters": [
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/table-lab/page.tsx",
+    "expression": "`Details for ${item.name}`",
+    "pattern": "Details for {0}",
+    "decision": "{0} 的详情",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/table-lab/page.tsx",
+    "expression": "`${enabledCount} active`",
+    "pattern": "{0} active",
+    "decision": "{0} 项已启用",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/textarea-counter/page.tsx",
+    "expression": "` · ${value.length - max} over limit`",
+    "pattern": " · {0} over limit",
+    "decision": " · 超限 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/templates/page.tsx",
+    "expression": "`${stats.audited} of ${stats.total} templates`",
+    "pattern": "{0} of {1} templates",
+    "decision": "{1} 个模板中的 {0} 个",
+    "numericParameters": [
+      0,
+      1
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`${overrideCount} token${overrideCount === 1 ? '' : 's'} pending`",
+    "pattern": "{0} token pending",
+    "decision": "{0} 个令牌待处理",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`${overrideCount} token${overrideCount === 1 ? '' : 's'} pending`",
+    "pattern": "{0} tokens pending",
+    "decision": "{0} 个令牌待处理",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Copy snippet (${overrideCount})`",
+    "pattern": "Copy snippet ({0})",
+    "decision": "复制片段（{0}）",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Original (Astryx default): ${formatHexWithAlpha(defaultHexBase ?? '#000000', defaultAlpha)}`",
+    "pattern": "Original (Astryx default): {0}",
+    "decision": "原始值（Astryx 默认）：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Original default value: ${defaultHexWithAlpha}`",
+    "pattern": "Original default value: {0}",
+    "decision": "原始默认值：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Edit ${getTokenLabel(tokenName)} (${mode}) — current value: ${activeHexWithAlpha}`",
+    "pattern": "Edit {0} ({1}) — current value: {2}",
+    "decision": "编辑 {0}（{1}），当前值：{2}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Snap to ${match.rampName} T${match.tone} · ${Math.round(activeAlpha * 100)}% (ΔE ${match.deltaE.toFixed(1)})`",
+    "pattern": "Snap to {0} T{1} · {2}% (ΔE {3})",
+    "decision": "吸附到 {0} T{1} · {2}%（ΔE {3}）",
+    "numericParameters": [
+      1,
+      2,
+      3
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Snap to ${match.rampName} T${match.tone} (ΔE ${match.deltaE.toFixed(1)})`",
+    "pattern": "Snap to {0} T{1} (ΔE {2})",
+    "decision": "吸附到 {0} T{1}（ΔE {2}）",
+    "numericParameters": [
+      1,
+      2
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Preview: ${previewHex}`",
+    "pattern": "Preview: {0}",
+    "decision": "预览：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Hex value for ${tokenName} (${mode})`",
+    "pattern": "Hex value for {0} ({1})",
+    "decision": "{0}（{1}）的十六进制值",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Open color picker for ${tokenName} (${mode})`",
+    "pattern": "Open color picker for {0} ({1})",
+    "decision": "打开 {0}（{1}）的颜色选择器",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Ramp for ${tokenName} (${mode})`",
+    "pattern": "Ramp for {0} ({1})",
+    "decision": "{0}（{1}）的色阶",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx",
+    "expression": "`Tone for ${tokenName} (${mode})`",
+    "pattern": "Tone for {0} ({1})",
+    "decision": "{0}（{1}）的色调",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/docsite/src/components/component-detail/PlaygroundPropsTable.tsx",
+    "expression": "`${STATUS_OPTION_LABELS[type]} status message`",
+    "pattern": "{0} status message",
+    "decision": "{0} 状态消息",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/docsite/src/app/api/search/route.ts",
+    "expression": "`q must be 1 to ${MAX_QUERY} characters`",
+    "pattern": "q must be 1 to {0} characters",
+    "decision": "KEEP:搜索 API 的程序化校验响应，非站点展示文案",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/docsite/src/app/mcp/route.ts",
+    "expression": "`Use get(\"${comp.name}\") for full props, usage, and examples.`",
+    "pattern": "Use get(\"{0}\") for full props, usage, and examples.",
+    "decision": "KEEP:MCP 程序化响应中的技术调用说明，保留协议原文",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/docsite/src/app/mcp/route.ts",
+    "expression": "`Use get(\"${doc.topic}\") for full content, or get(\"${doc.topic}\", { section: \"...\" }) for a specific section.`",
+    "pattern": "Use get(\"{0}\") for full content, or get(\"{1}\", { section: \"...\" }) for a specific section.",
+    "decision": "KEEP:MCP 程序化响应中的技术调用说明，保留协议原文",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/docsite/src/app/mcp/route.ts",
+    "expression": "`Use get(\"${t.slug}\") for full template source code.`",
+    "pattern": "Use get(\"{0}\") for full template source code.",
+    "decision": "KEEP:MCP 程序化响应中的技术调用说明，保留协议原文",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/docsite/src/app/mcp/route.ts",
+    "expression": "`Section \"${section}\" not found in \"${doc.topic}\".`",
+    "pattern": "Section \"{0}\" not found in \"{1}\".",
+    "decision": "KEEP:MCP 程序化错误响应，非站点界面",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/docsite/src/app/mcp/route.ts",
+    "expression": "`This topic is large (${doc.sections.length} sections). Use get(\"${doc.topic}\", { section: \"...\" }) for specific sections to avoid context overload.`",
+    "pattern": "This topic is large ({0} sections). Use get(\"{1}\", { section: \"...\" }) for specific sections to avoid context overload.",
+    "decision": "KEEP:MCP 程序化响应中的技术调用说明，保留协议原文",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/docsite/src/app/mcp/route.ts",
+    "expression": "`\"${name}\" not found.`",
+    "pattern": "\"{0}\" not found.",
+    "decision": "KEEP:MCP 程序化错误响应，非站点界面",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/docsite/src/app/playground/propertyEditor/componentInstances.ts",
+    "expression": "` data-pg-id=\"${inst.component}#${index}\"`",
+    "pattern": " data-pg-id=\"{0}#{1}\"",
+    "decision": "KEEP:编辑器定位用 HTML 技术属性",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/checkout-wizard/page.tsx",
+    "expression": "`${PROMOS[appliedPromo].label} applied.`",
+    "pattern": "{0} applied.",
+    "decision": "{0} 已应用。",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/documentation-design/page.tsx",
+    "expression": "`Use ${name} in the appropriate context to provide the functionality described above.`",
+    "pattern": "Use {0} in the appropriate context to provide the functionality described above.",
+    "decision": "在适当上下文中使用 {0}，提供上述功能。",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/documentation-design/page.tsx",
+    "expression": "`Pair ${name} with related components to create cohesive, accessible interfaces.`",
+    "pattern": "Pair {0} with related components to create cohesive, accessible interfaces.",
+    "decision": "将 {0} 与相关组件搭配，构建一致且无障碍的界面。",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/documentation-design/page.tsx",
+    "expression": "`Use ${name} when a simpler alternative achieves the same goal with less complexity.`",
+    "pattern": "Use {0} when a simpler alternative achieves the same goal with less complexity.",
+    "decision": "有更简单、复杂度更低的替代方案时，使用 {0}。",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/documentation-design/page.tsx",
+    "expression": "`Basic ${name}`",
+    "pattern": "Basic {0}",
+    "decision": "基础 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/documentation-design/page.tsx",
+    "expression": "`A simple example of the ${name} component with default settings.`",
+    "pattern": "A simple example of the {0} component with default settings.",
+    "decision": "使用默认设置的 {0} 简单示例。",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard/page.tsx",
+    "expression": "`${emails.length} ${\n                              emails.length === 1 ? 'address' : 'addresses'\n                            } ready to invite.`",
+    "pattern": "{0} address ready to invite.",
+    "decision": "{0} 个地址可发送邀请。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard/page.tsx",
+    "expression": "`${emails.length} ${\n                              emails.length === 1 ? 'address' : 'addresses'\n                            } ready to invite.`",
+    "pattern": "{0} addresses ready to invite.",
+    "decision": "{0} 个地址可发送邀请。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-dialog/page.tsx",
+    "expression": "`${name.trim()} is scheduled · ${cadenceSummary}`",
+    "pattern": "{0} is scheduled · {1}",
+    "decision": "{0} 已安排 · {1}",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-inline/page.tsx",
+    "expression": "`Confirming write access to ${repo.name}`",
+    "pattern": "Confirming write access to {0}",
+    "decision": "正在确认对 {0} 的写入权限",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-inline/page.tsx",
+    "expression": "`Registering a webhook for ${triggerSummary}`",
+    "pattern": "Registering a webhook for {0}",
+    "decision": "正在为 {0} 注册 webhook",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-inline/page.tsx",
+    "expression": "`Hashing ${repo.lockfile} for the cache key`",
+    "pattern": "Hashing {0} for the cache key",
+    "decision": "正在对 {0} 计算哈希以生成缓存键",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-inline/page.tsx",
+    "expression": "`Provisioning the ${runner.label.toLowerCase()} runner`",
+    "pattern": "Provisioning the {0} runner",
+    "decision": "正在准备 {0} 运行器",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-inline/page.tsx",
+    "expression": "`Running ${job.label.toLowerCase()}`",
+    "pattern": "Running {0}",
+    "decision": "正在运行 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/kanban-board/page.tsx",
+    "expression": "`Move to ${c.title}`",
+    "pattern": "Move to {0}",
+    "decision": "移至 {0}",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/table-inbox/page.tsx",
+    "expression": "`Attachment: ${attachment.name}`",
+    "pattern": "Attachment: {0}",
+    "decision": "附件：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/table-page/page.tsx",
+    "expression": "`${item.description} details`",
+    "pattern": "{0} details",
+    "decision": "{0} 的详情",
+    "numericParameters": []
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Toast/ToastDeduplication.tsx",
+    "expression": "`Uploading… ${Math.floor(Math.random() * 100)}%`",
+    "pattern": "Uploading… {0}%",
+    "decision": "正在上传… {0}%",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/BottomSheetReplace.stories.tsx",
+    "expression": "`Toast from the ${where}`",
+    "pattern": "Toast from the {0}",
+    "decision": "来自 {0} 的通知",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/CommandPaletteList.stories.tsx",
+    "expression": "`Command ${index + 1}`",
+    "pattern": "Command {0}",
+    "decision": "命令 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Item.stories.tsx",
+    "expression": "`Notification ${index + 1}`",
+    "pattern": "Notification {0}",
+    "decision": "通知 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/ListInput.stories.tsx",
+    "expression": "`“${tag.label}” cannot use ${tag.color}.`",
+    "pattern": "“{0}” cannot use {1}.",
+    "decision": "“{0}”不能使用 {1}。",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/ListInput.stories.tsx",
+    "expression": "`Allocations must total 100%. Current total: ${total}%.`",
+    "pattern": "Allocations must total 100%. Current total: {0}%.",
+    "decision": "分配总额必须为 100%，当前总额：{0}%。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/ListInput.stories.tsx",
+    "expression": "`Extremely long tag label ${index} that has to wrap or truncate rather than widen the row past its container`",
+    "pattern": "Extremely long tag label {0} that has to wrap or truncate rather than widen the row past its container",
+    "decision": "这是一条很长的标签 {0}，应换行或截断，而非将行撑出容器",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/ListInput.stories.tsx",
+    "expression": "`Tag ${index}`",
+    "pattern": "Tag {0}",
+    "decision": "标签 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/PowerSearch.stories.tsx",
+    "expression": "`Person ${String(index + 1).padStart(2, '0')}`",
+    "pattern": "Person {0}",
+    "decision": "人员 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/RichTextEditor.stories.tsx",
+    "expression": "`Repeat the fixture ${LONG_DOCUMENT_COPIES} times.`",
+    "pattern": "Repeat the fixture {0} times.",
+    "decision": "将用例重复 {0} 次。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Toast.stories.tsx",
+    "expression": "`This is a ${type} notification.`",
+    "pattern": "This is a {0} notification.",
+    "decision": "这是一条 {0} 通知。",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Toast.stories.tsx",
+    "expression": "`Uploading... ${Math.floor(Math.random() * 100)}%`",
+    "pattern": "Uploading... {0}%",
+    "decision": "正在上传… {0}%",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Toast.stories.tsx",
+    "expression": "`Toast #${countRef.current} — ${type} notification.`",
+    "pattern": "Toast #{0} — {1} notification.",
+    "decision": "通知 #{0}：{1} 通知。",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+    "expression": "`Tag ${String(number).padStart(2, '0')}`",
+    "pattern": "Tag {0}",
+    "decision": "标签 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/TransferList.stories.tsx",
+    "expression": "`Field ${String(number).padStart(3, '0')}`",
+    "pattern": "Field {0}",
+    "decision": "字段 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/TransferList.stories.tsx",
+    "expression": "`Configurable field ${number}`",
+    "pattern": "Configurable field {0}",
+    "decision": "可配置字段 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/TransferList.stories.tsx",
+    "expression": "`Saved view ${nextNumber}`",
+    "pattern": "Saved view {0}",
+    "decision": "已保存视图 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/TransferListSelector.stories.tsx",
+    "expression": "`Field ${String(number).padStart(3, '0')}`",
+    "pattern": "Field {0}",
+    "decision": "字段 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/TransferListSelector.stories.tsx",
+    "expression": "`Configurable field ${number}`",
+    "pattern": "Configurable field {0}",
+    "decision": "可配置字段 {0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/storybook/stories/Typeahead.stories.tsx",
+    "expression": "`Alex ${String.fromCharCode(65 + index)}. Local`",
+    "pattern": "Alex {0}. Local",
+    "decision": "KEEP:用于区分增量数据来源的合成人名",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/storybook/stories/Typeahead.stories.tsx",
+    "expression": "`Alex ${String.fromCharCode(77 + index)}. Server`",
+    "pattern": "Alex {0}. Server",
+    "decision": "KEEP:用于区分增量数据来源的合成人名",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/diffviewer-perf/benchmark.ts",
+    "expression": "`${files.toLocaleString()} files`",
+    "pattern": "{0} files",
+    "decision": "{0} 个文件",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/diffviewer-perf/benchmark.ts",
+    "expression": "`${lines.toLocaleString()} lines, ${change === 'rewrite' ? 'full rewrite' : 'sparse edits'}`",
+    "pattern": "{0} lines, full rewrite",
+    "decision": "{0} 行，完全重写",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/diffviewer-perf/benchmark.ts",
+    "expression": "`${lines.toLocaleString()} lines, ${change === 'rewrite' ? 'full rewrite' : 'sparse edits'}`",
+    "pattern": "{0} lines, sparse edits",
+    "decision": "{0} 行，少量编辑",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/documentation/page.tsx",
+    "expression": "`The outermost container element for ${name}`",
+    "pattern": "The outermost container element for {0}",
+    "decision": "{0} 的最外层容器元素",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(raw)/pages/perf-scenes/scenes.tsx",
+    "expression": "`Looks good, ship it (${index + 1}).`",
+    "pattern": "Looks good, ship it ({0}).",
+    "decision": "KEEP:专用性能场景的固定评论测量语料",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(raw)/pages/perf-scenes/scenes.tsx",
+    "expression": "`Folder ${folder + 1}`",
+    "pattern": "Folder {0}",
+    "decision": "KEEP:专用性能场景的固定目录数据",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(raw)/pages/perf-scenes/scenes.tsx",
+    "expression": "`file-${folder + 1}-${file + 1}.tsx`",
+    "pattern": "file-{0}-{1}.tsx",
+    "decision": "KEEP:文件名",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/component-scores/page.tsx",
+    "expression": "`Audit prompt copied for ${row.component}.`",
+    "pattern": "Audit prompt copied for {0}.",
+    "decision": "{0} 的审计提示词已复制。",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/component-scores/page.tsx",
+    "expression": "`Could not copy the audit prompt for ${row.component}.`",
+    "pattern": "Could not copy the audit prompt for {0}.",
+    "decision": "无法复制 {0} 的审计提示词。",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx",
+    "expression": "`  '${duration.name}': 'var(${duration.primitive})',`",
+    "pattern": "  '{0}': 'var({1})',",
+    "decision": "KEEP:复制导出的原始 JS 代码",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx",
+    "expression": "`  '${duration.name}': '${ms}ms',${drift}`",
+    "pattern": "  '{0}': '{1}ms',{2}",
+    "decision": "KEEP:复制导出的原始 JS 代码",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx",
+    "expression": "`  '${CURRENT_EASE.name}': '${CURRENT_EASE.value}', // kept; deprecated in docs, not in code`",
+    "pattern": "  '{0}': '{1}', // kept; deprecated in docs, not in code",
+    "decision": "KEEP:复制导出的原始 JS 代码及注释",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx",
+    "expression": "`  '${name}': '${ms}ms',`",
+    "pattern": "  '{0}': '{1}ms',",
+    "decision": "KEEP:复制导出的原始 JS 代码",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx",
+    "expression": "`  '${name}': '${parseMs(rawToken(name))}ms',`",
+    "pattern": "  '{0}': '{1}ms',",
+    "decision": "KEEP:复制导出的原始 JS 代码",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/published/page.tsx",
+    "expression": "`Published today — ${conflict.section}`",
+    "pattern": "Published today — {0}",
+    "decision": "当前发布内容：{0}",
+    "numericParameters": []
+  },
+  {
+    "path": "apps/sandbox/src/data/templateAudits.ts",
+    "expression": "`Pull request #${pr}`",
+    "pattern": "Pull request #{0}",
+    "decision": "拉取请求 #{0}",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/app/(sandbox)/pages/motion-lab/MotionControlRail.tsx",
+    "expression": "`${dirtyTokens.length} token(s) changed from the proposal`",
+    "pattern": "{0} token(s) changed from the proposal",
+    "decision": "{0} 个令牌与提案不同",
+    "numericParameters": [
+      0
+    ]
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/dashboard-alert-rail/page.tsx",
+    "expression": "`${ALERTS.length} in the last 24h · newest first`",
+    "pattern": "{0} in the last 24h · newest first",
+    "decision": "过去 24 小时共 {0} 条 · 最新优先",
+    "numericParameters": [
+      0
+    ]
+  }
+]

@@ -2,6 +2,7 @@
 
 /** Chinese translations for shared site chrome and common generated titles. */
 export const chromeZhCN: Record<string, string> = {
+  'Dismiss notification': '关闭通知',
   'MiYoo Design': '米由设计',
   'MiYoo Design brings shared themes, reusable components, page templates, and development guidance to real product work.':
     '米由设计以真实产品实践为基础，提供统一的主题、可复用组件、页面模板与开发规范。',
@@ -71,10 +72,10 @@ export const chromeZhCN: Record<string, string> = {
   'Canary docs': '预览版文档',
   'Astryx CLI': 'Astryx CLI',
   Authoring: '创作指南',
-  Migration: '迁移指南',
+  Migration: '迁移',
   Reference: '参考文档',
   Component: '组件',
-  Hook: '钩子函数',
+  Hook: 'Hook 函数',
   Block: '区块',
   Template: '模板',
   Theme: '主题',

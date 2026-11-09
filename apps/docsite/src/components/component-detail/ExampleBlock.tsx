@@ -69,8 +69,14 @@ const FOCUS_RING_ROOM = 5;
  * card passes down (container padding, Layout insets and widths, the Layout
  * area and divider defaults) reaches the example.
  */
-function ExampleLayoutRoot({children}: {children: ReactNode}) {
-  const localizePreview = useLocalizedPreview();
+function ExampleLayoutRoot({
+  children,
+  componentName,
+}: {
+  children: ReactNode;
+  componentName: string;
+}) {
+  const localizePreview = useLocalizedPreview(undefined, componentName);
   return (
     <LayoutAreaContext value={null}>
       <LayoutDividerContext value={null}>
@@ -147,7 +153,7 @@ function LivePreview({
         justifyContent: 'safe center',
       }}
       {...previewNavigationProps}>
-      <ExampleLayoutRoot>
+      <ExampleLayoutRoot componentName={componentName}>
         <Component />
       </ExampleLayoutRoot>
     </div>

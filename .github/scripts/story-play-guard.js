@@ -469,9 +469,7 @@ function recordStoryOutcome() {
 async function probe(page, target) {
   await page.addInitScript(recordStoryOutcome);
   const pointerQuery = target.hasTouch ? '&storyPlayPointer=coarse' : '';
-  const globalsQuery = target.direction
-    ? `&globals=direction:${target.direction}`
-    : '';
+  const globalsQuery = `&globals=siteLocale:en${target.direction ? `;direction:${target.direction}` : ''}`;
   await page.goto(
     `http://localhost:${port}/iframe.html?id=${target.story}&viewMode=story${pointerQuery}${globalsQuery}`,
     {waitUntil: 'domcontentloaded', timeout: 30000},

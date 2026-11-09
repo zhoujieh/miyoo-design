@@ -9,7 +9,7 @@ import {spawnSync} from 'node:child_process';
 import ts from 'typescript';
 import {
   normalize, exclusionReason, translationProblem, placeholderNames, parseSource,
-  readStaticValue, loadRuntimeCatalog, scanUiSource, scanBrandSource,
+  readStaticValue, loadRuntimeCatalog, scanUiSource, scanBrandSource, exclusiveStoryOwners,
 } from '../lib/i18n-audit.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
@@ -39,8 +39,7 @@ test('audits rendered JSX entities while preserving literal expression strings',
   const result = scanUiSource(`<><p>That&apos;s &quot;fine&quot; &amp; safe&#33;</p><img alt="Home &amp; garden" /><p>{'That&apos;s literal'}</p></>`, 'entities.tsx');
   assert.deepEqual(result.errors, []);
   assert.deepEqual(result.entries.map(entry => entry.source), [
-    `That's "fine" & safe!`, 'Home & garden', 'That&apos;s literal',
-  ]);
+    `That's "fine" & safe!`, 'Home & garden', 'That&apos;s literal'],);
 });
 
 for (const [value, reason] of [
@@ -58,7 +57,7 @@ for (const [value, reason] of [
   ['@astryxdesign/core/Button', 'package-name'], ['/docs/theme', 'path'],
   ['https://example.invalid/docs', 'URL'], ['tokens.stylex.ts', 'filename'],
   ['`isDisabled`', 'inline-code'], ['```ts\nconst x = 1;\n```', 'code-fence'],
-  ['Astryx CLI', 'technical-name'], ['Inter', 'technical-name'], ['TypeScript', 'technical-name'],
+  ['Astryx CLI', 'technical-name'], ['Inter', 'font-name'], ['TypeScript', 'technical-name'],
 ]) {
   test(`technical exclusion has explicit reason: ${value}`, () => assert.equal(exclusionReason(value), reason));
 }
@@ -96,6 +95,22 @@ test('lowercase accessibility labels and short UI text are not lost', () => {
 test('code/pre body stays code, while code-block labels remain visible copy', () => {
   const r = scanUiSource('<CodeBlock label="Example code"><pre>const x = "save";</pre></CodeBlock>', 'a.tsx');
   assert.deepEqual(r.entries.map(e => e.source), ['Example code']);
+});
+test('notification bodies join labels in the visible-copy inventory', () => {
+  const result = scanUiSource("toast({title: 'Saved', body: 'Changes saved successfully.'});", 'Toast.stories.tsx');
+  assert.deepEqual(result.entries.map(entry => entry.source), ['Saved', 'Changes saved successfully.']);
+});
+test('dynamic object labels and notification bodies are reviewed as patterns', () => {
+  const result = scanUiSource('toast({body: `Uploading ${count}%`, label: `Toast ${id}`});', 'Toast.stories.tsx');
+  assert.deepEqual(result.dynamic.map(entry => entry.pattern), ['Uploading {0}%', 'Toast {0}']);
+});
+test('tooltip content and literal React children remain in the visible-copy inventory', () => {
+  const result = scanUiSource('const args={content:"Helpful tooltip",children:"Visible child"}; <Tooltip content="Inline tooltip"/>;', 'Tooltip.stories.tsx');
+  assert.deepEqual(result.entries.map(entry => entry.source), ['Helpful tooltip', 'Visible child', 'Inline tooltip']);
+});
+test('field help, disabled explanations and subtitles remain visible copy', () => {
+  const result = scanUiSource('<Field labelTooltip="Help"/><TextInput disabledMessage="No access"/><DialogHeader subtitle="More information"/>;', 'Props.stories.tsx');
+  assert.deepEqual(result.entries.map(entry => entry.source), ['Help', 'No access', 'More information']);
 });
 test('type declaration literal members are not scanned as UI', () => {
   const r = scanUiSource('type T = {label: "Internal option"}; const A=()=> <Text>Hello</Text>;', 'a.tsx');
@@ -224,15 +239,28 @@ for (const [source, target] of Object.entries(translations)) {
   });
 }
 
-function makeReportFixture(root, {source = '<Text>{t("Save")}</Text>', map = {Save:'保存'}, missingRegistry = false} = {}) {
+function makeReportFixture(root, {source = '<Text>{t("Save")}</Text>', map = {Save:'保存'},
+    previewMap = map, missingRegistry = false} = {}) {
   const site = 'apps/docsite';
   cpSync(join(docsite, 'scripts'), join(root, site, 'scripts'), {recursive: true});
   mkdirSync(join(root, 'node_modules'), {recursive: true});
   symlinkSync(dirname(dirname(require.resolve('typescript'))), join(root, 'node_modules/typescript'), 'dir');
   mkdirSync(join(root, 'node_modules/@astryxdesign'), {recursive: true});
   symlinkSync(dirname(dirname(require.resolve('@astryxdesign/core'))), join(root, 'node_modules/@astryxdesign/core'), 'dir');
-  put(root, `${site}/src/lib/i18n/messages.ts`, "import {ui} from './ui.zh-CN'; export const zhCN={...ui};");
+  put(root, `${site}/src/lib/i18n/messages.ts`, "import {ui} from './ui.zh-CN'; export const zhCN={...ui};",
+  );
+  put(
+    root,
+    `${site}/src/lib/i18n/previewMessages.ts`,
+    "import {ui} from './preview-ui.zh-CN'; export const zhCN={...ui};",
+  );
+  put(
+    root,
+    `${site}/src/lib/i18n/preview-ui.zh-CN.ts`,
+    `export const ui=${JSON.stringify(previewMap)};`,);
   put(root, `${site}/src/lib/i18n/ui.zh-CN.ts`, `export const ui=${JSON.stringify(map)};`);
+  put(root, `${site}/src/lib/i18n/preserved-technical-values.json`, readFileSync(join(docsite, 'src/lib/i18n/preserved-technical-values.json'), 'utf8'));
+  put(root, `${site}/src/lib/i18n/storybookPolicy.mjs`, readFileSync(join(docsite, 'src/lib/i18n/storybookPolicy.mjs'), 'utf8'));
   put(root, `${site}/src/lib/i18n/preserved-names.json`, readFileSync(join(docsite, 'src/lib/i18n/preserved-names.json'), 'utf8'));
   put(root, `${site}/src/lib/i18n/reference-table-columns.json`, readFileSync(join(docsite, 'src/lib/i18n/reference-table-columns.json'), 'utf8'));
   put(root, `${site}/src/lib/miyooBrand.ts`, `const CONTENT={en:{siteName:'MiYoo Design'},'zh-CN':{siteName:'米由设计'}};`);
@@ -256,6 +284,31 @@ test('strict end-to-end: known translated lookup succeeds, with runtime disclaim
   const {run,report} = runReport(root, {}, ['--strict']);
   assert.equal(run.status, 0, run.stdout + run.stderr); assert.equal(report.totals.missing, 0);
   assert.equal(report.runtimeVerified, false); assert.equal(report.metric, 'catalog-availability');
+}));
+test('dynamic patterns accept named numeric parameters', () => withTemp(root => {
+  const {report} = runReport(root, {source: '<Text>{`${count} errors`}</Text>', map: {'{number0} errors': '{number0} 个错误'}});
+  assert.equal(report.dynamicReview.length, 0);
+  assert.equal(report.dynamicCopy[0].binding, 'localized-pattern');
+}));
+test('a bare performance driver is original while its surrounding tool interface localizes', () => withTemp(root => {
+  const fixture = 'apps/sandbox/src/app/(raw)/pages/perf-scenes/page.tsx';
+  put(root, fixture, '<button>Original performance driver</button>');
+  put(root, 'apps/sandbox/src/app/(fullscreen)/pages/markdown-perf/page.tsx', '<button>Visible tool control</button>');
+  const {run, report} = runReport(root, {previewMap: {'Visible tool control':'工具控件'}}, ['--strict']);
+  assert.equal(run.status, 0, run.stdout + run.stderr);
+  assert.ok(report.excluded.some(entry => entry.path === fixture && entry.field === 'performance fixture file'));
+  assert.equal(report.scopes.sandbox.translated, 1);
+}));
+test('reviewed original dynamic values require the same source expression', () => withTemp(root => {
+  for (const [name, source, binding] of [
+    ['same', '<Text>{`size="${size}"`}</Text>', 'reviewed-original-value'],
+    ['changed', '<Text>{`size="${other}"`}</Text>', 'review'],
+  ]) {
+    const directory = join(root, name);
+    put(directory, 'docs/i18n/preview-dynamic-review.json', JSON.stringify([{path: 'apps/docsite/src/app/page.tsx', expression: '`size="${size}"`', pattern: 'size="{0}"', decision: 'KEEP:API value'}]));
+    const {report} = runReport(directory, {source});
+    assert.equal(report.dynamicCopy[0].binding, binding);
+  }
 }));
 test('strict end-to-end: genuinely missing text fails', () => withTemp(root => {
   const {run,report} = runReport(root, {source:'<Text>{t("Please sign in")}</Text>'}, ['--strict']);
@@ -370,5 +423,167 @@ test('production strict mode still requires zero missing translations', () => wi
 test('Markdown code imports are not message placeholders; prose placeholders stay required', () => {
   assert.deepEqual(placeholderNames("Import `{Theme}` and set {count}"), ['count']);
   assert.equal(translationProblem("See the guide", "参见指南：`import {Theme} from 'example'`"), null);
-  assert.equal(translationProblem("Set {count}", "设置 `{count}`"), 'placeholder-mismatch');
+  assert.equal(translationProblem("Set {count}", "设置 `{count}`"), 'placeholder-mismatch',
+  );
 });
+
+test('built Storybook inventory uses actual rendered copy and the independent preview catalog', () =>
+  withTemp(root => {
+    put(
+      root,
+      'storybook-content.json',
+      JSON.stringify({
+        rows: [
+          {
+            source: 'An invisible source comment',
+            path: 'apps/storybook/stories/Test.stories.tsx',
+            field: 'component description',
+          },
+        ],
+        renderedRows: [
+          {
+            source: 'A visible example name',
+            path: 'apps/storybook/stories/Test.stories.tsx',
+            field: 'derived story name',
+          },
+          {
+            source: 'A rendered property explanation',
+            path: 'apps/storybook/stories/Test.stories.tsx',
+            field: 'rendered documentation text',
+          },
+        ],
+        renderedDocs: {total: 1, completed: 1, errors: []},
+      }),
+    );
+    const {run, report} = runReport(
+      root,
+      {
+        previewMap: {
+          'A visible example name': '可见示例名称',
+          'A rendered property explanation': '渲染后的属性说明',
+        },
+      },
+      ['--strict', '--storybook-content=storybook-content.json'],
+    );
+    assert.equal(run.status, 0, run.stdout + run.stderr);
+    assert.equal(report.renderedInventoryEntries, 2);
+    assert.equal(report.scopes.storybook.translated, 2);
+    assert.equal(report.totals.missing, 0);
+  }));
+
+test('a failed rendered Storybook page prevents complete inventory certification', () =>
+  withTemp(root => {
+    put(
+      root,
+      'storybook-content.json',
+      JSON.stringify({
+        renderedRows: [],
+        renderedDocs: {
+          total: 1,
+          completed: 0,
+          errors: [{id: 'core-test--docs', error: 'render failed'}],
+        },
+      }),
+    );
+    const {run, report} = runReport(root, {}, [
+      '--storybook-content=storybook-content.json',
+    ]);
+    assert.equal(run.status, 1);
+    assert.equal(report.inventoryComplete, false);
+  }));
+
+test('Sandbox route display names are UI while arbitrary object names stay data', () => {
+  const source = "const page = {name: 'Mobile Prototypes'};";
+  assert.ok(
+    scanUiSource(source, 'apps/sandbox/src/app/sandboxPages.ts').entries.some(
+      entry => entry.source === 'Mobile Prototypes',
+    ),
+  );
+  assert.ok(
+    !scanUiSource(source, 'people.ts').entries.some(
+      entry => entry.source === 'Mobile Prototypes',
+    ),
+  );
+});
+
+test('Storybook metadata paths and raw argument Markdown are distinct from example copy', () => {
+  const source =
+    "const meta = {title:'Core/Test',args:{title:'Visible / caption'},argTypes:{label:{description:'Use `value` here'}}};";
+  const entries = scanUiSource(source, 'Test.stories.tsx').entries;
+  assert.equal(
+    entries.find(entry => entry.source === 'Core/Test').field,
+    'storybook story path',
+  );
+  assert.equal(
+    entries.find(entry => entry.source === 'Visible / caption').field,
+    'object title',
+  );
+  assert.equal(
+    entries.find(entry => entry.source === 'Use `value` here').field,
+    'storybook documentation source',);
+});
+
+test('Storybook metadata can use a descriptive default-export name', () => {
+  const entries = scanUiSource("const menuMeta = {title:'Core/Menu', args:{title:'Visible menu title'}}; export default menuMeta;", 'Menu.stories.tsx').entries;
+  assert.equal(entries.find(entry => entry.source === 'Core/Menu').field, 'storybook story path');
+  assert.equal(entries.find(entry => entry.source === 'Visible menu title').field, 'object title');
+});
+
+test('technical owner exclusions retain helpers shared by ordinary examples', () => {
+  const source = `
+    const common = () => <button>Shared</button>;
+    const probe = () => <button>Probe label</button>;
+    const meta = {};
+    export default meta;
+    export const Default = {render: common};
+    export const Check = {render: () => <>{common()}{probe()}</>};
+  `;
+  const owners = exclusiveStoryOwners(source, 'Example.stories.tsx', [
+    {exportName: 'Default', original: false},
+    {exportName: 'Check', original: true},
+  ]);
+  assert.ok(owners.has('probe'));
+  assert.ok(owners.has('Check'));
+  assert.ok(!owners.has('common'));
+  assert.ok(!owners.has('Default'));
+  assert.ok(!owners.has('meta'));
+});
+
+test('preserved technical stories do not hide ordinary examples or shared helper labels', () => withTemp(root => {
+  put(root, 'apps/storybook/stories/Test.stories.tsx', `
+    const common = () => <button>Shared label</button>;
+    const probe = () => <button>Raw probe label</button>;
+    const meta = {title: 'Core/Test'};
+    export default meta;
+    export const Default = {render: common};
+    export const Probe = {render: () => <>{common()}{probe()}</>};
+  `);
+  put(root, 'storybook-content.json', JSON.stringify({storyIndex: [
+    {id: 'core-test--default', title: 'Core/Test', name: 'Default', exportName: 'Default', importPath: './stories/Test.stories.tsx'},
+    {id: 'core-test--probe', title: 'Core/Test', name: 'Readiness / probe', exportName: 'Probe', importPath: './stories/Test.stories.tsx'},
+  ], renderedRows: [
+    {id: 'core-test--default', source: 'Default', path: 'apps/storybook/stories/Test.stories.tsx', field: 'derived story name'},
+    {id: 'core-test--probe', source: 'Readiness / probe', path: 'apps/storybook/stories/Test.stories.tsx', field: 'derived story name'},
+  ]}));
+  const {run, report} = runReport(root, {previewMap: {'Shared label': '共享标签', Default: '默认'}}, ['--strict', '--storybook-content=storybook-content.json']);
+  assert.equal(run.status, 0, run.stdout + run.stderr);
+  assert.ok(report.excluded.some(entry => entry.source === 'Raw probe label' && entry.reason === 'verification-fixture-owner'));
+  assert.ok(report.excluded.some(entry => entry.source === 'Readiness / probe'));
+  assert.equal(report.scopes.storybook.translated, 2);
+}));
+
+test('build-time source audit uses the built story index without claiming rendered coverage', () => withTemp(root => {
+  put(root, 'apps/storybook/stories/Probe.stories.tsx', `
+    export default {title: 'Core/CalendarHydration'};
+    export const OneMonth = {render: () => <button>Server render</button>};
+  `);
+  put(root, 'apps/storybook/dist/index.json', JSON.stringify({entries: {
+    'core-calendarhydration--one-month': {type: 'story', id: 'core-calendarhydration--one-month', title: 'Core/CalendarHydration', name: 'One month', exportName: 'OneMonth', importPath: './stories/Probe.stories.tsx'},
+  }}));
+  const {run, report} = runReport(root, {}, ['--strict']);
+  assert.equal(run.status, 0, run.stdout + run.stderr);
+  assert.equal(report.storyIndexSource, 'built-storybook-index');
+  assert.equal(report.renderedInventoryEntries, 0);
+  assert.equal(report.runtimeVerified, false);
+  assert.ok(report.excluded.some(entry => entry.path.endsWith('Probe.stories.tsx') && entry.field === 'verification fixture file'));
+}));

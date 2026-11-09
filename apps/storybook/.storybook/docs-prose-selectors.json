@@ -1,0 +1,6 @@
+[
+  ".sbdocs-content > div:not([class])",
+  ".sbdocs-content > .sb-anchor > div:not([class])",
+  ".sbdocs-content > .sb-anchor > h3",
+  ".docblock-argstable tbody td:nth-child(2) > div:first-child:has(> p, > span)"
+]

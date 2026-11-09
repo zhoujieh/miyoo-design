@@ -182,7 +182,7 @@ async function probe(browserType, name, origin, clockMs, failures) {
       viewport: {width: 390, height: 844},
     });
     const page = await context.newPage();
-    await page.goto(`${origin}/iframe.html?id=${storyId}&viewMode=story`, {
+    await page.goto(`${origin}/iframe.html?id=${storyId}&viewMode=story&globals=siteLocale:en`, {
       waitUntil: 'load',
     });
     const button = page.locator('#storybook-root button:not([disabled])').first();

@@ -45,8 +45,8 @@ for (const route of oracle.routes) {
     'utf8',
   );
   if (
-    !html.includes('<title>Astryx Sandbox</title>') ||
-    !html.includes('Astryx component testing sandbox')
+    !html.includes('<title>Astryx 沙盒</title>') ||
+    !html.includes('Astryx 组件测试沙盒')
   ) {
     throw new Error(`Missing public metadata at ${route}`);
   }

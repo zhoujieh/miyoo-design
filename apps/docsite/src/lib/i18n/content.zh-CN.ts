@@ -11,7 +11,7 @@ export const contentZhCN: Record<string, string> = {
   'Close Badge coverage': '关闭徽标覆盖详情',
   'View all': '查看全部',
   Requirement: '要求',
-  Ratio: '对比度',
+  Ratio: '比例',
   'Applies to': '适用范围',
   mode: '模式',
   Variant: '变体',

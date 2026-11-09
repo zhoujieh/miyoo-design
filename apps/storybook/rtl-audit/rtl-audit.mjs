@@ -206,7 +206,7 @@ const storyUrl = (port, id, rtl, args = {}) => {
     .map(([name, value]) => `${name}:${value}`)
     .join(';');
   const argsParam = argQuery ? `&args=${encodeURIComponent(argQuery)}` : '';
-  return `http://127.0.0.1:${port}/iframe.html?id=${id}&viewMode=story${rtl ? '&globals=direction:rtl' : ''}${argsParam}`;
+  return `http://127.0.0.1:${port}/iframe.html?id=${id}&viewMode=story&globals=siteLocale:en${rtl ? ';direction:rtl' : ''}${argsParam}`;
 };
 
 async function settle(page) {

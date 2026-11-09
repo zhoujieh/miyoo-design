@@ -24,7 +24,8 @@
     "品牌、人名与许可证原文",
     "内部文档和上游历史文章及发布记录",
     "Storybook 官方第三方调试器外壳（用户确认保留英文）；其自有工具栏、示例和参数说明继续汉化。",
-    "Monaco 使用官方语言包：首次加载时确定菜单语言，页面内切换保留代码、撤销记录和草稿，下一次完整加载页面后菜单跟随语言。用户已确认此边界。"
+    "Monaco 使用官方语言包：首次加载时确定菜单语言，页面内切换保留代码、撤销记录和草稿，下一次完整加载页面后菜单跟随语言。用户已确认此边界。",
+    "Storybook 专用无障碍、键盘、RTL、水合、性能及其他明确验证用例保留原文和断言数据；用户已确认。普通示例、自有界面及参数说明继续汉化。"
   ],
   "acceptancePolicy": {
     "unitOfWork": "每模块独立提交，由助手阶段性抽测、复查后继续推进；仅遇到需要用户决策的问题时暂停确认。机器翻译仅为草稿。",
@@ -87,13 +88,7 @@
       "name": "公共界面与基础页面",
       "status": "validated",
       "userAcceptance": null,
-      "reviewRoutes": [
-        "/",
-        "/legal",
-        "/components",
-        "/templates",
-        "/themes"
-      ],
+      "reviewRoutes": ["/", "/legal", "/components", "/templates", "/themes"],
       "checks": [
         "首页与导航中英切换",
         "版权许可正文与默认中文元信息",
@@ -365,7 +360,66 @@
       "name": "Storybook 与 Sandbox",
       "status": "in-progress",
       "userAcceptance": null,
-      "confirmedBoundary": "用户于 2026-11-09 确认保留 Storybook 官方调试器外壳英文，汉化自有工具栏、示例和参数说明。保留 story ID、API 名和原始源码。"
+      "confirmedBoundary": "用户于 2026-11-09 确认保留 Storybook 官方调试器外壳英文，汉化自有工具栏、示例和参数说明。保留 story ID、API 名和原始源码。 用户另确认专用技术验证用例保留原文；由 storybookPolicy.mjs 识别，普通 play 示例继续汉化。",
+      "progress": {
+        "manualSourceQueueReviewedThrough": 10528,
+        "reviewQueueLength": 10529,
+        "reviewedPreviewTranslations": 10158,
+        "dynamicReviewEntries": 264,
+        "dynamicReviewEntriesCompleted": 264,
+        "renderedDocsInventory": {
+          "pages": 189,
+          "completed": 189
+        },
+        "technicalStoriesPreserved": 357,
+        "totalStorybookStories": 2729,
+        "latestAuditUnitPassed": 662,
+        "latestTargetedUnitPassed": 27,
+        "browserChecks": {
+          "mainSiteRegression": 34,
+          "integratedStorybookAndSandbox": 11,
+          "standalonePreviewApps": 11,
+          "benchmarkBoundaryRoutes": 3,
+          "notes": "主站生产构建和独立预览静态构建均通过。集成抽测从主站 /storybook/、/sandbox/ 入口运行；静态资源重建后先重启 Next 再验收，防止旧资源列表造成假失败。"
+        },
+        "remainingCatalogEntries": 0,
+        "dynamicExpressionsToReview": 0,
+        "catalogAvailability": {
+          "translated": 26748,
+          "total": 26748,
+          "invalid": 0,
+          "scanErrors": 0,
+          "runtimeVerified": false
+        },
+        "docsiteTests": {
+          "passed": 844,
+          "skipped": 7
+        },
+        "interfaceValidation": "passed",
+        "pendingBuiltinDataDecision": {
+          "status": "awaiting-user",
+          "question": "普通交互示例的默认富文本、聊天样本文字和搜索选项是否按进入页面时的语言初始化，并同步适配搜索及导出？",
+          "recommended": "内置示例文案也汉化；用户编辑后的内容、技术值和复制的原始示例源码保持原样。"
+        },
+        "notes": [
+          "Sandbox 等待页面 Suspense 水合完成后再启用译文；默认中文、预存英文及手机深色模式均已抽测。",
+          "搜索同时匹配中文展示名和英文原值；用户输入、自定义 Controls 参数及文件名保持原样。",
+          "Storybook 原始 play 断言先运行，之后呈现当前语言；专用技术用例不挂接正文翻译观察器。",
+          "代码差异视图源码区及路径明确排除；性能工具固定测量语料保留原文，外侧自有操作界面汉化。",
+          "静态词典覆盖不代表所有交互数据已中文化；内置模型初始化、搜索及导出一致性依赖待确认边界。",
+          "截图复核发现固定问候语中的 Andrew 被音译，已改为保留名字并增加单元断言；最终数据范围确认后需重新构建并复验此文案。",
+          "未推送或部署。"
+        ]
+      },
+      "artifacts": [
+        "artifacts/i18n/batch-7/storybook-manager-chinese.png",
+        "artifacts/i18n/batch-7/storybook-docs-chinese.png",
+        "artifacts/i18n/batch-7/sandbox-chinese.png",
+        "artifacts/i18n/batch-7/sandbox-phone-dark.png",
+        "artifacts/i18n/batch-7/ai-landing-restored.png",
+        "artifacts/i18n/batch-7/gallery-images-restored.png",
+        "artifacts/i18n/batch-7/storybook-content.json"
+      ]
     }
   ]
 }

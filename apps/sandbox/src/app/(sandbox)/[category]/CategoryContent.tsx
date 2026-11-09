@@ -13,6 +13,7 @@ import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {categories} from '../../sandboxPages';
 import {ProjectCard} from '../../ProjectCard';
 import {SearchIcon} from '../../icons';
+import {matchesPreviewQuery} from '../../../../../docsite/src/lib/i18n/previewSearch';
 
 const styles = stylex.create({
   emptyState: {
@@ -32,11 +33,8 @@ export function CategoryContent({slug}: {slug: string}) {
     if (!search.trim()) {
       return category.pages;
     }
-    const q = search.toLowerCase();
-    return category.pages.filter(
-      p =>
-        p.name.toLowerCase().includes(q) ||
-        p.description.toLowerCase().includes(q),
+    return category.pages.filter(p =>
+      matchesPreviewQuery(search, [p.name, p.description]),
     );
   }, [category, search]);
 

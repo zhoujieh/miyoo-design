@@ -6,9 +6,11 @@
 import {readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync} from 'node:fs';
 import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {createRequire} from 'node:module';
+import {preservedStoryReason} from '../src/lib/i18n/storybookPolicy.mjs';
 import {
   normalize, exclusionReason, translationProblem, readStaticValue,
-  loadRuntimeCatalog, scanUiSource, scanBrandSource,
+  loadRuntimeCatalog, scanUiSource, scanBrandSource, exclusiveStoryOwners,
 } from './lib/i18n-audit.mjs';
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -17,6 +19,32 @@ const i18nDir = join(root, 'src/lib/i18n');
 const generatedDir = join(root, 'src/generated');
 const referenceTableColumns = new Set(JSON.parse(readFileSync(join(i18nDir, 'reference-table-columns.json'), 'utf8')));
 const catalog = new Map();
+const previewCatalog = new Map();
+const renderedInventoryPath = process.argv
+  .find(arg => arg.startsWith('--storybook-content='))
+  ?.slice('--storybook-content='.length);
+const preservedPreviewFile = join(
+  repo,
+  'docs/i18n/preview-original-values.json',
+);
+const preservedPreview = existsSync(preservedPreviewFile)
+  ? JSON.parse(readFileSync(preservedPreviewFile, 'utf8'))
+  : {};
+const catalogForArea = area =>
+  ['storybook', 'sandbox'].includes(area) ? previewCatalog : catalog;
+const patternCatalogs = new WeakMap();
+const canonicalPattern = value => normalize(value).replace(/\{\w+\}/g, (() => {
+  let index = 0;
+  return () => `{${index++}}`;
+})());
+function hasPattern(catalog, pattern) {
+  if (!patternCatalogs.has(catalog)) patternCatalogs.set(catalog, new Set([...catalog.keys()].map(canonicalPattern)));
+  return patternCatalogs.get(catalog).has(canonicalPattern(pattern));
+}
+const dynamicReviewFile = join(repo, 'docs/i18n/preview-dynamic-review.json');
+const reviewedDynamicValues = existsSync(dynamicReviewFile)
+  ? JSON.parse(readFileSync(dynamicReviewFile, 'utf8')).filter(entry => entry.decision.startsWith('KEEP:'))
+  : [];
 const occurrences = new Map();
 const parseErrors = [];
 const excluded = [];
@@ -24,8 +52,34 @@ const bindingReview = [];
 const previewLocalized = [];
 const dynamicCopy = [];
 const catalogOverrides = [];
+let renderedInventory;
+let storyIndexSource = null;
+const storiesById = new Map(), storiesByFile = new Map();
+const originalStoryFiles = new Map();
+function loadStoryInventory() {
+  let index;
+  if (renderedInventoryPath) {
+    renderedInventory = JSON.parse(readFileSync(renderedInventoryPath, 'utf8'));
+    index = renderedInventory.storyIndex ?? [];
+    storyIndexSource = 'rendered-inventory';
+  } else {
+    const builtIndex = join(repo, 'apps/storybook/dist/index.json');
+    if (!existsSync(builtIndex)) return;
+    index = Object.values(JSON.parse(readFileSync(builtIndex, 'utf8')).entries).filter(story => story.type === 'story');
+    storyIndexSource = 'built-storybook-index';
+  }
+  for (const story of index) {
+    storiesById.set(story.id, story);
+    const path = 'apps/storybook/' + story.importPath.replace(/^\.\//, '');
+    const stories = storiesByFile.get(path) ?? [];
+    stories.push(story); storiesByFile.set(path, stories);
+  }
+  for (const [path, stories] of storiesByFile) if (stories.every(story => preservedStoryReason(story))) originalStoryFiles.set(path, preservedStoryReason(stories[0]));
+}
+
 
 const preservedUiNames = new Set([
+  ...JSON.parse(readFileSync(join(i18nDir, 'preserved-technical-values.json'), 'utf8')),
   'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML', 'StyleX', 'Tailwind',
   'GitHub', 'MiYoo', 'Astryx', 'API', 'CLI', 'MCP', 'Vercel', 'Storybook', 'npm',
   'pnpm', 'Android', 'Linux', 'macOS', 'Windows', 'UTC', 'APAC', 'EMEA', 'AMER',
@@ -43,8 +97,8 @@ function visibleTermWithTechnicalName(area, field, source) {
       !/^(?:attribute|object) (?:label|title|description|placeholder|tooltip|heading|text)$/.test(field)) {
     return false;
   }
-  return source.length >= 2 && /^[A-Za-z]+(?:[ -][A-Za-z]+)*$/.test(source) &&
-    !/[a-z][A-Z]/.test(source) && !preservedUiNames.has(source);
+  return ( source.length >= 2 && /^[A-Za-z]+(?:[ -][A-Za-z]+)*$/.test(source) &&
+    !/[a-z][A-Z]/.test(source) && !preservedUiNames.has(source));
 }
 
 function add(area, path, field, value, extra = {}) {
@@ -56,6 +110,18 @@ function add(area, path, field, value, extra = {}) {
     }
   }
   const source = normalize(value);
+  const original = preservedPreview[source];
+  if (original?.paths.includes(path)) {
+    excluded.push({
+      area,
+      source,
+      path,
+      field,
+      reason: original.reason,
+      ...extra,
+    });
+    return;
+  }
   const reason = exclusionReason(value);
   const visibleTechnicalName = reason === 'technical-name' &&
     visibleTermWithTechnicalName(area, field, source);
@@ -82,6 +148,9 @@ function loadCatalog() {
   for (const [key, value] of loaded.catalog) catalog.set(key, value);
   parseErrors.push(...loaded.errors);
   catalogOverrides.push(...loaded.overrides);
+  const preview = loadRuntimeCatalog(join(i18nDir, 'previewMessages.ts'));
+  for (const [key, value] of preview.catalog) previewCatalog.set(key, value);
+  parseErrors.push(...preview.errors);
 }
 
 function scanBrand() {
@@ -185,6 +254,9 @@ function scanTsx() {
     ['chrome',join(root,'src/app')],
     ['template preview',join(repo,'packages/cli/assets/templates/pages')],
     ['component demo',join(repo,'packages/cli/assets/templates/blocks')],
+    ['storybook', join(repo, 'apps/storybook/stories')],
+    ['storybook', join(repo, 'apps/storybook/.storybook')],
+    ['sandbox', join(repo, 'apps/sandbox/src')],
   ];
   for(const [area,dir] of roots) for(const file of walkDirectory(dir)) {
     const rel=relative(repo,file).replace(/\\/g,'/');
@@ -195,20 +267,63 @@ function scanTsx() {
       rel.includes('/src/app/blog/') ||
       rel.includes('/src/app/(site)/community/') ||
       rel.includes('/src/app/(docs)/changelog/') ||
-      rel.includes('/src/app/(site)/_landing/BlogShowcase.tsx')
+      rel.includes('/src/app/(site)/_landing/BlogShowcase.tsx') ||
+        (area === 'sandbox' &&
+          /(?:changelog|sourceRegistry|templateRegistry)/.test(rel))
     ) continue;
+    if (area === 'storybook' && originalStoryFiles.has(rel)) {
+      excluded.push({area, path: rel, field: 'verification fixture file', reason: originalStoryFiles.get(rel)});
+      continue;
+    }
+    // This bare endpoint and its seeded corpus are driven by the perf harness,
+    // rather than being the surrounding, localizable benchmark tool interface.
+    if (area === 'sandbox' && /\/\(raw\)\/pages\/perf-scenes\/(?:page|scenes)\.tsx$/.test(rel)) {
+      excluded.push({area, path: rel, field: 'performance fixture file', reason: '固定测量场景与驱动端点保留原文'});
+      continue;
+    }
     const source=readFileSync(file,'utf8');
+    const technicalOwners = area === 'storybook' && storiesByFile.has(rel)
+      ? exclusiveStoryOwners(source, rel, storiesByFile.get(rel).map(story => ({exportName: story.exportName, original: preservedStoryReason(story) != null}))) : new Set();
+
     const consumerFile = join(root, 'src/app/playground/themeEditor/BaseStylesPanel.tsx');
     const context = rel.endsWith('/playground/themeEditor/constants.ts') && existsSync(consumerFile)
       ? {themeConsumerSource: readFileSync(consumerFile, 'utf8')} : {};
     const scan = scanUiSource(source, rel, context);
     parseErrors.push(...scan.errors);
     for (const entry of scan.entries) {
+      if (entry.owners?.some(owner => technicalOwners.has(owner))) {
+        excluded.push({area, path: rel, ...entry, reason: 'verification-fixture-owner'});
+        continue;
+      }
+
+        if (area === 'storybook' && entry.field === 'storybook story path') {
+          excluded.push({
+            area,
+            path: rel,
+            ...entry,
+            reason: 'storybook-story-path',
+          });
+          continue;
+        }
+        if (
+          area === 'storybook' &&
+          entry.field === 'storybook documentation source' &&
+          renderedInventoryPath
+        ) {
+          excluded.push({
+            area,
+            path: rel,
+            ...entry,
+            reason: 'rendered-docs-inventory',
+          });
+          continue;
+        }
       add(area, rel, entry.field, entry.source, {line: entry.line, binding: entry.binding, ...(entry.translation != null ? {translation: entry.translation} : {})});
       const eligibleVisibleTerm = !exclusionReason(entry.source) ||
         visibleTermWithTechnicalName(area, entry.field, normalize(entry.source));
       if (entry.binding === 'raw' && eligibleVisibleTerm) {
         const isPreviewSource = rel.startsWith('packages/cli/assets/templates/') ||
+            ['storybook', 'sandbox'].includes(area) ||
           (rel.endsWith('/src/app/(site)/themes/page.tsx') && source.includes('<LocalizedPreview>'));
         if (isPreviewSource) {
           previewLocalized.push({area, path: rel, ...entry, binding: 'preview-localization-candidate',
@@ -219,15 +334,18 @@ function scanTsx() {
         }
       }
     }
-    dynamicCopy.push(...scan.dynamic.map(entry => ({
+    dynamicCopy.push(...scan.dynamic.filter(entry => !entry.owners?.some(owner => technicalOwners.has(owner))).map(entry => ({
       area, path: rel, ...entry,
-      binding: catalog.has(normalize(entry.pattern)) ? 'localized-pattern' : 'review',
+      binding: hasPattern(catalogForArea(area), entry.pattern) ? 'localized-pattern' :
+        reviewedDynamicValues.some(value => value.path === rel && value.expression === entry.expression && value.pattern === entry.pattern)
+          ? 'reviewed-original-value' : 'review',
     })));
   }
 }
 
 try {
   loadCatalog();
+  loadStoryInventory();
   scanDocs();
   scanTsx();
   scanBrand();
@@ -236,34 +354,62 @@ try {
 }
 
 const scopes={};
+let renderedInventoryEntries = 0;
+if (renderedInventory) {
+  const require = createRequire(import.meta.url);
+  const {parseMarkdownAst} = require('@astryxdesign/core/Markdown/parser');
+  const inventory = renderedInventory;
+  if (inventory.renderedDocs?.errors.length)
+    parseErrors.push(
+      ...inventory.renderedDocs.errors.map(
+        error => 'Storybook docs inventory: ' + error.id + ': ' + error.error,
+      ),
+    );
+  for (const row of inventory.renderedRows ?? inventory.rows) {
+    const original = preservedStoryReason(storiesById.get(row.id) ?? {}) || originalStoryFiles.get(row.path);
+    if (original) { excluded.push({area: 'storybook', ...row, reason: original}); continue; }
+    renderedInventoryEntries++;
+    if (inventory.renderedRows || row.field === 'derived story name')
+      add('storybook', row.path, row.field, row.source);
+    else {
+      const walk = node => {
+        if (node.type === 'text')
+          add('storybook', row.path, row.field, node.value);
+        for (const child of node.children ?? []) walk(child);
+      };
+      walk(parseMarkdownAst(row.source));
+    }
+  }
+}
 const missing=[];
 const fallback=[];
 const invalidTranslations=[];
 // Validate supplied catalogs even when a key is not currently used by a page.
-for (const [source, target] of catalog) {
+for (const [source, target] of new Map([... catalog, ...previewCatalog])) {
   const problem = translationProblem(source, target);
   if (problem && (problem !== 'unchanged-translation' || !exclusionReason(source))) {
     invalidTranslations.push({source, reason: problem});
   }
 }
 for(const x of occurrences.values()) {
-  const problem = translationProblem(x.source, x.translation ?? catalog.get(x.source));
+  const activeCatalog = catalogForArea(x.area);
+  const problem = translationProblem(x.source, x.translation ?? activeCatalog.get(x.source));
   const ok = problem == null;
-  const s=scopes[x.area]??={translated:0,missing:0};
+  const s= (scopes[x.area]??={translated:0,missing:0});
   s[ok?'translated':'missing']++;
   if(!ok) {
     const item = {...x, reason: problem};
     missing.push(item);
     // Only absent values can use the runtime's English fallback. An empty,
     // unchanged or malformed supplied translation remains a quality error.
-    if (x.translation == null && !catalog.has(x.source)) fallback.push(item);
+    if (x.translation == null && !activeCatalog.has(x.source)) fallback.push(item);
     else invalidTranslations.push(item);
   }
 }
 missing.sort((a,b)=>a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
 const total=Object.values(scopes).reduce((n,s)=>n+s.translated+s.missing,0);
 const translated=Object.values(scopes).reduce((n,s)=>n+s.translated,0);
-const dynamicReview=dynamicCopy.filter(entry => entry.binding !== 'localized-pattern' &&
+const dynamicReview=dynamicCopy.filter(entry => !['localized-pattern', 'reviewed-original-value'].includes(entry.binding) &&
   !entry.expression.includes('@import url('));
 if (!total) parseErrors.push('Inventory unexpectedly empty; coverage cannot be certified.');
 const report={
@@ -272,7 +418,9 @@ const report={
   metric:'catalog-availability',
   runtimeVerified:false,
   inventoryComplete:parseErrors.length===0,
-  totals:{total,translated,missing:total-translated,coverage:parseErrors.length?null:total?Number((100*translated/total).toFixed(2)):0},
+  renderedInventoryEntries,
+  storyIndexSource,
+  totals:{total,translated,missing:total-translated,coverage:parseErrors.length?null:total?Number(((100*translated)/total).toFixed(2)):0},
   scopes,
   policy: {englishFallbackAllowed: true, completenessRequired: process.argv.includes('--strict')},
   fallback,
@@ -296,7 +444,8 @@ for(const area of Object.keys(scopes)){
 }
 console.log('Raw JSX candidates needing runtime-binding review: ' + bindingReview.length);
 console.log('Dynamic text expressions needing review: ' + dynamicReview.length +
-  ' (' + (dynamicCopy.length - dynamicReview.length) + ' localized by pattern)');
+  ' (' + dynamicCopy.filter(entry => entry.binding === 'localized-pattern').length + ' localized by pattern, ' +
+  dynamicCopy.filter(entry => entry.binding === 'reviewed-original-value').length + ' reviewed original values)');
 console.log('Auditable technical exclusions: ' + excluded.length);
 if(parseErrors.length) {
   console.warn('i18n inventory scan warnings: '+parseErrors.length);

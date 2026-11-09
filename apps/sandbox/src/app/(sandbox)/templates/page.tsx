@@ -9,6 +9,8 @@
 
 'use client';
 
+import {matchesPreviewQuery} from '../../../../../docsite/src/lib/i18n/previewSearch';
+
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import NextLink from '../../../router';
@@ -774,9 +776,12 @@ export default function TemplatesPage() {
     return rows.filter(row => {
       if (
         normalizedQuery &&
-        ![row.name, row.description, row.component, row.type].some(value =>
-          value.toLowerCase().includes(normalizedQuery),
-        )
+        !matchesPreviewQuery(normalizedQuery, [
+          row.name,
+          row.description,
+          row.component,
+          row.type,
+        ])
       ) {
         return false;
       }

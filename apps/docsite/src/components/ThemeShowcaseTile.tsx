@@ -497,7 +497,7 @@ export function ThemeShowcaseTile({
                     Aa
                   </span>
                   <Text as="span" type="supporting" color="secondary">
-                    {t('Heading')}
+                    {t('Heading Font')}
                   </Text>
                 </VStack>
                 <VStack gap={0.5} xstyle={styles.typeSample}>

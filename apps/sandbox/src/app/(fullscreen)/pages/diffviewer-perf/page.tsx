@@ -2,6 +2,8 @@
 
 'use client';
 
+import {InternationalizationProvider} from '@astryxdesign/core/i18n';
+
 /**
  * @file page.tsx
  * @input Deterministic diff workloads (multi-file presets from typical to the
@@ -804,29 +806,32 @@ export default function DiffViewerPerfPage() {
             <ScrollableArea
               key={runKey}
               ref={surfaceRef}
+              data-i18n-preserve=""
               label="Rendered change set"
               height={616}>
-              <VStack gap={3}>
-                {files.map(file => {
-                  const path = file.newPath ?? file.oldPath ?? '';
-                  const fileProps = {
-                    file,
-                    viewMode,
-                    language,
-                    isCollapsed: collapsed.has(path),
-                    onToggle: toggleFile,
-                  };
-                  return listMount === 'visible' ? (
-                    <OnScreenFile
-                      key={path}
-                      viewportRef={surfaceRef}
-                      {...fileProps}
-                    />
-                  ) : (
-                    <BenchmarkFile key={path} {...fileProps} />
-                  );
-                })}
-              </VStack>
+              <InternationalizationProvider locale="en">
+                <VStack gap={3}>
+                  {files.map(file => {
+                    const path = file.newPath ?? file.oldPath ?? '';
+                    const fileProps = {
+                      file,
+                      viewMode,
+                      language,
+                      isCollapsed: collapsed.has(path),
+                      onToggle: toggleFile,
+                    };
+                    return listMount === 'visible' ? (
+                      <OnScreenFile
+                        key={path}
+                        viewportRef={surfaceRef}
+                        {...fileProps}
+                      />
+                    ) : (
+                      <BenchmarkFile key={path} {...fileProps} />
+                    );
+                  })}
+                </VStack>
+              </InternationalizationProvider>
             </ScrollableArea>
           </Card>
         </Grid>

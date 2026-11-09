@@ -3,11 +3,7 @@
 import type {Preview, Decorator} from '@storybook/react';
 import * as React from 'react';
 import type {RtlAuditParameters} from '../rtl-audit/story-parameters';
-import {
-  Theme,
-  LayerProvider,
-  InternationalizationProvider,
-} from '@astryxdesign/core';
+import {Theme, LayerProvider} from '@astryxdesign/core';
 import {butterTheme} from '@astryxdesign/theme-butter';
 import {chocolateTheme} from '@astryxdesign/theme-chocolate';
 import {gothicTheme} from '@astryxdesign/theme-gothic';
@@ -20,6 +16,20 @@ import {y2kTheme} from '@astryxdesign/theme-y2k';
 import '@astryxdesign/core/reset.css';
 
 import {storyPadding} from './storyFrame';
+import {
+  LocalizedStoryFrame,
+  hasCustomStoryText,
+  useStoryCopyReady,
+} from './localization';
+import {PreviewLocaleScope} from '../../docsite/src/components/PreviewLocaleProvider';
+import {resolveLocale} from '../../docsite/src/lib/i18n/locale';
+import {
+  getBrowserLocale,
+  setBrowserLocale,
+} from '../../docsite/src/lib/i18n/localeStore';
+import {LocalizedDocs} from './LocalizedDocs';
+import {preservedStoryReason} from '../../docsite/src/lib/i18n/storybookPolicy.mjs';
+import {LocalizedFeedback} from '../../docsite/src/components/LocalizedFeedback';
 
 /**
  * Every shipped theme, so the toolbar can reach them and the visual gate can
@@ -41,7 +51,7 @@ const themes = {
 };
 
 /**
- * Decorator that wraps all stories in the Astryx Theme provider.
+ * Decorator that wraps all stories in the Astryx 主题 provider.
  *
  * Sets `color-scheme` on the document root so that CSS `light-dark()`
  * resolves correctly at every level of the page — not just inside the
@@ -58,6 +68,21 @@ const withTheme: Decorator = (Story, context) => {
   const mode = context.globals?.colorMode === 'dark' ? 'dark' : 'light';
   const direction = context.globals?.direction === 'rtl' ? 'rtl' : 'ltr';
   const padding = storyPadding(context.parameters);
+  const locale = resolveLocale(context.globals?.siteLocale);
+  const copyReady = useStoryCopyReady(
+    context.id,
+    !!context.playFunction,
+    context.viewMode,
+  );
+  const originalFixture = preservedStoryReason(context) != null;
+  const effectiveLocale = copyReady && !originalFixture ? locale : 'en';
+  const localize =
+    copyReady &&
+    !originalFixture &&
+    !hasCustomStoryText(context.args, context.initialArgs, context.argTypes);
+  React.useEffect(() => {
+    setBrowserLocale(locale);
+  }, [locale]);
 
   // Sync color-scheme to the document root so light-dark() works
   // everywhere, including on <html>/<body> backgrounds and any
@@ -69,16 +94,22 @@ const withTheme: Decorator = (Story, context) => {
   // No theme — render with just base defineVars defaults
   if (themeKey === 'none') {
     return (
-      <InternationalizationProvider locale="en" dir={direction}>
-        <div
+      <PreviewLocaleScope locale={effectiveLocale} dir={direction}>
+        {context.viewMode !== 'docs' && !originalFixture && (
+          <LocalizedFeedback enabled={localize} />
+        )}
+        <LocalizedStoryFrame
+          preserveOriginal={originalFixture}
+          contextName={context.title}
+          enabled={localize}
           dir={direction}
           style={{
             colorScheme: mode,
             padding,
           }}>
           <Story />
-        </div>
-      </InternationalizationProvider>
+        </LocalizedStoryFrame>
+      </PreviewLocaleScope>
     );
   }
 
@@ -86,18 +117,25 @@ const withTheme: Decorator = (Story, context) => {
 
   return (
     <Theme theme={theme} mode={mode}>
-      <LayerProvider>
-        <InternationalizationProvider locale="en" dir={direction}>
-          <div
+      <PreviewLocaleScope locale={effectiveLocale} dir={direction}>
+        {context.viewMode !== 'docs' && !originalFixture && (
+          <LocalizedFeedback enabled={localize} />
+        )}
+        <LayerProvider>
+          <LocalizedStoryFrame
+            preserveOriginal={originalFixture}
+            includeThemeSiblings
+            contextName={context.title}
+            enabled={localize}
             dir={direction}
             style={{
               backgroundColor: 'var(--color-background-surface)',
               padding,
             }}>
             <Story />
-          </div>
-        </InternationalizationProvider>
-      </LayerProvider>
+          </LocalizedStoryFrame>
+        </LayerProvider>
+      </PreviewLocaleScope>
     </Theme>
   );
 };
@@ -120,6 +158,7 @@ const withRtlAuditMetadata: Decorator = (Story, context) => {
 
 const preview: Preview = {
   parameters: {
+    docs: {container: LocalizedDocs},
     controls: {
       matchers: {
         color: /(background|color)$/i,
@@ -132,41 +171,53 @@ const preview: Preview = {
     layout: 'fullscreen',
   },
   globalTypes: {
-    astryxTheme: {
-      description: 'Astryx Theme',
+    siteLocale: {
+      description: '示例语言 / Example language',
       toolbar: {
-        title: 'Theme',
+        title: '语言 / Language',
+        icon: 'globe',
+        items: [
+          {value: 'zh-CN', title: '简体中文'},
+          {value: 'en', title: 'English'},
+        ],
+        dynamicTitle: true,
+      },
+    },
+    astryxTheme: {
+      description: 'Astryx 主题',
+      toolbar: {
+        title: '主题 / Theme',
         icon: 'paintbrush',
         items: [
-          {value: 'none', title: 'None (base tokens)', icon: 'close'},
+          {value: 'none', title: '无主题（基础令牌）', icon: 'close'},
           {value: 'neutral', title: 'Neutral', icon: 'circle'},
           {value: 'stone', title: 'Stone', icon: 'circlehollow'},
           {value: 'butter', title: 'Butter', icon: 'sun'},
           {value: 'chocolate', title: 'Chocolate', icon: 'circle'},
           {value: 'gothic', title: 'Gothic', icon: 'moon'},
           {value: 'matcha', title: 'Matcha', icon: 'circlehollow'},
-          {value: 'probe', title: 'Probe (test fixture)', icon: 'beaker'},
+          {value: 'probe', title: 'Probe（测试主题）', icon: 'beaker'},
           {value: 'y2k', title: 'Y2K', icon: 'lightning'},
         ],
         dynamicTitle: true,
       },
     },
     colorMode: {
-      description: 'Color mode',
+      description: '颜色模式 / Color mode',
       toolbar: {
-        title: 'Mode',
+        title: '模式 / Mode',
         icon: 'contrast',
         items: [
-          {value: 'light', title: 'Light', icon: 'sun'},
-          {value: 'dark', title: 'Dark', icon: 'moon'},
+          {value: 'light', title: '浅色 / Light', icon: 'sun'},
+          {value: 'dark', title: '深色 / Dark', icon: 'moon'},
         ],
         dynamicTitle: true,
       },
     },
     direction: {
-      description: 'Text direction',
+      description: '文字方向 / Text direction',
       toolbar: {
-        title: 'Direction',
+        title: '方向 / Direction',
         icon: 'transfer',
         items: [
           {value: 'ltr', title: 'LTR'},
@@ -177,6 +228,7 @@ const preview: Preview = {
     },
   },
   initialGlobals: {
+    siteLocale: getBrowserLocale(),
     astryxTheme: 'neutral',
     colorMode: 'light',
     direction: 'ltr',

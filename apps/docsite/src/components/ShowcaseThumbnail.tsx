@@ -131,8 +131,10 @@ function getLazyShowcase(
 function ThumbnailFrame({
   children,
   containerRef,
+  name,
 }: {
   children: React.ReactNode;
+  name: string;
   containerRef?: React.Ref<HTMLDivElement>;
 }) {
   // `themeMode`, not `mode`: it stays 'system' until the OS-preference effect
@@ -140,7 +142,7 @@ function ThumbnailFrame({
   // light-dark() rather than flashing light for dark-mode visitors — the same
   // reasoning as the site-level <Theme> in providers.tsx (#2713).
   const {themeMode} = useThemeMode();
-  const localizePreview = useLocalizedPreview();
+  const localizePreview = useLocalizedPreview(undefined, name);
   return (
     <div ref={containerRef} {...stylex.props(styles.container)} inert>
       <div ref={localizePreview} {...stylex.props(styles.scaler)}>
@@ -155,9 +157,15 @@ function ThumbnailFrame({
 }
 
 /** Above the fold: statically imported, rendered on the server, no skeleton. */
-function EagerThumbnail({Component}: {Component: React.ComponentType}) {
+function EagerThumbnail({
+  Component,
+  name,
+}: {
+  Component: React.ComponentType;
+  name: string;
+}) {
   return (
-    <ThumbnailFrame>
+    <ThumbnailFrame name={name}>
       <Component />
     </ThumbnailFrame>
   );
@@ -184,7 +192,7 @@ function LazyThumbnail({name}: {name: string}) {
   const Component = getLazyShowcase(name);
 
   return (
-    <ThumbnailFrame containerRef={containerRef}>
+    <ThumbnailFrame name={name} containerRef={containerRef}>
       {isVisible && Component != null ? (
         <Suspense
           fallback={
@@ -202,7 +210,7 @@ function LazyThumbnail({name}: {name: string}) {
 export function ShowcaseThumbnail({name}: {name: string}) {
   const Eager = eagerShowcases[name];
   return Eager != null ? (
-    <EagerThumbnail Component={Eager} />
+    <EagerThumbnail Component={Eager} name={name} />
   ) : (
     <LazyThumbnail name={name} />
   );

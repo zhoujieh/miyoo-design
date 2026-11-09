@@ -24,6 +24,7 @@ import {useThemeControls, SANDBOX_THEMES} from './providers';
 import type {ThemeMode} from '@astryxdesign/core/theme';
 import type {IconName, IconType} from '@astryxdesign/core/Icon';
 import {auditPages, categories, homePage} from './sandboxPages';
+import {LanguageSwitcher} from '../../../docsite/src/components/LanguageSwitcher';
 import {
   HomeIcon,
   WrenchIcon,
@@ -75,7 +76,7 @@ function SandboxHeader() {
   const {setThemeName, mode, setMode} = useThemeControls();
 
   const themeItems = SANDBOX_THEMES.map(({id, label}) => ({
-    label,
+    label: <span translate="no">{label}</span>,
     onClick: () => setThemeName(id),
   }));
 
@@ -90,6 +91,7 @@ function SandboxHeader() {
       icon={<BoxIcon width={20} height={20} />}
       headerEndContent={
         <div {...stylex.props(styles.controls)}>
+          <LanguageSwitcher compact />
           <DropdownMenu
             button={{
               label: 'Theme',

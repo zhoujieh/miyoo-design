@@ -17,6 +17,7 @@ import {RouteView} from './RouteView';
 import {SandboxLink, basePath} from './router';
 import {canHydrate} from './hydration-policy';
 import './app/globals.css';
+import {SandboxLocalization} from './Localization';
 
 const loadedPages = new Map<string, ComponentType>();
 
@@ -40,10 +41,12 @@ function App() {
 
   if (!entry || !Page) {
     return (
-      <main>
-        <h1>Page not found</h1>
-        <SandboxLink href="/">Sandbox home</SandboxLink>
-      </main>
+      <SandboxLocalization>
+        <main>
+          <h1>Page not found</h1>
+          <SandboxLink href="/">Sandbox home</SandboxLink>
+        </main>
+      </SandboxLocalization>
     );
   }
   return <RouteView entry={entry} Page={Page} />;

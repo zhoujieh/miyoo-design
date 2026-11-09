@@ -1,0 +1,2100 @@
+{
+  "2k": {
+    "reason": "data-unit",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/table-lab/page.tsx"
+    ]
+  },
+  "c:": {
+    "reason": "音量诊断通道标识",
+    "paths": [
+      "apps/storybook/stories/ChatDictation.stories.tsx",
+      "apps/storybook/stories/XIFSpec.stories.tsx",
+      "apps/sandbox/src/app/(fullscreen)/pages/dictation-lab/page.tsx"
+    ]
+  },
+  "C:": {
+    "reason": "color-coordinate",
+    "paths": [
+      "apps/sandbox/src/components/ThemePalettePreview.tsx"
+    ]
+  },
+  "H:": {
+    "reason": "color-coordinate",
+    "paths": [
+      "apps/sandbox/src/components/ThemePalettePreview.tsx",
+      "apps/sandbox/src/app/(sandbox)/pages/color-studio/page.tsx",
+      "apps/sandbox/src/app/(sandbox)/pages/color-studio/page.tsx"
+    ]
+  },
+  "kg": {
+    "reason": "data-unit",
+    "paths": [
+      "apps/storybook/stories/InputGroup.stories.tsx",
+      "apps/storybook/stories/InputGroup.stories.tsx"
+    ]
+  },
+  "mi": {
+    "reason": "data-unit",
+    "paths": [
+      "apps/storybook/stories/BottomSheet.stories.tsx"
+    ]
+  },
+  "P0": {
+    "reason": "priority-ID",
+    "paths": [
+      "apps/storybook/stories/MultiSelector.stories.tsx"
+    ]
+  },
+  "P1": {
+    "reason": "priority-ID",
+    "paths": [
+      "apps/storybook/stories/MultiSelector.stories.tsx"
+    ]
+  },
+  "r:": {
+    "reason": "音量诊断通道标识",
+    "paths": [
+      "apps/storybook/stories/ChatDictation.stories.tsx",
+      "apps/storybook/stories/XIFSpec.stories.tsx",
+      "apps/sandbox/src/app/(fullscreen)/pages/dictation-lab/page.tsx"
+    ]
+  },
+  "x:": {
+    "reason": "chart-coordinate",
+    "paths": [
+      "apps/storybook/stories/charts/WebGL.stories.tsx",
+      "apps/storybook/stories/ChartDotGLInteractive.stories.tsx"
+    ]
+  },
+  "y:": {
+    "reason": "chart-coordinate",
+    "paths": [
+      "apps/storybook/stories/ChartDotGLInteractive.stories.tsx"
+    ]
+  },
+  "<a>": {
+    "reason": "HTML-tag",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/polymorphic-link/page.tsx",
+      "apps/sandbox/src/app/(sandbox)/pages/polymorphic-link/page.tsx"
+    ]
+  },
+  "10k": {
+    "reason": "data-value",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/table-lab/page.tsx"
+    ]
+  },
+  "12m": {
+    "reason": "relative-time-data",
+    "paths": [
+      "apps/storybook/stories/Item.stories.tsx"
+    ]
+  },
+  "as=": {
+    "reason": "API-property",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/polymorphic-link/page.tsx"
+    ]
+  },
+  "end": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "hug": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx",
+      "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx",
+      "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx"
+    ]
+  },
+  "Kai": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/FocusRingTextTriggersA11y.stories.tsx"
+    ]
+  },
+  "min": {
+    "reason": "CSS-bound",
+    "paths": [
+      "apps/storybook/stories/Resizable.stories.tsx"
+    ]
+  },
+  "ms.": {
+    "reason": "data-unit",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/tokens/page.tsx"
+    ]
+  },
+  "tok": {
+    "reason": "data-unit",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/layout-dsl/page.tsx"
+    ]
+  },
+  "top": {
+    "reason": "API-position",
+    "paths": [
+      "apps/storybook/stories/ChatMessageList.stories.tsx"
+    ]
+  },
+  ", y:": {
+    "reason": "chart-coordinate",
+    "paths": [
+      "apps/storybook/stories/charts/WebGL.stories.tsx"
+    ]
+  },
+  "· ΔE": {
+    "reason": "color-difference-unit",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/palette-generator/page.tsx"
+    ]
+  },
+  "auto": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/MediaThemeAuto.stories.tsx"
+    ]
+  },
+  "body": {
+    "reason": "CSS-surface-key",
+    "paths": [
+      "apps/sandbox/src/components/ThemePalettePreview.tsx"
+    ]
+  },
+  "both": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/MediaThemeAuto.stories.tsx"
+    ]
+  },
+  "card": {
+    "reason": "CSS-surface-key",
+    "paths": [
+      "apps/sandbox/src/components/ThemePalettePreview.tsx"
+    ]
+  },
+  "D456": {
+    "reason": "sample-ID",
+    "paths": [
+      "apps/storybook/stories/ContextMenu.stories.tsx"
+    ]
+  },
+  "dark": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/MediaThemeAuto.stories.tsx"
+    ]
+  },
+  "dots": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Pagination.stories.tsx"
+    ]
+  },
+  "ETFs": {
+    "reason": "financial-acronym",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "exit": {
+    "reason": "motion-state-key",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/exit-gap/page.tsx"
+    ]
+  },
+  "fill": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx",
+      "apps/storybook/stories/Stack.stories.tsx",
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "form": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Drawer.stories.tsx"
+    ]
+  },
+  "FPS:": {
+    "reason": "data-unit",
+    "paths": [
+      "apps/storybook/stories/ChartStreamPerf.stories.tsx",
+      "apps/storybook/stories/ChartStreamPerf.stories.tsx",
+      "apps/storybook/stories/ChartStreamPerf.stories.tsx"
+    ]
+  },
+  "icon": {
+    "reason": "API-property",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "live": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx"
+    ]
+  },
+  "long": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx"
+    ]
+  },
+  "Navi": {
+    "reason": "assistant-name",
+    "paths": [
+      "apps/storybook/stories/ChatLayout.stories.tsx",
+      "apps/storybook/stories/Chat.stories.tsx",
+      "apps/storybook/stories/Chat.stories.tsx"
+    ]
+  },
+  "NITs": {
+    "reason": "audit-acronym",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/component-scores/page.tsx"
+    ]
+  },
+  "node": {
+    "reason": "command",
+    "paths": [
+      "apps/storybook/stories/useLinkify.stories.tsx"
+    ]
+  },
+  "open": {
+    "reason": "API-state",
+    "paths": [
+      "apps/storybook/stories/DropdownMenu.stories.tsx",
+      "apps/storybook/stories/ComplexSelector.stories.tsx"
+    ]
+  },
+  "snap": {
+    "reason": "color-ramp-key",
+    "paths": [
+      "apps/sandbox/src/components/themePreview/ThemeAuditDrawer.tsx"
+    ]
+  },
+  "T123": {
+    "reason": "sample-ID",
+    "paths": [
+      "apps/storybook/stories/ContextMenu.stories.tsx"
+    ]
+  },
+  "Tab:": {
+    "reason": "keyboard-key",
+    "paths": [
+      "apps/storybook/stories/Kbd.stories.tsx"
+    ]
+  },
+  "wrap": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/HStack.stories.tsx"
+    ]
+  },
+  "1 Apr": {
+    "reason": "date-data",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "A → Z": {
+    "reason": "sort-symbol",
+    "paths": [
+      "apps/storybook/stories/DropdownMenu.stories.tsx"
+    ]
+  },
+  "align": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/TablePagination.stories.tsx"
+    ]
+  },
+  "Alpha": {
+    "reason": "sample-heading-name",
+    "paths": [
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "Atlas": {
+    "reason": "brand-name",
+    "paths": [
+      "apps/storybook/stories/SideNav.stories.tsx"
+    ]
+  },
+  "brand": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Card.stories.tsx"
+    ]
+  },
+  "Cindy": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Chat.stories.tsx",
+      "apps/storybook/stories/Chat.stories.tsx"
+    ]
+  },
+  "count": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Pagination.stories.tsx"
+    ]
+  },
+  "Ctrl:": {
+    "reason": "keyboard-key",
+    "paths": [
+      "apps/storybook/stories/Kbd.stories.tsx"
+    ]
+  },
+  "date:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Timestamp.stories.tsx"
+    ]
+  },
+  "enter": {
+    "reason": "motion-state-key",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/exit-gap/page.tsx"
+    ]
+  },
+  "FIXes": {
+    "reason": "audit-acronym",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/component-scores/page.tsx"
+    ]
+  },
+  "input": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Pagination.stories.tsx"
+    ]
+  },
+  "label": {
+    "reason": "API-property",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "light": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/MediaThemeAuto.stories.tsx"
+    ]
+  },
+  "muted": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Section.stories.tsx"
+    ]
+  },
+  "Ocean": {
+    "reason": "theme-name",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/theme-family/page.tsx"
+    ]
+  },
+  "plain": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/diffviewer-perf/page.tsx"
+    ]
+  },
+  "REITs": {
+    "reason": "financial-acronym",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "Rowan": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/FocusRingTextTriggersA11y.stories.tsx"
+    ]
+  },
+  "start": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "state": {
+    "reason": "API-property",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/violations/page.tsx"
+    ]
+  },
+  "time:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Timestamp.stories.tsx"
+    ]
+  },
+  "V → I": {
+    "reason": "musical-notation",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/dictation-lab/page.tsx"
+    ]
+  },
+  "WebGL": {
+    "reason": "technical-name",
+    "paths": [
+      "apps/storybook/stories/ThreeD-Showcase.stories.tsx"
+    ]
+  },
+  "Wi-Fi": {
+    "reason": "technical-name",
+    "paths": [
+      "apps/storybook/stories/ThemeMotionTempo.stories.tsx",
+      "apps/storybook/stories/Switch.stories.tsx",
+      "apps/storybook/stories/List.stories.tsx",
+      "apps/storybook/stories/List.stories.tsx"
+    ]
+  },
+  "width": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Layer.stories.tsx"
+    ]
+  },
+  "$12/mo": {
+    "reason": "price-data",
+    "paths": [
+      "apps/storybook/stories/RadioList.stories.tsx"
+    ]
+  },
+  "3.4 kW": {
+    "reason": "power-data",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "astryx": {
+    "reason": "package-name",
+    "paths": [
+      "apps/storybook/stories/MetadataList.stories.tsx",
+      "apps/storybook/stories/MetadataList.stories.tsx",
+      "apps/storybook/stories/MetadataList.stories.tsx"
+    ]
+  },
+  "Beacon": {
+    "reason": "brand-name",
+    "paths": [
+      "apps/storybook/stories/SideNav.stories.tsx"
+    ]
+  },
+  "border": {
+    "reason": "CSS-token-name",
+    "paths": [
+      "apps/sandbox/src/components/ThemePalettePreview.tsx"
+    ]
+  },
+  "bottom": {
+    "reason": "API-position",
+    "paths": [
+      "apps/storybook/stories/ChatMessageList.stories.tsx"
+    ]
+  },
+  "center": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "closed": {
+    "reason": "API-state",
+    "paths": [
+      "apps/storybook/stories/DropdownMenu.stories.tsx",
+      "apps/storybook/stories/ComplexSelector.stories.tsx"
+    ]
+  },
+  "Enter:": {
+    "reason": "keyboard-key",
+    "paths": [
+      "apps/storybook/stories/Kbd.stories.tsx"
+    ]
+  },
+  "entry:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/js-mirror/page.tsx"
+    ]
+  },
+  "linear": {
+    "reason": "CSS-enum",
+    "paths": [
+      "apps/storybook/stories/charts/Line.stories.tsx"
+    ]
+  },
+  "medium": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx"
+    ]
+  },
+  "render": {
+    "reason": "API-property",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/codeblock-perf/page.tsx"
+    ]
+  },
+  "return": {
+    "reason": "code-keyword",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "scale:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/BlockDocContext.tsx"
+    ]
+  },
+  "Shift:": {
+    "reason": "keyboard-key",
+    "paths": [
+      "apps/storybook/stories/Kbd.stories.tsx"
+    ]
+  },
+  "sk-...": {
+    "reason": "credential-placeholder",
+    "paths": [
+      "apps/storybook/stories/Field.stories.tsx"
+    ]
+  },
+  "source": {
+    "reason": "API-property",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/palette-generator/page.tsx"
+    ]
+  },
+  "Space:": {
+    "reason": "keyboard-key",
+    "paths": [
+      "apps/storybook/stories/Kbd.stories.tsx"
+    ]
+  },
+  "sticky": {
+    "reason": "CSS-enum",
+    "paths": [
+      "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx",
+      "apps/sandbox/src/app/(raw)/pages/mobile-prototypes/prototypes.tsx"
+    ]
+  },
+  "value:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/CalendarSystems.stories.tsx"
+    ]
+  },
+  "+1.2 kW": {
+    "reason": "power-data",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "Admiral": {
+    "reason": "sample-name",
+    "paths": [
+      "apps/storybook/stories/List.stories.tsx"
+    ]
+  },
+  "Bea Lin": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Typeahead.stories.tsx"
+    ]
+  },
+  "Bo Park": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Typeahead.stories.tsx"
+    ]
+  },
+  "clear()": {
+    "reason": "API-method",
+    "paths": [
+      "apps/storybook/stories/RichTextEditor.stories.tsx"
+    ]
+  },
+  "density": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/ChatMessageBubble.stories.tsx"
+    ]
+  },
+  "Escape:": {
+    "reason": "keyboard-key",
+    "paths": [
+      "apps/storybook/stories/Kbd.stories.tsx"
+    ]
+  },
+  "focus()": {
+    "reason": "API-method",
+    "paths": [
+      "apps/storybook/stories/RichTextEditor.stories.tsx"
+    ]
+  },
+  "nowrap:": {
+    "reason": "CSS-property",
+    "paths": [
+      "apps/storybook/stories/Text.stories.tsx"
+    ]
+  },
+  "overlay": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/exit-gap/page.tsx"
+    ]
+  },
+  "popover": {
+    "reason": "API-component",
+    "paths": [
+      "apps/sandbox/src/components/ThemePalettePreview.tsx"
+    ]
+  },
+  "pretty:": {
+    "reason": "CSS-property",
+    "paths": [
+      "apps/storybook/stories/Text.stories.tsx"
+    ]
+  },
+  "size=\\\"": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/TabList.stories.tsx"
+    ]
+  },
+  "staging": {
+    "reason": "environment-name",
+    "paths": [
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "stretch": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "surface": {
+    "reason": "CSS-surface-key",
+    "paths": [
+      "apps/sandbox/src/components/ThemePalettePreview.tsx"
+    ]
+  },
+  "tooltip": {
+    "reason": "API-component",
+    "paths": [
+      "apps/storybook/stories/RichTextEditor.playground.tsx"
+    ]
+  },
+  "variant": {
+    "reason": "组件属性名",
+    "paths": [
+      "apps/storybook/stories/TablePagination.stories.tsx",
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "\"Button\"": {
+    "reason": "component-identifier",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "Acme App": {
+    "reason": "brand-name",
+    "paths": [
+      "apps/storybook/stories/AppShell.stories.tsx",
+      "apps/storybook/stories/AppShell.stories.tsx",
+      "apps/storybook/stories/AppShell.stories.tsx",
+      "apps/storybook/stories/AppShell.stories.tsx",
+      "apps/storybook/stories/AppShell.stories.tsx"
+    ]
+  },
+  "balance:": {
+    "reason": "CSS-property",
+    "paths": [
+      "apps/storybook/stories/Text.stories.tsx"
+    ]
+  },
+  "Ben Shah": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Typeahead.stories.tsx"
+    ]
+  },
+  "Cmaj7#11": {
+    "reason": "musical-notation",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/dictation-lab/page.tsx"
+    ]
+  },
+  "columns=": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Grid.stories.tsx"
+    ]
+  },
+  "expanded": {
+    "reason": "API-state",
+    "paths": [
+      "apps/storybook/stories/Resizable.stories.tsx",
+      "apps/storybook/stories/Resizable.stories.tsx"
+    ]
+  },
+  "function": {
+    "reason": "code-keyword",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "Midnight": {
+    "reason": "theme-name",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/theme-family/page.tsx"
+    ]
+  },
+  "monotone": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/charts/Line.stories.tsx"
+    ]
+  },
+  "PlusIcon": {
+    "reason": "icon-identifier",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "position": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/TablePagination.stories.tsx"
+    ]
+  },
+  "Sam Chen": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/ChatLayout.stories.tsx"
+    ]
+  },
+  "US$12.94": {
+    "reason": "price-data",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "\"primary\"": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "$0.00 USD": {
+    "reason": "price-data",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "ACME Corp": {
+    "reason": "brand-name",
+    "paths": [
+      "apps/storybook/stories/ChartStreamGL.stories.tsx"
+    ]
+  },
+  "Bea Novak": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Typeahead.stories.tsx"
+    ]
+  },
+  "Ben Ortiz": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Typeahead.stories.tsx"
+    ]
+  },
+  "Bluetooth": {
+    "reason": "technical-name",
+    "paths": [
+      "apps/storybook/stories/List.stories.tsx"
+    ]
+  },
+  "collapsed": {
+    "reason": "API-state",
+    "paths": [
+      "apps/storybook/stories/Resizable.stories.tsx",
+      "apps/storybook/stories/Resizable.stories.tsx"
+    ]
+  },
+  "Field Pen": {
+    "reason": "product-name",
+    "paths": [
+      "apps/storybook/stories/List.stories.tsx"
+    ]
+  },
+  "getHTML()": {
+    "reason": "API-method",
+    "paths": [
+      "apps/storybook/stories/RichTextEditor.stories.tsx"
+    ]
+  },
+  "Gone Girl": {
+    "reason": "book-title",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "Grace Lee": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Tokenizer.stories.tsx"
+    ]
+  },
+  "isCopied:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/useClipboard.stories.tsx"
+    ]
+  },
+  "Outlander": {
+    "reason": "book-title",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "placement": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Layer.stories.tsx"
+    ]
+  },
+  "relative:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Timestamp.stories.tsx"
+    ]
+  },
+  "Acme Suite": {
+    "reason": "brand-name",
+    "paths": [
+      "apps/storybook/stories/TopNav.stories.tsx"
+    ]
+  },
+  "Alps, 2025": {
+    "reason": "sample-title-and-year",
+    "paths": [
+      "apps/storybook/stories/BottomSheetStacking.stories.tsx"
+    ]
+  },
+  "Backspace:": {
+    "reason": "keyboard-key",
+    "paths": [
+      "apps/storybook/stories/Kbd.stories.tsx"
+    ]
+  },
+  "Cmd (mod):": {
+    "reason": "keyboard-key",
+    "paths": [
+      "apps/storybook/stories/Kbd.stories.tsx"
+    ]
+  },
+  "date_long:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Timestamp.stories.tsx"
+    ]
+  },
+  "date_time:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Timestamp.stories.tsx"
+    ]
+  },
+  "hAlign end": {
+    "reason": "API-configuration",
+    "paths": [
+      "apps/storybook/stories/HStack.stories.tsx"
+    ]
+  },
+  "Harper Lee": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "Jane Smith": {
+    "reason": "person-name",
+    "paths": [
+      "apps/sandbox/src/app/(raw)/pages/shell-lab/page.tsx"
+    ]
+  },
+  "John Smith": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/HoverCard.stories.tsx",
+      "apps/storybook/stories/HoverCard.stories.tsx"
+    ]
+  },
+  "placement:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Layer.stories.tsx"
+    ]
+  },
+  "production": {
+    "reason": "environment-name",
+    "paths": [
+      "apps/storybook/stories/Markdown.stories.tsx",
+      "apps/storybook/stories/Markdown.stories.tsx",
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "Steve Jobs": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "{GreenLink}": {
+    "reason": "JSX-expression",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/polymorphic-link/page.tsx"
+    ]
+  },
+  "} as const;": {
+    "reason": "TypeScript-expression",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx",
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx",
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "Alt/Option:": {
+    "reason": "keyboard-key",
+    "paths": [
+      "apps/storybook/stories/Kbd.stories.tsx"
+    ]
+  },
+  "Benita Ruiz": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Typeahead.stories.tsx"
+    ]
+  },
+  "Carol White": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Selector.stories.tsx"
+    ]
+  },
+  "Claude Opus": {
+    "reason": "model-name",
+    "paths": [
+      "apps/storybook/stories/ChatLayout.stories.tsx"
+    ]
+  },
+  "dim → major": {
+    "reason": "musical-notation",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/dictation-lab/page.tsx"
+    ]
+  },
+  "getEditor()": {
+    "reason": "API-method",
+    "paths": [
+      "apps/storybook/stories/RichTextEditor.stories.tsx"
+    ]
+  },
+  "hAlign: end": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "Henry Davis": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Tokenizer.stories.tsx"
+    ]
+  },
+  "Jane Austen": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "MessageList": {
+    "reason": "API-component",
+    "paths": [
+      "apps/storybook/stories/Chat.stories.tsx"
+    ]
+  },
+  "The Shining": {
+    "reason": "book-title",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "transparent": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/Section.stories.tsx"
+    ]
+  },
+  "vAlign: end": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "@Alex Rivera": {
+    "reason": "person-mention",
+    "paths": [
+      "apps/storybook/stories/ChatTokenizedText.stories.tsx"
+    ]
+  },
+  "@Cindy Zhang": {
+    "reason": "person-mention",
+    "paths": [
+      "apps/storybook/stories/ChatTokenizedText.stories.tsx",
+      "apps/storybook/stories/ChatTokenizedText.stories.tsx"
+    ]
+  },
+  "$ next build": {
+    "reason": "command",
+    "paths": [
+      "apps/storybook/stories/LogStream.stories.tsx"
+    ]
+  },
+  "Bennett Cole": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/Typeahead.stories.tsx"
+    ]
+  },
+  "gap=4 (16px)": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Carousel.stories.tsx"
+    ]
+  },
+  "May 25, 2024": {
+    "reason": "date-data",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "October 2024": {
+    "reason": "date-data",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "RichTextView": {
+    "reason": "API-component",
+    "paths": [
+      "apps/storybook/stories/RichTextEditor.playground.tsx",
+      "apps/storybook/stories/RichTextEditor.markdownPlugins.tsx"
+    ]
+  },
+  "sus4 → major": {
+    "reason": "musical-notation",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/dictation-lab/page.tsx"
+    ]
+  },
+  "system_date:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Timestamp.stories.tsx",
+      "apps/storybook/stories/Timestamp.stories.tsx"
+    ]
+  },
+  "system_time:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Timestamp.stories.tsx",
+      "apps/storybook/stories/Timestamp.stories.tsx"
+    ]
+  },
+  "@Alice Rivera": {
+    "reason": "person-mention",
+    "paths": [
+      "apps/storybook/stories/ChatTokenizedText.stories.tsx"
+    ]
+  },
+  "aspect-ratio:": {
+    "reason": "CSS-property",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/BlockDocContext.tsx"
+    ]
+  },
+  "date_weekday:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Timestamp.stories.tsx"
+    ]
+  },
+  "format='date'": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/DateInput.stories.tsx"
+    ]
+  },
+  "Frank Herbert": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "George Orwell": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "getMarkdown()": {
+    "reason": "API-method",
+    "paths": [
+      "apps/storybook/stories/RichTextEditor.stories.tsx"
+    ]
+  },
+  "indeterminate": {
+    "reason": "API-enum",
+    "paths": [
+      "apps/storybook/stories/ProgressBar.stories.tsx"
+    ]
+  },
+  "minor → major": {
+    "reason": "musical-notation",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/dictation-lab/page.tsx"
+    ]
+  },
+  "npm run build": {
+    "reason": "command",
+    "paths": [
+      "apps/storybook/stories/Stepper.stories.tsx"
+    ]
+  },
+  "Today, Apr 14": {
+    "reason": "date-data",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "vAlign center": {
+    "reason": "API-configuration",
+    "paths": [
+      "apps/storybook/stories/HStack.stories.tsx"
+    ]
+  },
+  "vAlign: start": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "axis: vertical": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Center.stories.tsx"
+    ]
+  },
+  "Barbara Liskov": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/useCombobox.stories.tsx"
+    ]
+  },
+  "Carol Williams": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/MoreMenu.stories.tsx",
+      "apps/storybook/stories/Item.stories.tsx",
+      "apps/storybook/stories/DropdownMenu.stories.tsx",
+      "apps/storybook/stories/DropdownMenu.stories.tsx"
+    ]
+  },
+  "export default": {
+    "reason": "code-keyword",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "hAlign: center": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "hAlign: evenly": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "J.R.R. Tolkien": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx",
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "Smart Lock Pro": {
+    "reason": "product-name",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx"
+    ]
+  },
+  "TanStack Query": {
+    "reason": "package-name",
+    "paths": [
+      "apps/storybook/stories/Chat.stories.tsx"
+    ]
+  },
+  "vAlign: center": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "\" · alignment=\"": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Tour.stories.tsx"
+    ]
+  },
+  "Edsger Dijkstra": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/useCombobox.stories.tsx"
+    ]
+  },
+  "hAlign: between": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "January 1, 2023": {
+    "reason": "date-data",
+    "paths": [
+      "apps/storybook/stories/MetadataList.stories.tsx"
+    ]
+  },
+  "justify between": {
+    "reason": "API-configuration",
+    "paths": [
+      "apps/storybook/stories/HStack.stories.tsx"
+    ]
+  },
+  "transition: all": {
+    "reason": "CSS-declaration",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/bugs/page.tsx"
+    ]
+  },
+  "tritone → fifth": {
+    "reason": "musical-notation",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/dictation-lab/page.tsx"
+    ]
+  },
+  "wrap (default):": {
+    "reason": "CSS-property",
+    "paths": [
+      "apps/storybook/stories/Text.stories.tsx"
+    ]
+  },
+  "axis: horizontal": {
+    "reason": "API-assignment",
+    "paths": [
+      "apps/storybook/stories/Center.stories.tsx"
+    ]
+  },
+  "getEditorState()": {
+    "reason": "API-method",
+    "paths": [
+      "apps/storybook/stories/RichTextEditor.stories.tsx"
+    ]
+  },
+  "Patrick Rothfuss": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "The Great Gatsby": {
+    "reason": "book-title",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "Robert Downey Jr.": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/ChatComposerInput.stories.tsx"
+    ]
+  },
+  "system_date_time:": {
+    "reason": "API-property",
+    "paths": [
+      "apps/storybook/stories/Timestamp.stories.tsx",
+      "apps/storybook/stories/Timestamp.stories.tsx"
+    ]
+  },
+  "transition: scale": {
+    "reason": "CSS-declaration",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/LabDemos.tsx"
+    ]
+  },
+  "Yuval Noah Harari": {
+    "reason": "person-name",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "CSS direction: rtl": {
+    "reason": "CSS-declaration",
+    "paths": [
+      "apps/storybook/stories/DropdownMenu.stories.tsx"
+    ]
+  },
+  "The Guns of August": {
+    "reason": "书名",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "F. Scott Fitzgerald": {
+    "reason": "人名",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "The Handmaid's Tale": {
+    "reason": "书名",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "format='system_date'": {
+    "reason": "日期格式API属性和值",
+    "paths": [
+      "apps/storybook/stories/DateInput.stories.tsx"
+    ]
+  },
+  "Impressionen (de-DE)": {
+    "reason": "德语数字格式示例的原始标签",
+    "paths": [
+      "apps/storybook/stories/NumberInput.stories.tsx"
+    ]
+  },
+  "The Name of the Wind": {
+    "reason": "书名",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "format='date_weekday'": {
+    "reason": "日期格式API属性和值",
+    "paths": [
+      "apps/storybook/stories/DateInput.stories.tsx"
+    ]
+  },
+  "presentation='native'": {
+    "reason": "组件属性及其枚举值",
+    "paths": [
+      "apps/storybook/stories/TimeInput.stories.tsx",
+      "apps/storybook/stories/DateTimeInput.stories.tsx",
+      "apps/storybook/stories/DateInput.stories.tsx"
+    ]
+  },
+  "To Kill a Mockingbird": {
+    "reason": "书名",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "transition: transform": {
+    "reason": "CSS属性及其值",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/LabDemos.tsx"
+    ]
+  },
+  "#4821 - main @ 03536f1": {
+    "reason": "构建编号分支及提交哈希",
+    "paths": [
+      "apps/storybook/stories/Drawer.stories.tsx"
+    ]
+  },
+  "<button type=\"button\">": {
+    "reason": "HTML源码示例",
+    "paths": [
+      "apps/storybook/stories/Link.stories.tsx"
+    ]
+  },
+  "<a href=\"/destination\">": {
+    "reason": "HTML源码示例",
+    "paths": [
+      "apps/storybook/stories/Link.stories.tsx"
+    ]
+  },
+  "A Brief History of Time": {
+    "reason": "书名",
+    "paths": [
+      "apps/storybook/stories/PowerSearchWithTable.stories.tsx"
+    ]
+  },
+  "Redux, Zustand, signals": {
+    "reason": "状态管理库及信号技术名称",
+    "paths": [
+      "apps/storybook/stories/Chat.stories.tsx"
+    ]
+  },
+  "{{minWidth: 360, max: 2}}": {
+    "reason": "对象配置源码",
+    "paths": [
+      "apps/storybook/stories/Grid.stories.tsx"
+    ]
+  },
+  "presentation='text-input'": {
+    "reason": "组件属性及其枚举值",
+    "paths": [
+      "apps/storybook/stories/TimeInput.stories.tsx"
+    ]
+  },
+  "paddingOuterX/Y = spacing0": {
+    "reason": "属性配置及令牌值",
+    "paths": [
+      "apps/storybook/stories/Layout.stories.tsx"
+    ]
+  },
+  "paddingOuterX/Y = spacing4": {
+    "reason": "属性配置及令牌值",
+    "paths": [
+      "apps/storybook/stories/Layout.stories.tsx"
+    ]
+  },
+  "paddingOuterX/Y = spacing7": {
+    "reason": "属性配置及令牌值",
+    "paths": [
+      "apps/storybook/stories/Layout.stories.tsx"
+    ]
+  },
+  "'@astryxdesign/core/Button'": {
+    "reason": "包导入路径",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/doc-docs/page.tsx"
+    ]
+  },
+  "MobileNav/MobileNav.tsx:303": {
+    "reason": "源文件路径及行号",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/js-mirror/page.tsx",
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/js-mirror/page.tsx"
+    ]
+  },
+  ":::note Ship on Thursday :::": {
+    "reason": "Markdown自定义指令源码",
+    "paths": [
+      "apps/storybook/stories/RichTextEditor.markdownPlugins.tsx"
+    ]
+  },
+  "GET /v1/projects 200 in 38ms": {
+    "reason": "HTTP请求诊断数据",
+    "paths": [
+      "apps/storybook/stories/LogStream.stories.tsx"
+    ]
+  },
+  "GET /v1/projects 200 in 42ms": {
+    "reason": "HTTP请求诊断数据",
+    "paths": [
+      "apps/storybook/stories/LogStream.stories.tsx"
+    ]
+  },
+  "padding=6 → nested padding=2": {
+    "reason": "属性配置数值",
+    "paths": [
+      "apps/storybook/stories/Section.stories.tsx"
+    ]
+  },
+  "horizontal-labels FormLayout": {
+    "reason": "表单布局API及配置标识",
+    "paths": [
+      "apps/storybook/stories/TimeInput.stories.tsx",
+      "apps/storybook/stories/TimeInput.stories.tsx",
+      "apps/storybook/stories/DateTimeInput.stories.tsx",
+      "apps/storybook/stories/DateTimeInput.stories.tsx",
+      "apps/storybook/stories/DateRangeInput.stories.tsx",
+      "apps/storybook/stories/DateRangeInput.stories.tsx",
+      "apps/storybook/stories/DateInput.stories.tsx",
+      "apps/storybook/stories/DateInput.stories.tsx"
+    ]
+  },
+  "export const easeDefaults = {": {
+    "reason": "导出语句源码",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "María José García de la Fuente": {
+    "reason": "人名",
+    "paths": [
+      "apps/storybook/stories/ChatComposerInput.stories.tsx"
+    ]
+  },
+  "containerStyle and controlStyle": {
+    "reason": "属性标识",
+    "paths": [
+      "apps/storybook/stories/TimeInput.stories.tsx",
+      "apps/storybook/stories/DateTimeInput.stories.tsx",
+      "apps/storybook/stories/DateRangeInput.stories.tsx",
+      "apps/storybook/stories/DateInput.stories.tsx"
+    ]
+  },
+  "$ pnpm install --frozen-lockfile": {
+    "reason": "安装命令源码",
+    "paths": [
+      "apps/storybook/stories/LogStream.stories.tsx"
+    ]
+  },
+  "export const staggerDefaults = {": {
+    "reason": "导出语句源码",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "direction=\"vertical\", hAlign: end": {
+    "reason": "布局属性配置",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "export const durationDefaults = {": {
+    "reason": "导出语句源码",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "Dialog, AlertDialog, CommandPalette": {
+    "reason": "组件API名称列表",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/exit-gap/page.tsx"
+    ]
+  },
+  "direction=\"vertical\", hAlign: start": {
+    "reason": "布局属性配置",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "CSS Highlight API": {
+    "reason": "浏览器API正式名称",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/pages/codeblock-perf/page.tsx"
+    ]
+  },
+  "BottomSheet/BottomSheetPanel.tsx:326": {
+    "reason": "源文件路径及行号",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/js-mirror/page.tsx"
+    ]
+  },
+  "direction=\"vertical\", hAlign: center": {
+    "reason": "布局属性配置",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "presentation='adaptive-bottom-sheet'": {
+    "reason": "组件属性及其枚举值",
+    "paths": [
+      "apps/storybook/stories/TimeInput.stories.tsx",
+      "apps/storybook/stories/DateTimeInput.stories.tsx",
+      "apps/storybook/stories/DateInput.stories.tsx"
+    ]
+  },
+  "direction=\"vertical\", hAlign: stretch": {
+    "reason": "布局属性配置",
+    "paths": [
+      "apps/storybook/stories/Stack.stories.tsx"
+    ]
+  },
+  "Neue Nachrichten unterhalb dieser Stelle": {
+    "reason": "显式德语消息示例",
+    "paths": [
+      "apps/storybook/stories/ChatLayout.stories.tsx"
+    ]
+  },
+  "(option: SelectorOptionData) => ReactNode": {
+    "reason": "函数类型签名",
+    "paths": [
+      "apps/storybook/stories/Selector.stories.tsx"
+    ]
+  },
+  "$$ \\sum_{i=1}^{n} i = \\frac{n(n+1)}{2} $$": {
+    "reason": "数学公式源码",
+    "paths": [
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "Thisisaverylongwordthatneedstobreakatanylevel": {
+    "reason": "连续英文长词用于验证换行算法的测试数据",
+    "paths": [
+      "apps/storybook/stories/Text.stories.tsx"
+    ]
+  },
+  "// group rather than widening DurationVarName.": {
+    "reason": "代码注释原文",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "Lightbox/Lightbox.tsx:180-194, applied at :691": {
+    "reason": "源文件路径及行号",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/bugs/page.tsx"
+    ]
+  },
+  "Thisisaverylongwordthatneedstobreakatwordlevel": {
+    "reason": "连续英文长词用于验证按词换行的测试数据",
+    "paths": [
+      "apps/storybook/stories/Text.stories.tsx"
+    ]
+  },
+  "// @astryxdesign/core/src/theme/tokens.stylex.ts": {
+    "reason": "源文件路径注释",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "html,body,#root,#root>[data-astryx-theme]{height:100%}": {
+    "reason": "CSS规则源码",
+    "paths": [
+      "apps/sandbox/src/app/(fullscreen)/PreviewShell.tsx"
+    ]
+  },
+  "export const easeVars = stylex.defineVars(easeDefaults);": {
+    "reason": "变量导出源码",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "// these — the same shape typeScaleDefaults uses for type.": {
+    "reason": "源码注释",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "Unbreakable-label-that-cannot-wrap-to-fit-beside-the-trigger": {
+    "reason": "不可断行标签用于验证溢出与换行行为的测试数据",
+    "paths": [
+      "apps/storybook/stories/Layer.stories.tsx"
+    ]
+  },
+  "export const staggerVars = stylex.defineVars(staggerDefaults);": {
+    "reason": "变量导出源码",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "Report_2026_quarterly_revenue_by_region_and_product_line_final": {
+    "reason": "报告文件名",
+    "paths": [
+      "apps/storybook/stories/Heading.stories.tsx"
+    ]
+  },
+  ":::note This callout and mention are typed extension nodes. :::": {
+    "reason": "Markdown自定义指令源码",
+    "paths": [
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "export const durationVars = stylex.defineVars(durationDefaults);": {
+    "reason": "变量导出源码",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "Pneumonoultramicroscopicsilicovolcanoconiosisdiagnosisunavailable": {
+    "reason": "超长英文术语用于验证截断和换行的测试数据",
+    "paths": [
+      "apps/storybook/stories/Banner.stories.tsx"
+    ]
+  },
+  "Verkehrsinfrastrukturfinanzierungsgesellschaftsvorstandsvorsitzender": {
+    "reason": "德语超长词用于验证不可断行内容的测试数据",
+    "paths": [
+      "apps/storybook/stories/Banner.stories.tsx"
+    ]
+  },
+  "// Additions only. The nine primitives and --ease-standard do not move.": {
+    "reason": "源码注释",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "// Semantic layer. Aliased, so the motion scale a theme sets still owns": {
+    "reason": "源码注释",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  "// Stagger is a delay between siblings, not a duration, so it gets its own": {
+    "reason": "源码注释",
+    "paths": [
+      "apps/sandbox/src/app/(sandbox)/pages/motion-lab/export/page.tsx"
+    ]
+  },
+  ":::note Native syntax and an adapted Remark transform share one ordered list. :::": {
+    "reason": "Markdown自定义指令源码",
+    "paths": [
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "[data-testid=\"gliding-rows\"] tbody { border-bottom: 3px solid rgb(22, 163, 74); }": {
+    "reason": "CSS规则源码",
+    "paths": [
+      "apps/storybook/stories/TableRowExpansion.stories.tsx"
+    ]
+  },
+  "Unbreakable: Donaudampfschiffahrtselektrizitaetenhauptbetriebswerkbauunterbeamtengesellschaft": {
+    "reason": "不可断行的德语长词用于布局验证的数据",
+    "paths": [
+      "apps/storybook/stories/Carousel.stories.tsx"
+    ]
+  },
+  "[data-testid=\"gliding-rows\"] tbody tr:nth-child(3) td { border-bottom-color: rgb(220, 38, 38); }": {
+    "reason": "CSS规则源码",
+    "paths": [
+      "apps/storybook/stories/TableRowExpansion.stories.tsx"
+    ]
+  },
+  "[data-testid=\"pinned-dividers-live\"] tbody tr:hover td { border-bottom-color: rgb(147, 51, 234); }": {
+    "reason": "CSS规则源码",
+    "paths": [
+      "apps/storybook/stories/TableStickyColumns.stories.tsx"
+    ]
+  },
+  "[data-testid=\"pinned-dividers\"] tbody tr:nth-child(2) { border-bottom: 2px solid rgb(220, 38, 38); }": {
+    "reason": "CSS规则源码",
+    "paths": [
+      "apps/storybook/stories/TableStickyColumns.stories.tsx"
+    ]
+  },
+  "[data-testid=\"pinned-dividers-live\"] tbody tr:first-child td { border-top: 3px solid rgb(234, 88, 12); }": {
+    "reason": "CSS规则源码",
+    "paths": [
+      "apps/storybook/stories/TableStickyColumns.stories.tsx"
+    ]
+  },
+  "[data-testid=\"pinned-dividers-live\"] tbody tr:nth-child(4) td { border-top: 3px solid rgb(234, 88, 12); }": {
+    "reason": "CSS规则源码",
+    "paths": [
+      "apps/storybook/stories/TableStickyColumns.stories.tsx"
+    ]
+  },
+  "[data-testid=\"pinned-dividers-live\"] tbody tr:nth-child(3) td { border-bottom: 2px solid rgb(22, 163, 74); }": {
+    "reason": "CSS 验证规则原文",
+    "paths": [
+      "apps/storybook/stories/TableStickyColumns.stories.tsx"
+    ]
+  },
+  "[data-testid=\"pinned-dividers-live\"] tbody tr:nth-child(3) td { border-top: 3px solid var(--color-border); }": {
+    "reason": "CSS 验证规则原文",
+    "paths": [
+      "apps/storybook/stories/TableStickyColumns.stories.tsx"
+    ]
+  },
+  "hasSnap (native snap), hasSnap={useSnapPaging()} (one view per flick) or hasSnap={useSnapPaging({pages: \"item\"})}": {
+    "reason": "API 调用原文",
+    "paths": [
+      "apps/storybook/stories/Carousel.stories.tsx"
+    ]
+  },
+  "[data-testid=\"panel-divider-scheme\"] tbody tr:not([data-expansion-panel]) > td { border-bottom-color: var(--color-text-secondary); border-bottom-style: dashed; }": {
+    "reason": "CSS 验证规则原文",
+    "paths": [
+      "apps/storybook/stories/TableRowExpansion.stories.tsx"
+    ]
+  },
+  "@layer astryx-theme { .themed-marks-demo .astryx-progress-bar-mark { background-color: red; --_progressbar-mark-width: 3px; --_progressbar-mark-height: 14px; } }": {
+    "reason": "CSS 主题规则原文",
+    "paths": [
+      "apps/storybook/stories/ProgressBar.stories.tsx"
+    ]
+  },
+  "[data-testid=\"pinned-dividers-live\"] tbody tr { border-bottom: 2px solid rgb(37, 99, 235); } [data-testid=\"pinned-dividers-live\"] tbody tr:hover { border-bottom-color: rgb(220, 38, 38); }": {
+    "reason": "CSS 验证规则原文",
+    "paths": [
+      "apps/storybook/stories/TableStickyColumns.stories.tsx"
+    ]
+  },
+  "# Build flow ```diagram Checkout to deploy Checkout --> Test --> Deploy ``` The plugin renderer presents typed data only for declared languages. Other fences keep the ordinary copyable code fallback: ```text pnpm test ```": {
+    "reason": "包含可复制插件代码的 Markdown 源码",
+    "paths": [
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "# Plugin composition Hello @{Ada}. Ordinary **Markdown** keeps its behavior, while TODO becomes a transform-owned node. :::note This callout and mention are typed extension nodes. ::: Protected contexts stay literal: `TODO @{Linus}` and [TODO @{Grace}](/people).": {
+    "reason": "包含受保护插件字面量的 Markdown 源码",
+    "paths": [
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "# Build flow The fence plugin claims `diagram` fences, so they render through the plugin even though the host supplies its own code renderer: ```diagram Checkout to deploy Checkout --> Test --> Deploy ``` Every fence no plugin claims renders through the host code renderer: ```ts const stage = \"deploy\"; ```": {
+    "reason": "包含主机代码渲染器示例的 Markdown 源码",
+    "paths": [
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "I'll read the Button component and check the focus styles. Added a `:focus-visible` style with a 2px solid outline and 2px offset. All 24 Button tests pass. ```css :focus-visible { outline: 2px solid var(--color-ring-focus); outline-offset: 2px; } ``` Here's the test breakdown: | Suite | Tests | Duration | Status | |-------|-------|----------|--------| | Button.test.tsx | 18 | 1.2s | ✓ Pass | | Button.a11y.test.tsx | 4 | 0.8s | ✓ Pass | | Button.snapshot.test.tsx | 2 | 0.3s | ✓ Pass | The focus ring meets **WCAG 2.4.7** requirements and uses the theme's focus color token.": {
+    "reason": "包含焦点样式和测试表格的聊天示例源码",
+    "paths": [
+      "apps/storybook/stories/ChatLayout.stories.tsx"
+    ]
+  },
+  "[data-testid=\"pinned-dividers-revealed\"] tbody tr:nth-child(2) { border-bottom: 2px solid rgb(220, 38, 38); } [data-testid=\"pinned-dividers-revealed\"] [data-row-color=\"green\"] tbody tr:nth-child(2) { border-bottom-color: rgb(22, 163, 74); } [data-testid=\"pinned-dividers-revealed\"] [data-border-on=\"cells\"] tbody tr:nth-child(2) { border-bottom: 0; } [data-testid=\"pinned-dividers-revealed\"] [data-border-on=\"cells\"] tbody tr:nth-child(2) > td { border-bottom: 2px solid rgb(220, 38, 38); } [data-testid=\"pinned-dividers-revealed\"] [data-border-on=\"cells\"][data-row-color=\"green\"] tbody tr:nth-child(2) > td { border-bottom-color: rgb(22, 163, 74); }": {
+    "reason": "CSS 验证规则原文",
+    "paths": [
+      "apps/storybook/stories/TableStickyColumns.stories.tsx"
+    ]
+  },
+  "This keeps all your form logic in one place. The reducer is pure and easy to test — just pass in state and action, assert on the output. | Hook | Use case | Re-renders | Complexity | Best for | |------|----------|------------|------------|----------| | `useState` | Simple values | On every set | Low | Toggles, inputs, counters | | `useReducer` | Complex state logic | On dispatch | Medium | Forms, multi-field state | | `useContext` | Shared subtree state | All consumers | Low | Theme, auth, locale | | `useSyncExternalStore` | External stores | On snapshot change | High | Redux, Zustand, signals | | `useRef` | Mutable values | Never | Low | DOM refs, timers, previous values |": {
+    "reason": "含原始 Hook API 的 Markdown 表格源码，由实际渲染节点单独翻译",
+    "paths": [
+      "apps/storybook/stories/Chat.stories.tsx"
+    ]
+  },
+  "Bash": {
+    "reason": "编程语言名称",
+    "paths": [
+      "apps/storybook/stories/CodeBlock.stories.tsx"
+    ]
+  },
+  "One Dark Pro": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Dracula": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Monokai": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Nord": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Tokyo Night": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Catppuccin Mocha": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Git Hub Light": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Git Hub Dark": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Solarized Light": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "One Light": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Catppuccin Latte": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Tokyo Night Light": {
+    "reason": "代码高亮主题名称",
+    "paths": [
+      "apps/storybook/stories/CodeEditorTheme.stories.tsx",
+      "apps/storybook/stories/CodeTheme.stories.tsx"
+    ]
+  },
+  "Capsize": {
+    "reason": "字体排版库名称",
+    "paths": [
+      "apps/storybook/stories/Heading.stories.tsx",
+      "apps/storybook/stories/Text.stories.tsx"
+    ]
+  },
+  "Accessibility / Nested viewport landmark": {
+    "reason": "专用嵌套视口无障碍地标验证用例",
+    "paths": [
+      "apps/storybook/stories/Toast.stories.tsx"
+    ]
+  },
+  "vega-datasets": {
+    "reason": "数据集包名称",
+    "paths": [
+      "apps/storybook/stories/Chart.stories.tsx"
+    ]
+  },
+  "() => void": {
+    "reason": "回调类型",
+    "paths": [
+      "apps/storybook/stories/CodeBlock.stories.tsx"
+    ]
+  },
+  "( code: string, language: string, ) => {type: string; start: number; end: number}[]": {
+    "reason": "自定义分词函数类型",
+    "paths": [
+      "apps/storybook/stories/CodeBlock.stories.tsx"
+    ]
+  },
+  "28px,": {
+    "reason": "尺寸数值",
+    "paths": [
+      "apps/storybook/stories/CommentPin.stories.tsx"
+    ]
+  },
+  "32px,": {
+    "reason": "尺寸数值",
+    "paths": [
+      "apps/storybook/stories/CommentPin.stories.tsx"
+    ]
+  },
+  "( href: string, event: React.MouseEvent<HTMLAnchorElement>, ) => void | false": {
+    "reason": "点击处理函数类型",
+    "paths": [
+      "apps/storybook/stories/MarkdownCitations.stories.tsx",
+      "apps/storybook/stories/Markdown.stories.tsx"
+    ]
+  },
+  "vega.parse(spec, parseConfig, parseOptions) new vega.View(runtime, { ...viewOptions, container })": {
+    "reason": "Vega API 调用代码",
+    "paths": [
+      "apps/storybook/stories/VegaChart.stories.tsx"
+    ]
+  },
+  "border-emp": {
+    "reason": "主题令牌简写标识",
+    "paths": [
+      "apps/sandbox/src/components/ThemePalettePreview.tsx"
+    ]
+  },
+  "bad-email": {
+    "reason": "输入校验样本值",
+    "paths": [
+      "apps/storybook/stories/Field.stories.tsx"
+    ]
+  },
+  "Core/TopNavMenu": {
+    "reason": "Storybook 技术路径",
+    "paths": [
+      "apps/storybook/stories/TopNavMenu.stories.tsx"
+    ]
+  },
+  "file-text": {
+    "reason": "图标注册表标识",
+    "paths": [
+      "apps/storybook/stories/XIFSpec.stories.tsx"
+    ]
+  },
+  "on-track": {
+    "reason": "步骤条布局 API 值",
+    "paths": [
+      "apps/storybook/stories/Stepper.stories.tsx"
+    ]
+  },
+  "shield-check": {
+    "reason": "图标注册表标识",
+    "paths": [
+      "apps/storybook/stories/XIFSpec.stories.tsx"
+    ]
+  },
+  "shield-x": {
+    "reason": "图标注册表标识",
+    "paths": [
+      "apps/storybook/stories/XIFSpec.stories.tsx"
+    ]
+  },
+  "valid-user": {
+    "reason": "输入校验样本值",
+    "paths": [
+      "apps/storybook/stories/Field.stories.tsx"
+    ]
+  },
+  "Arbeitsbereichsbenachrichtigungseinstellungen gespeichert": {
+    "reason": "用于长单词换行测量的德语数据",
+    "paths": [
+      "apps/storybook/stories/Toast.stories.tsx"
+    ]
+  },
+  ":root { color-scheme: light; }": {
+    "reason": "Storybook 头部样式代码",
+    "paths": [
+      "apps/storybook/.storybook/main.ts"
+    ]
+  },
+  "a_very_long_string_like_this_that_overflows_the_column_without_any_spaces_or_hyphens": {
+    "reason": "用于溢出测量的连续长字符串",
+    "paths": [
+      "apps/storybook/stories/Table.stories.tsx"
+    ]
+  },
+  "const x = 1; // Inline code (14px monospace)": {
+    "reason": "行内代码示例原文",
+    "paths": [
+      "apps/storybook/stories/Text.stories.tsx"
+    ]
+  }
+}

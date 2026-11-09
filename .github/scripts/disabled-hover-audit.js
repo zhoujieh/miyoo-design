@@ -265,7 +265,7 @@ async function auditStory(context, port, entry, limits) {
   const violations = [];
   let disabledElements = 0;
   try {
-    await page.goto(`http://127.0.0.1:${port}/iframe.html?id=${entry.id}&viewMode=story`, {
+    await page.goto(`http://127.0.0.1:${port}/iframe.html?id=${entry.id}&viewMode=story&globals=siteLocale:en`, {
       waitUntil: 'load',
       timeout: limits.timeout,
     });

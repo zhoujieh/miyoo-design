@@ -3,9 +3,7 @@
 'use client';
 
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useSyncExternalStore,
@@ -14,12 +12,11 @@ import {
 import {InternationalizationProvider} from '@astryxdesign/core/i18n';
 import zhCN from '@astryxdesign/core/locales/zh-CN.generated.js';
 import {componentRuntimeZhCN} from '../lib/i18n/component-runtime.zh-CN';
-import {
-  DEFAULT_LOCALE,
-  type MessageValues,
-  type SiteLocale,
-} from '../lib/i18n/locale';
+import {type MessageValues, type SiteLocale} from '../lib/i18n/locale';
 import {translate} from '../lib/i18n/messages';
+import {LocaleContext, useLocale} from './LocaleContext';
+import {LocalizedFeedback} from './LocalizedFeedback';
+export {useLocale} from './LocaleContext';
 import {
   getBrowserLocale,
   getServerLocale,
@@ -27,17 +24,6 @@ import {
   subscribeToLocale,
 } from '../lib/i18n/localeStore';
 
-type LocaleContextValue = {
-  locale: SiteLocale;
-  setLocale: (locale: SiteLocale) => void;
-  t: (message: string, values?: MessageValues) => string;
-};
-
-const LocaleContext = createContext<LocaleContextValue>({
-  locale: DEFAULT_LOCALE,
-  setLocale: () => {},
-  t: (message, values) => translate(message, DEFAULT_LOCALE, values),
-});
 const componentMessages = {'zh-CN': {...zhCN, ...componentRuntimeZhCN}};
 
 export function LocaleProvider({children}: {children: ReactNode}) {
@@ -48,6 +34,7 @@ export function LocaleProvider({children}: {children: ReactNode}) {
   );
   return (
     <LocaleScope locale={locale} setLocale={setBrowserLocale}>
+      <LocalizedFeedback />
       {children}
     </LocaleScope>
   );
@@ -85,10 +72,6 @@ export function LocaleScope({
       </InternationalizationProvider>
     </LocaleContext>
   );
-}
-
-export function useLocale(): LocaleContextValue {
-  return useContext(LocaleContext);
 }
 
 /** A small client leaf for text authored by otherwise static Server Components. */

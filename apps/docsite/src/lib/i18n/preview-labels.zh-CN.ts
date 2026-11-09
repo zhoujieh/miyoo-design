@@ -13,7 +13,6 @@ export const previewLabelsZhCN: Readonly<Record<string, string>> = {
   component: '组件',
   components: '组件',
   Content: '内容',
-  Description: '描述',
   Dialog: '对话框',
   Document: '文档',
   Divider: '分隔线',
@@ -55,9 +54,39 @@ export const previewLabelsZhCN: Readonly<Record<string, string>> = {
 
 /** Labels whose meaning belongs to a particular template, not site navigation. */
 const galleryLabels = {Home: '家居'};
+const chatDensityLabels = {
+  COMPACT: '紧凑',
+  compact: '紧凑',
+  BALANCED: '均衡',
+  balanced: '均衡',
+  SPACIOUS: '宽松',
+  spacious: '宽松',
+};
+// These are the demonstrated provider's actual output values, not site copy.
+const internationalizationOutput = {
+  'Select…': 'Select…',
+  'Choose...': 'Choose...',
+};
 export const previewTemplateLabelsZhCN: Readonly<
   Record<string, Readonly<Record<string, string>>>
 > = {
+  'Core/Chat': chatDensityLabels,
+  Chat: chatDensityLabels,
+  'Core/FormLayout': {Editor: '编辑者'},
+  FormLayout: {Editor: '编辑者'},
+  'Core/CheckboxList': {Editor: '编辑者'},
+  CheckboxList: {Editor: '编辑者'},
+  'Core/MultiSelector': {Editor: '编辑者'},
+  MultiSelector: {Editor: '编辑者'},
+  'Core/SegmentedControl': {Viewer: '查看'},
+  SegmentedControl: {Viewer: '查看'},
+  'canvas-editor': {Weight: '字重'},
+  CanvasEditor: {Weight: '字重'},
+  'Core/CheckboxInput': {Indeterminate: '部分选中'},
+  CheckboxInput: {Indeterminate: '部分选中'},
   'classic-gallery': galleryLabels,
   ClassicGalleryTemplate: galleryLabels,
+  InternationalizationProvider: internationalizationOutput,
+  InternationalizationProviderShippedLocale: internationalizationOutput,
+  InternationalizationProviderOverrides: internationalizationOutput,
 };

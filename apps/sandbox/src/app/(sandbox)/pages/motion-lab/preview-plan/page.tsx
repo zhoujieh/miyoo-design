@@ -15,6 +15,7 @@
  */
 
 import {COST_LABEL, COST_VARIANT} from '../motionCost';
+import {useSandboxLocale} from '@/Localization';
 import {useMemo, useState} from 'react';
 import {Badge} from '@astryxdesign/core/Badge';
 import {Banner} from '@astryxdesign/core/Banner';
@@ -76,6 +77,7 @@ function Field({label, children}: {label: string; children: string}) {
 }
 
 function RowCard({row}: {row: PreviewRow}) {
+  const {t} = useSandboxLocale();
   const measurement = measure(row);
   return (
     <Card padding={4}>
@@ -96,23 +98,25 @@ function RowCard({row}: {row: PreviewRow}) {
             {row.motionCost !== 'idle' && (
               <Badge
                 variant={COST_VARIANT[row.motionCost]}
-                label={`${COST_LABEL[row.motionCost]} idle cost`}
+                label={t('{0} idle cost', {'0': t(COST_LABEL[row.motionCost])})}
               />
             )}
           </HStack>
           <HStack gap={3} wrap="wrap">
             <Text type="supporting" color="secondary">
-              {`Today: ${row.today}`}
+              {t('Today: {0}', {'0': t(row.today)})}
             </Text>
           </HStack>
           {row.motionCostWhy != null && (
             <Text type="supporting" color="secondary">
-              <strong>{`${COST_LABEL[row.motionCost]} idle cost: `}</strong>
+              <strong>
+                {t('{0} idle cost:', {'0': t(COST_LABEL[row.motionCost])})}{' '}
+              </strong>
               {row.motionCostWhy}
             </Text>
           )}
           <Text type="supporting" color="secondary">
-            {`Gap: ${row.gap}`}
+            {t('Gap: {0}', {'0': t(row.gap)})}
           </Text>
         </VStack>
 

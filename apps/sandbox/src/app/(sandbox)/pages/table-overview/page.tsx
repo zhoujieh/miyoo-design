@@ -2,6 +2,8 @@
 
 'use client';
 
+import {matchesPreviewQuery} from '../../../../../../docsite/src/lib/i18n/previewSearch';
+
 import {useState, useMemo} from 'react';
 
 import {VStack, HStack} from '@astryxdesign/core/Layout';
@@ -435,12 +437,8 @@ export default function TableOverviewPage() {
     if (!search.trim()) {
       return rows;
     }
-    const q = search.toLowerCase();
-    return rows.filter(
-      row =>
-        row.title.toLowerCase().includes(q) ||
-        row.authorName.toLowerCase().includes(q) ||
-        row.prId.toLowerCase().includes(q),
+    return rows.filter(row =>
+      matchesPreviewQuery(search, [row.title, row.authorName, row.prId]),
     );
   };
 

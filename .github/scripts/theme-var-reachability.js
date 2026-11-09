@@ -178,7 +178,7 @@ async function probe(context, entry, index) {
     const page = await context.newPage();
     try {
       await page.goto(
-        `http://localhost:${port}/iframe.html?id=${id}&viewMode=story`,
+        `http://localhost:${port}/iframe.html?id=${id}&viewMode=story&globals=siteLocale:en`,
         {waitUntil: 'networkidle', timeout: 30000},
       );
       const result = await page.evaluate(reachInPage, [

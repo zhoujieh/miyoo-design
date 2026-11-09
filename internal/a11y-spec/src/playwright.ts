@@ -28,6 +28,17 @@ export * from '@playwright/test';
 export async function keepRequestsLocal(
   context: BrowserContext,
 ): Promise<void> {
+  // Upstream behavior fixtures assert their authored English labels. Locale
+  // browser coverage explicitly selects Chinese in its own contexts.
+  await context.addInitScript(() => {
+    try {
+      if (localStorage.getItem('miyoo-docsite-locale') == null) {
+        localStorage.setItem('miyoo-docsite-locale', 'en');
+      }
+    } catch {
+      /* Opaque or blocked-storage documents need no stored choice. */
+    }
+  });
   await routeRemoteImages(context, undefined, {abortOther: true});
 }
 

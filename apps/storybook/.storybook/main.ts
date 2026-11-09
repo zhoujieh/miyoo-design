@@ -108,7 +108,13 @@ export const workspaceAliases: WorkspaceAlias[] = [
 ];
 
 const stylexAliases: Record<string, string[]> = {};
-const viteAliases: Record<string, string> = {};
+const viteAliases: Record<string, string> = {
+  // This public locale export lives under i18n in source, not src/locales.
+  '@astryxdesign/core/locales/zh-CN.generated.js': path.join(
+    rootDir,
+    'packages/core/src/i18n/generated-locales/zh-CN.generated.ts',
+  ),
+};
 for (const {pkg, src, stylex, vite} of workspaceAliases) {
   const source = path.resolve(rootDir, src);
   viteAliases[pkg] = vite ? path.resolve(rootDir, vite) : source;
@@ -203,6 +209,8 @@ const config: StorybookConfig = {
       resolve: {
         ...config.resolve,
         alias: {
+          '@astryxdesign/core/locales/zh-CN.generated.js':
+            viteAliases['@astryxdesign/core/locales/zh-CN.generated.js'],
           ...config.resolve?.alias,
           ...viteAliases,
         },

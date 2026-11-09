@@ -2,6 +2,8 @@
 
 'use client';
 
+import {InternationalizationProvider} from '@astryxdesign/core/i18n';
+
 /**
  * @file page.tsx
  * @input Deterministic Markdown fixtures, selectable plugin profiles, and streamed bursts
@@ -496,23 +498,25 @@ export default function MarkdownPerfPage() {
             </VStack>
           </Card>
 
-          <Card ref={surfaceRef} height={560} padding={4}>
-            {plugins.length === 0 ? (
-              <Markdown
-                key={runKey}
-                isStreaming={isStreaming}
-                contentWidth={760}>
-                {renderedSource}
-              </Markdown>
-            ) : (
-              <Markdown
-                key={runKey}
-                isStreaming={isStreaming}
-                contentWidth={760}
-                plugins={plugins}>
-                {renderedSource}
-              </Markdown>
-            )}
+          <Card ref={surfaceRef} height={560} padding={4} data-i18n-preserve="">
+            <InternationalizationProvider locale="en">
+              {plugins.length === 0 ? (
+                <Markdown
+                  key={runKey}
+                  isStreaming={isStreaming}
+                  contentWidth={760}>
+                  {renderedSource}
+                </Markdown>
+              ) : (
+                <Markdown
+                  key={runKey}
+                  isStreaming={isStreaming}
+                  contentWidth={760}
+                  plugins={plugins}>
+                  {renderedSource}
+                </Markdown>
+              )}
+            </InternationalizationProvider>
           </Card>
         </Grid>
       </VStack>

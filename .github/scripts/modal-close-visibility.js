@@ -192,7 +192,7 @@ function recordHostExitDisplay() {
 async function probe(page, target) {
   await page.addInitScript(recordHostExitDisplay);
   await page.goto(
-    `http://localhost:${port}/iframe.html?id=${target.story}&viewMode=story`,
+    `http://localhost:${port}/iframe.html?id=${target.story}&viewMode=story&globals=siteLocale:en`,
     {waitUntil: 'networkidle', timeout: 15000},
   );
 

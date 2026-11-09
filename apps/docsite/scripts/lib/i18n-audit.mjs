@@ -9,7 +9,9 @@ import {fileURLToPath} from 'node:url';
 export const normalize = value => typeof value === 'string'
   ? value.replace(/\s+/g, ' ').trim() : '';
 
+const technicalValues = JSON.parse(readFileSync(resolve(dirname(fileURLToPath(import.meta.url)), '../../src/lib/i18n/preserved-technical-values.json'), 'utf8'));
 const technicalNames = new Set([
+  ...technicalValues,
   'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML', 'StyleX',
   'Tailwind', 'GitHub', 'MiYoo', 'Astryx', 'API', 'CLI', 'MCP', 'Vercel',
   'Storybook', 'Virtual DOM', 'markdown', 'canvas-editor', 'Astryx CLI', 'npm', 'pnpm', 'Inter', 'Roboto', 'DM Sans', 'Figtree', 'Poppins',
@@ -278,17 +280,32 @@ function decodeJsxEntities(value) {
 const visibleKeys = new Set(['label', 'title', 'description', 'placeholder', 'caption',
   'heading', 'subheading', 'message', 'tooltip', 'helperText', 'emptyLabel',
   'aria-label', 'ariaLabel', 'error', 'success', 'hint', 'text', 'alt',
-  'summary', 'header', 'emptyTitle', 'emptyDescription', 'errorMessage', 'successMessage']);
+  'summary', 'header', 'body', 'content', 'children', 'subtitle', 'labelTooltip', 'disabledMessage',
+  'emptyTitle', 'emptyDescription', 'errorMessage', 'successMessage']);
 const codeTags = new Set(['code', 'pre', 'Code', 'CodeBlock']);
 
 /** Return source candidates and raw JSX evidence separately from catalog coverage. */
 export function scanUiSource(source, file = 'source.tsx', context = {}) {
   const {tree, errors} = parseSource(source, file);
   const entries = [], dynamic = [];
+  const storyMetaNames = new Set(['meta']);
+  for (const statement of tree.statements) {
+    if (ts.isExportAssignment(statement) && ts.isIdentifier(unwrap(statement.expression))) {
+      storyMetaNames.add(unwrap(statement.expression).text);
+    }
+  }
+  function storyOwners(node) {
+    if (!/\.stories\.[cm]?[jt]sx?$/.test(file)) return {};
+    const owners = [];
+    for (let ancestor = node; ancestor; ancestor = ancestor.parent) {
+      if ((ts.isVariableDeclaration(ancestor) || ts.isFunctionDeclaration(ancestor)) && ts.isIdentifier(ancestor.name ?? {})) owners.push(ancestor.name.text);
+    }
+    return {owners};
+  }
   function emit(node, value, field, binding = 'data', extra = {}) {
     if (typeof value !== 'string') return;
     const loc = tree.getLineAndCharacterOfPosition(node.getStart(tree));
-    entries.push({source: value, field, binding, line: loc.line + 1, ...extra});
+    entries.push({source: value, field, binding, line: loc.line + 1, ...storyOwners(node), ...extra});
   }
   function directExpression(node, field, binding) {
     node = unwrap(node);
@@ -318,7 +335,7 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
         const parts = alternatives.length && alternatives.every(value => value != null) ? alternatives : [`{${i}}`];
         patterns = patterns.flatMap(pattern => parts.map(part => pattern + part + span.literal.text));
       }
-      for (const pattern of new Set(patterns)) dynamic.push({field, line: tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1,
+      for (const pattern of new Set(patterns)) dynamic.push({field, ...storyOwners(node), line: tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1,
         expression: node.getText(tree), pattern});
     }
   }
@@ -366,7 +383,10 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
     }
     const showcaseCopy = file.replace(/\\/g, '/').endsWith('/components/themeShowcaseContent.ts') &&
       ['name', 'meta', 'location'].includes(nameOf(node.name));
-    if (ts.isPropertyAssignment(node) && (visibleKeys.has(nameOf(node.name)) || showcaseCopy)) {
+    const sandboxPageName =
+      file.replace(/\\/g, '/').endsWith('/app/sandboxPages.ts') &&
+      nameOf(node.name) === 'name';
+    if (ts.isPropertyAssignment(node) && (visibleKeys.has(nameOf(node.name)) || showcaseCopy || sandboxPageName)) {
       const value = textOf(node.initializer);
       if (value != null) {
         let owner = node;
@@ -385,9 +405,37 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
           consumer.includes('RATIO_OPTIONS.map(opt =>') &&
           consumer.includes('opt.value.toFixed(3)') &&
           consumer.includes("t(opt.label.split(' — ')[1] ?? opt.label)");
+        const storyFile = /\.stories\.[cm]?[jt]sx?$/.test(file);
+        const storyPath =
+          storyFile &&
+          nameOf(node.name) === 'title' &&
+          ((storyMetaNames.has(nameOf(owner?.name)) &&
+            unwrap(owner.initializer) === node.parent) ||
+            ts.isExportAssignment(node.parent?.parent ?? {}));
+        let docsSource = false;
+        if (storyFile && nameOf(node.name) === 'description') {
+          for (
+            let ancestor = node.parent;
+            ancestor;
+            ancestor = ancestor.parent
+          ) {
+            if (
+              ts.isPropertyAssignment(ancestor) &&
+              nameOf(ancestor.name) === 'argTypes'
+            )
+              docsSource = true;
+          }
+        }
         emit(node, composed ? ratio[2] : value,
+          storyPath
+            ? 'storybook story path'
+            : docsSource
+              ? 'storybook documentation source'
+              :
           composed ? 'formatted ratio caption' : 'object ' + nameOf(node.name),
           composed ? 'lookup' : 'data');
+      } else {
+        directExpression(node.initializer, 'object ' + nameOf(node.name), 'data');
       }
     }
     ts.forEachChild(node, walk);
@@ -423,4 +471,45 @@ export function scanBrandSource(source, file) {
   if (!content?.en || !content['zh-CN']) errors.push('Both en and zh-CN brand catalogs are required');
   else visit(content.en, content['zh-CN'], '');
   return {pairs, errors};
+}
+
+
+/** Only declarations reachable exclusively from preserved verification stories. */
+export function exclusiveStoryOwners(source, file, stories) {
+  const {tree, errors} = parseSource(source, file);
+  if (errors.length) throw new Error(errors.join('\n'));
+  const declarations = new Map();
+  for (const statement of tree.statements) {
+    if (ts.isVariableStatement(statement)) for (const declaration of statement.declarationList.declarations) {
+      if (ts.isIdentifier(declaration.name) && declaration.initializer) declarations.set(declaration.name.text, declaration.initializer);
+    }
+    if (ts.isFunctionDeclaration(statement) && statement.name) declarations.set(statement.name.text, statement);
+  }
+  const meta = tree.statements.find(statement => ts.isExportAssignment(statement) && !statement.isExportEquals)?.expression;
+  declarations.set('__meta__', meta);
+  const graph = new Map();
+  for (const [name, node] of declarations) {
+    const references = new Set();
+    const walk = part => {
+      if (!part) return;
+      if (ts.isIdentifier(part) && declarations.has(part.text) && part.text !== name) references.add(part.text);
+      ts.forEachChild(part, walk);
+    };
+    walk(node); graph.set(name, references);
+  }
+  const usage = new Map();
+  for (const story of stories) {
+    const reached = new Set();
+    const visit = name => {
+      if (reached.has(name)) return;
+      reached.add(name);
+      for (const dependency of graph.get(name) ?? []) visit(dependency);
+    };
+    visit(story.exportName); visit('__meta__');
+    for (const name of reached) {
+      const uses = usage.get(name) ?? [];
+      uses.push(story.original); usage.set(name, uses);
+    }
+  }
+  return new Set([...usage].filter(([, uses]) => uses.length > 0 && uses.every(Boolean)).map(([name]) => name));
 }

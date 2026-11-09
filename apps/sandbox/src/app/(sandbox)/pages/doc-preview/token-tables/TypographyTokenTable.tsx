@@ -143,7 +143,7 @@ export function TypographyTokenTable({theme}: TokenTableProps) {
           ),
         },
         {key: 'fontSize', header: 'Size'},
-        {key: 'fontWeight', header: 'Weight'},
+        {key: 'fontWeight', header: 'Font weight'},
         {key: 'leading', header: 'Leading'},
       ]}
       density="spacious"

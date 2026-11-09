@@ -250,7 +250,7 @@ async function auditStory(context, port, entry, limits) {
   let disabledElements = 0;
   try {
     await page.goto(
-      `http://127.0.0.1:${port}/iframe.html?id=${entry.id}&viewMode=story`,
+      `http://127.0.0.1:${port}/iframe.html?id=${entry.id}&viewMode=story&globals=siteLocale:en`,
       {waitUntil: 'load', timeout: limits.timeout},
     );
     await page.evaluate(() => document.fonts?.ready).catch(() => {});

@@ -1,8 +1,10 @@
+// Copyright (c) MiYoo.
+
 'use client';
 
 import {Button} from '@astryxdesign/core/Button';
 import {Languages} from 'lucide-react';
-import {useLocale} from './LocaleProvider';
+import {useLocale} from './LocaleContext';
 
 export function LanguageSwitcher({
   onChange,

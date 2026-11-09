@@ -13,6 +13,7 @@
  */
 
 import {Suspense, useEffect, useState} from 'react';
+import {InternationalizationProvider} from '@astryxdesign/core/i18n';
 import {useSearchParams} from 'react-router-dom';
 import {Button} from '@astryxdesign/core/Button';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
@@ -31,7 +32,7 @@ function PerfScenes() {
     document.documentElement.dataset.perfPage = 'interactive';
   }, []);
   return (
-    <VStack gap={4} padding={4}>
+    <VStack gap={4} padding={4} data-i18n-preserve="">
       <VStack gap={1}>
         <Heading level={1}>Perf scenes</Heading>
         <Text color="secondary">{PERF_SCENE_LABELS[scene]}</Text>
@@ -64,8 +65,10 @@ function PerfScenes() {
 
 export default function PerfScenesPage() {
   return (
-    <Suspense>
-      <PerfScenes />
-    </Suspense>
+    <InternationalizationProvider locale="en">
+      <Suspense>
+        <PerfScenes />
+      </Suspense>
+    </InternationalizationProvider>
   );
 }

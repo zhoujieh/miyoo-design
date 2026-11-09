@@ -16,6 +16,7 @@ import FullscreenLayout from './app/(fullscreen)/layout';
 import RawLayout from './app/(raw)/layout';
 import MotionLabLayout from './app/(sandbox)/pages/motion-lab/layout';
 import {SandboxLink} from './router';
+import {SandboxLocalization, SandboxPageReady} from './Localization';
 
 export function RouteView({
   entry,
@@ -29,6 +30,7 @@ export function RouteView({
   const page = (
     <Suspense fallback={null}>
       <Page />
+      <SandboxPageReady />
     </Suspense>
   );
   const group =
@@ -46,8 +48,10 @@ export function RouteView({
       <RawLayout>{page}</RawLayout>
     );
   return (
-    <Providers>
-      <LinkProvider component={SandboxLink}>{group}</LinkProvider>
-    </Providers>
+    <SandboxLocalization waitForPage>
+      <Providers>
+        <LinkProvider component={SandboxLink}>{group}</LinkProvider>
+      </Providers>
+    </SandboxLocalization>
   );
 }

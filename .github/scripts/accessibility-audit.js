@@ -453,7 +453,7 @@ async function runAccessibilityAudit() {
     const scanStory = async (component, story) => {
       const page = await context.newPage();
       try {
-        const url = `${origin}/iframe.html?id=${story.id}&viewMode=story`;
+        const url = `${origin}/iframe.html?id=${story.id}&viewMode=story&globals=siteLocale:en`;
         // The bound covers only the server's answer. Loading and rendering
         // the story is CPU-bound, so the readiness gate waits for the outcome
         // the page and Storybook report instead, with a per-story backstop
