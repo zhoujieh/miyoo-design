@@ -1,0 +1,176 @@
+[
+  {
+    "path": "apps/storybook/stories/BaseTypeahead.stories.tsx",
+    "component": "BaseTypeahead",
+    "sources": ["searchSource", "delayedSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+    "component": "CommandPalette",
+    "sources": ["source", "groupedSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "apps/storybook/stories/CommandPaletteFooter.stories.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "apps/storybook/stories/CommandPaletteInput.stories.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "apps/storybook/stories/CommandPaletteList.stories.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "apps/storybook/stories/Grid.stories.tsx",
+    "component": "Tokenizer",
+    "sources": ["longTokenSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "apps/storybook/stories/InputGroup.stories.tsx",
+    "component": "Typeahead",
+    "sources": ["fruitSource"],
+    "labels": "fruit"
+  },
+  {
+    "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+    "component": "Tokenizer",
+    "sources": ["sheetTagSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPaletteAutoGrouped.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPaletteCustomFooter.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPalettePickerMode.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPaletteRichItems.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPaletteShowcase.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPaletteFooter/CommandPaletteFooterBasic.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPaletteFooter/CommandPaletteFooterShowcase.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPaletteGroup/CommandPaletteGroupShowcase.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPaletteInput/CommandPaletteInputBasic.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPaletteInput/CommandPaletteInputShowcase.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/CommandPaletteItem/CommandPaletteItemShowcase.tsx",
+    "component": "CommandPalette",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerShowcase.tsx",
+    "component": "Tokenizer",
+    "sources": ["source"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Typeahead/TypeaheadLimitedResults.tsx",
+    "component": "Typeahead",
+    "sources": ["searchSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Typeahead/TypeaheadWithHelperText.tsx",
+    "component": "Typeahead",
+    "sources": ["searchSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Typeahead/TypeaheadWithValidation.tsx",
+    "component": "Typeahead",
+    "sources": ["searchSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Typeahead/TypeaheadShowcase.tsx",
+    "component": "Typeahead",
+    "sources": ["fruitSource"],
+    "labels": "fruit"
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/settings/page.tsx",
+    "component": "Typeahead",
+    "sources": ["settingsSearchSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/shell-nav/page.tsx",
+    "component": "CommandPalette",
+    "sources": ["searchSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/work-item-detail/page.tsx",
+    "component": "Tokenizer",
+    "sources": ["LABEL_SEARCH_SOURCE"],
+    "labels": "interface"
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/PreviewShell.tsx",
+    "component": "CommandPalette",
+    "sources": ["searchSource"],
+    "labels": "interface"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerCreatable.tsx",
+    "component": "Tokenizer",
+    "sources": ["emptySource", "userSource"],
+    "labels": "preserve"
+  }
+]

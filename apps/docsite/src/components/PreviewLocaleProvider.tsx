@@ -32,9 +32,13 @@ export function PreviewLocaleScope({
   locale,
   dir,
   setLocale = ignoreChange,
+  ready = true,
+  builtinContent = true,
 }: {
   children: ReactNode;
   locale: SiteLocale;
+  ready?: boolean;
+  builtinContent?: boolean;
   dir?: 'ltr' | 'rtl';
   setLocale?: (locale: SiteLocale) => void;
 }) {
@@ -43,7 +47,10 @@ export function PreviewLocaleScope({
       translate(message, locale, values),
     [locale],
   );
-  const value = useMemo(() => ({locale, setLocale, t}), [locale, setLocale, t]);
+  const value = useMemo(
+    () => ({locale, setLocale, t, ready, builtinContent}),
+    [locale, setLocale, t, ready, builtinContent],
+  );
   useEffect(() => {
     document.documentElement.lang = locale;
   }, [locale]);
@@ -75,7 +82,10 @@ export function PreviewLocaleProvider({
   );
   const locale = ready ? selectedLocale : getServerLocale();
   return (
-    <PreviewLocaleScope locale={locale} setLocale={setBrowserLocale}>
+    <PreviewLocaleScope
+      locale={locale}
+      ready={ready}
+      setLocale={setBrowserLocale}>
       {feedback && <LocalizedFeedback enabled={ready} />}
       {children}
     </PreviewLocaleScope>

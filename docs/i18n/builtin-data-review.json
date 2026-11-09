@@ -1,0 +1,1183 @@
+{
+  "scope": "首轮 146 个 defaultValue/searchSource 引用的逐项复核。补充的字符串初始状态、静态输入、页面模型与回复草稿由三个 builtin-*-bindings.json 明确定位；此清单不把已排除项计作漏译。",
+  "references": 146,
+  "dispositions": {
+    "preserved-verification": 11,
+    "localized-data": 61,
+    "preserved-identifiers": 23,
+    "no-builtin-copy": 8,
+    "preserved-names": 43
+  },
+  "rows": [
+    {
+      "path": "apps/storybook/stories/BackdropPressA11y.stories.tsx",
+      "line": 69,
+      "kind": "defaultValue",
+      "expression": "defaultValue={NOTE}",
+      "status": "preserved-verification",
+      "reason": "专用无障碍或 Markdown 渲染一致性验证语料。"
+    },
+    {
+      "path": "apps/storybook/stories/BackdropPressA11y.stories.tsx",
+      "line": 80,
+      "kind": "defaultValue",
+      "expression": "defaultValue={NOTE}",
+      "status": "preserved-verification",
+      "reason": "专用无障碍或 Markdown 渲染一致性验证语料。"
+    },
+    {
+      "path": "apps/storybook/stories/BackdropPressA11y.stories.tsx",
+      "line": 89,
+      "kind": "searchSource",
+      "expression": "searchSource={commands}",
+      "status": "preserved-verification",
+      "reason": "专用无障碍验证源数据。"
+    },
+    {
+      "path": "apps/storybook/stories/BackdropPressA11y.stories.tsx",
+      "line": 117,
+      "kind": "searchSource",
+      "expression": "searchSource={fruits}",
+      "status": "preserved-verification",
+      "reason": "专用无障碍验证源数据。"
+    },
+    {
+      "path": "apps/storybook/stories/BaseTypeahead.stories.tsx",
+      "line": 153,
+      "kind": "searchSource",
+      "expression": "searchSource={searchSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/BaseTypeahead.stories.tsx",
+      "line": 230,
+      "kind": "searchSource",
+      "expression": "searchSource={delayedSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/BaseTypeahead.stories.tsx",
+      "line": 236,
+      "kind": "searchSource",
+      "expression": "searchSource={delayedSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Collapsible.stories.tsx",
+      "line": 69,
+      "kind": "defaultValue",
+      "expression": "defaultValue=\"general\"",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/storybook/stories/Collapsible.stories.tsx",
+      "line": 103,
+      "kind": "defaultValue",
+      "expression": "defaultValue={['faq1', 'faq3']}",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/storybook/stories/Collapsible.stories.tsx",
+      "line": 233,
+      "kind": "defaultValue",
+      "expression": "defaultValue: 'q1'",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/storybook/stories/Collapsible.stories.tsx",
+      "line": 262,
+      "kind": "defaultValue",
+      "expression": "defaultValue: ['a']",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/storybook/stories/Collapsible.stories.tsx",
+      "line": 294,
+      "kind": "defaultValue",
+      "expression": "defaultValue={['one']}",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/storybook/stories/CollapsibleGroup.stories.tsx",
+      "line": 50,
+      "kind": "defaultValue",
+      "expression": "defaultValue=\"profile\"",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/storybook/stories/CollapsibleGroup.stories.tsx",
+      "line": 74,
+      "kind": "defaultValue",
+      "expression": "defaultValue={['deployment', 'logs']}",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/storybook/stories/CollapsibleGroup.stories.tsx",
+      "line": 99,
+      "kind": "defaultValue",
+      "expression": "defaultValue=\"access\"",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/storybook/stories/CollapsibleGroup.stories.tsx",
+      "line": 122,
+      "kind": "defaultValue",
+      "expression": "defaultValue={['retention']}",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 57,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 100,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 168,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 211,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 268,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 323,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 362,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 391,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 418,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 557,
+      "kind": "searchSource",
+      "expression": "searchSource={groupedSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 571,
+      "kind": "searchSource",
+      "expression": "searchSource={emptySource}",
+      "status": "no-builtin-copy",
+      "reason": "空数据源或持续等待的技术状态，没有需汉化的数据项。界面空态与加载文案已在前批覆盖。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPalette.stories.tsx",
+      "line": 596,
+      "kind": "searchSource",
+      "expression": "searchSource={pendingSource}",
+      "status": "no-builtin-copy",
+      "reason": "空数据源或持续等待的技术状态，没有需汉化的数据项。界面空态与加载文案已在前批覆盖。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPaletteEmpty.stories.tsx",
+      "line": 74,
+      "kind": "searchSource",
+      "expression": "searchSource={emptySource}",
+      "status": "no-builtin-copy",
+      "reason": "空数据源或持续等待的技术状态，没有需汉化的数据项。界面空态与加载文案已在前批覆盖。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPaletteEmpty.stories.tsx",
+      "line": 88,
+      "kind": "searchSource",
+      "expression": "searchSource={emptySource}",
+      "status": "no-builtin-copy",
+      "reason": "空数据源或持续等待的技术状态，没有需汉化的数据项。界面空态与加载文案已在前批覆盖。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPaletteFooter.stories.tsx",
+      "line": 44,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPaletteInput.stories.tsx",
+      "line": 68,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/CommandPaletteList.stories.tsx",
+      "line": 59,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/FieldLabel.stories.tsx",
+      "line": 99,
+      "kind": "defaultValue",
+      "expression": "defaultValue=\"hello@example.com\"",
+      "status": "preserved-identifiers",
+      "reason": "示例电子邮件地址作为实际输入数据保留。"
+    },
+    {
+      "path": "apps/storybook/stories/Grid.stories.tsx",
+      "line": 340,
+      "kind": "searchSource",
+      "expression": "searchSource={longTokenSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/InputGroup.stories.tsx",
+      "line": 157,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/InputGroup.stories.tsx",
+      "line": 539,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.markdownParity.tsx",
+      "line": 392,
+      "kind": "defaultValue",
+      "expression": "defaultValue={content.editorState}",
+      "status": "preserved-verification",
+      "reason": "专用无障碍或 Markdown 渲染一致性验证语料。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.markdownParity.tsx",
+      "line": 944,
+      "kind": "defaultValue",
+      "expression": "defaultValue={state}",
+      "status": "preserved-verification",
+      "reason": "专用无障碍或 Markdown 渲染一致性验证语料。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.markdownPlugins.tsx",
+      "line": 173,
+      "kind": "defaultValue",
+      "expression": "defaultValue={value}",
+      "status": "preserved-verification",
+      "reason": "插件解析、原文往返及拒绝规则对照数据，界面各对照面保留相同原文。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.markdownPluginsImportExport.tsx",
+      "line": 312,
+      "kind": "defaultValue",
+      "expression": "defaultValue={json}",
+      "status": "preserved-verification",
+      "reason": "插件解析、原文往返及拒绝规则对照数据，界面各对照面保留相同原文。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.playground.tsx",
+      "line": 726,
+      "kind": "defaultValue",
+      "expression": "defaultValue={seed}",
+      "status": "localized-data",
+      "reason": "普通功能交互和插件文档按进入语言初始化；复用的 Markdown parity 固定语料保留原文。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.stories.tsx",
+      "line": 280,
+      "kind": "defaultValue",
+      "expression": "defaultValue: SEED",
+      "status": "localized-data",
+      "reason": "普通初始编辑器状态、持久化预览及 Markdown 序列化示例同步使用中文初始模型。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.stories.tsx",
+      "line": 294,
+      "kind": "defaultValue",
+      "expression": "defaultValue={SEED}",
+      "status": "localized-data",
+      "reason": "普通初始编辑器状态、持久化预览及 Markdown 序列化示例同步使用中文初始模型。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.stories.tsx",
+      "line": 337,
+      "kind": "defaultValue",
+      "expression": "defaultValue={seed}",
+      "status": "preserved-verification",
+      "reason": "图片 Markdown 源码原样导入、编辑和导出验证。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.stories.tsx",
+      "line": 369,
+      "kind": "defaultValue",
+      "expression": "defaultValue={SEED}",
+      "status": "localized-data",
+      "reason": "普通初始编辑器状态、持久化预览及 Markdown 序列化示例同步使用中文初始模型。"
+    },
+    {
+      "path": "apps/storybook/stories/RichTextEditor.stories.tsx",
+      "line": 530,
+      "kind": "defaultValue",
+      "expression": "defaultValue={json}",
+      "status": "localized-data",
+      "reason": "普通初始编辑器状态、持久化预览及 Markdown 序列化示例同步使用中文初始模型。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 111,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 129,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 207,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 234,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 253,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 282,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 315,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 339,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 365,
+      "kind": "searchSource",
+      "expression": "searchSource={emptySource}",
+      "status": "no-builtin-copy",
+      "reason": "空数据源或持续等待的技术状态，没有需汉化的数据项。界面空态与加载文案已在前批覆盖。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 399,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 408,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 417,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 435,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 463,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 484,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 491,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 508,
+      "kind": "searchSource",
+      "expression": "searchSource={slowUserSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 534,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 564,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 595,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 606,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 639,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 647,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 875,
+      "kind": "searchSource",
+      "expression": "searchSource={sheetTagSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 911,
+      "kind": "searchSource",
+      "expression": "searchSource={sheetTagSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 947,
+      "kind": "searchSource",
+      "expression": "searchSource={sheetTagSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 1001,
+      "kind": "searchSource",
+      "expression": "searchSource={sheetTagSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 1010,
+      "kind": "searchSource",
+      "expression": "searchSource={sheetTagSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Tokenizer.stories.tsx",
+      "line": 1019,
+      "kind": "searchSource",
+      "expression": "searchSource={sheetTagSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 114,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 266,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 274,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 282,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 312,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 319,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 338,
+      "kind": "searchSource",
+      "expression": "searchSource={slowFruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 418,
+      "kind": "searchSource",
+      "expression": "searchSource={incrementalPeopleSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 480,
+      "kind": "searchSource",
+      "expression": "searchSource={incrementalPeopleSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 568,
+      "kind": "searchSource",
+      "expression": "searchSource={scrolledSource}",
+      "status": "preserved-verification",
+      "reason": "增量追加与滚动位置验证使用的固定人名测试数据；保留原始断言与几何测量语料。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 620,
+      "kind": "searchSource",
+      "expression": "searchSource={shortListSource}",
+      "status": "preserved-verification",
+      "reason": "增量追加与滚动位置验证使用的固定人名测试数据；保留原始断言与几何测量语料。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 675,
+      "kind": "searchSource",
+      "expression": "searchSource={incrementalPeopleSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 733,
+      "kind": "searchSource",
+      "expression": "searchSource={longFruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 741,
+      "kind": "searchSource",
+      "expression": "searchSource={longFruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 768,
+      "kind": "searchSource",
+      "expression": "searchSource={longFruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/storybook/stories/Typeahead.stories.tsx",
+      "line": 792,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/sandbox/src/app/(fullscreen)/PreviewShell.tsx",
+      "line": 468,
+      "kind": "searchSource",
+      "expression": "searchSource={searchSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "apps/sandbox/src/app/(sandbox)/pages/mobile-spacing/page.tsx",
+      "line": 931,
+      "kind": "defaultValue",
+      "expression": "defaultValue={['composition']}",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "apps/sandbox/src/app/(sandbox)/pages/tap-targets/page.tsx",
+      "line": 315,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "apps/sandbox/src/app/(sandbox)/pages/tap-targets/page.tsx",
+      "line": 333,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/BaseTypeahead/BaseTypeaheadCustomSearch.tsx",
+      "line": 70,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "preserved-identifiers",
+      "reason": "框架、编程语言和技术产品名称保留原样。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/BaseTypeahead/BaseTypeaheadShowcase.tsx",
+      "line": 65,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "preserved-identifiers",
+      "reason": "框架、编程语言和技术产品名称保留原样。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Collapsible/CollapsibleDividedAccordion.tsx",
+      "line": 28,
+      "kind": "defaultValue",
+      "expression": "defaultValue=\"proration\"",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Collapsible/CollapsibleMultipleAccordion.tsx",
+      "line": 21,
+      "kind": "defaultValue",
+      "expression": "defaultValue={['features', 'pricing']}",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Collapsible/CollapsibleShowcase.tsx",
+      "line": 22,
+      "kind": "defaultValue",
+      "expression": "defaultValue=\"notifications\"",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Collapsible/CollapsibleSingleAccordion.tsx",
+      "line": 20,
+      "kind": "defaultValue",
+      "expression": "defaultValue=\"general\"",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CollapsibleGroup/CollapsibleGroupAccordion.tsx",
+      "line": 55,
+      "kind": "defaultValue",
+      "expression": "defaultValue=\"a\"",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CollapsibleGroup/CollapsibleGroupShowcase.tsx",
+      "line": 21,
+      "kind": "defaultValue",
+      "expression": "defaultValue=\"shipping\"",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPaletteAsyncSearch.tsx",
+      "line": 41,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "preserved-identifiers",
+      "reason": "异步文件搜索的实际文件名和路径，不改写为中文别名。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPaletteAutoGrouped.tsx",
+      "line": 30,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPaletteCustomFooter.tsx",
+      "line": 28,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPalettePickerMode.tsx",
+      "line": 28,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPaletteRichItems.tsx",
+      "line": 48,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPalette/CommandPaletteShowcase.tsx",
+      "line": 28,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPaletteEmpty/CommandPaletteEmptyBasic.tsx",
+      "line": 18,
+      "kind": "searchSource",
+      "expression": "searchSource={emptySource}",
+      "status": "no-builtin-copy",
+      "reason": "空数据源或持续等待的技术状态，没有需汉化的数据项。界面空态与加载文案已在前批覆盖。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPaletteEmpty/CommandPaletteEmptyShowcase.tsx",
+      "line": 18,
+      "kind": "searchSource",
+      "expression": "searchSource={emptySource}",
+      "status": "no-builtin-copy",
+      "reason": "空数据源或持续等待的技术状态，没有需汉化的数据项。界面空态与加载文案已在前批覆盖。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPaletteFooter/CommandPaletteFooterBasic.tsx",
+      "line": 28,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPaletteFooter/CommandPaletteFooterShowcase.tsx",
+      "line": 29,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPaletteGroup/CommandPaletteGroupShowcase.tsx",
+      "line": 44,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPaletteInput/CommandPaletteInputBasic.tsx",
+      "line": 30,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPaletteInput/CommandPaletteInputShowcase.tsx",
+      "line": 30,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/CommandPaletteItem/CommandPaletteItemShowcase.tsx",
+      "line": 46,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerClear.tsx",
+      "line": 38,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerCreatable.tsx",
+      "line": 43,
+      "kind": "searchSource",
+      "expression": "searchSource={emptySource}",
+      "status": "no-builtin-copy",
+      "reason": "空数据源或持续等待的技术状态，没有需汉化的数据项。界面空态与加载文案已在前批覆盖。 原始选项不经过翻译；自有字段标签通过原生 props 汉化，使弹层内部无障碍名称也跟随。",
+      "nativeLabelBinding": true
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerCreatable.tsx",
+      "line": 56,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。 原始选项不经过翻译；自有字段标签通过原生 props 汉化，使弹层内部无障碍名称也跟随。",
+      "nativeLabelBinding": true
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerEndContent.tsx",
+      "line": 39,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerIcon.tsx",
+      "line": 38,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerMaxEntries.tsx",
+      "line": 44,
+      "kind": "searchSource",
+      "expression": "searchSource={skillSource}",
+      "status": "preserved-identifiers",
+      "reason": "框架、编程语言和技术产品名称保留原样。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerOverflow.tsx",
+      "line": 40,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerOverflow.tsx",
+      "line": 53,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerShowcase.tsx",
+      "line": 31,
+      "kind": "searchSource",
+      "expression": "searchSource={source}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerStates.tsx",
+      "line": 39,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerStates.tsx",
+      "line": 47,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerStates.tsx",
+      "line": 56,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Tokenizer/TokenizerStates.tsx",
+      "line": 67,
+      "kind": "searchSource",
+      "expression": "searchSource={userSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Typeahead/TypeaheadLimitedResults.tsx",
+      "line": 34,
+      "kind": "searchSource",
+      "expression": "searchSource={searchSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Typeahead/TypeaheadSearchField.tsx",
+      "line": 35,
+      "kind": "searchSource",
+      "expression": "searchSource={searchSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Typeahead/TypeaheadShowcase.tsx",
+      "line": 33,
+      "kind": "searchSource",
+      "expression": "searchSource={fruitSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Typeahead/TypeaheadWithHelperText.tsx",
+      "line": 34,
+      "kind": "searchSource",
+      "expression": "searchSource={searchSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/Typeahead/TypeaheadWithValidation.tsx",
+      "line": 34,
+      "kind": "searchSource",
+      "expression": "searchSource={searchSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/TypeaheadItem/TypeaheadItemBasic.tsx",
+      "line": 34,
+      "kind": "searchSource",
+      "expression": "searchSource={peopleSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/blocks/components/TypeaheadItem/TypeaheadItemShowcase.tsx",
+      "line": 37,
+      "kind": "searchSource",
+      "expression": "searchSource={peopleSource}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/pages/product-detail/page.tsx",
+      "line": 248,
+      "kind": "defaultValue",
+      "expression": "defaultValue={['composition']}",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "packages/cli/assets/templates/pages/settings/page.tsx",
+      "line": 85,
+      "kind": "searchSource",
+      "expression": "searchSource={settingsSearchSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/pages/shell-nav/page.tsx",
+      "line": 315,
+      "kind": "searchSource",
+      "expression": "searchSource={searchSource}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    },
+    {
+      "path": "packages/cli/assets/templates/pages/table-inbox/page.tsx",
+      "line": 1280,
+      "kind": "defaultValue",
+      "expression": "defaultValue={[conversation.id]}",
+      "status": "preserved-identifiers",
+      "reason": "展开项、面板或会话的实际 ID，改写会改变交互关联。"
+    },
+    {
+      "path": "packages/cli/assets/templates/pages/table-inbox/page.tsx",
+      "line": 1842,
+      "kind": "searchSource",
+      "expression": "searchSource={RECIPIENT_SOURCE}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/pages/table-inbox/page.tsx",
+      "line": 1892,
+      "kind": "searchSource",
+      "expression": "searchSource={RECIPIENT_SOURCE}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/pages/table-inbox/page.tsx",
+      "line": 1903,
+      "kind": "searchSource",
+      "expression": "searchSource={RECIPIENT_SOURCE}",
+      "status": "preserved-names",
+      "reason": "人员姓名或收件人地址作为数据保留原样；角色说明与自有界面已有展示翻译。"
+    },
+    {
+      "path": "packages/cli/assets/templates/pages/work-item-detail/page.tsx",
+      "line": 461,
+      "kind": "searchSource",
+      "expression": "searchSource={LABEL_SEARCH_SOURCE}",
+      "status": "localized-data",
+      "reason": "已接入逐项审查的有限搜索源；ID、取消与异步语义保留，中文匹配展示词，英文查询沿用原匹配规则。专用验证用例按当前语料策略保留英文。"
+    }
+  ]
+}

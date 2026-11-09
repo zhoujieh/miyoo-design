@@ -75,6 +75,8 @@ test('export labels switch while share URLs and user theme names remain original
   page,
 }, info) => {
   await page.goto('/playground?template=ai-chat-landing');
+  // The editor canonicalizes its initial URL after the normal code debounce.
+  await expect(page).toHaveURL(/#code=.+/);
   await page.getByRole('button', {name: '导出', exact: true}).click();
   await expect(page.getByText('导出主题文件', {exact: true})).toBeVisible();
   const field = page.getByRole('textbox', {name: '主题名称', exact: true});

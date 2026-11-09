@@ -30,6 +30,7 @@ import {
   setPostToParent,
 } from '../propertyEditor/targetingOverlay';
 import {runCode, setTypeScript, type LocalModules} from './runner';
+import {builtinSearchBinding, type BuiltinSearchBinding} from './builtinSearch';
 import {loadPostModules} from './postModules';
 import {
   acceptPreviewConnect,
@@ -252,8 +253,13 @@ export default function Preview({
   }
 
   const handleCode = useCallback(
-    (code: string, localModules?: LocalModules, assets?: PreviewAssets) => {
-      const result = runCode(code, localModules, assets);
+    (
+      code: string,
+      localModules?: LocalModules,
+      assets?: PreviewAssets,
+      binding?: BuiltinSearchBinding,
+    ) => {
+      const result = runCode(code, localModules, assets, binding);
       if (result.Component) {
         setComponent(() => result.Component);
         setError(null);
@@ -408,6 +414,10 @@ export default function Preview({
           refreshTargetLabels();
           {
             const {code, post, assets} = event.data;
+            const binding =
+              event.data.localize === true
+                ? builtinSearchBinding(event.data.source ?? code)
+                : undefined;
             const run = ++codeRunRef.current;
             if (typeof post === 'string') {
               // Load the post's own example assets first; a newer code
@@ -415,7 +425,7 @@ export default function Preview({
               void loadPostModules(post).then(
                 modules => {
                   if (run === codeRunRef.current) {
-                    handleCode(code, modules, assets);
+                    handleCode(code, modules, assets, binding);
                   }
                 },
                 (err: unknown) => {
@@ -433,7 +443,7 @@ export default function Preview({
                 },
               );
             } else {
-              handleCode(code, undefined, assets);
+              handleCode(code, undefined, assets, binding);
             }
           }
           break;

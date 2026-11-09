@@ -15,6 +15,8 @@ import type {StorybookConfig} from '@storybook/react-vite';
 // tsconfig already resolves for typecheck.
 import {astryxStylex} from '../../../packages/build/src/vite.ts';
 import path from 'node:path';
+import {builtinSamples} from './builtinSamples';
+import {builtinSearchVite} from '../../../scripts/builtin-search-vite.mjs';
 import stylexResolution from '../../../scripts/stylex-module-resolution.cjs';
 import {fileURLToPath} from 'node:url';
 
@@ -180,6 +182,8 @@ const config: StorybookConfig = {
         },
       },
       plugins: [
+        builtinSamples(rootDir),
+        builtinSearchVite(rootDir),
         {
           name: 'astryx-color-scheme',
           transformIndexHtml() {

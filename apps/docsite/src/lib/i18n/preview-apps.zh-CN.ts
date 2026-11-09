@@ -424,7 +424,7 @@ export const previewAppsZhCN: Readonly<Record<string, string>> = {
   "Choice A": "选项 A",
   "Choice B": "选项 B",
   "Click me": "点击我",
-  "Click Me": "点击我",
+  "Click Me": "点击这里",
   "Cohesion": "一致性",
   "Commands": "命令",
   "Commerce": "商业",

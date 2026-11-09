@@ -587,3 +587,10 @@ test('build-time source audit uses the built story index without claiming render
   assert.equal(report.runtimeVerified, false);
   assert.ok(report.excluded.some(entry => entry.path.endsWith('Probe.stories.tsx') && entry.field === 'verification fixture file'));
 }));
+
+
+test('audits buttonLabel fields in builtin block models as visible copy', () => {
+  const result = scanUiSource('const model = {buttonLabel: "Click Me"}; <Hero buttonLabel="Get started" />;', 'page.tsx');
+  assert.ok(result.entries.some(entry => entry.source === 'Click Me'));
+  assert.ok(result.entries.some(entry => entry.source === 'Get started'));
+});

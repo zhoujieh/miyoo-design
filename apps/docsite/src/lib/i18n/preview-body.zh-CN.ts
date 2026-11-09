@@ -289,5 +289,6 @@ export const previewBodyZhCN: Readonly<Record<string, string>> = {
   "Renaming only. The configuration is what was captured when the view was saved.": "仅重命名，配置保持为保存视图时捕获的内容。",
   "Three digits on the back of the card, or four on the front for American Express.": "卡片背面三位数字，American Express 卡为正面四位数字。",
   "We use your phone number to provide shipping updates and contact you about your delivery if needed.": "我们会使用你的手机号提供配送更新，并在需要时就配送事项联系你。",
-  "{number0} in the last 24h · newest first": "过去 24 小时共 {number0} 条 · 最新优先"
+  "{number0} in the last 24h · newest first": "过去 24 小时共 {number0} 条 · 最新优先",
+  "Click Me": "点击这里",
 };

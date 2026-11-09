@@ -280,7 +280,7 @@ function decodeJsxEntities(value) {
 const visibleKeys = new Set(['label', 'title', 'description', 'placeholder', 'caption',
   'heading', 'subheading', 'message', 'tooltip', 'helperText', 'emptyLabel',
   'aria-label', 'ariaLabel', 'error', 'success', 'hint', 'text', 'alt',
-  'summary', 'header', 'body', 'content', 'children', 'subtitle', 'labelTooltip', 'disabledMessage',
+  'summary', 'header', 'body', 'content', 'children', 'buttonLabel', 'subtitle', 'labelTooltip', 'disabledMessage',
   'emptyTitle', 'emptyDescription', 'errorMessage', 'successMessage']);
 const codeTags = new Set(['code', 'pre', 'Code', 'CodeBlock']);
 

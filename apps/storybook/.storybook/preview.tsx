@@ -94,7 +94,11 @@ const withTheme: Decorator = (Story, context) => {
   // No theme — render with just base defineVars defaults
   if (themeKey === 'none') {
     return (
-      <PreviewLocaleScope locale={effectiveLocale} dir={direction}>
+      <PreviewLocaleScope
+        locale={effectiveLocale}
+        ready={originalFixture || copyReady}
+        builtinContent={localize}
+        dir={direction}>
         {context.viewMode !== 'docs' && !originalFixture && (
           <LocalizedFeedback enabled={localize} />
         )}
@@ -117,7 +121,11 @@ const withTheme: Decorator = (Story, context) => {
 
   return (
     <Theme theme={theme} mode={mode}>
-      <PreviewLocaleScope locale={effectiveLocale} dir={direction}>
+      <PreviewLocaleScope
+        locale={effectiveLocale}
+        ready={originalFixture || copyReady}
+        builtinContent={localize}
+        dir={direction}>
         {context.viewMode !== 'docs' && !originalFixture && (
           <LocalizedFeedback enabled={localize} />
         )}

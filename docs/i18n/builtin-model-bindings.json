@@ -1,0 +1,83 @@
+[
+  {
+    "path": "packages/cli/assets/templates/pages/editor/page.tsx",
+    "model": {
+      "binding": "blocks",
+      "initializer": "DEFAULT_BLOCKS",
+      "newItem": "newBlock"
+    }
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/table-inbox/page.tsx",
+    "subject": {
+      "function": "ComposeWindow",
+      "setter": "setSubject",
+      "argument": "draft.subject"
+    }
+  },
+  {
+    "path": "apps/sandbox/src/app/(fullscreen)/pages/example-cards/page.tsx",
+    "values": [
+      {
+        "component": "TextInput",
+        "original": "Hello world",
+        "chinese": "你好，世界"
+      },
+      {
+        "component": "TextInput",
+        "original": "Can't edit",
+        "chinese": "无法编辑"
+      },
+      {
+        "component": "TextInput",
+        "original": "Valid input",
+        "chinese": "有效输入"
+      }
+    ]
+  },
+  {
+    "path": "apps/sandbox/src/components/ThemePalettePreview.tsx",
+    "values": [
+      {
+        "component": "TextInput",
+        "original": "Valid input",
+        "chinese": "有效输入"
+      },
+      {
+        "component": "TextInput",
+        "original": "Invalid input",
+        "chinese": "无效输入"
+      },
+      {
+        "component": "TextInput",
+        "original": "Risky value",
+        "chinese": "需谨慎的内容"
+      },
+      {
+        "component": "TextInput",
+        "original": "Cannot edit",
+        "chinese": "无法编辑"
+      }
+    ]
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/ChatSendButton/ChatSendButtonInComposer.tsx",
+    "values": [
+      {
+        "component": "ChatComposer",
+        "original": "Hello, how can you help?",
+        "chinese": "你好，你能提供哪些帮助？"
+      }
+    ]
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/TextArea/TextAreaStates.tsx",
+    "values": [
+      {
+        "component": "TextArea",
+        "original": "This field is disabled and cannot be edited.",
+        "chinese": "此字段已禁用，无法编辑。"
+      }
+    ]
+  }
+]

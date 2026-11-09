@@ -14,6 +14,16 @@
 
 import type * as TS from 'typescript';
 import {scope} from '@/generated/playground-scope';
+import {inlineBuiltinSearch, type BuiltinSearchBinding} from './builtinSearch';
+import {withBuiltinSearch} from '../../../components/BuiltinSearch';
+import {useBuiltinState} from '../../../components/useBuiltinState';
+import {
+  useBuiltinModel,
+  useBuiltinSubjectTranslator,
+  withBuiltinValue,
+} from '../../../components/BuiltinModel';
+import type {ComponentType} from 'react';
+import type {SearchSource} from '@astryxdesign/core/Typeahead';
 import {inlinePreviewAssets, type PreviewAssets} from '../previewAssets';
 
 /** Set by the page after loading /vendor/typescript.js */
@@ -175,7 +185,11 @@ function getGlobalScope(): Record<string, unknown> {
 
 const sharedRequire = makeRequire();
 
-function compile(code: string, assets: PreviewAssets): string {
+function compile(
+  code: string,
+  assets: PreviewAssets,
+  binding?: BuiltinSearchBinding,
+): string {
   if (ts == null) {
     throw new Error(
       'TypeScript has not been loaded yet — call setTypeScript()',
@@ -183,7 +197,12 @@ function compile(code: string, assets: PreviewAssets): string {
   }
   const result = ts.transpileModule(code, {
     fileName: 'playground.tsx',
-    transformers: {before: [inlinePreviewAssets(ts, assets)]},
+    transformers: {
+      before: [
+        inlinePreviewAssets(ts, assets),
+        ...(binding ? [inlineBuiltinSearch(ts, binding)] : []),
+      ],
+    },
     reportDiagnostics: false,
     compilerOptions: {
       jsx: ts.JsxEmit.React, // emit React.createElement (classic runtime)
@@ -221,10 +240,42 @@ function findDeclaredIdentifiers(compiled: string): Set<string> {
 function evaluate(
   compiled: string,
   localModules?: LocalModules,
+  binding?: BuiltinSearchBinding,
 ): React.ComponentType {
   const exportsObj: Record<string, unknown> = {};
   const moduleObj = {exports: exportsObj};
-  const globals = getGlobalScope();
+  const globals = {...getGlobalScope()};
+  if (binding?.model) {
+    globals.__MiYooUseBuiltinModel = useBuiltinModel;
+  }
+  if (binding?.subject) {
+    globals.__MiYooUseBuiltinSubjectTranslator = useBuiltinSubjectTranslator;
+  }
+  if (binding?.values) {
+    for (const name of new Set(binding.values.map(value => value.component))) {
+      const labels = Object.fromEntries(
+        binding.values
+          .filter(value => value.component === name)
+          .map(value => [value.original, value.chinese]),
+      );
+      globals['__MiYooBuiltinValue_' + name] = withBuiltinValue(
+        globals[name] as ComponentType<{value: string}>,
+        labels,
+      );
+    }
+  }
+  if (binding?.states) {
+    globals.__MiYooUseBuiltinState = useBuiltinState;
+  }
+  if (binding?.component) {
+    const Original = globals[binding.component] as ComponentType<{
+      searchSource: SearchSource;
+    }>;
+    if (!Original) {
+      throw new Error(`Missing builtin search component: ${binding.component}`);
+    }
+    globals.__MiYooBuiltinSearch = withBuiltinSearch(Original, binding.labels);
+  }
 
   // Don't inject globals the user already declares — a parameter and a
   // top-level `const`/`function`/`class` of the same name can't coexist.
@@ -265,6 +316,7 @@ export function runCode(
   code: string,
   localModules?: LocalModules,
   assets: PreviewAssets = {},
+  binding?: BuiltinSearchBinding,
 ): RunResult {
   if (!ts) {
     return {error: 'TypeScript compiler not loaded yet', phase: 'compile'};
@@ -272,7 +324,7 @@ export function runCode(
 
   let compiled: string;
   try {
-    compiled = compile(code, assets);
+    compiled = compile(code, assets, binding);
   } catch (e: unknown) {
     return {
       error: e instanceof Error ? e.message : String(e),
@@ -281,7 +333,7 @@ export function runCode(
   }
 
   try {
-    const Component = evaluate(compiled, localModules);
+    const Component = evaluate(compiled, localModules, binding);
     return {Component};
   } catch (e: unknown) {
     return {

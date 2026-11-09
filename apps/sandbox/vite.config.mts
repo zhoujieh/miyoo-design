@@ -9,6 +9,7 @@
 
 import {defineConfig, type Plugin} from 'vite';
 import react from '@vitejs/plugin-react';
+import {builtinSearchVite} from '../../scripts/builtin-search-vite.mjs';
 import {astryxStylex} from '@astryxdesign/build/vite';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -172,6 +173,7 @@ export default defineConfig({
   base,
   appType: 'mpa',
   plugins: [
+    builtinSearchVite(path.resolve(appDir, '../..')),
     ...astryxStylex({
       // Use built Astryx packages, as the Next export did: library CSS already
       // carries its compiled atoms and theme layers. Compile only Sandbox and

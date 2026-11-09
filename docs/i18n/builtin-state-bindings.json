@@ -1,0 +1,241 @@
+[
+  {
+    "path": "apps/storybook/stories/BottomSheetStacking.stories.tsx",
+    "binding": "note",
+    "original": "Leave at the side door",
+    "chinese": "请放在侧门处"
+  },
+  {
+    "path": "apps/storybook/stories/Button.stories.tsx",
+    "binding": "query",
+    "original": "quarterly report",
+    "chinese": "季度报告"
+  },
+  {
+    "path": "apps/storybook/stories/TextInput.stories.tsx",
+    "binding": "value3",
+    "original": "Pre-filled value",
+    "chinese": "预填内容"
+  },
+  {
+    "path": "apps/storybook/stories/TextInput.stories.tsx",
+    "binding": "value8",
+    "original": "Disabled input",
+    "chinese": "禁用的输入框"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "value3",
+    "original": "Pre-filled content in the textarea.",
+    "chinese": "文本域中的预填内容。"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "value9",
+    "original": "This field is disabled",
+    "chinese": "此字段已禁用"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "error",
+    "original": "Too short",
+    "chinese": "内容太短"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "warning",
+    "original": "This may need review",
+    "chinese": "此内容可能需要复核"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "success",
+    "original": "This description meets all the requirements perfectly.",
+    "chinese": "这段描述完整、清晰，符合所有要求。"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "errorNoMsg",
+    "original": "Invalid",
+    "chinese": "无效内容"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "value",
+    "original": "Too short",
+    "chinese": "内容太短"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "medium",
+    "original": "Some text here",
+    "chinese": "这里有一些文字"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "long",
+    "original": "This is a longer text that approaches the maximum length limit.",
+    "chinese": "这是一段较长的示例文字，用于展示输入较多内容时的字符计数和长度限制。"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "a",
+    "original": "Too short",
+    "chinese": "内容太短"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "b",
+    "original": "Too short",
+    "chinese": "内容太短"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "bio",
+    "original": "Design systems engineer.",
+    "chinese": "设计系统工程师。"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/ChatComposer/ChatComposerStreaming.tsx",
+    "binding": "value",
+    "original": "Click the send button to start streaming.",
+    "chinese": "点击发送按钮，开始流式输出。"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Dialog/DialogFormDialog.tsx",
+    "binding": "bio",
+    "original": "Design systems engineer",
+    "chinese": "设计系统工程师"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Drawer/DrawerForm.tsx",
+    "binding": "owner",
+    "original": "Platform team",
+    "chinese": "平台团队"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/FormLayout/FormLayoutNested.tsx",
+    "binding": "city",
+    "original": "San Francisco",
+    "chinese": "旧金山"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/FormLayout/FormLayoutShowcase.tsx",
+    "binding": "city",
+    "original": "San Francisco",
+    "chinese": "旧金山"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Hooks/useFocusTrapHookUsage.tsx",
+    "binding": "title",
+    "original": "Update onboarding guide",
+    "chinese": "更新入门指南"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/Hooks/useMergedRefsHookUsage.tsx",
+    "binding": "value",
+    "original": "This box keeps its own ref to measure and grow. The button focuses it through the forwarded ref.",
+    "chinese": "此文本框保留自己的引用，用于测量并自动增高。按钮通过转发的引用让它获得焦点。"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/TextArea/TextAreaCharacterCount.tsx",
+    "binding": "value",
+    "original": "Excited to announce that our team just shipped the new dashboard! Check it out and let us know what you think.",
+    "chinese": "很高兴告诉大家，我们团队的新仪表盘已上线！欢迎体验，也请告诉我们你的想法。"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/TextArea/TextAreaValidation.tsx",
+    "binding": "errorValue",
+    "original": "Fix the",
+    "chinese": "修改"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/TextArea/TextAreaValidation.tsx",
+    "binding": "warningValue",
+    "original": "Summarize the Q2 results",
+    "chinese": "总结第二季度的结果"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/TextArea/TextAreaValidation.tsx",
+    "binding": "successValue",
+    "original": "Redesign the onboarding flow to reduce drop-off by 15% in Q3. Focus on simplifying the account creation step and adding a progress indicator.",
+    "chinese": "重新设计新手引导流程，将第三季度的流失率降低 15%。重点简化账户创建步骤，并增加进度指示。"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/TextArea/TextAreaValidation.tsx",
+    "binding": "errorNoMsgValue",
+    "original": "Invalid content",
+    "chinese": "无效内容"
+  },
+  {
+    "path": "packages/cli/assets/templates/blocks/components/TextInput/TextInputSearch.tsx",
+    "binding": "filter",
+    "original": "design systems",
+    "chinese": "设计系统"
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/editor/page.tsx",
+    "binding": "pageTitle",
+    "original": "Page Editor",
+    "chinese": "页面编辑器"
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-vertical/page.tsx",
+    "binding": "bio",
+    "original": "Imogen Hale writes quiet thrillers about people who notice too much. She lives in Bristol with a badly behaved lurcher.",
+    "chinese": "Imogen Hale 擅长描写观察入微的人物，创作含蓄的惊悚小说。她和一只顽皮的灵缇犬住在 Bristol。"
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-vertical/page.tsx",
+    "binding": "title",
+    "original": "Words She Never Said",
+    "chinese": "她未曾说出口的话"
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-vertical/page.tsx",
+    "binding": "series",
+    "original": "The Aldergate Files",
+    "chinese": "Aldergate 档案"
+  },
+  {
+    "path": "packages/cli/assets/templates/pages/form-wizard-vertical/page.tsx",
+    "binding": "blurb",
+    "original": "When a retired stenographer starts receiving transcripts of conversations she never had, the only person who believes her is the detective who put her husband away.",
+    "chinese": "一位退休速记员开始收到一些对话记录，而她从未参与过这些对话。唯一相信她的人，竟是当年将她丈夫送进监狱的侦探。"
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "value",
+    "original": "This is a pre-filled textarea with some content that demonstrates how the component handles existing text.",
+    "chinese": "这是文本域中的预填内容，用于展示组件如何处理已有文字。",
+    "fallback": true
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "value",
+    "original": "Generated by the importer; edit the source file to change it.",
+    "chinese": "此内容由导入工具生成；请编辑源文件进行修改。",
+    "fallback": true
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "value",
+    "original": "This textarea is disabled and cannot be edited.",
+    "chinese": "此文本域已禁用，无法编辑。",
+    "fallback": true
+  },
+  {
+    "path": "apps/storybook/stories/TextArea.stories.tsx",
+    "binding": "value",
+    "original": "These notes are locked after submission.",
+    "chinese": "这些备注提交后已锁定。",
+    "fallback": true
+  },
+  {
+    "path": "apps/storybook/stories/TextInput.stories.tsx",
+    "binding": "value",
+    "original": "Cannot edit this",
+    "chinese": "无法编辑此内容",
+    "fallback": true
+  }
+]

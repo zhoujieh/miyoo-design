@@ -229,6 +229,12 @@ it('keeps names and literal API values original while translating their readable
 
 it('retains dedicated Storybook checks without excluding ordinary keyboard features or play functions', () => {
   expect(
+    preservedStoryReason({id: 'core-typeahead--logical-order'}),
+  ).toBeTruthy();
+  expect(
+    preservedStoryReason({id: 'core-grid--grid-span-with-long-content'}),
+  ).toBeTruthy();
+  expect(
     preservedStoryReason({
       id: 'richtext-richtexteditor--markdown-parity',
       title: 'RichText/RichTextEditor',

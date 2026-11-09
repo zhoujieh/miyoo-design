@@ -24,6 +24,10 @@ import {
   subscribeToLocale,
 } from '../lib/i18n/localeStore';
 
+const subscribeReady = () => () => {};
+const clientReady = () => true;
+const serverReady = () => false;
+
 const componentMessages = {'zh-CN': {...zhCN, ...componentRuntimeZhCN}};
 
 export function LocaleProvider({children}: {children: ReactNode}) {
@@ -32,8 +36,9 @@ export function LocaleProvider({children}: {children: ReactNode}) {
     getBrowserLocale,
     getServerLocale,
   );
+  const ready = useSyncExternalStore(subscribeReady, clientReady, serverReady);
   return (
-    <LocaleScope locale={locale} setLocale={setBrowserLocale}>
+    <LocaleScope locale={locale} ready={ready} setLocale={setBrowserLocale}>
       <LocalizedFeedback />
       {children}
     </LocaleScope>
@@ -47,9 +52,13 @@ export function LocaleScope({
   children,
   locale,
   setLocale = ignoreLocaleChange,
+  ready = true,
+  builtinContent = true,
 }: {
   children: ReactNode;
   locale: SiteLocale;
+  ready?: boolean;
+  builtinContent?: boolean;
   setLocale?: (locale: SiteLocale) => void;
 }) {
   const t = useCallback(
@@ -57,7 +66,10 @@ export function LocaleScope({
       translate(message, locale, values),
     [locale],
   );
-  const value = useMemo(() => ({locale, setLocale, t}), [locale, setLocale, t]);
+  const value = useMemo(
+    () => ({locale, setLocale, t, ready, builtinContent}),
+    [locale, setLocale, t, ready, builtinContent],
+  );
 
   useEffect(() => {
     document.documentElement.lang = locale;
