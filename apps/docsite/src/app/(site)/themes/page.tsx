@@ -25,6 +25,7 @@ import {Carousel} from '@astryxdesign/core/Carousel';
 import {packages} from '../../../generated/packageRegistry';
 import {themeObjects} from '../../../generated/themeRegistry';
 import {ThemePackagePage} from '../../../components/ThemePackagePage';
+import {LocalizedPreview} from '../../../components/LocalizedPreview';
 import {
   getThemeExplorerPackages,
   getThemeShowcaseSource,
@@ -183,18 +184,20 @@ function ThemeExplorerFallback() {
         </ThemeExplorerMobileContext>
         <ThemeExplorerMobileCarousel>
           {mobileCarouselStyle => (
-            <Carousel
-              gap={3}
-              hasButtons={false}
-              hasSnap
-              aria-label="Themes loading"
-              xstyle={[mobileCarouselStyle, styles.loadingMobileCarousel]}>
-              {Array.from({length: 4}, (_, index) => (
-                <ThemeExplorerMobileCarouselItem key={index}>
-                  <Skeleton width="100%" height={120} index={index + 3} />
-                </ThemeExplorerMobileCarouselItem>
-              ))}
-            </Carousel>
+            <LocalizedPreview>
+              <Carousel
+                gap={3}
+                hasButtons={false}
+                hasSnap
+                aria-label="Themes loading"
+                xstyle={[mobileCarouselStyle, styles.loadingMobileCarousel]}>
+                {Array.from({length: 4}, (_, index) => (
+                  <ThemeExplorerMobileCarouselItem key={index}>
+                    <Skeleton width="100%" height={120} index={index + 3} />
+                  </ThemeExplorerMobileCarouselItem>
+                ))}
+              </Carousel>
+            </LocalizedPreview>
           )}
         </ThemeExplorerMobileCarousel>
         <ThemeExplorerPreview>

@@ -8,6 +8,7 @@ import {Text, Heading} from '@astryxdesign/core/Text';
 import {Table, pixel, proportional} from '@astryxdesign/core/Table';
 import type {TokenTableProps} from './types';
 import {resolveToken, getTokensByPrefix} from './helpers';
+import {LocalizedText} from '../LocaleProvider';
 
 const styles = stylex.create({
   radiusBox: {
@@ -114,11 +115,11 @@ export function ShapeTokenTable({theme}: TokenTableProps) {
   return (
     <VStack gap={6}>
       <VStack gap={3}>
-        <Heading level={3}>Radius</Heading>
+        <Heading level={3}><LocalizedText>{'Radius'}</LocalizedText></Heading>
         <RadiusTokenTable theme={theme} />
       </VStack>
       <VStack gap={3}>
-        <Heading level={3}>Border</Heading>
+        <Heading level={3}><LocalizedText>{'Border'}</LocalizedText></Heading>
         <BorderTokenTable theme={theme} />
       </VStack>
     </VStack>

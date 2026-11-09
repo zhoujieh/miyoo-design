@@ -38,6 +38,7 @@ import {
 } from '../previewChannel';
 import {LinkProvider} from '@astryxdesign/core/Link';
 import {LocaleScope} from '../../../components/LocaleProvider';
+import {LocalizedPreview} from '../../../components/LocalizedPreview';
 import {DEFAULT_LOCALE, type SiteLocale} from '../../../lib/i18n/locale';
 
 type SiteMode = 'light' | 'dark';
@@ -505,7 +506,7 @@ export default function Preview({
             <div ref={contentRef} {...stylex.props(fill && styles.contentFill)}>
               <ErrorBoundary resetKey={resetKey} onError={handleBoundaryError}>
                 <LinkProvider component="a">
-                  <Component />
+                  <LocalizedPreview><Component /></LocalizedPreview>
                 </LinkProvider>
               </ErrorBoundary>
             </div>

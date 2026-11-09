@@ -3,6 +3,7 @@
 import ts from 'typescript';
 import {readFileSync, existsSync} from 'node:fs';
 import {dirname, resolve, extname, sep} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
 export const normalize = value => typeof value === 'string'
   ? value.replace(/\s+/g, ' ').trim() : '';
@@ -11,7 +12,33 @@ const technicalNames = new Set([
   'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML', 'StyleX',
   'Tailwind', 'GitHub', 'MiYoo', 'Astryx', 'API', 'CLI', 'MCP', 'Vercel',
   'Storybook', 'Astryx CLI', 'npm', 'pnpm', 'Inter', 'Roboto', 'DM Sans', 'Figtree', 'Poppins',
-  'IBM Plex Sans', 'Source Sans', 'Noto Sans', 'S', 'M', 'L', 'XL', 'XXL', 'px', 'rem', 'em',
+  'IBM Plex Sans', 'Source Sans', 'Noto Sans', 'S', 'M', 'L', 'XL', 'XXL', 'px', 'rem', 'em', 's', 'Aa', 'X',
+  'Android', 'Linux', 'macOS', 'Windows', 'UTC', 'APAC', 'EMEA', 'AMER', 'ARR', 'MRR',
+  'EN', 'FR', 'ISO', 'SMS', 'CDN', 'CSV', 'CTA', 'CVC', 'DAU / MAU', 'USD', 'ZIP',
+  'GPT-4o', 'GraphQL', 'SolidJS', 'Next.js 15', 'A-Z', 'COLORFUL',
+  'iPhone 15 · Safari', 'MacBook Pro · Chrome', 'SEV1', 'SEV2', 'SEV3', '18K',
+  'edge-cdn', '2.4 MB', 'Button (onClick)',
+  'iOS', 'Safari', 'Chrome', 'MMLU-Pro', 'lg', 'xsm', 'sm', 'md',
+  'Node.js 18+', 'p99', 'SSO / SAML', 'SW1A 1AA', 'xds',
+  'v1', 'v2', 'v2.4.0', 'v2.14.0', 'Z-A', 'none',
+  'Next.js + StyleX', 'Next.js + Tailwind', 'Popover + Layout + Switch',
+  'Popover API', '`Popover` API', 'AstryxCodemodApi', 'GapReportHandlerContext',
+  'aliases', 'args', 'boolean', 'category', 'command', 'context', 'default', 'deprecated',
+  'examples', 'keywords', 'returns', 'string', 'string[]', 'summary', 'usage', 'ERR_VERSIONS_UNAVAILABLE',
+  'astryx-theme', 'xds', 'p99',
+]);
+const componentRegistryPath = resolve(
+  dirname(fileURLToPath(import.meta.url)),
+  '../../src/generated/componentRegistry.ts',
+);
+if (existsSync(componentRegistryPath)) {
+  const componentRegistry = readFileSync(componentRegistryPath, 'utf8');
+  for (const match of componentRegistry.matchAll(/"(?:name|moduleName|directory)":\s*"([^"\n]+)"/g)) {
+    technicalNames.add(match[1]);
+  }
+}
+const samplePeople = new Set([
+  'Ada Lovelace', 'Alice Johnson', 'Bob Smith', 'Charlie Brown', 'Diana Prince',
 ]);
 const literal = `(?:'(?:[^'\\\\]|\\\\.)*'|"(?:[^"\\\\]|\\\\.)*"|true|false|null|undefined|[+-]?\\d+(?:\\.\\d+)?)`;
 const literalUnion = new RegExp(`^${literal}(?:\\s*\\|\\s*${literal})+$`);
@@ -23,19 +50,56 @@ export function exclusionReason(value) {
   const s = normalize(value);
   if (!s) return 'empty';
   if (!/[A-Za-z]/.test(s)) return 'non-English';
+  if (['cancel', 'ok', 'OK'].includes(s)) return null;
+  if (/^#[\da-f]{3,8}$/i.test(s)) return 'CSS-color';
+  if (/^[\w./-]+\.(?:tsx?|jsx?|mjs|cjs|css|json|md|txt|ya?ml)$/.test(s)) return 'filename';
+  if (/^[A-Za-z]$/.test(s)) return 'single-letter-token';
+  if (samplePeople.has(s)) return 'sample-person-name';
   if (technicalNames.has(s)) return 'technical-name';
+  if (/^'[A-Za-z_$][\w$.-]*'$/.test(s)) return 'code-literal';
+  if (/^[@#][\w.-]+$/.test(s)) return s.startsWith('@') ? 'user-handle' : 'hashtag';
+  if (/^[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(s)) return 'email-address';
+  if (/^(?:[\w.+-]+@[\w.-]+\.[A-Za-z]{2,})(?:\s+[\w.+-]+@[\w.-]+\.[A-Za-z]{2,})+$/.test(s)) return 'email-addresses';
+  if (/^[A-Z]\d[A-Z] \d[A-Z]\d$/i.test(s)) return 'postal-code';
+  if (/^https?:\/\/?$/.test(s)) return 'URL';
+  if (/^[A-Za-z][A-Za-z0-9]*\/$/.test(s) && s.includes('/')) return 'path';
+  if (/^[\w./-]+\/$/.test(s) && s.includes('/')) return 'path';
+  if (/^v\d+(?:\.\d+){1,3}$/.test(s)) return 'version';
+  if (/^W\d{1,2}$/.test(s)) return 'week-number';
+  if (/^no[A-Z][A-Za-z0-9]*$/.test(s)) return 'identifier';
+  if (/^[\w./-]+\/$/.test(s) && s.includes('/')) return 'path';
+  if (/^[a-z][A-Za-z0-9]*(?:\[\]\.[A-Za-z0-9]+)*$/.test(s) && /[A-Z]/.test(s)) return 'identifier';
+  if (/^(?:\[[^\]]+\]\([^)]*\))$/.test(s)) return 'link';
+  if (/^\([^)]*\|[^)]*\)\[\]$/.test(s)) return 'TypeScript-type';
+  if (/^(?:[A-Z][A-Za-z0-9]*\[\])+$/.test(s)) return 'TypeScript-type';
+  if (/^[A-Za-z][A-Za-z0-9]*(?:\[\]\.[A-Za-z][A-Za-z0-9]*)+$/.test(s)) return 'field-path';
+  if (/^[A-Z][A-Za-z0-9]*(?:\s*\+\s*[A-Z][A-Za-z0-9]*)+$/.test(s)) return 'API-composition';
+  if (/^\{[^{}]+\}$/.test(s) && /[:;?]/.test(s)) return 'TypeScript-object';
+  if (/^@[^\s]+\s*\+\s*@[^\s]+$/.test(s)) return 'package-name';
+  if (/^@[\w.-]+\/[\w./{}*-]+$/.test(s)) return 'package-name';
+  if (/^inset\s+\d+px\b[\s\S]*rgba\([\d., ]+\)$/.test(s)) return 'CSS-shadow';
+  if (/^[A-Za-z_$][\w$.-]*=(?:[\w.-]+|"[^"]*")$/.test(s)) return 'code-assignment';
+  if (/^[⌘⇧⌥⌃⌫⌦⇪]+[A-Za-z0-9]$/.test(s)) return 'keyboard-shortcut';
+  if (/^\(GMT[+-]\d{2}:\d{2}\) UTC$/.test(s)) return 'timezone';
+  if (/^(?:[\w-]+\.)+[A-Za-z]{2,}(?:\/[\w./?#=&%-]*)?$/.test(s)) return 'URL';
+  if (/^[+-]?(?:\d+\.?\d*|\.\d+)\s?(?:KB|MB|GB|TB)$/i.test(s)) return 'data-size';
+  if (/^[A-Z]{2,}(?:[-/ ][A-Z0-9]+)*$/.test(s)) return 'acronym';
   if (/^(?:https?:\/\/|mailto:|tel:)[^\s<>]+$/.test(s)) return 'URL';
   if (/^(?:\.\.?\/|\/)[^\s<>]+$/.test(s)) return 'path';
   if (/^@[\w.-]+\/[\w./-]+$/.test(s)) return 'package-name';
-  if (/^--[a-z][\w-]*$/.test(s)) return 'CSS-variable';
+  if (/^--[a-z][\w<>*-]*$/.test(s)) return 'CSS-variable';
+  if (/^--[\w<>*/-]+(?:,\s*--[\w<>*/-]+)+$/.test(s)) return 'CSS-variable-list';
   if (/^\.[a-z_][\w-]*$/i.test(s)) return 'CSS-selector';
-  if (/^#[\da-f]{3,8}$/i.test(s)) return 'CSS-color';
   if (/^var\(--[\w-]+(?:,\s*[^()]+)?\)$/.test(s)) return 'CSS-value';
   if (/^[+-]?(?:\d+\.?\d*|\.\d+)(?:px|rem|em|ms|s|vh|vw|ch|fr|%)$/.test(s)) return 'CSS-dimension';
-  if (/^[\w./-]+\.(?:tsx?|jsx?|mjs|cjs|css|json|md)$/.test(s)) return 'filename';
+  if (/^(?:[A-Z][A-Za-z0-9]*\s*)?(?:\w+\s*\|\s*)?`[^`]+`(?:\s+`[^`]+`)+$/.test(s)) return 'code-values';
+  if (/^[A-Z][A-Za-z0-9]*\s\([A-Za-z_$][\w$]*\)$/.test(s)) return 'API-example';
   if (literalUnion.test(s)) return 'literal-type-union';
   if (/^`[^`\n]+`$/.test(s)) return 'inline-code';
   if (/^```[^\n]*\n[\s\S]*\n```\s*$/.test(value)) return 'code-fence';
+  if (s.includes('`') && !/[A-Za-z]{2}/.test(s.replace(/`+[^`]*`+/g, ' '))) {
+    return 'code-example';
+  }
   const fonts = s.split(',').map(v => v.trim());
   if (fonts.length > 1 && genericFonts.has(fonts.at(-1)) && fonts.every(f =>
     /^[\w-]+$/.test(f) || /^"[^"\n]+"$/.test(f) || /^'[^'\n]+'$/.test(f))) {
@@ -213,8 +277,12 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
       }
     } else if (node && ts.isTemplateExpression(node) && /[a-z]{2}/i.test(
       node.head.text + node.templateSpans.map(s => s.literal.text).join(''))) {
+      let pattern = node.head.text;
+      for (let i = 0; i < node.templateSpans.length; i++) {
+        pattern += `{${i}}${node.templateSpans[i].literal.text}`;
+      }
       dynamic.push({field, line: tree.getLineAndCharacterOfPosition(node.getStart(tree)).line + 1,
-        expression: node.getText(tree)});
+        expression: node.getText(tree), pattern});
     }
   }
   function walk(node) {

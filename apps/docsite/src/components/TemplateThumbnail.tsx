@@ -25,6 +25,7 @@ import {useThemeMode} from '../app/providers';
 import {TEMPLATE_COMPONENTS} from './templateComponents';
 import {scheduleThumbnailRender} from './thumbnailRenderScheduler';
 import previewCss from './TemplatePreviewSurface.module.css';
+import {LocalizedPreview} from './LocalizedPreview';
 
 const FIXED_SCALE = 0.5;
 
@@ -227,7 +228,7 @@ export function TemplateThumbnail({
               }>
               <Theme theme={neutralTheme} mode={mode}>
                 <div className={previewCss.viewport}>
-                  <Component />
+                  <LocalizedPreview><Component /></LocalizedPreview>
                   <ThumbnailRenderSettled onSettled={settleRender} />
                 </div>
               </Theme>

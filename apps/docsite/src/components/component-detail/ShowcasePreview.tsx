@@ -13,6 +13,7 @@ import {useMediaQuery} from '@astryxdesign/core/hooks';
 import {spacingVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {showcaseRegistry} from '../../generated/showcaseRegistry';
 import {preventPreviewNavigation} from './previewNavigation';
+import {LocalizedPreview} from '../LocalizedPreview';
 
 // The hero card has no padding, so each inline edge of the stage holds a
 // gutter. A showcase that can shrink stops at the gutters. A showcase that
@@ -117,7 +118,7 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
             minWidth: 'min-content',
             flexShrink: 1000,
           }}>
-          <DisplayedComponent />
+          <LocalizedPreview><DisplayedComponent /></LocalizedPreview>
         </div>
       </div>
     );
@@ -137,7 +138,7 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
         justifyContent: 'safe center',
       }}
       {...previewNavigationProps}>
-      <DisplayedComponent />
+      <LocalizedPreview><DisplayedComponent /></LocalizedPreview>
     </div>
   );
 }

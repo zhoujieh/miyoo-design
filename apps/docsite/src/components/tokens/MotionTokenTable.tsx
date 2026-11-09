@@ -9,6 +9,7 @@ import {Text, Heading} from '@astryxdesign/core/Text';
 import {Table, pixel} from '@astryxdesign/core/Table';
 import type {TokenTableProps} from './types';
 import {resolveToken, getTokensByPrefix} from './helpers';
+import {LocalizedText} from '../LocaleProvider';
 
 const styles = stylex.create({
   durationTrack: {
@@ -245,11 +246,11 @@ export function MotionTokenTable({theme}: TokenTableProps) {
   return (
     <VStack gap={6}>
       <VStack gap={3}>
-        <Heading level={3}>Duration</Heading>
+        <Heading level={3}><LocalizedText>{'Duration'}</LocalizedText></Heading>
         <DurationTokenTable theme={theme} />
       </VStack>
       <VStack gap={3}>
-        <Heading level={3}>Easing</Heading>
+        <Heading level={3}><LocalizedText>{'Easing'}</LocalizedText></Heading>
         <EasingTokenTable theme={theme} />
       </VStack>
     </VStack>

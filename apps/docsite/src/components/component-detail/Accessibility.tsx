@@ -168,7 +168,7 @@ function MeasurementBreakdownPopover({
             </HStack>
             <Text type="supporting" color="secondary">
               {isBadgeBreakdown
-                ? 'Lowest result for each built-in Badge across Rest, Hover, Pointer down, Page background, and Surface background combinations.'
+                ? t('Lowest result for each built-in Badge across Rest, Hover, Pointer down, Page background, and Surface background combinations.')
                 : `Detailed results for ${measurementLabel}.`}
             </Text>
           </VStack>

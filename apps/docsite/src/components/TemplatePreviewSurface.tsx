@@ -22,6 +22,7 @@ import {useThemeMode} from '../app/providers';
 import {getTemplateComponent} from './templateComponents';
 import css from './TemplatePreviewSurface.module.css';
 import {useLocale} from './LocaleProvider';
+import {LocalizedPreview} from './LocalizedPreview';
 
 const styles = stylex.create({
   emptyState: {
@@ -53,7 +54,7 @@ export function TemplatePreviewSurface({slug}: {slug: string}) {
           }>
           <Theme theme={neutralTheme} mode={mode}>
             <div className={css.viewport}>
-              <Component />
+              <LocalizedPreview><Component /></LocalizedPreview>
             </div>
           </Theme>
         </Suspense>

@@ -20,13 +20,38 @@ const occurrences = new Map();
 const parseErrors = [];
 const excluded = [];
 const bindingReview = [];
+const previewLocalized = [];
 const dynamicCopy = [];
 const catalogOverrides = [];
+
+const preservedUiNames = new Set([
+  'React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'HTML', 'StyleX', 'Tailwind',
+  'GitHub', 'MiYoo', 'Astryx', 'API', 'CLI', 'MCP', 'Vercel', 'Storybook', 'npm',
+  'pnpm', 'Android', 'Linux', 'macOS', 'Windows', 'UTC', 'APAC', 'EMEA', 'AMER',
+  'ARR', 'MRR', 'EN', 'FR', 'ISO', 'SMS', 'CDN', 'CSV', 'CTA', 'CVC', 'DAU / MAU',
+  'USD', 'ZIP', 'GPT-4o', 'GraphQL', 'SolidJS', 'Node.js', 'iOS', 'Safari', 'Chrome',
+  'MMLU-Pro', 'SSO / SAML', 'Aa', 'sm', 'xsm', 'lg', 'md', 'px', 'rem', 'em',
+  'Inter', 'Roboto', 'DM Sans', 'Figtree', 'IBM Plex Sans', 'Noto Sans', 'Poppins',
+  'Source Sans', 'XL', 'A-Z', 'Z-A', 'COLORFUL', 'edge-cdn', 'src', 'xds',
+  'Chevron', 'Dot',
+]);
+
+function visibleTermWithTechnicalName(area, field, source) {
+  if (!['chrome', 'template preview', 'component demo'].includes(area)) return false;
+  if (!['displayName', 'JSX text', 'JSX child'].includes(field) &&
+      !/^(?:attribute|object) (?:label|title|description|placeholder|tooltip|heading|text)$/.test(field)) {
+    return false;
+  }
+  return source.length >= 2 && /^[A-Za-z]+(?:[ -][A-Za-z]+)*$/.test(source) &&
+    !/[a-z][A-Z]/.test(source) && !preservedUiNames.has(source);
+}
 
 function add(area, path, field, value, extra = {}) {
   const source = normalize(value);
   const reason = exclusionReason(value);
-  if (reason) {
+  const visibleTechnicalName = reason === 'technical-name' &&
+    visibleTermWithTechnicalName(area, field, source);
+  if (reason && !visibleTechnicalName) {
     if (!['empty', 'non-English', 'already-Chinese'].includes(reason)) {
       excluded.push({area, source, reason, path, field, ...extra});
     }
@@ -159,12 +184,24 @@ function scanTsx() {
     parseErrors.push(...scan.errors);
     for (const entry of scan.entries) {
       add(area, rel, entry.field, entry.source, {line: entry.line, binding: entry.binding, ...(entry.translation != null ? {translation: entry.translation} : {})});
-      if (entry.binding === 'raw' && !exclusionReason(entry.source)) {
-        bindingReview.push({area, path: rel, ...entry,
-          note: 'Raw JSX: a dictionary entry alone does not prove runtime localization.'});
+      const eligibleVisibleTerm = !exclusionReason(entry.source) ||
+        visibleTermWithTechnicalName(area, entry.field, normalize(entry.source));
+      if (entry.binding === 'raw' && eligibleVisibleTerm) {
+        const isPreviewSource = rel.startsWith('packages/cli/assets/templates/') ||
+          (rel.endsWith('/src/app/(site)/themes/page.tsx') && source.includes('<LocalizedPreview>'));
+        if (isPreviewSource) {
+          previewLocalized.push({area, path: rel, ...entry, binding: 'localized-preview',
+            note: 'Rendered examples pass through LocalizedPreview; CLI source remains unchanged.'});
+        } else {
+          bindingReview.push({area, path: rel, ...entry,
+            note: 'Raw JSX: a dictionary entry alone does not prove runtime localization.'});
+        }
       }
     }
-    dynamicCopy.push(...scan.dynamic.map(entry => ({area, path: rel, ...entry})));
+    dynamicCopy.push(...scan.dynamic.map(entry => ({
+      area, path: rel, ...entry,
+      binding: catalog.has(normalize(entry.pattern)) ? 'localized-pattern' : 'review',
+    })));
   }
 }
 
@@ -205,6 +242,8 @@ for(const x of occurrences.values()) {
 missing.sort((a,b)=>a.area.localeCompare(b.area)||a.source.localeCompare(b.source));
 const total=Object.values(scopes).reduce((n,s)=>n+s.translated+s.missing,0);
 const translated=Object.values(scopes).reduce((n,s)=>n+s.translated,0);
+const dynamicReview=dynamicCopy.filter(entry => entry.binding !== 'localized-pattern' &&
+  !entry.expression.includes('@import url('));
 if (!total) parseErrors.push('Inventory unexpectedly empty; coverage cannot be certified.');
 const report={
   generatedAt:new Date().toISOString(),
@@ -221,7 +260,9 @@ const report={
   missing,
   excluded,
   bindingReview,
+  previewLocalized,
   dynamicCopy,
+  dynamicReview,
   catalogOverrides,
 };
 mkdirSync(generatedDir,{recursive:true});
@@ -233,7 +274,8 @@ for(const area of Object.keys(scopes)){
   for(const item of examples)console.log('    MISSING '+JSON.stringify(item.source.slice(0,110))+' @ '+item.locations[0]?.path);
 }
 console.log('Raw JSX candidates needing runtime-binding review: ' + bindingReview.length);
-console.log('Dynamic text expressions needing review: ' + dynamicCopy.length);
+console.log('Dynamic text expressions needing review: ' + dynamicReview.length +
+  ' (' + (dynamicCopy.length - dynamicReview.length) + ' localized by pattern)');
 console.log('Auditable technical exclusions: ' + excluded.length);
 if(parseErrors.length) {
   console.warn('i18n inventory scan warnings: '+parseErrors.length);

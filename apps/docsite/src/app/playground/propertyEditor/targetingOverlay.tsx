@@ -28,6 +28,8 @@ import {Theme, MediaTheme} from '@astryxdesign/core/theme';
 import type {ThemeMode} from '@astryxdesign/core/theme';
 import {astryxTheme} from '../../../themes/astryx';
 import {PropertyEditor} from './PropertyEditor';
+import {translate} from '../../../lib/i18n/messages';
+import {resolveLocale} from '../../../lib/i18n/locale';
 
 const styles = stylex.create({
   badge: {minHeight: 32},
@@ -57,14 +59,14 @@ function TargetLabel({
         {isInteractive && (
           <HStack xstyle={styles.badgeActions}>
             <Button
-              label="Properties"
+              label={translate('Properties', resolveLocale(document.documentElement.lang))}
               variant="ghost"
               size="sm"
               isIconOnly
               icon={<Settings size={12} />}
             />
             <Button
-              label="Deselect"
+              label={translate('Deselect', resolveLocale(document.documentElement.lang))}
               variant="ghost"
               size="sm"
               isIconOnly
@@ -87,7 +89,7 @@ function TargetLabel({
 
   return (
     <Popover
-      label="Component properties"
+      label={translate('Component properties', resolveLocale(document.documentElement.lang))}
       placement="below"
       alignment="start"
       width={400}

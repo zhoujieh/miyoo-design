@@ -33,6 +33,7 @@ import {ExampleAnchor} from './ExampleAnchor';
 import {buildPlaygroundHref} from '../playgroundLink';
 import {trackOpenPlayground} from '../../lib/analytics';
 import {MarkdownText} from '../MarkdownText';
+import {LocalizedPreview} from '../LocalizedPreview';
 import {preventPreviewNavigation} from './previewNavigation';
 import {
   shadcnRegistryIsPreview,
@@ -144,7 +145,7 @@ function LivePreview({
       }}
       {...previewNavigationProps}>
       <ExampleLayoutRoot>
-        <Component />
+        <LocalizedPreview><Component /></LocalizedPreview>
       </ExampleLayoutRoot>
     </div>
   );

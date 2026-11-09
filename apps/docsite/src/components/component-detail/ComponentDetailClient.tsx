@@ -207,9 +207,7 @@ function OverviewContent({
               <LocalizedText>{'Use with shadcn'}</LocalizedText>
             </Heading>
             <MarkdownText type="body">
-              Already using the shadcn registry workflow? Install the real
-              Astryx package and a local public re-export. Component
-              implementation source stays in Astryx.
+              {t('Already using the shadcn registry workflow? Install the real Astryx package and a local public re-export. Component implementation source stays in Astryx.')}
             </MarkdownText>
             {shadcnRegistryIsPreview && (
               <Text type="supporting" color="secondary">
@@ -428,7 +426,7 @@ export function ComponentDetailClient({
         <VStack gap={2}>
           <Text type="display-1">{t(comp.displayName)}</Text>
           <Text type="supporting" color="secondary">
-            {!comp.isReady ? 'Canary · ' : ''}
+            {!comp.isReady ? t('Canary ·') + ' ' : ''}
             {pkg}
             {pkgVersion ? ` v${pkgVersion}` : ''} · {comp.moduleName}
             {stabilityBadge && (

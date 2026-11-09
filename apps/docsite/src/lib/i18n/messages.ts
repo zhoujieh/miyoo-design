@@ -1,4 +1,6 @@
 import {reviewedFallbackZhCN} from './reviewed-fallback.zh-CN';
+import {machineFallbackZhCN} from './machine-fallback.zh-CN';
+import {previewLabelsZhCN} from './preview-labels.zh-CN';
 import {chromeZhCN} from './chrome.zh-CN';
 import {galleryZhCN} from './gallery.zh-CN';
 import {playgroundZhCN} from './playground.zh-CN';
@@ -13,6 +15,8 @@ import {formatMessage, type MessageValues, type SiteLocale} from './locale';
 /** English source strings remain readable and serve as the fallback catalog. */
 export const zhCN: Readonly<Record<string, string>> = {
   // Gap-fill only: existing authored translations keep precedence.
+  ...machineFallbackZhCN,
+  ...previewLabelsZhCN,
   ...reviewedFallbackZhCN,
   ...authorZhCN,
   ...chromeZhCN,
@@ -25,12 +29,41 @@ export const zhCN: Readonly<Record<string, string>> = {
   ...accessibilityZhCN,
 };
 
+const dynamicMessages = Object.entries(zhCN)
+  .filter(([source]) => /\{\w+\}/.test(source))
+  .map(([source, translation]) => {
+    const names: string[] = [];
+    const pattern = new RegExp(`^${source.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+      .replace(/\\\{(\w+)\\\}/g, (_placeholder, name: string) => {
+        names.push(name);
+        return '(.+?)';
+      })}$`);
+    return {pattern, names, translation};
+  })
+  .sort((a, b) => b.pattern.source.length - a.pattern.source.length);
+
 export function translate(
   message: string,
   locale: SiteLocale,
   values?: MessageValues,
 ): string {
   const key = message.replace(/\s+/g, ' ').trim();
-  const translated = locale === 'zh-CN' ? (zhCN[key] ?? message) : message;
+  let translated = message;
+  if (locale === 'zh-CN') {
+    translated = zhCN[key] ?? translatePattern(key) ?? message;
+  }
   return formatMessage(translated, values);
+}
+
+function translatePattern(message: string): string | undefined {
+  for (const {pattern, names, translation} of dynamicMessages) {
+    const match = message.match(pattern);
+    if (!match) continue;
+    const values = Object.fromEntries(names.map((name, index) => [name, match[index + 1]]));
+    const localizedValues = Object.fromEntries(
+      Object.entries(values).map(([name, value]) => [name, zhCN[value] ?? value]),
+    );
+    return formatMessage(translation, localizedValues);
+  }
+  return undefined;
 }

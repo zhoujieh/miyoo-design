@@ -400,12 +400,13 @@ function NumberControl({
   isRequired: boolean;
   onChange: (value: number | null) => void;
 }) {
+  const {t} = useLocale();
   const liveNumber = useLiveNumberInput(value, onChange);
   return (
     <NumberInput
       label=""
       value={liveNumber.value}
-      placeholder={isRequired ? undefined : 'unset'}
+      placeholder={isRequired ? undefined : t('unset')}
       hasClear={!isRequired}
       onChange={liveNumber.handleChange}
       onFocus={liveNumber.handleFocus}

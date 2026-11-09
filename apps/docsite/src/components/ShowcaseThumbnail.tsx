@@ -26,6 +26,7 @@ import {Theme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 import {useThemeMode} from '../app/providers';
 import {showcaseRegistry} from '../generated/showcaseRegistry';
+import {LocalizedPreview} from './LocalizedPreview';
 
 import {eagerShowcases} from './eagerShowcases';
 import {LocalizedText} from './LocaleProvider';
@@ -156,7 +157,7 @@ function ThumbnailFrame({
 function EagerThumbnail({Component}: {Component: React.ComponentType}) {
   return (
     <ThumbnailFrame>
-      <Component />
+      <LocalizedPreview><Component /></LocalizedPreview>
     </ThumbnailFrame>
   );
 }
@@ -190,7 +191,7 @@ function LazyThumbnail({name}: {name: string}) {
               <Skeleton width="100%" height="100%" />
             </div>
           }>
-          <Component />
+          <LocalizedPreview><Component /></LocalizedPreview>
         </Suspense>
       ) : null}
     </ThumbnailFrame>

@@ -101,4 +101,8 @@ export const chromeZhCN: Record<string, string> = {
   'Tab List': '标签列表',
   'Text Input': '文本输入框',
   'Toast Message': '提示消息',
+  English: '英文',
+  'Switch to English': '切换到英文',
+  'Switch to Chinese': '切换到中文',
+  'Canary ·': '预览版 ·',
 };
