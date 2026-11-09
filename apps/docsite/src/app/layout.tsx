@@ -41,6 +41,13 @@ export const metadata: Metadata = {
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
+  other: {
+    'miyoo-page-title': 'MiYoo Design',
+    'miyoo-page-description':
+      'MiYoo Design brings shared themes, reusable components, page templates, and development guidance to real product work.',
+    'miyoo-page-title-root': 'true',
+    'miyoo-page-title-identifier': 'false',
+  },
   icons: {
     icon: '/miyoo-mark.svg',
   },

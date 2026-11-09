@@ -224,8 +224,8 @@ export function loadRuntimeCatalog(messagesPath) {
         // Runtime normalizes the lookup, not dictionary keys. Preserve raw keys here.
         const key = rawKey, previous = owners.get(key);
         if (catalog.has(key) && catalog.get(key) !== value) {
-          if (previous?.includes(`${sep}generated${sep}`) || previous?.endsWith(`${sep}reviewed-fallback.zh-CN.ts`)) {
-            overrides.push({key, from: previous, to: file, reason: 'existing-translation-precedence'});
+          if (previous?.includes(`${sep}generated${sep}`) || previous?.endsWith(`${sep}reviewed-fallback.zh-CN.ts`) || previous?.endsWith(`${sep}machine-fallback.zh-CN.ts`)) {
+            overrides.push({key, from: previous, to: file, reason: previous.endsWith(`${sep}machine-fallback.zh-CN.ts`) ? 'authored-over-machine-fallback' : 'existing-translation-precedence'});
           }
           else errors.push(`Conflicting translations of "${key}" in ${previous} and ${file}`);
         }

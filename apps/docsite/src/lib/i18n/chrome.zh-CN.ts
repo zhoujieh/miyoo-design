@@ -2,6 +2,23 @@
 
 /** Chinese translations for shared site chrome and common generated titles. */
 export const chromeZhCN: Record<string, string> = {
+  'MiYoo Design': '米由设计',
+  'MiYoo Design brings shared themes, reusable components, page templates, and development guidance to real product work.':
+    '米由设计以真实产品实践为基础，提供统一的主题、可复用组件、页面模板与开发规范。',
+  'Copyright & third-party licenses': '版权与第三方许可',
+  'Copyright, licenses, and attribution for MiYoo Design.':
+    'MiYoo Design 的版权、许可证及内容归属说明。',
+  'Browse every Astryx component with copy-ready examples for each variant, state, and pattern.':
+    '浏览全部组件，获取涵盖不同样式、状态和用法的可复制示例。',
+  'Ready-to-use page templates to kickstart your project: dashboards, settings, forms, AI chat, and more.':
+    '提供仪表盘、设置、表单、AI 聊天等可直接使用的页面模板，帮助你快速启动项目。',
+  'Interactive playground for MiYoo Design components and themes':
+    '交互式体验 MiYoo Design 的组件与主题。',
+  'WeChat official account': '微信公众号',
+  'WeChat account QR code': '微信公众号二维码',
+  'Scan in WeChat to follow the account': '微信扫一扫，关注公众号',
+  'MiYoo social channels': 'MiYoo 社交渠道',
+
   Docs: '文档',
   Components: '组件',
   Templates: '模板',

@@ -165,6 +165,14 @@ test('reviewed gap-fill never overwrites existing project copy', () => withTemp(
   const r = loadRuntimeCatalog(p);
   assert.deepEqual(r.errors, []); assert.equal(r.catalog.get('Save'), '保存'); assert.equal(r.catalog.get('Cancel'), '取消');
 }));
+test('authored translations replace machine fallback with an auditable reason', () => withTemp(root => {
+  const p = catalogFixture(root, "import {fallback} from './machine-fallback.zh-CN'; import {a} from './active.zh-CN'; export const zhCN={...fallback,...a};");
+  put(root, 'machine-fallback.zh-CN.ts', 'export const fallback={Save:"机器草稿"};');
+  const result = loadRuntimeCatalog(p);
+  assert.deepEqual(result.errors, []);
+  assert.equal(result.catalog.get('Save'), '保存');
+  assert.equal(result.overrides[0].reason, 'authored-over-machine-fallback');
+}));
 test('conflicting handwritten catalogs still fail', () => withTemp(root => {
   const p = catalogFixture(root, "import {a} from './active.zh-CN'; import {b} from './other.zh-CN'; export const zhCN={...a,...b};");
   put(root, 'other.zh-CN.ts', 'export const b={Save:"提交"};');

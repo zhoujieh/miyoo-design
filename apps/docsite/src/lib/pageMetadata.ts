@@ -18,10 +18,11 @@
 
 import type {Metadata} from 'next';
 import {SITE_NAME} from './siteConfig';
+import {translate} from './i18n/messages';
+import {DEFAULT_LOCALE} from './i18n/locale';
 
 /** Branded launch banner that matches the root layout + blog fallback card. */
-const DEFAULT_OG_IMAGE =
-  '/miyoo-mark.svg';
+const DEFAULT_OG_IMAGE = '/miyoo-mark.svg';
 
 export interface PageMetadataInput {
   /** Plain page title; rendered as "<title> · MiYoo Design" via the root template. */
@@ -46,22 +47,33 @@ export function pageMetadata({
   type = 'website',
   image = DEFAULT_OG_IMAGE,
 }: PageMetadataInput): Metadata {
-  const socialTitle = `${title} · ${SITE_NAME}`;
+  const isIdentifier = path.startsWith('/components/');
+  const localizedTitle = isIdentifier
+    ? title
+    : translate(title, DEFAULT_LOCALE);
+  const localizedDescription = translate(description, DEFAULT_LOCALE);
+  const socialTitle = `${localizedTitle} · ${SITE_NAME}`;
   return {
-    title,
-    description,
+    title: localizedTitle,
+    description: localizedDescription,
+    other: {
+      'miyoo-page-title': title,
+      'miyoo-page-description': description,
+      'miyoo-page-title-root': 'false',
+      'miyoo-page-title-identifier': String(isIdentifier),
+    },
     alternates: {canonical: path},
     openGraph: {
       type,
       title: socialTitle,
-      description,
+      description: localizedDescription,
       url: path,
       images: [{url: image}],
     },
     twitter: {
       card: 'summary_large_image',
       title: socialTitle,
-      description,
+      description: localizedDescription,
       images: [image],
     },
   };

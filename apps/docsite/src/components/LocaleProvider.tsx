@@ -1,3 +1,5 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+
 'use client';
 
 import {
@@ -11,6 +13,7 @@ import {
 } from 'react';
 import {InternationalizationProvider} from '@astryxdesign/core/i18n';
 import zhCN from '@astryxdesign/core/locales/zh-CN.generated.js';
+import {componentRuntimeZhCN} from '../lib/i18n/component-runtime.zh-CN';
 import {
   DEFAULT_LOCALE,
   type MessageValues,
@@ -35,7 +38,7 @@ const LocaleContext = createContext<LocaleContextValue>({
   setLocale: () => {},
   t: (message, values) => translate(message, DEFAULT_LOCALE, values),
 });
-const componentMessages = {'zh-CN': zhCN};
+const componentMessages = {'zh-CN': {...zhCN, ...componentRuntimeZhCN}};
 
 export function LocaleProvider({children}: {children: ReactNode}) {
   const locale = useSyncExternalStore(

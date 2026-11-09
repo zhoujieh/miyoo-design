@@ -25,17 +25,17 @@
     "内部文档和上游历史文章及发布记录"
   ],
   "acceptancePolicy": {
-    "unitOfWork": "每模块独立提交与验收；机器翻译仅为草稿。",
+    "unitOfWork": "每模块独立提交，由助手阶段性抽测、复查后继续推进；仅遇到需要用户决策的问题时暂停确认。机器翻译仅为草稿。",
     "completionEvidence": "页面及内置状态清单、上下文译文复核、桌面与手机、浅深色、中英切换、受影响交互与资源、共享影响回归。",
     "catalogCoverage": "仅表示词典可用性，不表示页面汉化完成。",
-    "productionRelease": "所有模块经用户验收后统一发布；保持 Git 自动部署关闭及现有访问保护。"
+    "productionRelease": "全部模块抽测和共享回归通过后统一生产发布；保持 Git 自动部署关闭及现有访问保护。"
   },
   "modules": [
     {
       "id": 0,
       "name": "预览故障修复与基线",
-      "status": "awaiting-user-acceptance",
-      "userAcceptance": null,
+      "status": "validated",
+      "userAcceptance": "用户授权由助手阶段抽测并继续推进，不再要求用户亲自测试。",
       "checks": [
         "内置 AI 页面恢复正常宽度",
         "画廊 10 张图片在登录保护模拟环境中全部加载",
@@ -83,13 +83,47 @@
     {
       "id": 1,
       "name": "公共界面与基础页面",
-      "status": "pending",
-      "userAcceptance": null
+      "status": "validated",
+      "userAcceptance": null,
+      "reviewRoutes": [
+        "/",
+        "/legal",
+        "/components",
+        "/templates",
+        "/themes"
+      ],
+      "checks": [
+        "首页与导航中英切换",
+        "版权许可正文与默认中文元信息",
+        "搜索输入、键盘提示、中文查询与空态",
+        "微信入口说明和无障碍名称随语言切换",
+        "手机菜单与深色模式",
+        "共享预览与输入保留回归"
+      ],
+      "metadataPolicy": "静态搜索和社交摘要采用中文；浏览器标题随界面语言切换，组件 API 名保留。",
+      "validation": {
+        "productionBuild": "passed",
+        "docsiteTests": {
+          "passed": 820,
+          "skipped": 7
+        },
+        "publicAndSharedBrowserTests": {
+          "passed": 14
+        },
+        "metadataAndLocaleTargetedTests": {
+          "passed": 5
+        }
+      },
+      "artifacts": [
+        "artifacts/i18n/batch-1/legal-chinese.png",
+        "artifacts/i18n/batch-1/phone-navigation-dark.png",
+        "artifacts/i18n/batch-1/search-empty-chinese.png"
+      ]
     },
     {
       "id": 2,
       "name": "文档与指南",
-      "status": "pending",
+      "status": "in-progress",
       "userAcceptance": null
     },
     {

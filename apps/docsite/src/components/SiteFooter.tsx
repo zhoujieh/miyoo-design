@@ -147,31 +147,32 @@ function NavLinks() {
 }
 
 function WeChatButton() {
+  const {t} = useLocale();
   return (
     <HoverCard
-      label="微信公众号"
+      label={t('WeChat official account')}
       touchTrigger="tap"
       focusTrigger="always"
       content={
         <VStack gap={2}>
           <Text type="supporting" weight="bold">
-            微信公众号
+            {t('WeChat official account')}
           </Text>
           <Image
             src="/images/miyoo-wechat-qr.jpg"
-            alt="微信公众号二维码"
+            alt={t('WeChat account QR code')}
             width={430}
             height={430}
             unoptimized
             {...stylex.props(styles.qrCode)}
           />
           <Text type="supporting" color="secondary">
-            微信扫一扫，关注公众号
+            {t('Scan in WeChat to follow the account')}
           </Text>
         </VStack>
       }>
       <Button
-        label="微信公众号"
+        label={t('WeChat official account')}
         variant="secondary"
         isIconOnly
         icon={
@@ -219,7 +220,7 @@ function LegalLinks() {
 }
 
 export function SiteFooter({year}: {year: number}) {
-  const {locale} = useLocale();
+  const {locale, t} = useLocale();
   const brandName = getBrandCopy(locale).siteName;
   // The regex compliance check requires the year to immediately follow the
   // copyright mark — `©{year}`, no separating space. See PR description.
@@ -246,7 +247,7 @@ export function SiteFooter({year}: {year: number}) {
               <NavLinks />
             </HStack>
           </GridSpan>
-          <nav aria-label="MiYoo 社交渠道">
+          <nav aria-label={t('MiYoo social channels')}>
             <HStack gap={2} align="center" justify="end" xstyle={styles.social}>
               <SocialButtons />
             </HStack>

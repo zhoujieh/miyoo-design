@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   // shadowing the root title template for the dynamic /components/[name] pages,
   // so re-declare the template here; `default` titles the gallery index.
   title: {
-    default: 'Components',
+    default: '组件',
     template: `%s · ${SITE_NAME}`,
   },
 };

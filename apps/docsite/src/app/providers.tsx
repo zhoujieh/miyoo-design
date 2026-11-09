@@ -8,6 +8,7 @@ import {Theme} from '@astryxdesign/core/theme';
 import {LinkProvider} from '@astryxdesign/core/Link';
 import {astryxTheme} from '../themes/astryx';
 import {LocaleProvider} from '../components/LocaleProvider';
+import {LocalizedMetadata} from '../components/LocalizedMetadata';
 
 type ThemeMode = 'light' | 'dark';
 
@@ -64,6 +65,7 @@ export function Providers({children}: {children: React.ReactNode}) {
 
   return (
     <LocaleProvider>
+      <LocalizedMetadata />
       <ThemeModeContext
         value={{mode: resolvedMode, themeMode: mode, toggleMode}}>
         <Theme theme={astryxTheme} mode={mode}>
