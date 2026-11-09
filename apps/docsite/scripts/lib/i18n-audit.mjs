@@ -78,7 +78,7 @@ export function exclusionReason(value) {
   if (/^@[^\s]+\s*\+\s*@[^\s]+$/.test(s)) return 'package-name';
   if (/^@[\w.-]+\/[\w./{}*-]+$/.test(s)) return 'package-name';
   if (/^inset\s+\d+px\b[\s\S]*rgba\([\d., ]+\)$/.test(s)) return 'CSS-shadow';
-  if (/^[A-Za-z_$][\w$.-]*=(?:[\w.-]+|"[^"]*")$/.test(s)) return 'code-assignment';
+  if (/^[A-Za-z_$][\w$.-]*=(?:[\w.-]+|"[^"]*"|["'])$/.test(s)) return 'code-assignment';
   if (/^[⌘⇧⌥⌃⌫⌦⇪]+[A-Za-z0-9]$/.test(s)) return 'keyboard-shortcut';
   if (/^\(GMT[+-]\d{2}:\d{2}\) UTC$/.test(s)) return 'timezone';
   if (/^(?:[\w-]+\.)+[A-Za-z]{2,}(?:\/[\w./?#=&%-]*)?$/.test(s)) return 'URL';
@@ -243,6 +243,29 @@ export function loadRuntimeCatalog(messagesPath) {
   return {catalog, errors, overrides};
 }
 
+// JSX entities are decoded by React. Audit the same visible string, not its
+// source spelling (e.g. &apos;), or a catalog entry can mask an English fallback.
+const jsxEntities = new Map();
+function decodeJsxEntities(value) {
+  return value.replace(/&(?:[a-z]+|#\d+|#x[\da-f]+);/gi, entity => {
+    if (!jsxEntities.has(entity)) {
+      const output = ts.transpileModule(`const label = <span>${entity}</span>`, {
+        compilerOptions: {jsx: ts.JsxEmit.React},
+      }).outputText;
+      const parsed = ts.createSourceFile('entity.js', output, ts.ScriptTarget.Latest, true);
+      let decoded = entity;
+      const visit = node => {
+        if (ts.isCallExpression(node) && node.arguments.length === 3 &&
+            ts.isStringLiteral(node.arguments[2])) decoded = node.arguments[2].text;
+        ts.forEachChild(node, visit);
+      };
+      visit(parsed);
+      jsxEntities.set(entity, decoded);
+    }
+    return jsxEntities.get(entity);
+  });
+}
+
 const visibleKeys = new Set(['label', 'title', 'description', 'placeholder', 'caption',
   'heading', 'subheading', 'message', 'tooltip', 'helperText', 'emptyLabel',
   'aria-label', 'ariaLabel', 'error', 'success', 'hint', 'text', 'alt']);
@@ -290,7 +313,7 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
     if (ts.isCallExpression(node) && node.expression.getText(tree) === 'stylex.create') return;
     if (ts.isJsxFragment(node)) {
       for (const child of node.children) {
-        if (ts.isJsxText(child)) emit(child, child.text, 'JSX text', 'raw');
+        if (ts.isJsxText(child)) emit(child, decodeJsxEntities(child.text), 'JSX text', 'raw');
         else if (ts.isJsxExpression(child) && child.expression) {
           directExpression(child.expression, 'JSX child', 'raw'); walk(child.expression);
         } else walk(child);
@@ -303,7 +326,7 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
       const codeText = tag === 'Text' && node.openingElement.attributes.properties.some(
         attr => ts.isJsxAttribute(attr) && attr.name.text === 'type' && textOf(attr.initializer) === 'code');
       if (!codeTags.has(tag) && !codeText) for (const child of node.children) {
-        if (ts.isJsxText(child)) emit(child, child.text, 'JSX text', tag === 'LocalizedText' ? 'lookup' : 'raw');
+        if (ts.isJsxText(child)) emit(child, decodeJsxEntities(child.text), 'JSX text', tag === 'LocalizedText' ? 'lookup' : 'raw');
         else if (ts.isJsxExpression(child) && child.expression) {
           directExpression(child.expression, 'JSX child', tag === 'LocalizedText' ? 'lookup' : 'raw');
           walk(child.expression);
@@ -313,7 +336,7 @@ export function scanUiSource(source, file = 'source.tsx', context = {}) {
     }
     if (ts.isJsxAttribute(node) && visibleKeys.has(node.name.text)) {
       const value = node.initializer;
-      if (value && ts.isStringLiteral(value)) emit(value, value.text, 'attribute ' + node.name.text, 'raw');
+      if (value && ts.isStringLiteral(value)) emit(value, decodeJsxEntities(value.text), 'attribute ' + node.name.text, 'raw');
       else if (value && ts.isJsxExpression(value) && value.expression) directExpression(value.expression, 'attribute ' + node.name.text, 'raw');
     }
     if (ts.isCallExpression(node) && ts.isIdentifier(node.expression) && node.expression.text === 't') {

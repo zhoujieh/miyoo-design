@@ -1,4 +1,7 @@
+// Copyright (c) MiYoo.
+
 // Machine-translated with Google Translate; review before release.
+// prettier-ignore
 export const machineFallbackZhCN: Readonly<Record<string, string>> = {
   "A circular progress indicator that shows completion as a ring or arc. Use it for upload progress, score displays, dashboard gauges, or compact progress where horizontal space is limited. Complements ProgressBar for radial layouts.": "圆形进度 indicator，显示完成 as 环形或弧形。将其用于上传进度、分数显示、仪表板仪表或 horizontal 空间有限的紧凑进度。补充 ProgressBar 的径向布局。",
   "A close button that removes selected files and returns focus to the file-selection trigger.": "close button，删除选定的文件并将焦点返回到 file-selection trigger。",
@@ -4261,7 +4264,6 @@ export const machineFallbackZhCN: Readonly<Record<string, string>> = {
   "Australia": "澳大利亚",
   "Authentication method updated": "身份验证方法已更新",
   "Author": "作者",
-  "Auto": "汽车",
   "auto (default)": "自动（默认）",
   "Auto-growing message": "自动增长 message",
   "Auto-save": "自动保存",
@@ -10305,7 +10307,6 @@ export const machineFallbackZhCN: Readonly<Record<string, string>> = {
   "As typed": "键入时",
   "Asia Pacific (Singapore)": "亚太地区（新加坡）",
   "Ask": "询问",
-  "Ask anything": "询问任何事情",
   "Ask anything...": "有什么问...",
   "Ask for a code from your authenticator app at sign-in.": "登录时从您的身份验证器应用程序请求 code。",
   "Ask Studio AI…": "询问工作室AI…",
@@ -11008,15 +11009,6 @@ export const machineFallbackZhCN: Readonly<Record<string, string>> = {
   "Monthly Page Views": "每月页面浏览量",
   "Monthly revenue": "每月收入",
   "Monthly Visitors": "每月访客数",
-  "Moody home horizontal": "喜怒无常的家 horizontal",
-  "Moody home interior": "喜怒无常的家庭内饰",
-  "Moody home vertical": "喜怒无常的家 vertical",
-  "Moody lifestyle horizontal": "喜怒无常的生活方式 horizontal",
-  "Moody lifestyle portrait": "喜怒无常的生活方式肖像",
-  "Moody lifestyle scene": "喜怒无常的生活方式场景",
-  "Moody scene landscape": "喜怒无常的场景风景",
-  "Moody scene vertical": "喜怒无常的场景 vertical",
-  "Moody scene vista": "穆迪场景远景",
   "Morgan Chen": "陈摩根",
   "Mountain (GMT-07:00)": "山 (GMT-07:00)",
   "Move down": "下移",
@@ -11071,8 +11063,6 @@ export const machineFallbackZhCN: Readonly<Record<string, string>> = {
   "m/m": "米/米",
   "Mailing address": "邮寄地址",
   "main": "主要",
-  "Make every day a little more delightful, one detail at a time.": "让每一天都变得更加愉快，一次一个细节。",
-  "Make every day a little more delightful, one small detail at a time.": "一次一个小细节，让每一天都变得更加愉快。",
   "Making memories": "创造回忆",
   "Male": "男",
   "Manage billing, members, and workspace settings.": "管理账单、成员和工作区设置。",
@@ -11771,7 +11761,6 @@ export const machineFallbackZhCN: Readonly<Record<string, string>> = {
   "Where projects, files, and audit logs are stored at rest.": "项目、文件和审核日志静态存储的位置。",
   "Where receipts and payment failures are sent.": "收据和付款失败的发送地点。",
   "Where should it go?": "它应该去哪里？",
-  "Where should we start?": "我们应该start在哪里？",
   "Where the book is sold": "哪里有卖书的",
   "Where this book falls in the reading order.": "这本书在阅读顺序中的位置。",
   "Where’s my order?": "我的订单在哪里？",

@@ -1,4 +1,8 @@
+// Copyright (c) MiYoo.
+
 export const playgroundZhCN: Record<string, string> = {
+  'Could not load preview images. Check your connection and rebuild the preview.':
+    '预览图片加载失败，请检查网络连接后重新构建预览。',
   'Loading editor…': '正在加载编辑器…',
   'Could not format — the code formatter failed to load. Check your connection and try again.':
     '无法格式化：代码格式化工具加载失败。请检查网络连接后重试。',

@@ -1,3 +1,5 @@
+// Copyright (c) MiYoo.
+
 /** Common visible labels used inside live examples and preview content. */
 export const previewLabelsZhCN: Readonly<Record<string, string>> = {
   Actions: '操作',
@@ -49,4 +51,13 @@ export const previewLabelsZhCN: Readonly<Record<string, string>> = {
   Toolbar: '工具栏',
   Yes: '是',
   yes: '是',
+};
+
+/** Labels whose meaning belongs to a particular template, not site navigation. */
+const galleryLabels = {Home: '家居'};
+export const previewTemplateLabelsZhCN: Readonly<
+  Record<string, Readonly<Record<string, string>>>
+> = {
+  'classic-gallery': galleryLabels,
+  ClassicGalleryTemplate: galleryLabels,
 };

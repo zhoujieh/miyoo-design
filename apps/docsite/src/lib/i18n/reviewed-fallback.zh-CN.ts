@@ -4,7 +4,24 @@
 // Source: Button.doc.mjs and observed catalog strings at commit 2551573e3ab9f9d96de8325dbb000a464c9f58fd.
 // This reviewed fallback fills gaps only; existing authored translations win.
 // Source API paths, code snippets and numeric accessibility requirements stay intact.
+// prettier-ignore
 export const reviewedFallbackZhCN: Readonly<Record<string, string>> = {
+  "Auto": "自动",
+  "Ask anything": "尽管提问",
+  "Moody home horizontal": "温馨家居（横版）",
+  "Moody home vertical": "温馨家居（竖版）",
+  "Moody home interior": "温馨家居",
+  "Moody lifestyle horizontal": "生活剪影（横版）",
+  "Moody lifestyle scene": "生活剪影",
+  "Moody lifestyle portrait": "生活剪影（竖版）",
+  "Moody scene vertical": "静谧风景（竖版）",
+  "Moody scene vista": "远景",
+  "Moody scene landscape": "静谧风景",
+  "We believe the smallest details are the ones that matter most. That's what turns an ordinary day into something worth remembering.": "我们相信，最细微的地方往往最动人。它们让平凡的一天也值得回味。",
+  "We believe the smallest details are the ones that matter most. A little color, a thoughtful touch, a moment that catches your eye and makes you pause; that's what turns an ordinary day into something worth remembering.": "我们相信，最细微的地方往往最动人。一抹色彩、一份用心，或是一个让你驻足的瞬间，都能让平凡的一天值得回味。",
+  "Make every day a little more delightful, one small detail at a time.": "从小细节出发，让日常多一分美好。",
+  "Make every day a little more delightful, one detail at a time.": "从每个细节出发，让日常多一分美好。",
+  "Where should we start?": "我们从哪里开始？",
   "Reserve primary for the single most important action in the view. Use secondary or ghost for everything else based on emphasis.": "将 primary 留给当前视图中最重要的一个操作。其他操作根据强调程度使用 secondary 或 ghost。",
   "Write labels that describe the action (\"Save changes\", \"Delete account\", \"Send invite\"), not vague labels like \"OK\" or \"Click here\".": "标签应明确描述操作，例如“保存更改”“删除账号”“发送邀请”，避免使用“确定”或“点击这里”等含糊文案。",
   "Show a loading state for actions that take time, like saving or submitting, so the user knows it is working.": "保存、提交等需要时间的操作应显示加载状态，让用户知道操作正在进行。",

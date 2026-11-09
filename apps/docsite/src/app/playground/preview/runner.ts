@@ -14,6 +14,7 @@
 
 import type * as TS from 'typescript';
 import {scope} from '@/generated/playground-scope';
+import {inlinePreviewAssets, type PreviewAssets} from '../previewAssets';
 
 /** Set by the page after loading /vendor/typescript.js */
 let ts: typeof TS | null = null;
@@ -174,7 +175,7 @@ function getGlobalScope(): Record<string, unknown> {
 
 const sharedRequire = makeRequire();
 
-function compile(code: string): string {
+function compile(code: string, assets: PreviewAssets): string {
   if (ts == null) {
     throw new Error(
       'TypeScript has not been loaded yet — call setTypeScript()',
@@ -182,6 +183,7 @@ function compile(code: string): string {
   }
   const result = ts.transpileModule(code, {
     fileName: 'playground.tsx',
+    transformers: {before: [inlinePreviewAssets(ts, assets)]},
     reportDiagnostics: false,
     compilerOptions: {
       jsx: ts.JsxEmit.React, // emit React.createElement (classic runtime)
@@ -259,14 +261,18 @@ function evaluate(
   return defaultExport as React.ComponentType;
 }
 
-export function runCode(code: string, localModules?: LocalModules): RunResult {
+export function runCode(
+  code: string,
+  localModules?: LocalModules,
+  assets: PreviewAssets = {},
+): RunResult {
   if (!ts) {
     return {error: 'TypeScript compiler not loaded yet', phase: 'compile'};
   }
 
   let compiled: string;
   try {
-    compiled = compile(code);
+    compiled = compile(code, assets);
   } catch (e: unknown) {
     return {
       error: e instanceof Error ? e.message : String(e),

@@ -25,7 +25,7 @@ import {useThemeMode} from '../app/providers';
 import {TEMPLATE_COMPONENTS} from './templateComponents';
 import {scheduleThumbnailRender} from './thumbnailRenderScheduler';
 import previewCss from './TemplatePreviewSurface.module.css';
-import {LocalizedPreview} from './LocalizedPreview';
+import {useLocalizedPreview} from './LocalizedPreview';
 
 const FIXED_SCALE = 0.5;
 
@@ -95,6 +95,7 @@ export function TemplateThumbnail({
   borderRadius?: string;
 }) {
   const {mode} = useThemeMode();
+  const localizePreview = useLocalizedPreview(undefined, slug);
   const containerRef = useRef<HTMLDivElement>(null);
   const [tileWidth, setTileWidth] = useState(0);
   const [isVisible, setIsVisible] = useState(false);
@@ -227,8 +228,8 @@ export function TemplateThumbnail({
                 </div>
               }>
               <Theme theme={neutralTheme} mode={mode}>
-                <div className={previewCss.viewport}>
-                  <LocalizedPreview><Component /></LocalizedPreview>
+                <div ref={localizePreview} className={previewCss.viewport}>
+                  <Component />
                   <ThumbnailRenderSettled onSettled={settleRender} />
                 </div>
               </Theme>

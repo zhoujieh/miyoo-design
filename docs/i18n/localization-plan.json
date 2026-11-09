@@ -1,0 +1,126 @@
+{
+  "confirmedOn": "2026-11-09",
+  "goal": "覆盖 MiYoo 站内所有可达模块的内置内容，逐模块验收，全部通过后统一生产发布。",
+  "baselineCommit": "e4a07cb456937acf227d4d0d6474a94511b41d36",
+  "includedStates": [
+    "默认",
+    "展开菜单",
+    "悬浮提示",
+    "弹窗",
+    "加载",
+    "空态",
+    "成功",
+    "失败",
+    "表单校验",
+    "无障碍标签",
+    "图片替代文本",
+    "页面标题与搜索摘要"
+  ],
+  "preservedOriginals": [
+    "API、组件、属性、枚举等技术标识",
+    "命令、路径、包名与实际数据值",
+    "复制和导出的原始示例源码及注释",
+    "用户输入、自定义代码及文件名",
+    "品牌、人名与许可证原文",
+    "内部文档和上游历史文章及发布记录"
+  ],
+  "acceptancePolicy": {
+    "unitOfWork": "每模块独立提交与验收；机器翻译仅为草稿。",
+    "completionEvidence": "页面及内置状态清单、上下文译文复核、桌面与手机、浅深色、中英切换、受影响交互与资源、共享影响回归。",
+    "catalogCoverage": "仅表示词典可用性，不表示页面汉化完成。",
+    "productionRelease": "所有模块经用户验收后统一发布；保持 Git 自动部署关闭及现有访问保护。"
+  },
+  "modules": [
+    {
+      "id": 0,
+      "name": "预览故障修复与基线",
+      "status": "awaiting-user-acceptance",
+      "userAcceptance": null,
+      "checks": [
+        "内置 AI 页面恢复正常宽度",
+        "画廊 10 张图片在登录保护模拟环境中全部加载",
+        "中英切换保留输入",
+        "自定义源码和文案不被自动汉化",
+        "复制导出的源码保持原样",
+        "iframe 无父页面、Cookie 或本地存储权限"
+      ],
+      "reviewRoutes": [
+        "/playground?template=ai-chat-landing",
+        "/playground?template=classic-gallery"
+      ],
+      "limitations": [
+        "仅验收本批列出的显示与交互故障；其余模块的译文质量仍待逐模块复核。",
+        "JSX 实体解码揭示的其他文案缺口保留在扫描报告中，后续按组件和模板模块处理，不在本批扩充未审校机译。",
+        "真实 Vercel 受保护部署尚未复验；图片请求采用登录 Cookie 保护模拟环境验证。",
+        "实验室内置源码经内容编辑或格式化后，保守地按自定义源码保留原文；重新载入内置示例可恢复其预览汉化。"
+      ],
+      "validation": {
+        "productionBuild": "passed",
+        "repositoryChecks": "passed",
+        "docsiteSuite": {
+          "passed": 818,
+          "skipped": 7
+        },
+        "finalTargetedTests": {
+          "passed": 15
+        },
+        "i18nAuditTests": {
+          "passed": 636
+        },
+        "browserRegressionTests": {
+          "passed": 4
+        },
+        "newlyRevealedTranslationGaps": 16
+      },
+      "previewOrigin": "http://127.0.0.1:3233",
+      "artifacts": [
+        "artifacts/i18n/batch-0/desktop-ai.png",
+        "artifacts/i18n/batch-0/desktop-gallery.png",
+        "artifacts/i18n/batch-0/mobile-dark.png",
+        "artifacts/i18n/batch-0/custom-source.png"
+      ]
+    },
+    {
+      "id": 1,
+      "name": "公共界面与基础页面",
+      "status": "pending",
+      "userAcceptance": null
+    },
+    {
+      "id": 2,
+      "name": "文档与指南",
+      "status": "pending",
+      "userAcceptance": null
+    },
+    {
+      "id": 3,
+      "name": "组件、属性说明及演示",
+      "status": "pending",
+      "userAcceptance": null
+    },
+    {
+      "id": 4,
+      "name": "模板、分类及预览",
+      "status": "pending",
+      "userAcceptance": null
+    },
+    {
+      "id": 5,
+      "name": "主题与设计工具",
+      "status": "pending",
+      "userAcceptance": null
+    },
+    {
+      "id": 6,
+      "name": "实验室",
+      "status": "pending",
+      "userAcceptance": null
+    },
+    {
+      "id": 7,
+      "name": "Storybook 与 Sandbox",
+      "status": "pending",
+      "userAcceptance": null
+    }
+  ]
+}

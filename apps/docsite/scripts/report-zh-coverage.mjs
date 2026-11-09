@@ -190,8 +190,8 @@ function scanTsx() {
         const isPreviewSource = rel.startsWith('packages/cli/assets/templates/') ||
           (rel.endsWith('/src/app/(site)/themes/page.tsx') && source.includes('<LocalizedPreview>'));
         if (isPreviewSource) {
-          previewLocalized.push({area, path: rel, ...entry, binding: 'localized-preview',
-            note: 'Rendered examples pass through LocalizedPreview; CLI source remains unchanged.'});
+          previewLocalized.push({area, path: rel, ...entry, binding: 'preview-localization-candidate',
+            note: 'Preview text has a localization path; rendered nodes, portals and interactive states still require browser verification. CLI source remains unchanged.'});
         } else {
           bindingReview.push({area, path: rel, ...entry,
             note: 'Raw JSX: a dictionary entry alone does not prove runtime localization.'});

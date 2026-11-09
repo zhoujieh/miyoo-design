@@ -33,7 +33,7 @@ import {ExampleAnchor} from './ExampleAnchor';
 import {buildPlaygroundHref} from '../playgroundLink';
 import {trackOpenPlayground} from '../../lib/analytics';
 import {MarkdownText} from '../MarkdownText';
-import {LocalizedPreview} from '../LocalizedPreview';
+import {useLocalizedPreview} from '../LocalizedPreview';
 import {preventPreviewNavigation} from './previewNavigation';
 import {
   shadcnRegistryIsPreview,
@@ -70,10 +70,13 @@ const FOCUS_RING_ROOM = 5;
  * area and divider defaults) reaches the example.
  */
 function ExampleLayoutRoot({children}: {children: ReactNode}) {
+  const localizePreview = useLocalizedPreview();
   return (
     <LayoutAreaContext value={null}>
       <LayoutDividerContext value={null}>
-        <div {...stylex.props(overlayPaddingReset.reset, styles.exampleRoot)}>
+        <div
+          ref={localizePreview}
+          {...stylex.props(overlayPaddingReset.reset, styles.exampleRoot)}>
           {children}
         </div>
       </LayoutDividerContext>
@@ -145,7 +148,7 @@ function LivePreview({
       }}
       {...previewNavigationProps}>
       <ExampleLayoutRoot>
-        <LocalizedPreview><Component /></LocalizedPreview>
+        <Component />
       </ExampleLayoutRoot>
     </div>
   );

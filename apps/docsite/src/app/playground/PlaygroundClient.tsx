@@ -40,6 +40,8 @@ import * as stylex from '@stylexjs/stylex';
 import {AppShell} from '@astryxdesign/core/AppShell';
 import {compressCode, decompressCode} from '../../lib/compress';
 import {usePreviewFrame} from './usePreviewFrame';
+import {createPreviewAssetLoader} from './previewAssets';
+import {isBuiltInPreviewSource} from './previewLocalization';
 import {Button} from '@astryxdesign/core/Button';
 import {Link} from '@astryxdesign/core/Link';
 import {HStack, VStack} from '@astryxdesign/core/Layout';
@@ -332,6 +334,19 @@ export function PlaygroundClient() {
 
   const readyRef = useRef(false);
   const pendingRef = useRef<string | null>(null);
+  const loadPreviewAssets = useMemo(() => createPreviewAssetLoader(), []);
+  const sendRevisionRef = useRef(0);
+  const notifyImageFailureRef = useRef<() => void>(() => {});
+  useEffect(() => {
+    notifyImageFailureRef.current = () =>
+      toast({
+        body: t(
+          'Could not load preview images. Check your connection and rebuild the preview.',
+        ),
+        type: 'error',
+        uniqueID: 'playground-images-failed',
+      });
+  }, [t, toast]);
   const previewStartupTimerRef = useRef<ReturnType<typeof setTimeout> | null>(
     null,
   );
@@ -426,6 +441,7 @@ export function PlaygroundClient() {
   // where the old one was — the preview-ready handler flushes it and the
   // theme effect re-sends on the previewReady flip.
   const resetForNewDocument = useCallback(() => {
+    sendRevisionRef.current++;
     readyRef.current = false;
     setPreviewReady(false);
     pendingRef.current = codeRef.current;
@@ -438,6 +454,7 @@ export function PlaygroundClient() {
   });
   const {frame, attachFrame, handleFrameLoad} = previewFrame;
   const restartPreview = useCallback(() => {
+    sendRevisionRef.current++;
     resetForNewDocument();
     previewFrame.restart();
   }, [resetForNewDocument, previewFrame.restart]);
@@ -451,11 +468,35 @@ export function PlaygroundClient() {
 
   const send = useCallback(
     (c: string, source?: string) => {
-      postToPreview(
-        c ? {type: 'preview-code', code: c, source} : {type: 'preview-clear'},
-      );
+      const revision = ++sendRevisionRef.current;
+      if (!c) {
+        postToPreview({type: 'preview-clear'});
+        return;
+      }
+      void Promise.all([
+        loadPreviewAssets(c),
+        isBuiltInPreviewSource(source ?? c),
+      ])
+        .then(([assets, localize]) => {
+          if (revision === sendRevisionRef.current) {
+            postToPreview({
+              type: 'preview-code',
+              code: c,
+              source,
+              assets,
+              localize,
+            });
+          }
+        })
+        .catch(() => {
+          if (revision !== sendRevisionRef.current) {
+            return;
+          }
+          setBuildStatus('error');
+          notifyImageFailureRef.current();
+        });
     },
-    [postToPreview],
+    [loadPreviewAssets, postToPreview],
   );
 
   // Send the preview an instance-annotated copy of the code (markers let the
@@ -865,7 +906,9 @@ export function PlaygroundClient() {
       endContent={
         <HStack gap={1} align="center">
           <Button
-            label={mode === 'light' ? t('Switch to dark') : t('Switch to light')}
+            label={
+              mode === 'light' ? t('Switch to dark') : t('Switch to light')
+            }
             tooltip={mode === 'light' ? t('Dark mode') : t('Light mode')}
             variant="ghost"
             size="md"

@@ -1072,7 +1072,17 @@ export default defineConfig(
     files: [
       'packages/miyoo-design/**/*.{ts,tsx}',
       'apps/docsite/src/__tests__/locale.test.ts',
+      'apps/docsite/src/__tests__/localized-preview.test.tsx',
+      'apps/docsite/src/__tests__/preview-assets.test.ts',
+      'apps/docsite/src/app/playground/previewAssets.ts',
+      'apps/docsite/src/app/playground/previewLocalization.ts',
+      'apps/docsite/src/__tests__/preview-localization-source.test.ts',
+      'apps/docsite/scripts/generate-preview-localization.mjs',
+      'apps/docsite/src/lib/i18n/machine-fallback.zh-CN.ts',
+      'apps/docsite/src/lib/i18n/playground.zh-CN.ts',
+      'apps/docsite/src/lib/i18n/preview-labels.zh-CN.ts',
       'apps/docsite/e2e/site-footer.spec.ts',
+      'apps/docsite/e2e/preview-localization.spec.ts',
     ],
     ignores: ['**/*.d.ts', '**/dist/**'],
     rules: {

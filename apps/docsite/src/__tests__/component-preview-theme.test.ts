@@ -4,12 +4,36 @@ import {readdirSync, readFileSync} from 'node:fs';
 import {dirname, join, relative} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {describe, expect, it} from 'vitest';
+import ts from 'typescript';
 
 const srcDir = join(dirname(fileURLToPath(import.meta.url)), '..');
 const componentDetailDir = join(srcDir, 'components/component-detail');
 
 function readComponentDetailFile(name: string): string {
   return readFileSync(join(componentDetailDir, name), 'utf8');
+}
+
+function callsRegisterIcons(source: string): boolean {
+  const tree = ts.createSourceFile(
+    'source.tsx',
+    source,
+    ts.ScriptTarget.Latest,
+    true,
+    ts.ScriptKind.TSX,
+  );
+  const visit = (node: ts.Node): boolean => {
+    if (
+      ts.isCallExpression(node) &&
+      ((ts.isIdentifier(node.expression) &&
+        node.expression.text === 'registerIcons') ||
+        (ts.isPropertyAccessExpression(node.expression) &&
+          node.expression.name.text === 'registerIcons'))
+    ) {
+      return true;
+    }
+    return ts.forEachChild(node, visit) ?? false;
+  };
+  return visit(tree);
 }
 
 // Every hand-written source file in the docsite. `generated/` is skipped: it is
@@ -60,9 +84,19 @@ describe('component detail preview theming', () => {
     // module fails hydration with React #418. <Theme> already resolves a
     // theme's icons by name, so nothing here needs the global registry.
     const offenders = sourceFiles()
-      .filter(file => /\bregisterIcons\s*\(/.test(readFileSync(file, 'utf8')))
+      .filter(file => callsRegisterIcons(readFileSync(file, 'utf8')))
       .map(file => relative(srcDir, file));
 
     expect(offenders).toEqual([]);
+  });
+
+  it('distinguishes documentation mentioning registerIcons() from executable calls', () => {
+    expect(
+      callsRegisterIcons(
+        `const copy = "Use registerIcons() in your app"; // registerIcons()`,
+      ),
+    ).toBe(false);
+    expect(callsRegisterIcons('registerIcons({});')).toBe(true);
+    expect(callsRegisterIcons('icons.registerIcons({});')).toBe(true);
   });
 });

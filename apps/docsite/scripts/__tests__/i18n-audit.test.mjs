@@ -18,6 +18,14 @@ const require = createRequire(import.meta.url);
 const ratioConsumer = "RATIO_OPTIONS.map(opt => ({value: String(opt.value), label: `${opt.value.toFixed(3)} — ${t(opt.label.split(' — ')[1] ?? opt.label)}`}))";
 const ratioPath = 'apps/docsite/src/app/playground/themeEditor/constants.ts';
 
+test('audits rendered JSX entities while preserving literal expression strings', () => {
+  const result = scanUiSource(`<><p>That&apos;s &quot;fine&quot; &amp; safe&#33;</p><img alt="Home &amp; garden" /><p>{'That&apos;s literal'}</p></>`, 'entities.tsx');
+  assert.deepEqual(result.errors, []);
+  assert.deepEqual(result.entries.map(entry => entry.source), [
+    `That's "fine" & safe!`, 'Home & garden', 'That&apos;s literal',
+  ]);
+});
+
 for (const [value, reason] of [
   ["'code' | 'config'", 'literal-type-union'],
   ["'Action' | 'Chat' | 'Form Controls'", 'literal-type-union'],

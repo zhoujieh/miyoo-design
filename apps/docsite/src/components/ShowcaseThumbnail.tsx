@@ -26,7 +26,7 @@ import {Theme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 import {useThemeMode} from '../app/providers';
 import {showcaseRegistry} from '../generated/showcaseRegistry';
-import {LocalizedPreview} from './LocalizedPreview';
+import {useLocalizedPreview} from './LocalizedPreview';
 
 import {eagerShowcases} from './eagerShowcases';
 import {LocalizedText} from './LocaleProvider';
@@ -140,9 +140,10 @@ function ThumbnailFrame({
   // light-dark() rather than flashing light for dark-mode visitors — the same
   // reasoning as the site-level <Theme> in providers.tsx (#2713).
   const {themeMode} = useThemeMode();
+  const localizePreview = useLocalizedPreview();
   return (
     <div ref={containerRef} {...stylex.props(styles.container)} inert>
-      <div {...stylex.props(styles.scaler)}>
+      <div ref={localizePreview} {...stylex.props(styles.scaler)}>
         <ShowcaseErrorBoundary>
           <Theme theme={neutralTheme} mode={themeMode}>
             {children}
@@ -157,7 +158,7 @@ function ThumbnailFrame({
 function EagerThumbnail({Component}: {Component: React.ComponentType}) {
   return (
     <ThumbnailFrame>
-      <LocalizedPreview><Component /></LocalizedPreview>
+      <Component />
     </ThumbnailFrame>
   );
 }
@@ -191,7 +192,7 @@ function LazyThumbnail({name}: {name: string}) {
               <Skeleton width="100%" height="100%" />
             </div>
           }>
-          <LocalizedPreview><Component /></LocalizedPreview>
+          <Component />
         </Suspense>
       ) : null}
     </ThumbnailFrame>

@@ -38,8 +38,10 @@ import {
 } from '../previewChannel';
 import {LinkProvider} from '@astryxdesign/core/Link';
 import {LocaleScope} from '../../../components/LocaleProvider';
-import {LocalizedPreview} from '../../../components/LocalizedPreview';
+import {useLocalizedPreview} from '../../../components/LocalizedPreview';
 import {DEFAULT_LOCALE, type SiteLocale} from '../../../lib/i18n/locale';
+
+import type {PreviewAssets} from '../previewAssets';
 
 type SiteMode = 'light' | 'dark';
 
@@ -78,6 +80,8 @@ type PreviewMessage =
       // A blog post's live example (spec:AST-033 FR22): the post whose
       // post-local example assets the code may import by relative path.
       post?: string;
+      assets?: PreviewAssets;
+      localize?: boolean;
     }
   | {type: 'preview-clear'}
   | {type: 'preview-locale'; locale: SiteLocale}
@@ -115,6 +119,32 @@ const styles = stylex.create({
   contentFill: {height: '100%', width: '100%'},
 });
 
+// Keep the original containing block while reading the preview's LocaleScope.
+function PreviewContent({
+  children,
+  fill,
+  contentRef,
+  templateName,
+  localize,
+}: {
+  children: React.ReactNode;
+  fill: boolean;
+  templateName?: string;
+  localize: boolean;
+  contentRef: React.RefObject<HTMLDivElement | null>;
+}) {
+  const localizeContent = useLocalizedPreview(
+    contentRef,
+    templateName,
+    localize,
+  );
+  return (
+    <div ref={localizeContent} {...stylex.props(fill && styles.contentFill)}>
+      {children}
+    </div>
+  );
+}
+
 function isPreviewMessage(data: unknown): data is PreviewMessage {
   return (
     typeof data === 'object' &&
@@ -135,6 +165,7 @@ export default function Preview({
   compiler,
 }: PreviewProps) {
   const [locale, setLocale] = useState<SiteLocale>(DEFAULT_LOCALE);
+  const [localize, setLocalize] = useState(false);
   const [Component, setComponent] = useState<React.ComponentType | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [themeMode, setThemeMode] = useState<ThemeMode>('system');
@@ -220,8 +251,8 @@ export default function Preview({
   }
 
   const handleCode = useCallback(
-    (code: string, localModules?: LocalModules) => {
-      const result = runCode(code, localModules);
+    (code: string, localModules?: LocalModules, assets?: PreviewAssets) => {
+      const result = runCode(code, localModules, assets);
       if (result.Component) {
         setComponent(() => result.Component);
         setError(null);
@@ -369,12 +400,13 @@ export default function Preview({
           }
           break;
         case 'preview-code':
+          setLocalize(event.data.localize === true);
           // Keep the clean source current for the badge popover, then refresh
           // any live badges so an open popover re-parses against it.
           setCleanSource(event.data.source ?? event.data.code);
           refreshTargetLabels();
           {
-            const {code, post} = event.data;
+            const {code, post, assets} = event.data;
             const run = ++codeRunRef.current;
             if (typeof post === 'string') {
               // Load the post's own example assets first; a newer code
@@ -382,7 +414,7 @@ export default function Preview({
               void loadPostModules(post).then(
                 modules => {
                   if (run === codeRunRef.current) {
-                    handleCode(code, modules);
+                    handleCode(code, modules, assets);
                   }
                 },
                 (err: unknown) => {
@@ -400,7 +432,7 @@ export default function Preview({
                 },
               );
             } else {
-              handleCode(code);
+              handleCode(code, undefined, assets);
             }
           }
           break;
@@ -503,13 +535,17 @@ export default function Preview({
           {...stylex.props(fill ? styles.stageFill : styles.stageCenter)}>
           {error && <ErrorDisplay message={error} />}
           {Component && (
-            <div ref={contentRef} {...stylex.props(fill && styles.contentFill)}>
+            <PreviewContent
+              contentRef={contentRef}
+              fill={fill}
+              localize={localize}
+              templateName={Component.name}>
               <ErrorBoundary resetKey={resetKey} onError={handleBoundaryError}>
                 <LinkProvider component="a">
-                  <LocalizedPreview><Component /></LocalizedPreview>
+                  <Component />
                 </LinkProvider>
               </ErrorBoundary>
-            </div>
+            </PreviewContent>
           )}
         </div>
       </Theme>
