@@ -103,14 +103,18 @@ const styles = stylex.create({
 const FOOTER_LINKS: ReadonlyArray<{
   label: string;
   href: string;
+  as?: 'a';
 }> = [
   {label: 'Docs', href: '/docs/getting-started'},
   {label: 'Components', href: '/components'},
   {label: 'Templates', href: '/templates'},
   {label: 'Themes', href: '/themes'},
   {label: 'Playground', href: '/playground'},
-  {label: 'Storybook', href: '/storybook/'},
-  {label: 'Sandbox', href: '/sandbox/'},
+  // These are separately built static apps under public/, not Next routes.
+  // Force a document navigation so the app router doesn't prefetch an RSC
+  // payload for paths that only serve static HTML.
+  {label: 'Storybook', href: '/storybook/', as: 'a'},
+  {label: 'Sandbox', href: '/sandbox/', as: 'a'},
 ];
 
 const SOCIAL_LINKS = [
@@ -131,6 +135,7 @@ function NavLinks() {
         <Link
           key={item.label}
           href={item.href}
+          as={item.as}
           type="supporting"
           color="secondary"
           isStandalone>
