@@ -227,3 +227,15 @@ body[data-hero-dark] [data-home-page] .astryx-pagination-dot:focus-visible {
   backdrop-filter: none !important;
 }
 
+
+/* Brand silhouette uses current text color on both light and dark surfaces. */
+.miyoo-brand-mark {
+  display: inline-block;
+  flex: none;
+  width: 24px;
+  height: 24px;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url('/miyoo-mark.svg') center / contain no-repeat;
+  -webkit-mask: url('/miyoo-mark.svg') center / contain no-repeat;
+}

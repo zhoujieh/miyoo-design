@@ -2,6 +2,8 @@
 
 'use client';
 
+import {BrandMark} from './BrandMark';
+
 import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {usePathname} from 'next/navigation';
 import * as stylex from '@stylexjs/stylex';
@@ -216,14 +218,18 @@ export function SharedTopNav() {
       <TopNav
         ref={navRef}
         label={t('MiYoo Design navigation')}
-        heading={<TopNavHeading heading={brandName} headingHref="/" />}
+        heading={
+          <TopNavHeading
+            logo={<BrandMark />}
+            heading={brandName}
+            headingHref="/"
+          />
+        }
         centerContent={
           renderMode === 'drawer' ? (
             // Bare items — AppShell's drawer supplies its own vertical list;
             // the desktopNav wrapper would hide them (display:none) here.
-            <>
-              {drawerNavLinks(closeMobileNav)}
-            </>
+            <>{drawerNavLinks(closeMobileNav)}</>
           ) : (
             <div {...stylex.props(styles.desktopNav)}>{navLinks()}</div>
           )
@@ -290,11 +296,11 @@ export function SharedTopNav() {
             <span {...stylex.props(styles.desktopOnly)}>
               <Button
                 label={t('Get started')}
-              variant="primary"
-              href="/docs/getting-started"
-              onClick={() =>
-                trackClickCta({page: 'landing', target: 'get_started'})
-              }
+                variant="primary"
+                href="/docs/getting-started"
+                onClick={() =>
+                  trackClickCta({page: 'landing', target: 'get_started'})
+                }
               />
             </span>
             {(!isMobileNavEnabled || renderMode === 'default') && (
@@ -343,7 +349,11 @@ export function SharedTopNav() {
           onOpenChange={setIsMenuOpen}
           side="end"
           label={t('MiYoo Design navigation')}
-          header={<Text weight="bold">{brandName}</Text>}>
+          header={
+            <Text weight="bold">
+              <BrandMark /> {brandName}
+            </Text>
+          }>
           <TopNavRenderContext value="drawer">
             <div {...stylex.props(styles.drawerItems)}>
               {drawerNavLinks(() => setIsMenuOpen(false))}

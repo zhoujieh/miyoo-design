@@ -2,6 +2,8 @@
 
 'use client';
 
+import {BrandMark} from './BrandMark';
+
 import * as stylex from '@stylexjs/stylex';
 import Image from 'next/image';
 import {HoverCard} from '@astryxdesign/core/HoverCard';
@@ -228,7 +230,9 @@ export function SiteFooter({year}: {year: number}) {
 
   const brandLink = (
     <Link href="/" label={brandName}>
-      <Text weight="bold">{brandName}</Text>
+      <Text weight="bold">
+        <BrandMark /> {brandName}
+      </Text>
     </Link>
   );
 

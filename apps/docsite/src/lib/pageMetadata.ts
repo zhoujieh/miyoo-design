@@ -22,7 +22,7 @@ import {translate} from './i18n/messages';
 import {DEFAULT_LOCALE} from './i18n/locale';
 
 /** Branded launch banner that matches the root layout + blog fallback card. */
-const DEFAULT_OG_IMAGE = '/miyoo-mark.svg';
+const DEFAULT_OG_IMAGE = '/miyoo-social.png';
 
 export interface PageMetadataInput {
   /** Plain page title; rendered as "<title> · MiYoo Design" via the root template. */

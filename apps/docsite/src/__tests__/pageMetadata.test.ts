@@ -47,8 +47,10 @@ describe('pageMetadata', () => {
   });
 
   it('re-states the branded social image on both cards', () => {
-    expect(JSON.stringify(meta.openGraph?.images)).toContain('/miyoo-mark.svg');
-    expect(JSON.stringify(meta.twitter?.images)).toContain('/miyoo-mark.svg');
+    expect(JSON.stringify(meta.openGraph?.images)).toContain(
+      '/miyoo-social.png',
+    );
+    expect(JSON.stringify(meta.twitter?.images)).toContain('/miyoo-social.png');
   });
 
   it('defaults the OpenGraph type to website', () => {

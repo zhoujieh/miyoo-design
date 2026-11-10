@@ -33,6 +33,8 @@
 
 'use client';
 
+import {BrandMark} from '../../components/BrandMark';
+
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useSearchParams} from 'next/navigation';
 import dynamic from 'next/dynamic';
@@ -872,15 +874,7 @@ export function PlaygroundClient() {
       label={t('Playground navigation')}
       heading={
         <TopNavHeading
-          logo={
-            <img
-              src="/miyoo-mark.svg"
-              width={24}
-              height={24}
-              alt={brandName}
-              style={{display: 'block', borderRadius: 5}}
-            />
-          }
+          logo={<BrandMark />}
           heading={brandName}
           headingHref="/"
         />
@@ -939,15 +933,7 @@ export function PlaygroundClient() {
     <SideNav
       header={
         <SideNavHeading
-          icon={
-            <img
-              src="/miyoo-mark.svg"
-              width={24}
-              height={24}
-              alt={brandName}
-              style={{display: 'block', borderRadius: 5}}
-            />
-          }
+          icon={<BrandMark />}
           heading={brandName}
           headingHref="/"
           xstyle={s.sideNavHeading}

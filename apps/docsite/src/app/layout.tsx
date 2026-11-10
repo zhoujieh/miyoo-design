@@ -28,9 +28,7 @@ import {
 // loads via the shared Google Fonts <link> in <head> below, which is the
 // "Good" path from the theming wiki §Font Declarations.
 
-// Current placeholder icon for MiYoo Design social cards, pending a finalized
-// independent brand mark. Never present this as an approved master logo.
-const OG_IMAGE = '/miyoo-mark.svg';
+const OG_IMAGE = '/miyoo-social.png';
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -49,8 +47,16 @@ export const metadata: Metadata = {
     'miyoo-page-title-identifier': 'false',
   },
   icons: {
-    icon: '/miyoo-mark.svg',
+    icon: [
+      {url: '/favicon.ico', sizes: 'any'},
+      {url: '/miyoo-mark.svg', type: 'image/svg+xml'},
+      {url: '/icon-192.png', sizes: '192x192', type: 'image/png'},
+    ],
+    apple: [
+      {url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png'},
+    ],
   },
+  manifest: '/manifest.webmanifest',
   robots: {index: false, follow: false},
   openGraph: {
     type: 'website',
@@ -61,8 +67,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: OG_IMAGE,
-        width: 256,
-        height: 256,
+        width: 1200,
+        height: 630,
         alt: '米由设计 — 面向真实产品的设计系统',
       },
     ],
