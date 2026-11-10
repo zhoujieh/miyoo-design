@@ -2,7 +2,7 @@
 
 'use client';
 
-import {BrandMark} from './BrandMark';
+import {BrandLockup} from './BrandMark';
 
 import * as stylex from '@stylexjs/stylex';
 import Image from 'next/image';
@@ -231,7 +231,7 @@ export function SiteFooter({year}: {year: number}) {
   const brandLink = (
     <Link href="/" label={brandName}>
       <Text weight="bold">
-        <BrandMark /> {brandName}
+        <BrandLockup locale={locale} />
       </Text>
     </Link>
   );

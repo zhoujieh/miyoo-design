@@ -239,3 +239,21 @@ body[data-hero-dark] [data-home-page] .astryx-pagination-dot:focus-visible {
   mask: url('/miyoo-mark.svg') center / contain no-repeat;
   -webkit-mask: url('/miyoo-mark.svg') center / contain no-repeat;
 }
+
+.miyoo-brand-lockup {
+  display: inline-block;
+  flex: none;
+  width: 138px;
+  height: 28px;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+.miyoo-brand-lockup-zh { mask-image: url('/miyoo-lockup-zh.svg'); -webkit-mask-image: url('/miyoo-lockup-zh.svg'); }
+.miyoo-brand-lockup-en { mask-image: url('/miyoo-lockup-en.svg'); -webkit-mask-image: url('/miyoo-lockup-en.svg'); }
+.miyoo-brand-lockup-large { width: min(76vw, 430px); height: 86px; }

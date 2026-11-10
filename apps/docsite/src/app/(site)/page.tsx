@@ -3,6 +3,7 @@
 'use client';
 
 import {useLocale} from '../../components/LocaleProvider';
+import {BrandLockup} from '../../components/BrandMark';
 import {getBrandCopy} from '../../lib/miyooBrand';
 import {useEffect, useRef, type Ref, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
@@ -196,12 +197,9 @@ function HeroContent({contentRef}: {contentRef: Ref<HTMLElement>}) {
       data-home-page="true"
       align="stretch"
       xstyle={[styles.heroContent, isDark && styles.heroTextDark]}>
-      <Text
-        type="display-1"
-        weight="bold"
-        color={isDark ? 'inherit' : 'primary'}>
-        {brand.siteName}
-      </Text>
+      <span role="img" aria-label={brand.siteName}>
+        <BrandLockup locale={locale} large />
+      </span>
       <Heading
         level={1}
         type="display-1"
