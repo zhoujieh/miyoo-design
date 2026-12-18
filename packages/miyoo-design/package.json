@@ -2,9 +2,14 @@
   "name": "@zhoujieh/miyoo-design",
   "version": "0.1.0-rc.1",
   "displayName": "MiYoo Design",
-  "private": true,
-  "description": "MiYoo Design integration for Astryx with the user-provided MiYoo Album light and dark theme.",
-  "license": "UNLICENSED",
+  "private": false,
+  "description": "MiYoo Design integration for Astryx, providing the MiYoo Album brand theme and the compact neutral Studio workbench theme.",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zhoujieh/miyoo-design",
+    "directory": "packages/miyoo-design"
+  },
   "type": "module",
   "sideEffects": [
     "**/*.css"
@@ -41,14 +46,22 @@
       "types": "./themes/miyoo/miyoo.css.d.ts",
       "default": "./themes/miyoo/miyoo.css"
     },
+    "./themes/studio": {
+      "types": "./themes/studio/studio.d.ts",
+      "import": "./themes/studio/studio.js"
+    },
+    "./themes/studio.css": {
+      "types": "./themes/studio/studio.css.d.ts",
+      "default": "./themes/studio/studio.css"
+    },
     "./theme.css": {
       "types": "./themes/miyoo/miyoo.css.d.ts",
       "default": "./themes/miyoo/miyoo.css"
     }
   },
   "scripts": {
-    "build": "npm run clean && astryx theme build themes/miyoo/miyooTheme.ts && babel src --out-dir dist --extensions .ts,.tsx --out-file-extension .js --ignore \"**/*.doc.mjs,**/*.d.ts\" --config-file ./babel.config.json && tsc --project tsconfig.build.json",
-    "build:theme": "astryx theme build themes/miyoo/miyooTheme.ts",
+    "build": "npm run clean && npm run build:theme && npm run build:js && npm run build:types",
+    "build:theme": "astryx theme build themes/miyoo/miyooTheme.ts && astryx theme build themes/studio/studioTheme.ts",
     "build:js": "babel src --out-dir dist --extensions .ts,.tsx --out-file-extension .js --ignore \"**/*.doc.mjs,**/*.d.ts\" --config-file ./babel.config.json",
     "build:types": "tsc --project tsconfig.build.json",
     "typecheck": "tsc --project tsconfig.json --noEmit",
@@ -56,9 +69,9 @@
     "clean": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true})\""
   },
   "peerDependencies": {
-    "@astryxdesign/core": "0.7.11",
-    "@astryxdesign/cli": ">=0.7.11",
-    "@astryxdesign/theme-neutral": "0.7.11",
+    "@astryxdesign/core": "0.7.28",
+    "@astryxdesign/cli": ">=0.7.28",
+    "@astryxdesign/theme-neutral": "0.7.28",
     "react": ">=19.0.0 <20",
     "react-dom": ">=19.0.0 <20"
   },

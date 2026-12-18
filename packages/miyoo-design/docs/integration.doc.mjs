@@ -7,7 +7,7 @@ export const docs = {
   category: 'guide',
   keywords: ['MiYoo', 'integration', 'theme', 'provider', 'React'],
   description:
-    'Install and use the MiYoo Astryx integration and the user-provided MiYoo Album theme.',
+    'Install and use the MiYoo Astryx integration and its built-in miyoo and studio themes.',
   sections: [
     {
       id: 'install',
@@ -25,7 +25,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: 'Install the private integration from its locally built tarball during validation; this package is not published for public npm installation. Import Core styles and the package theme stylesheet from the application stylesheet entry. The provider accepts light, dark, or system mode and defaults to system.',
+          text: 'Install the Apache-2.0-licensed integration package from a registry or a locally packed tarball alongside pinned MIT-licensed @astryxdesign/core and @astryxdesign/theme-neutral peers. Import Core styles and the chosen theme stylesheet from the application entry. MiYooProvider defaults to miyooTheme and accepts theme, plus mode="light" | "dark" | "system" (defaulting to system).',
         },
       ],
     },
@@ -35,7 +35,7 @@ export const docs = {
       content: [
         {
           type: 'prose',
-          text: 'The packaged theme uses the user-provided miyoo-theme.ts for MiYoo Album. Explicit tokens and component overrides are preserved; unspecified foundation defaults inherit from Astryx Neutral. Edit only themes/miyoo/miyooTheme.ts, then rebuild and version the package before updating consumers. The provider defaults to system color mode.',
+          text: 'This integration ships two themes: miyoo (themes/miyoo/miyooTheme.ts, the MiYoo Album brand theme) and studio (themes/studio/studioTheme.ts, a compact neutral workbench theme). Both inherit unspecified foundation defaults from Astryx Neutral and compile via astryx theme build. Edit only the theme authoring source, then rebuild and version the package before updating consumers.',
         },
       ],
     },

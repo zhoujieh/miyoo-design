@@ -7,15 +7,17 @@ import {miyooTheme} from './miyooTheme.js';
 export interface MiYooProviderProps {
   children: ReactNode;
   mode?: ComponentProps<typeof Theme>['mode'];
+  theme?: ComponentProps<typeof Theme>['theme'];
 }
 
-/** Applies MiYoo's package theme to an application subtree. */
+/** Applies a MiYoo package theme (defaulting to `miyooTheme`) to an application subtree. */
 export function MiYooProvider({
   children,
   mode = 'system',
+  theme = miyooTheme,
 }: MiYooProviderProps) {
   return (
-    <Theme theme={miyooTheme} mode={mode}>
+    <Theme theme={theme} mode={mode}>
       {children}
     </Theme>
   );

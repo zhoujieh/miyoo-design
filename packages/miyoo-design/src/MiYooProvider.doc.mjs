@@ -38,5 +38,12 @@ export const docs = {
         'Color mode applied to this subtree. Defaults to system preference.',
       default: "'system'",
     },
+    {
+      name: 'theme',
+      type: 'DefinedTheme',
+      description:
+        'Theme object applied to this subtree. Defaults to miyooTheme; pass studioTheme or a custom theme to override.',
+      default: 'miyooTheme',
+    },
   ],
 };
