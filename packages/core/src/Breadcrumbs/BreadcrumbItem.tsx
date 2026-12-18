@@ -50,7 +50,7 @@ import type {BaseProps} from '../BaseProps';
 import {themeProps} from '../utils/themeProps';
 import {focusOutlineProps} from '../utils/focusOutline.stylex';
 import {Icon} from '../Icon';
-import {usePopover} from '../Popover/usePopover';
+import {usePopoverInternal} from '../Popover/usePopover';
 import {useListFocus} from '../hooks/useListFocus';
 import {useMenuPress} from '../hooks/useMenuPress';
 import {pressOnItemsOnly} from '../hooks/menuPressOnItems';
@@ -231,6 +231,7 @@ const itemStyles = stylex.create({
     width: typeScaleVars['--text-supporting-size'],
     height: typeScaleVars['--text-supporting-size'],
     fontSize: typeScaleVars['--text-supporting-size'],
+    lineHeight: typeScaleVars['--text-supporting-leading'],
   },
   separator: {
     display: 'var(--separator-display)',
@@ -274,7 +275,6 @@ const menuStyles = stylex.create({
   },
   popover: {
     minWidth: '160px',
-    marginBlock: spacingVars['--spacing-1'],
   },
 });
 
@@ -552,13 +552,18 @@ function BreadcrumbMenuTrigger({
   // to activate the tracking they read, so it activates it itself.
   const {ref: modalityRef} = useInteractionModalityTracking();
 
-  const popover = usePopover({
+  const popover = usePopoverInternal({
+    // The menu, not the layer, owns what a touch outside that pans does.
+    ownsOutsidePan: true,
     hasLightDismiss: true,
     hasCloseButton: false,
     hasAutoFocus: false,
     // The popup's own role="menu" is the exposed semantics; a modal dialog
     // wrapper would announce an unnamed dialog around the menu.
     role: 'none',
+    // The entrance runs on the surface: an anchored layer lays out again on
+    // each frame its own style animates.
+    xstyle: layerAnimations.below,
   });
 
   const closeMenu = useCallback(() => {
@@ -740,7 +745,10 @@ function BreadcrumbMenuTrigger({
         {
           placement: 'below',
           alignment: 'start',
-          xstyle: [menuStyles.popover, layerAnimations.below],
+          // The layer's own clearance: the layer runtime measures it as the
+          // entrance's room to the trigger and keeps it through a flip.
+          offset: spacingVars['--spacing-1'],
+          xstyle: menuStyles.popover,
         },
       )}
     </>

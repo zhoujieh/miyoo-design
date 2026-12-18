@@ -244,6 +244,25 @@ export const SingleLineTruncation: Story = {
   ),
 };
 
+const MANY_ROWS = Array.from(
+  {length: 500},
+  (_, index) =>
+    `Row ${index + 1}: a cell label far wider than the column it has been given`,
+);
+
+/** A long list of truncated cells, as in a table, for checking load cost. */
+export const ManyTruncatedRows: Story = {
+  render: () => (
+    <div style={{width: '240px'}}>
+      {MANY_ROWS.map(label => (
+        <Text key={label} type="body" maxLines={1}>
+          {label}
+        </Text>
+      ))}
+    </div>
+  ),
+};
+
 export const MultiLineTruncation: Story = {
   render: () => (
     <div style={{width: '300px', border: '1px solid #ccc', padding: '12px'}}>
@@ -391,7 +410,7 @@ export const WordBreakVariants: Story = {
     <div style={{display: 'flex', gap: '16px', maxWidth: '600px'}}>
       <div style={{flex: 1}}>
         <Text type="label" display="block">
-          break-word (default for multi-line):
+          break-word (default for truncation):
         </Text>
         <div style={{width: '150px', border: '1px solid #ccc', padding: '8px'}}>
           <Text type="body" maxLines={2} wordBreak="break-word">
@@ -401,7 +420,7 @@ export const WordBreakVariants: Story = {
       </div>
       <div style={{flex: 1}}>
         <Text type="label" display="block">
-          break-all (default for single-line):
+          break-all (explicit opt-in):
         </Text>
         <div style={{width: '150px', border: '1px solid #ccc', padding: '8px'}}>
           <Text type="body" maxLines={2} wordBreak="break-all">

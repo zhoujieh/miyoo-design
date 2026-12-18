@@ -52,6 +52,8 @@
 
 import {notifyTopLayerEntry} from '../Layer/modalOutlet';
 import {focusForLastInput, returnFocusForLastInput} from '../utils/focusReturn';
+import {isModalDialog} from '../utils/nodeType';
+import {realmValue} from '../utils/sharedRealm';
 
 export interface BottomSheetStackView {
   /** Another modal sheet is presented alongside this one. */
@@ -340,20 +342,11 @@ function createStackState(): StackState {
   };
 }
 
-function acquireStackState(): StackState {
-  const holder = globalThis as {[STACK_STATE_KEY]?: StackState};
-  const shared = holder[STACK_STATE_KEY];
-  if (shared != null) {
-    // The key names the version, so a state found under it is this
-    // protocol's; the shape check is the guard against a key collision.
-    return shared.shape === STACK_STATE_SHAPE ? shared : createStackState();
-  }
-  const created = createStackState();
-  holder[STACK_STATE_KEY] = created;
-  return created;
-}
-
-const state = acquireStackState();
+const state = realmValue(
+  STACK_STATE_KEY,
+  createStackState,
+  shared => (shared as StackState | null)?.shape === STACK_STATE_SHAPE,
+);
 
 function takeRank(): Rank {
   state.isBatchDirty = true;
@@ -880,7 +873,7 @@ function openModalsOutside(element: Element): HTMLDialogElement[] {
     ) {
       continue;
     }
-    if (isModalDialog(dialog)) {
+    if (isModalHost(dialog)) {
       blockers.push(dialog);
     }
   }
@@ -1015,19 +1008,10 @@ function releaseDeferralWatchers(entry: DeferredTopLayer): void {
   entry.stopListeningForClose = null;
 }
 
-function isModalDialog(dialog: HTMLDialogElement): boolean {
-  // `:modal` is the browser's own answer (every browser with the Popover
-  // API has it). jsdom answers false to it for every dialog, so the modal
-  // hosts' own `aria-modal="true"` (Dialog, a scrim BottomSheet) decides
-  // there.
-  try {
-    if (dialog.matches(':modal')) {
-      return true;
-    }
-  } catch {
-    // An engine without :modal; fall through to the attribute.
-  }
-  return dialog.getAttribute('aria-modal') === 'true';
+function isModalHost(dialog: HTMLDialogElement): boolean {
+  // jsdom answers false to `:modal` for every dialog, so the modal hosts' own
+  // `aria-modal="true"` (Dialog, a scrim BottomSheet) decides there.
+  return isModalDialog(dialog) || dialog.getAttribute('aria-modal') === 'true';
 }
 
 /**

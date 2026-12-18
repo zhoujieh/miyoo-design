@@ -29,6 +29,7 @@ import {
 } from 'react';
 import type {BaseProps} from '../BaseProps';
 import * as stylex from '@stylexjs/stylex';
+import {avatarRing} from './avatarRing.stylex';
 import {
   colorVars,
   typographyVars,
@@ -97,7 +98,7 @@ type AvatarNamedSize = 'xsm' | 'sm' | 'md' | 'lg' | 'xl';
  * Numeric size options (in pixels)
  */
 type AvatarNumericSize =
-  16 | 20 | 24 | 32 | 36 | 40 | 48 | 60 | 64 | 72 | 96 | 128 | 144 | 180;
+  16 | 20 | 24 | 28 | 32 | 36 | 40 | 48 | 60 | 64 | 72 | 96 | 128 | 144 | 180;
 
 /**
  * Avatar size - can be a named size or a specific pixel value
@@ -245,6 +246,19 @@ const styles = stylex.create({
  * Dynamic styles that depend on the avatar size
  */
 const dynamicStyles = stylex.create({
+  // Generated content draws the initials. They are part of the picture, not
+  // text of the control. On a link or button, visible text that the name does
+  // not contain fails Label in Name. Newer engines get empty alternative text.
+  // Older engines draw the plain string; the aria-label still names the
+  // control.
+  initials: (quoted: string) => ({
+    '::before': {
+      content: {
+        default: quoted,
+        '@supports (content: "a" / "")': `${quoted} / ""`,
+      },
+    },
+  }),
   size: (size: number) => ({
     width: size,
     height: size,
@@ -279,11 +293,9 @@ const dynamicStyles = stylex.create({
   },
 });
 
-const BORDER_WIDTH = 2;
-
 const groupStyles = stylex.create({
   ring: {
-    borderWidth: BORDER_WIDTH,
+    borderWidth: avatarRing.width,
     borderStyle: 'solid',
     borderColor: colorVars['--color-background-surface'],
     backgroundColor: colorVars['--color-background-surface'],
@@ -429,6 +441,11 @@ const INITIAL_CHARACTER = new RegExp(
 function initialCharacter(word: string): string {
   const index = word.search(INITIAL_CHARACTER);
   return index === -1 ? '' : firstCharacter(word.slice(index));
+}
+
+/** The text as a CSS string literal, with quotes and backslashes escaped. */
+function cssString(text: string): string {
+  return `"${text.replace(/[\\"]/g, char => `\\${char}`).replace(/\n/g, '\\a ')}"`;
 }
 
 /**
@@ -808,10 +825,10 @@ export function Avatar({
                 styles.fallback,
                 avatarGroup == null && styles.loneFallback,
                 dynamicStyles.fontSize(numericSize),
+                dynamicStyles.initials(cssString(initials)),
               ),
-            )}>
-            {initials}
-          </div>
+            )}
+          />
         )}
         {showIcon && (
           <div

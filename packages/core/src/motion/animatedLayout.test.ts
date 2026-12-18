@@ -16,10 +16,14 @@ import {cubicBezier} from './bezier';
 import {
   applyLayoutChangeTransition,
   createAnimatedLayout,
+  glideOf,
   holdLayoutExit,
+  landLayoutGlideSideways,
+  paintedSurface,
   playLayoutChange,
   releaseLayoutExit,
   reportLayoutChange,
+  type AreaExit,
 } from './animatedLayout';
 
 interface Played {
@@ -515,7 +519,7 @@ describe('one shared motion (spec:AST-105 FR4)', () => {
 });
 
 describe('the changed element exits (spec:AST-105 FR4)', () => {
-  function exitSetUp() {
+  function exitSetUp(exit?: AreaExit) {
     document.body.innerHTML =
       '<div id="area"><div id="content">Details</div><p id="after">Next</p></div>';
     const area = document.getElementById('area') as HTMLElement;
@@ -542,13 +546,135 @@ describe('the changed element exits (spec:AST-105 FR4)', () => {
         0;
       return new DOMRect(0, 40 + 80 + 8 + margin, 400, 20);
     });
-    const layout = createAnimatedLayout(() => area);
+    const layout = createAnimatedLayout(() => area, undefined, exit);
     // The close is measured: only a measured close exits.
     const change = reportLayoutChange(layout, () => content);
     change.measureBefore();
     change.animate();
     return {area, content, after, layout};
   }
+
+  it('in an area that keeps the exiting element\u2019s space, it keeps that space while it conceals, and nothing after it moves (spec:AST-105 Coverage)', async () => {
+    const {area, content, after, layout} = exitSetUp({keepsSpace: true});
+    const done = vi.fn();
+    expect(holdLayoutExit(layout, content, done)).toBe(true);
+    expect(content.style.getPropertyValue('margin-block-end')).toBe('');
+    expect(content).toHaveAttribute('inert');
+    expect(content.style.pointerEvents).toBe('none');
+    const exit = played.find(p => p.element === content);
+    expect(exit?.keyframes[0].opacity).toBe(1);
+    expect(String(exit?.keyframes.at(-1)?.clipPath)).toBe('inset(0 0 100% 0)');
+    expect(exit?.options.fill).toBe('forwards');
+    await flushMicrotasks();
+    // The content after it stays where it is, and an unpainted area is not
+    // clipped.
+    expect(played.some(p => p.element === after)).toBe(false);
+    expect(played.some(p => p.element === area)).toBe(false);
+    exit?.finish?.();
+    expect(done).toHaveBeenCalledTimes(1);
+    releaseLayoutExit(content);
+    expect(content).not.toHaveAttribute('inert');
+    expect(content.style.pointerEvents).toBe('');
+  });
+
+  it('in a kept-space area that paints a surface, the area\u2019s own end edge is clipped with the conceal, with its corners, until the release (spec:AST-105 Coverage)', () => {
+    const {area, content, layout} = exitSetUp({
+      keepsSpace: true,
+      surface: paintedSurface,
+    });
+    area.style.borderRadius = '12px';
+    expect(holdLayoutExit(layout, content, vi.fn())).toBe(true);
+    const surface = played.find(p => p.element === area);
+    expect(String(surface?.keyframes[0].clipPath)).toBe(
+      'inset(0px 0px 0px 0px round 12px)',
+    );
+    // The 80 px the content conceals, taken off the area's end edge.
+    expect(String(surface?.keyframes.at(-1)?.clipPath)).toBe(
+      'inset(0px 0px 80px 0px round 12px)',
+    );
+    const exit = played.find(p => p.element === content);
+    expect(surface?.options.duration).toBe(exit?.options.duration);
+    expect(surface?.options.fill).toBe('forwards');
+    // Its end holds until the component hides the content and releases it.
+    exit?.finish?.();
+    expect(surface?.cancel).not.toHaveBeenCalled();
+    releaseLayoutExit(content);
+    expect(surface?.cancel).toHaveBeenCalledTimes(1);
+  });
+
+  it('opened again mid-exit, a kept-space exit ends at once: its conceal and its surface clip stop, and its space was never given up', () => {
+    const {area, content, layout} = exitSetUp({
+      keepsSpace: true,
+      surface: paintedSurface,
+    });
+    const done = vi.fn();
+    holdLayoutExit(layout, content, done);
+    const exit = played.find(p => p.element === content);
+    const surface = played.find(p => p.element === area);
+    releaseLayoutExit(content);
+    expect(exit?.cancel).toHaveBeenCalledTimes(1);
+    expect(surface?.cancel).toHaveBeenCalledTimes(1);
+    expect(content.style.getPropertyValue('margin-block-end')).toBe('');
+    expect(content).not.toHaveAttribute('inert');
+    exit?.finish?.();
+    expect(done).not.toHaveBeenCalled();
+  });
+
+  it('under Reduce Motion with a coarse pointer, a kept-space exit fades and its painted area is not clipped (design:reduced-motion DR1)', () => {
+    media = {
+      '(prefers-reduced-motion: reduce)': true,
+      '(pointer: coarse)': true,
+    };
+    const {area, content, layout} = exitSetUp({
+      keepsSpace: true,
+      surface: paintedSurface,
+    });
+    expect(holdLayoutExit(layout, content, vi.fn())).toBe(true);
+    const exit = played.find(p => p.element === content);
+    expect(exit?.keyframes.map(frame => Object.keys(frame))).toEqual([
+      ['opacity'],
+      ['opacity'],
+    ]);
+    expect(played.some(p => p.element === area)).toBe(false);
+    expect(content.style.getPropertyValue('margin-block-end')).toBe('');
+  });
+
+  it('an exit whose element plays its own fade gives up its space, draws nothing on the element, and ends with the change\u2019s motion (spec:AST-105 Coverage)', async () => {
+    const {content, after, layout} = exitSetUp();
+    const done = vi.fn();
+    expect(holdLayoutExit(layout, content, done, {conceals: false})).toBe(true);
+    expect(content.style.getPropertyValue('margin-block-end')).toBe('-88px');
+    expect(content).toHaveAttribute('inert');
+    const exit = played.find(p => p.element === content);
+    expect(
+      exit?.keyframes.every(frame => Object.keys(frame).length === 0),
+    ).toBe(true);
+    await flushMicrotasks();
+    // The content after it glides into its space, on the same motion.
+    const glide = played.find(p => p.element === after);
+    expect(glide).toBeDefined();
+    expect(exit?.options.duration).toBe(glide?.options.duration);
+    expect(done).not.toHaveBeenCalled();
+    exit?.finish?.();
+    expect(done).toHaveBeenCalledTimes(1);
+  });
+
+  it('an exit whose element plays its own fade gives up its space even where the area keeps an exiting element\u2019s space, draws nothing on the area, and the content after it glides (spec:AST-105 Coverage)', async () => {
+    const {area, content, after, layout} = exitSetUp({
+      keepsSpace: true,
+      surface: paintedSurface,
+    });
+    const done = vi.fn();
+    expect(holdLayoutExit(layout, content, done, {conceals: false})).toBe(true);
+    expect(content.style.getPropertyValue('margin-block-end')).toBe('-88px');
+    const exit = played.find(p => p.element === content);
+    expect(
+      exit?.keyframes.every(frame => Object.keys(frame).length === 0),
+    ).toBe(true);
+    expect(played.find(p => p.element === area)).toBeUndefined();
+    await flushMicrotasks();
+    expect(played.find(p => p.element === after)).toBeDefined();
+  });
 
   it('holds nothing for a close no change measured', () => {
     const {area, content} = exitSetUp();
@@ -1208,5 +1334,94 @@ describe('the walk reaches what the changes can move (spec:AST-105 FR3)', () => 
     );
     expect(glide).toBeDefined();
     expect(translateOf(glide!).y).toBeCloseTo(-80);
+  });
+});
+
+describe('landLayoutGlideSideways', () => {
+  /** The glides here also expose their frames, as a browser's do. */
+  function withFrames() {
+    const animate = Element.prototype.animate;
+    Element.prototype.animate = function (
+      this: Element,
+      ...args: Parameters<Element['animate']>
+    ) {
+      const animation = animate.apply(this, args);
+      const entry = played[played.length - 1];
+      return Object.assign(animation, {
+        effect: {
+          getKeyframes: () => entry.keyframes,
+          setKeyframes: (next: Keyframe[]) => {
+            entry.keyframes = next;
+          },
+        },
+      });
+    };
+  }
+
+  /** A row that showed 40 px to the left as the change was read. */
+  async function glidingRow() {
+    withFrames();
+    const {area, changed, phase} = setUp(
+      '<div id="area"><div id="changed"></div><p id="row">Row</p></div>',
+    );
+    const row = document.getElementById('row') as HTMLElement;
+    placeAt(row, {before: [-40, 0, 400, 40], after: [0, 80, 400, 40]}, phase);
+    const layout = createAnimatedLayout(() => area);
+    const change = reportLayoutChange(layout, () => changed);
+    change.measureBefore();
+    phase.current = 'after';
+    change.animate();
+    await flushMicrotasks();
+    const glide = played.find(entry => entry.element === row);
+    if (glide == null) {
+      throw new Error('no glide');
+    }
+    return {area, changed, row, layout, glide};
+  }
+
+  it("lands a glide's sideways part in its frames and keeps its vertical move and its animation", async () => {
+    const {row, glide} = await glidingRow();
+    expect(translateOf(glide)).toEqual({x: -40, y: -80});
+    const animation = glideOf(row);
+    landLayoutGlideSideways(row);
+    expect(
+      glide.keyframes.every(frame =>
+        String(frame.translate).startsWith('0px '),
+      ),
+    ).toBe(true);
+    expect(translateOf(glide)).toEqual({x: 0, y: -80});
+    expect(glideOf(row)).toBe(animation);
+  });
+
+  it('a later change carries only the vertical move', async () => {
+    const {changed, row, layout, glide} = await glidingRow();
+    landLayoutGlideSideways(row);
+    // The change grows again, and the row moves 40 px lower.
+    const second = {current: 'before' as 'before' | 'after'};
+    placeAt(
+      changed,
+      {before: [0, 0, 400, 80], after: [0, 0, 400, 120]},
+      second,
+    );
+    placeAt(row, {before: [0, 80, 400, 40], after: [0, 120, 400, 40]}, second);
+    const change = reportLayoutChange(layout, () => changed);
+    change.measureBefore();
+    second.current = 'after';
+    change.animate();
+    await flushMicrotasks();
+    const next = played.filter(entry => entry.element === row).at(-1);
+    expect(next).not.toBe(glide);
+    expect(
+      next?.keyframes.every(frame =>
+        String(frame.translate).startsWith('0px '),
+      ),
+    ).toBe(true);
+  });
+
+  it('forgets the glide when it ends', async () => {
+    const {row, glide} = await glidingRow();
+    landLayoutGlideSideways(row);
+    glide.finish?.();
+    expect(glideOf(row)).toBeNull();
   });
 });

@@ -4,7 +4,8 @@
  * @file Sitemap tests for the docsite.
  *
  * Validates that the dynamic sitemap covers the static pages plus every
- * generated dynamic route (components, doc topics, templates, blog posts),
+ * generated dynamic route (components, doc topics, templates, blog posts,
+ * changelog pages),
  * uses absolute URLs, and stays free of duplicates.
  *
  * Run: pnpm -F @astryxdesign/docsite test
@@ -18,6 +19,12 @@ vi.mock('next/cache', () => ({cacheLife: () => {}}));
 
 import sitemap, {getSitemapPages} from '../app/sitemap';
 import {SITE_URL} from '../lib/siteConfig';
+import {changelogEntries} from '../lib/changelogData';
+import {
+  changelogPageList,
+  changelogPagePath,
+  defaultChangelogSlug,
+} from '../lib/changelogPages';
 import {flattenComponentSidebarEntries} from '../components/componentSidebarData';
 import {docTopics} from '../generated/docsRegistry';
 import {packages} from '../generated/packageRegistry';
@@ -45,10 +52,26 @@ describe('docsite sitemap', () => {
     }
   });
 
+  it("leaves out the canary's fixture pages, which production does not build", () => {
+    const fixtures = docTopics.filter(topic => topic.fixture);
+    for (const topic of fixtures) {
+      expect(urls).not.toContain(
+        new URL(`/docs/${topic.topic}`, SITE_URL).toString(),
+      );
+    }
+  });
+
   it('exports canonical page titles for route recovery', () => {
     expect(
       pages.find(page => new URL(page.url).pathname === '/legal')?.title,
     ).toBe('Legal & licenses');
+  });
+
+  it('omits archived upstream changelog pages from the MiYoo sitemap', () => {
+    const changelogUrls = urls.filter(
+      u => new URL(u).pathname.split('/')[1] === 'changelog',
+    );
+    expect(changelogUrls).toEqual([]);
   });
 
   it('includes every component detail page', () => {
@@ -61,7 +84,7 @@ describe('docsite sitemap', () => {
 
   it('includes every doc topic and non-theme package page', () => {
     const topics = [
-      ...docTopics.map(d => d.topic),
+      ...docTopics.filter(d => !d.fixture).map(d => d.topic),
       ...packages
         .filter(p => !p.name.includes('theme-'))
         .map(p => p.name.replace('@astryxdesign/', '')),

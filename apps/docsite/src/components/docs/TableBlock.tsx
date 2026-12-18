@@ -17,6 +17,8 @@ import {HStack} from '@astryxdesign/core/Layout';
 import {Icon, getIconRegistry} from '@astryxdesign/core/Icon';
 import type {IconName} from '@astryxdesign/core/Icon';
 import {renderInlineMarkdown} from './inlineMarkdown';
+import {findTableModes} from './tableModes';
+import {tableModePlugin} from './tableModePlugin';
 
 const styles = stylex.create({
   tableCard: {maxWidth: 'var(--docs-table-max-width)'},
@@ -68,7 +70,8 @@ export function TableBlock({
 
   const columns: TableColumn<Record<string, unknown>>[] = headers.map(h => ({
     key: h,
-    header: t(h),
+    // A header cell can hold a swatch tag, as a body cell can.
+    header: h.includes('{@') ? <>{renderInlineMarkdown(h)}</> : t(h),
     // Every column gets an explicit width so it has a min-width floor. Without
     // one, text-heavy columns squish to near-zero and character-wrap on narrow
     // viewports; with a floor, the table's horizontal scroll wrapper takes over
@@ -80,11 +83,18 @@ export function TableBlock({
     },
   }));
 
+  const modes = findTableModes(headers, rows);
+
   return (
     <Card xstyle={styles.tableCard}>
       <Table
         data={data}
         columns={columns}
+        plugins={
+          modes == null
+            ? undefined
+            : {modeColumns: tableModePlugin(columns, modes)}
+        }
         density="spacious"
         dividers="rows"
         hasHover

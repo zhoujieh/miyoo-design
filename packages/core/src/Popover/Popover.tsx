@@ -45,6 +45,8 @@ import React, {
   type ReactElement,
   type ReactNode,
 } from 'react';
+import {useAttachment} from '../hooks/useAttachment';
+import {useCommittedRef} from '../hooks/useCommittedRef';
 import {useIsomorphicLayoutEffect} from '../hooks/useIsomorphicLayoutEffect';
 import type {
   AdaptivePresentation,
@@ -53,15 +55,20 @@ import type {
 import {
   compactDefinition,
   DEFAULT_COMPACT_DEFINITION,
-} from '../theme/themeAdaptations';
+} from '../theme/breakpoints';
 import {useThemeDefinition} from '../theme/useTheme';
 import * as stylex from '@stylexjs/stylex';
 import {devWarn} from '../utils/devWarning';
 import {matchesMediaQuery, watchMediaQuery} from '../utils/coarsePointer';
 import type {BaseProps} from '../BaseProps';
 import {FALLBACK_CLOSE_SELECTOR, usePopoverInternal} from './usePopover';
+import {usePresentationHold} from '../Layer/presentationHold';
 import {usePopoverSurfaceMotion} from './PopoverTouch';
-import {FOCUSABLE_SELECTOR} from '../hooks/focusableSelector';
+import {
+  FOCUSABLE_SELECTOR,
+  isDisabledWithin,
+  preferTabStops,
+} from '../hooks/focusableSelector';
 import type {LayerAlignment, LayerPlacement} from '../Layer/useLayer';
 import {layerAnimations} from '../Layer/layerAnimations.stylex';
 import {layerViewportInset} from '../Layer/layerViewportInset.stylex';
@@ -555,14 +562,18 @@ export function Popover({
   const resolvedPresentation = usePresentationSurface(presentation);
   const [isSheetOpenState, setIsSheetOpenState] = useState(false);
 
+  // Read when the open state changes, so an inline `onOpenChange` does not
+  // give the popover new show and hide callbacks on every render.
+  const onOpenChangeRef = useCommittedRef(onOpenChange);
+
   const handlePopoverShow = useCallback(() => {
     presentSurfaceRef.current();
-    onOpenChange?.(true);
-  }, [onOpenChange]);
+    onOpenChangeRef.current?.(true);
+  }, [onOpenChangeRef]);
 
   const handlePopoverHide = useCallback(() => {
-    onOpenChange?.(false);
-  }, [onOpenChange]);
+    onOpenChangeRef.current?.(false);
+  }, [onOpenChangeRef]);
 
   const popover = usePopoverInternal({
     dialogLabel: label,
@@ -583,6 +594,9 @@ export function Popover({
     xstyle: [
       styles.surfaceViewportFit,
       hasOverflow && styles.surfaceScrollable,
+      // The entrance runs on the surface: an anchored layer lays out again on
+      // each frame its own style animates.
+      layerAnimations[placement],
       xstyle,
     ],
     className,
@@ -591,6 +605,15 @@ export function Popover({
     onHide: handlePopoverHide,
     onCloseStart: surfaceMotion.closeStart,
   });
+  // The members the trigger wiring reads. The popover object is new on every
+  // render. A new object alone must not attach the trigger again.
+  const {
+    triggerRef: setPopoverTrigger,
+    toggle: togglePopover,
+    isOpen: isPopoverOpen,
+  } = popover;
+  const triggerHasPopup = popover.triggerProps['aria-haspopup'];
+  const triggerControls = popover.triggerProps['aria-controls'];
 
   const {contentRef: surfaceRef} = popover;
   // The layer's show handler calls this as the popover opens. It reads the
@@ -599,23 +622,23 @@ export function Popover({
     surfaceMotion.present(
       surfaceRef.current?.closest<HTMLElement>('[popover]') ?? null,
       anchorElementRef.current,
+      surfaceRef.current,
     );
   };
   // A controlled popover opens on the surface its presentation resolves to
   // as it opens, and keeps that surface until it closes: a phone rotated past
   // the compact width while the sheet is open keeps its sheet.
-  const [controlledSurface, setControlledSurface] = useState<
-    'popover' | 'bottom-sheet' | null
-  >(null);
-  // The latch is set during render, as the controlled `isOpen` turns on or
-  // off, so the open surface is known in the same render that opens it.
-  if (isControlled) {
-    if (isOpen !== true && controlledSurface != null) {
-      setControlledSurface(null);
-    } else if (isOpen === true && controlledSurface == null) {
-      setControlledSurface(popover.isOpen ? 'popover' : resolvedPresentation);
-    }
+  // The layer runtime's presentation hold (Layer/presentationHold), taken
+  // during render as the controlled `isOpen` turns on, so the open surface is
+  // known in the same render that opens it, and let go as it turns off.
+  const surfaceHold = usePresentationHold<'popover' | 'bottom-sheet'>({
+    isOpen: isControlled && isOpen === true,
+    presentation: popover.isOpen ? 'popover' : resolvedPresentation,
+  });
+  if (isControlled && isOpen !== true && surfaceHold.isHeld) {
+    surfaceHold.release();
   }
+  const controlledSurface = surfaceHold.presentation;
   const isSheetOpen = isControlled
     ? isOpen === true && controlledSurface === 'bottom-sheet'
     : isSheetOpenState;
@@ -629,12 +652,16 @@ export function Popover({
   // stopped being compact, it stays through its exit, so the exit plays out
   // and its dialog hands focus back to the trigger (component:Popover AR4),
   // and gives way to the anchored layer once its dialog has closed.
-  const [hasSheetBeenOpen, setHasSheetBeenOpen] = useState(false);
+  // The sheet's presentation hold: from the render that opens it until its
+  // dialog has closed.
+  const sheetHold = usePresentationHold({
+    isOpen: isSheetOpen,
+    presentation: true,
+  });
+  const hasSheetBeenOpen = sheetHold.isHeld;
+  const releaseSheet = sheetHold.release;
   // The trigger's text, which names a sheet that has no `label` (DEC-8).
   const [triggerText, setTriggerText] = useState('');
-  if (isSheetOpen && !hasSheetBeenOpen) {
-    setHasSheetBeenOpen(true);
-  }
   const isSheetMounted =
     isSheetOpen ||
     hasSheetBeenOpen ||
@@ -645,12 +672,12 @@ export function Popover({
     sheetPanelRef.current = panel;
     setSheetPanelAttached(panel != null);
   }, []);
-  // Focus enters the sheet at each opening as it enters the anchored popover
-  // (FR2): a caller's `[data-autofocus]`, else the first genuine content
-  // control (never the injected fallback close, never BottomSheet's own
-  // scroll area), else that scroll area: the sheet's labelled surface, which
-  // paints the shared focus ring under the keyboard. It runs a frame after
-  // BottomSheet presents the dialog; BottomSheet is unchanged.
+  // Focus enters the sheet at each opening, as in the anchored popover (FR2).
+  // A caller's `[data-autofocus]` wins. Else the first enabled tab stop in the
+  // content takes focus: never the injected fallback close or BottomSheet's
+  // own scroll area. Else the scroll area does: it is the sheet's labelled
+  // surface and shows the keyboard focus ring. This runs a frame after
+  // BottomSheet presents the dialog.
   useEffect(() => {
     if (!isSheetOpen || !isSheetPanelAttached) {
       return;
@@ -675,15 +702,18 @@ export function Popover({
       }
       const target =
         sheetPanel.querySelector<HTMLElement>('[data-autofocus]') ??
-        Array.from(
-          sheetPanel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
-        ).find(
-          element =>
-            // BottomSheet's scroll area is the panel's own child; content
-            // sits inside it.
-            element.parentElement !== sheetPanel &&
-            element.closest(FALLBACK_CLOSE_SELECTOR) == null,
-        );
+        preferTabStops(
+          Array.from(
+            sheetPanel.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+          ).filter(
+            element =>
+              // BottomSheet's scroll area is the panel's own child; content
+              // sits inside it.
+              element.parentElement !== sheetPanel &&
+              element.closest(FALLBACK_CLOSE_SELECTOR) == null &&
+              !isDisabledWithin(element, sheetPanel),
+          ),
+        )[0];
       if (target != null) {
         target.focus({preventScroll: true});
         return;
@@ -711,14 +741,14 @@ export function Popover({
     }
     const dialog = sheetPanelRef.current?.closest('dialog');
     if (dialog == null || !dialog.open) {
-      // eslint-disable-next-line @eslint-react/set-state-in-effect -- syncs with the sheet's <dialog>: it is already closed, so its close event has fired and its exit is over; unmount it
-      setHasSheetBeenOpen(false);
+      // The sheet's <dialog> is already closed, so its close event has fired
+      // and its exit is over: unmount it.
+      releaseSheet();
       return;
     }
-    const handleClose = () => setHasSheetBeenOpen(false);
-    dialog.addEventListener('close', handleClose);
-    return () => dialog.removeEventListener('close', handleClose);
-  }, [hasSheetBeenOpen, isSheetOpen]);
+    dialog.addEventListener('close', releaseSheet);
+    return () => dialog.removeEventListener('close', releaseSheet);
+  }, [hasSheetBeenOpen, isSheetOpen, releaseSheet]);
   // An open on a compact touch screen shows the sheet at once: its module
   // loads as soon as the sheet can be the surface, with nothing rendered.
   useEffect(() => {
@@ -734,9 +764,9 @@ export function Popover({
       if (!isControlled) {
         setIsSheetOpenState(next);
       }
-      onOpenChange?.(next);
+      onOpenChangeRef.current?.(next);
     },
-    [isControlled, onOpenChange],
+    [isControlled, onOpenChangeRef],
   );
 
   const measureOverflow = useCallback(() => {
@@ -838,9 +868,9 @@ export function Popover({
     (element: HTMLElement | null) => {
       renderTriggerRef.current = element;
       anchorElementRef.current = element;
-      popover.triggerRef(element);
+      setPopoverTrigger(element);
     },
-    [popover],
+    [setPopoverTrigger],
   );
   const handleTriggerClick = useCallback(
     (event?: {currentTarget: EventTarget | null}) => {
@@ -857,7 +887,7 @@ export function Popover({
       // Opening chooses the surface; an open popover closes as a popover.
       if (
         isSheetOpen ||
-        (!popover.isOpen && resolvedPresentation === 'bottom-sheet')
+        (!isPopoverOpen && resolvedPresentation === 'bottom-sheet')
       ) {
         const opener =
           trigger instanceof HTMLElement ? trigger : renderTriggerRef.current;
@@ -867,9 +897,16 @@ export function Popover({
         setSheetOpen(!isSheetOpen);
         return;
       }
-      popover.toggle();
+      togglePopover();
     },
-    [isEnabled, isSheetOpen, popover, resolvedPresentation, setSheetOpen],
+    [
+      isEnabled,
+      isSheetOpen,
+      isPopoverOpen,
+      togglePopover,
+      resolvedPresentation,
+      setSheetOpen,
+    ],
   );
 
   // Shared handler for keydown events on role="button" elements.
@@ -895,16 +932,19 @@ export function Popover({
       // The sheet's surface is a dialog whatever the popover's role.
       button.setAttribute(
         'aria-haspopup',
-        isSheetMounted ? 'dialog' : popover.triggerProps['aria-haspopup'],
+        isSheetMounted ? 'dialog' : triggerHasPopup,
       );
       button.setAttribute('aria-expanded', String(isAnySurfaceOpen));
-      button.setAttribute(
-        'aria-controls',
-        isSheetMounted ? sheetId : popover.triggerProps['aria-controls'],
-      );
+      // A closed trigger names no surface. The attach runs again as the
+      // surface opens and closes, so the reference follows the open state.
+      if (isAnySurfaceOpen) {
+        button.setAttribute(
+          'aria-controls',
+          isSheetMounted ? sheetId : triggerControls,
+        );
+      }
       // The trigger's text is in the DOM the caller rendered, read as the
       // trigger attaches; it names a sheet that has no `label` (DEC-8).
-      // eslint-disable-next-line @eslint-react/set-state-in-effect -- reads the caller-rendered trigger's text, which only the DOM holds
       setTriggerText(readTriggerText(button));
 
       // Event handlers
@@ -928,7 +968,8 @@ export function Popover({
       };
     },
     [
-      popover,
+      triggerHasPopup,
+      triggerControls,
       isAnySurfaceOpen,
       isSheetMounted,
       sheetId,
@@ -937,84 +978,94 @@ export function Popover({
     ],
   );
 
-  // Sibling mode: attach to external anchorRef
+  // Warns once for each element that holds no button, so an attachment that
+  // looks for it after each commit does not warn on every commit.
+  const warnedAnchorRef = useRef<HTMLElement | null>(null);
+  // The anchor the trigger wiring uses: the element `anchorRef` holds, or in
+  // children mode the wrapper, which takes no pressed-state transform. A
+  // render-prop trigger sets its own anchor through `setRenderTrigger`.
+  const findTriggerAnchor = (): HTMLElement | null => {
+    const anchor = anchorRef
+      ? anchorRef.current
+      : typeof children === 'function'
+        ? null
+        : wrapperRef.current;
+    if (anchor == null) {
+      return null;
+    }
+    if (findTriggerButton(anchor) == null) {
+      if (warnedAnchorRef.current !== anchor) {
+        warnedAnchorRef.current = anchor;
+        devWarn(
+          'Popover',
+          (anchorRef
+            ? 'anchorRef must reference a <button> or [role="button"] element. '
+            : 'children must contain a <button> or [role="button"] element. ') +
+            'The popover trigger implements the button + dialog ARIA pattern.',
+        );
+      }
+      // Without a button, sibling mode has no anchor; children mode keeps
+      // the wrapper.
+      return anchorRef ? null : anchor;
+    }
+    return anchor;
+  };
+  const findTrigger = (): HTMLElement | null => {
+    const anchor = findTriggerAnchor();
+    return anchor == null ? null : findTriggerButton(anchor);
+  };
+
+  useAttachment(
+    findTriggerAnchor,
+    anchor => {
+      anchorElementRef.current = anchor;
+      setPopoverTrigger(anchor);
+      return () => {
+        // A render-prop trigger that took over may already be the anchor.
+        if (anchorElementRef.current === anchor) {
+          anchorElementRef.current = null;
+          setPopoverTrigger(null);
+        }
+      };
+    },
+    setPopoverTrigger,
+  );
+
+  // The trigger's text names a sheet that has no `label`. The attach reads
+  // it; the Effect below follows a change while the same trigger stays.
+  const attachedTriggerRef = useRef<{
+    button: HTMLElement;
+    text: string;
+  } | null>(null);
+  useAttachment(
+    findTrigger,
+    button => {
+      const detach = attachTrigger(button);
+      const attached = {button, text: readTriggerText(button)};
+      attachedTriggerRef.current = attached;
+      return () => {
+        if (attachedTriggerRef.current === attached) {
+          attachedTriggerRef.current = null;
+        }
+        detach();
+      };
+    },
+    attachTrigger,
+  );
+
+  // Effect: syncs the trigger text state with the attached trigger element's
+  // text, and sets it only when it changed.
   useIsomorphicLayoutEffect(() => {
-    if (!anchorRef) {
+    const attached = attachedTriggerRef.current;
+    if (attached == null) {
       return;
     }
-
-    const el = anchorRef.current;
-    if (!el) {
-      return;
+    const text = readTriggerText(attached.button);
+    if (text !== attached.text) {
+      attached.text = text;
+      setTriggerText(text);
     }
-
-    const button = findTriggerButton(el);
-    if (!button) {
-      devWarn(
-        'Popover',
-        'anchorRef must reference a <button> or [role="button"] element. ' +
-          'The popover trigger implements the button + dialog ARIA pattern.',
-      );
-    }
-    if (!button) {
-      return;
-    }
-
-    // Set up anchor positioning on the anchorRef element itself
-    anchorElementRef.current = el;
-    popover.triggerRef(el);
-
-    // Attach handlers + ARIA to the button
-    const detach = attachTrigger(button);
-
-    return () => {
-      anchorElementRef.current = null;
-      popover.triggerRef(null);
-      detach();
-    };
-  }, [anchorRef, popover, attachTrigger]);
-
-  // Children mode: use wrapper as CSS anchor, find button inside for
-  // ARIA + event handlers.
-  useIsomorphicLayoutEffect(() => {
-    if (anchorRef) {
-      return;
-    } // Skip if using anchorRef mode
-    if (typeof children === 'function') {
-      return;
-    } // Skip if using render prop mode
-
-    const wrapper = wrapperRef.current;
-    if (!wrapper) {
-      return;
-    }
-
-    // Use the wrapper as the CSS anchor — it doesn't receive pressed-state
-    // transforms, so the anchor position stays stable.
-    anchorElementRef.current = wrapper;
-    popover.triggerRef(wrapper);
-
-    // Find the button inside the wrapper
-    const button = findTriggerButton(wrapper);
-    if (!button) {
-      devWarn(
-        'Popover',
-        'children must contain a <button> or [role="button"] element. ' +
-          'The popover trigger implements the button + dialog ARIA pattern.',
-      );
-    }
-    if (!button) {
-      return;
-    }
-
-    const detach = attachTrigger(button);
-
-    return () => {
-      anchorElementRef.current = null;
-      popover.triggerRef(null);
-      detach();
-    };
-  }, [anchorRef, popover, attachTrigger]);
+  });
 
   // Sync controlled state: show or hide the anchored popover, the one surface
   // with an imperative API, to follow the latch. The sheet follows the latch
@@ -1043,7 +1094,6 @@ export function Popover({
           ? width.trim()
           : clampInlineSize(width, layerViewportInset.maxInlineSizeFallback),
       );
-  const layerXstyle = [popoverSizeXstyle, layerAnimations[placement]];
 
   // One instance of the content at a time: the sheet holds it while it is
   // mounted, the anchored layer otherwise.
@@ -1093,7 +1143,7 @@ export function Popover({
         placement,
         alignment,
         offset: spacingVars['--spacing-1'],
-        xstyle: layerXstyle,
+        xstyle: popoverSizeXstyle,
       });
 
   // Sibling mode: render only the popover (no wrapper needed)

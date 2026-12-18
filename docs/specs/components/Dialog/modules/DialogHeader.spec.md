@@ -38,6 +38,10 @@ compensation applied to the existing end-content slot.
 - Compatibility class: two additive theme targets and one additive prop; omitted
   layout, paint, interaction, accessibility, and theming remain unchanged
 - Migration decision: none
+- `endContentEdgeCompensation` stays supported as released, with no
+  deprecation, and maps onto no `endContentEdge` value: its `inline`, `block`,
+  and `all` values choose the axes of the end slot's compensation rather than a
+  treatment (`architecture:container-padding` DEC-4).
 
 Consumer migration instructions belong in consumer docs and release notes.
 

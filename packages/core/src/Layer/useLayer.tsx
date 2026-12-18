@@ -4,7 +4,7 @@
 
 /**
  * @file useLayer.tsx
- * @input Uses React hooks, Popover API (its `beforetoggle`/`toggle` events through the popoverOperations ledger), CSS anchor positioning, shared text/provider boundaries
+ * @input Uses React hooks, Popover API (its `beforetoggle`/`toggle` events through the popoverOperations ledger), CSS anchor positioning, owned DOM boundaries, shared text/provider boundaries
  * @output Exports the public useLayer hook plus internal trigger helpers.
  * @position Core layer utility; used by useHoverCard, useTooltip, etc.
  *
@@ -25,28 +25,44 @@ import React, {
   type ReactNode,
   type RefCallback,
 } from 'react';
+import {
+  notePopoverSource,
+  popoverSourceOptions,
+} from '../hooks/focusableSelector';
+import {useCommittedRef, useCommittedRefInto} from '../hooks/useCommittedRef';
 import * as stylex from '@stylexjs/stylex';
 import type {StyleXStyles} from '@stylexjs/stylex';
 import {createPortal} from 'react-dom';
 import {LayerContentBoundary} from './layerScopedContext';
 import {layerClickBoundary} from './layerClickBoundary';
-import {addAnchorName, removeAnchorName} from './anchorName';
-import {currentGesture, currentGestureHasClicked} from './gestureCounter';
+import {addAnchorName, readAnchorNames, removeAnchorName} from './anchorName';
+import {
+  afterPressEnd,
+  afterRelease,
+  claimContextMenuPress,
+  currentGesture,
+  currentGestureHasClicked,
+  isReleaseInFlight,
+  listenForGestures,
+} from './gestureCounter';
 import {resolveLayerPortalTarget} from './layerHost';
 import {layerTextReset} from './layerTextReset.stylex';
 import {layerStructureReset} from './layerStructureReset.stylex';
 import {layerViewportInset} from './layerViewportInset.stylex';
-import {useLayerKeyboardClearance} from './LayerTouch';
+import {keyboardLiftStyle, useLayerKeyboardClearance} from './LayerTouch';
+import {
+  layerEntranceSide,
+  readLayerEntranceSide,
+  writeLayerEntranceSide,
+} from './layerEntranceSide';
 import {LAYER_ANCHORED_ATTRIBUTE} from './layerKeyboardClearance';
 import {settledBox} from './settledBox';
 import {layerInsetProperties} from './layerInset';
 import {
   LAYER_CLEARANCE_PROPERTY,
-  LAYER_CLEARS_ANCHOR_ATTRIBUTE,
-  LAYER_SCROLLS_ATTRIBUTE,
-  LAYER_CLEAR_FALLBACKS_PROPERTY,
-  LAYER_TRY_FALLBACKS_PROPERTY,
+  LAYER_LIFT_PROPERTY,
   ensureSlideRules,
+  anchorClearAlignment,
   getAnchorClearFallbacks,
   slideRuleName,
 } from './layerSlideRules';
@@ -61,6 +77,20 @@ import {preserveAnimations} from './preserveAnimations';
 import {useLayerContext} from './LayerContext';
 import {useIsomorphicLayoutEffect} from '../hooks/useIsomorphicLayoutEffect';
 import {overlayPaddingReset} from '../Layout/overlayPaddingReset.stylex';
+import {observeResize} from '../utils/sharedResizeObserver';
+import {observeMutations} from '../utils/sharedMutationObserver';
+import {containsAlongFlatTree, parentAcrossShadow} from '../utils/flatTree';
+import {
+  isDialogShown,
+  isNode,
+  isShadowRoot,
+  isShownAsPopover,
+} from '../utils/nodeType';
+import {subscribeInput} from '../utils/inputStream';
+
+// The keyboard lift every block inset reads (`LAYER_LIFT_PROPERTY` in
+// layerSlideRules.ts). StyleX resolves only constants defined in this file.
+const LIFT = 'var(--_astryx-layer-lift, 0px)';
 
 const styles = stylex.create({
   // The software keyboard's block-size cap, on the layer's own element. Every
@@ -83,6 +113,13 @@ const styles = stylex.create({
     '--_layer-keyboard-overflow': overflow,
     '--_layer-keyboard-inset-block-end': inset,
   }),
+  // A layer that keeps its anchor clear scrolls only once its content
+  // overflows the box it was given. A layer that fits has no scroll range, so
+  // a wheel over it scrolls the page. Nothing contains the scroll, so a tall
+  // layer chains to the page at its end.
+  scrollsOnOverflow: {
+    overflowY: 'auto',
+  },
   // Base reset for all layers
   base: {
     marginBlockStart: 0,
@@ -99,16 +136,21 @@ const styles = stylex.create({
     // Override browser default [popover] background (canvas color)
     backgroundColor: 'transparent',
   },
-  // Fixed positioning mode
+  // The coordinates are physical viewport coordinates. The browser's popover
+  // style sets every inset to 0. Then a right-to-left page ignores `left`. A
+  // vertical writing mode centers the box. Release all four physical insets.
+  // StyleX compiles `insetBlockStart` and `insetBlockEnd` to `top` and
+  // `bottom`, so logical longhands miss `right` in a vertical writing mode.
   fixed: {
     position: 'fixed',
+    inset: 'auto',
   },
   // Margins on the placement axis: the anchor clearance on the edge facing
   // the anchor, the viewport gutter on the far edge (spec:AST-059 FR1, FR6).
   // The margin box is what must fit a position option and what the browser's
   // overflow shift keeps inside the viewport, so a layer that would end
   // inside the gutter — or under a declared bar — does not fit there and the
-  // next option is tried. A flip tactic swaps the two values with the area,
+  // next option is tried. A flip tactic swaps the two values with the insets,
   // so the clearance stays on the anchor side and the gutter on the far side
   // (#4803); for the same reason the gutter is one value for both edges, the
   // larger of the two block gutters.
@@ -153,34 +195,137 @@ const styles = stylex.create({
       `calc(${layerViewportInset.maxBlockSizeFallback})`,
     ),
   },
-  // Alignment-axis gutter (spec:AST-059 FR1): a margin on the far viewport
-  // edge of the alignment axis — one on the anchor-facing edge would push an
-  // aligned layer off its anchor — or both edges for a centered layer. The
-  // flip tactic mirrors it with the area. The slide options carry both
-  // (see layerSlideRules.ts).
-  gutterInlineEnd: {
+  // Anchor geometry. Insets that call `anchor()` place an anchored layer
+  // against the viewport itself, so an option fits only where the layer stays
+  // on screen, even when the anchor runs past the viewport.
+  // Every block-start inset subtracts the keyboard lift and every block-end
+  // inset adds it. The flip tactics mirror insets, margins, and self
+  // alignment together; `getSelfAlignment` writes the self alignment inline.
+  //
+  // Placement axis: the inset on the anchor side meets the anchor's far edge
+  // and the other meets the viewport edge. The placement margins above hold
+  // the clearance and the gutter.
+  sideBelow: {
+    insetBlockStart: `calc(anchor(outside) - ${LIFT})`,
+    insetBlockEnd: `calc(${LIFT})`,
+  },
+  sideAbove: {
+    insetBlockStart: `calc(0px - ${LIFT})`,
+    insetBlockEnd: `calc(anchor(outside) + ${LIFT})`,
+  },
+  sideEnd: {
+    insetInlineStart: 'anchor(outside)',
+    insetInlineEnd: 0,
+  },
+  sideStart: {
+    insetInlineStart: 0,
+    insetInlineEnd: 'anchor(outside)',
+  },
+  // Alignment axis of an aligned layer: the aligned inset meets the anchor's
+  // edge, held off the viewport edge by the gutter, and the far inset meets
+  // the viewport edge with the gutter as its margin. A margin on the aligned
+  // edge would push the layer off its anchor.
+  alignInlineStart: {
+    insetInlineStart: stylex.firstThatWorks(
+      `max(${layerViewportInset.gutterInline}, anchor(inside))`,
+      `max(${layerViewportInset.gutterInlineFallback}, anchor(inside))`,
+    ),
+    insetInlineEnd: 0,
     marginInlineEnd: stylex.firstThatWorks(
       `calc(${layerViewportInset.gutterInline})`,
       `calc(${layerViewportInset.gutterInlineFallback})`,
     ),
   },
-  gutterInlineStart: {
+  alignInlineEnd: {
+    insetInlineStart: 0,
+    insetInlineEnd: stylex.firstThatWorks(
+      `max(${layerViewportInset.gutterInline}, anchor(inside))`,
+      `max(${layerViewportInset.gutterInlineFallback}, anchor(inside))`,
+    ),
     marginInlineStart: stylex.firstThatWorks(
       `calc(${layerViewportInset.gutterInline})`,
       `calc(${layerViewportInset.gutterInlineFallback})`,
     ),
   },
-  gutterBlockEnd: {
+  alignBlockStart: {
+    insetBlockStart: stylex.firstThatWorks(
+      `calc(max(${layerViewportInset.gutterBlock}, anchor(inside)) - ${LIFT})`,
+      `calc(max(${layerViewportInset.gutterBlockFallback}, anchor(inside)) - ${LIFT})`,
+    ),
+    insetBlockEnd: `calc(${LIFT})`,
     marginBlockEnd: stylex.firstThatWorks(
       `calc(${layerViewportInset.gutterBlock})`,
       `calc(${layerViewportInset.gutterBlockFallback})`,
     ),
   },
-  gutterBlockStart: {
+  alignBlockEnd: {
+    insetBlockStart: `calc(0px - ${LIFT})`,
+    insetBlockEnd: stylex.firstThatWorks(
+      `calc(max(${layerViewportInset.gutterBlock}, anchor(inside)) + ${LIFT})`,
+      `calc(max(${layerViewportInset.gutterBlockFallback}, anchor(inside)) + ${LIFT})`,
+    ),
     marginBlockStart: stylex.firstThatWorks(
       `calc(${layerViewportInset.gutterBlock})`,
       `calc(${layerViewportInset.gutterBlockFallback})`,
     ),
+  },
+  // While the anchor is out of view the aligned inset follows the anchor
+  // without the gutter's hold, so the layer keeps the position its flips give
+  // it instead of sliding to the edge.
+  heldInlineStart: {
+    insetInlineStart: 'anchor(inside)',
+  },
+  heldInlineEnd: {
+    insetInlineEnd: 'anchor(inside)',
+  },
+  heldBlockStart: {
+    insetBlockStart: `calc(anchor(inside) - ${LIFT})`,
+  },
+  heldBlockEnd: {
+    insetBlockEnd: `calc(anchor(inside) + ${LIFT})`,
+  },
+  // Alignment axis of a centered layer: both insets meet the viewport edges
+  // with the gutter as both margins.
+  centerInline: {
+    insetInlineStart: 0,
+    insetInlineEnd: 0,
+    marginInlineStart: stylex.firstThatWorks(
+      `calc(${layerViewportInset.gutterInline})`,
+      `calc(${layerViewportInset.gutterInlineFallback})`,
+    ),
+    marginInlineEnd: stylex.firstThatWorks(
+      `calc(${layerViewportInset.gutterInline})`,
+      `calc(${layerViewportInset.gutterInlineFallback})`,
+    ),
+  },
+  centerBlock: {
+    insetBlockStart: `calc(0px - ${LIFT})`,
+    insetBlockEnd: `calc(${LIFT})`,
+    marginBlockStart: stylex.firstThatWorks(
+      `calc(${layerViewportInset.gutterBlock})`,
+      `calc(${layerViewportInset.gutterBlockFallback})`,
+    ),
+    marginBlockEnd: stylex.firstThatWorks(
+      `calc(${layerViewportInset.gutterBlock})`,
+      `calc(${layerViewportInset.gutterBlockFallback})`,
+    ),
+  },
+  // Keep the position marker out of its row. An app rule can style every
+  // child of the row, such as `.row > * { display: inline-flex }`. The app
+  // then wins `display`. The marker stays fixed at its containing block's
+  // start, hidden and transparent to presses. So it takes no space, paints
+  // nothing and adds no overflow. A rule that also sets `position`, an inset,
+  // `visibility` or `pointer-events` wins that property.
+  marker: {
+    display: 'none',
+    position: 'fixed',
+    insetInlineStart: 0,
+    insetBlockStart: 0,
+    width: 0,
+    height: 0,
+    overflow: 'hidden',
+    visibility: 'hidden',
+    pointerEvents: 'none',
   },
 });
 
@@ -216,7 +361,7 @@ export interface ContextRenderProps {
    * Who authors the layer's position styles.
    *
    * `'anchor'` (default): the hook derives CSS anchor-positioning styles —
-   * `position-area` and `position-try-fallbacks` — from the logical
+   * `anchor()` insets and `position-try-fallbacks` — from the logical
    * `placement`/`alignment`.
    *
    * `'custom'`: the consumer authors its own position styles via `style`
@@ -452,8 +597,29 @@ export interface FixedLayerReturn {
   render: (children: ReactNode, props: FixedRenderProps) => ReactNode;
 }
 
-interface InternalLayerFields {
-  wasJustDismissed: () => boolean;
+/**
+ * Context-mode render props a core component may pass through
+ * `useLayerInternal`; they are not part of `useLayer`'s public API.
+ */
+interface InternalContextRenderProps extends ContextRenderProps {
+  /**
+   * Rendered where the layer is written while no layer is mounted, and
+   * removed in the commit that mounts the layer: content that stands in for
+   * the layer until then, such as a tooltip's description before its first
+   * show.
+   */
+  whileUnmounted?: ReactNode;
+}
+
+/** What `useLayerInternal` returns in context mode. */
+interface InternalContextLayerReturn extends Omit<
+  ContextLayerReturn,
+  'render'
+> {
+  render: (
+    children: ReactNode,
+    props?: InternalContextRenderProps,
+  ) => ReactNode;
 }
 
 /**
@@ -483,10 +649,60 @@ interface InternalContextLayerOptions extends ContextLayerOptions {
    * hidden starts here.
    */
   onCloseStart?: () => void;
+  /**
+   * Watches the open layer for pointers outside it; returns the function
+   * that stops watching. The layer starts it as it opens and stops it as it
+   * closes. A light-dismiss layer is given a pan watch by its owner
+   * (usePopover's `watchOutsidePans`), and a `'pageOrder'` popover its
+   * outside-press watch. An anchored menu, which closes as a pan begins, is
+   * given none. `dismiss` closes the layer for a press outside it and
+   * absorbs a `show()` from that same press, as the browser's light dismiss
+   * does.
+   */
+  watchesOutside?: (layer: HTMLElement, dismiss: () => void) => () => void;
+  /**
+   * Called with true when a `show()` that the layer accepted starts to wait
+   * for a valid anchor, and with false when that wait ends. The owner reads
+   * it right after `show()`, to tell an open that waits from a refused one.
+   */
+  onOpenPendingChange?: (isPending: boolean) => void;
+  /**
+   * The owner names an anchor that may not exist yet (usePopover's
+   * `anchorRef`). A `show()` with no anchor element then waits until one
+   * attaches, instead of opening at the page origin. A show() on a trigger
+   * with no box waits for its box in the same way. The trigger ref drops
+   * such an anchor at once when it is called with `null`.
+   */
+  waitsForAnchor?: boolean;
+  /**
+   * The component writes the entrance's side itself, after the commit that
+   * moves the layer (a Selector's list over its selected option). The runtime
+   * then skips its own read as the layer shows, so a show reads the layer
+   * once. A layer element swapped in while it is open still gets the
+   * runtime's read.
+   */
+  writesEntranceSide?: boolean;
+  /**
+   * Called after a scroll stop places the open layer afresh, so the browser
+   * may have picked another option. A component that measures the layer
+   * against its anchor (a Selector's list over its selected option) measures
+   * again here.
+   */
+  onPlacedAfresh?: () => void;
+  /**
+   * The element whose place in the sequential focus order the open layer
+   * takes, passed to `showPopover({source})`. Defaults to the trigger. Return
+   * null for a layer that takes its own DOM place.
+   */
+  getInvoker?: () => HTMLElement | null;
 }
 
-type InternalContextLayerReturn = ContextLayerReturn & InternalLayerFields;
-type InternalFixedLayerReturn = FixedLayerReturn & InternalLayerFields;
+/**
+ * `getInvoker` for a layer that holds nothing to focus, such as a tooltip or
+ * a hint. When a popover that names an invoker hides, the browser also drops
+ * the focus-order place of another open popover that names the same invoker.
+ */
+export const noInvoker = (): null => null;
 
 function toCssLength(value: number | string): string {
   return typeof value === 'number' ? `${value}px` : value;
@@ -511,6 +727,18 @@ function placeAfresh(layer: HTMLElement): void {
 }
 
 /**
+ * Whether an animation is running and ends on its own. A paused or idle
+ * animation does not end by itself. An animation with an infinite end time
+ * never ends. Waiting on either holds the layer for good.
+ */
+function endsOnItsOwn(animation: Animation): boolean {
+  return (
+    animation.playState === 'running' &&
+    animation.effect?.getComputedTiming().endTime !== Infinity
+  );
+}
+
+/**
  * The finite animations still running on `layer` and its content. A layer
  * that fades out keeps running them after the browser hides it, and it stays
  * placed against its anchor until they end.
@@ -519,13 +747,7 @@ function exitAnimations(layer: HTMLElement | null): Animation[] {
   if (layer == null || typeof layer.getAnimations !== 'function') {
     return [];
   }
-  return layer
-    .getAnimations({subtree: true})
-    .filter(
-      animation =>
-        animation.playState === 'running' &&
-        animation.effect?.getComputedTiming().endTime !== Infinity,
-    );
+  return layer.getAnimations({subtree: true}).filter(endsOnItsOwn);
 }
 
 /**
@@ -565,15 +787,22 @@ function animationNames(layer: HTMLElement): string {
   return style?.getPropertyValue('animation-name').trim() || 'none';
 }
 
+/** The settled boxes of a layer and its anchor, from one measurement pass. */
+interface AnchorBoxes {
+  readonly layer: DOMRect;
+  readonly anchor: DOMRect;
+}
+
 /**
  * Whether the standard list has failed a layer that must keep its anchor
  * clear: its box covers the anchor or, while the anchor is in view, leaves the
  * viewport on the block axis. Only a box that overlaps the anchor counts; a
  * layer flush against it does not.
  */
-function failsAnchor(layer: HTMLElement, anchor: HTMLElement): boolean {
-  const a = anchor.getBoundingClientRect();
-  const l = settledBox(layer);
+function failsAnchor(
+  {layer: l, anchor: a}: AnchorBoxes,
+  viewportBlock: number,
+): boolean {
   if (l.width <= 0 || l.height <= 0) {
     return false;
   }
@@ -582,240 +811,198 @@ function failsAnchor(layer: HTMLElement, anchor: HTMLElement): boolean {
     a.left < l.right &&
     l.top < a.bottom &&
     a.top < l.bottom;
-  // The viewport's block extent, as the layer's anchor positioning sees it.
-  const viewportBlock = layer.ownerDocument.documentElement.clientHeight;
   const anchorInView = a.bottom > 0 && a.top < viewportBlock;
   return covers || (anchorInView && (l.top < 0 || l.bottom > viewportBlock));
 }
 
 /**
- * For a layer that must never settle over its anchor (spec:AST-059 FR4): read
- * where its fallback list settled it and, if its box covers the anchor or,
- * while the anchor is in view, leaves the viewport on the block axis, switch it
- * to its anchor-clear list; then let it scroll only if its content overflows
- * the box it was given (FR3). Engines differ in where they leave a box that
- * fits no option: Chromium shifts it into the viewport, over the anchor; WebKit
- * keeps it at its preferred position, partly off-screen. Either way the
- * standard list has failed it. The runtime calls this in the same task as
- * every show and remount, and while the layer is open whenever its size, its
- * content's size, its anchor's size or the viewport changes; each of those
- * reads lands before the next frame paints. A same-size anchor that moves on
- * screen, in layout or because something scrolled, is reported after paint by
- * the anchor-move observer and read in the next frame, before it paints (FR8).
- * Scroll events are not read: during one the
- * anchor has moved but the layer anchored to it not yet, so the read would
- * compare a moved anchor with a stale layer. Once switched, a layer keeps its
- * anchor-clear list until it next opens, so it never jumps back over its
- * trigger while open; it is placed afresh (`placeAfresh`) only when the switch
- * does not take effect at once, or when a later read finds it failing again.
+ * For a layer that must never settle over its anchor (spec:AST-059 FR4). Every
+ * option of its one combined fallback list keeps it clear of its anchor, and
+ * the engine picks one. Where the box still covers the anchor or, while the
+ * anchor is in view, leaves the viewport on the block axis, the layer is
+ * placed afresh (`placeAfresh`) from that list. The runtime calls this in the
+ * same task as every show and remount, and while the layer is open whenever
+ * its size, its content's size, its anchor's size or the viewport changes;
+ * each of those reads lands before the next frame paints. It also runs once
+ * in the first frame painted after a scroll of the anchor stops
+ * (`observeScrollStop`), because during a scroll the browser does not choose
+ * an option again. Nothing watches an anchor that moves without resizing, so
+ * the layer never jumps to another side mid-scroll. It returns the boxes it
+ * read when it leaves the layer in place, so a show reads them once. After a
+ * fresh placement, or without an anchor, it returns `null`.
  */
-function keepAnchorClear(layer: HTMLElement, anchor: HTMLElement | null): void {
-  if (anchor && failsAnchor(layer, anchor)) {
-    const switching = !layer.hasAttribute(LAYER_CLEARS_ANCHOR_ATTRIBUTE);
-    layer.setAttribute(LAYER_CLEARS_ANCHOR_ATTRIBUTE, '');
-    // A switch usually takes effect at once. The engine may instead keep the
-    // option it last used, even one the new list does not contain or one a
-    // scroll has since made fail: then, and on any later read that finds the
-    // switched layer failing again, place it afresh.
-    if (!switching || failsAnchor(layer, anchor)) {
-      placeAfresh(layer);
-    }
+function keepAnchorClear(
+  layer: HTMLElement,
+  anchor: HTMLElement | null,
+): AnchorBoxes | null {
+  if (anchor == null) {
+    return null;
   }
-  // A layer that fits has no scroll range and stays a plain box, so a wheel
-  // over it still scrolls the page.
-  layer.toggleAttribute(
-    LAYER_SCROLLS_ATTRIBUTE,
-    layer.scrollHeight > layer.clientHeight + 1,
-  );
-}
-
-/** An element's box in client px, as a rect read or an observer reports it. */
-interface ClientBox {
-  readonly top: number;
-  readonly left: number;
-  readonly right: number;
-  readonly bottom: number;
-  readonly width: number;
-  readonly height: number;
-}
-
-/** The viewport's size in client px, without its scrollbars. */
-interface ViewportSize {
-  readonly width: number;
-  readonly height: number;
+  // One measurement pass. `settledBox` can write the layer's transforms and
+  // restore them, so it reads last.
+  const anchorBox = anchor.getBoundingClientRect();
+  // The viewport's block extent, as the layer's anchor positioning sees it.
+  const viewportBlock = layer.ownerDocument.documentElement.clientHeight;
+  const boxes = {anchor: anchorBox, layer: settledBox(layer)};
+  if (failsAnchor(boxes, viewportBlock)) {
+    placeAfresh(layer);
+    return null;
+  }
+  return boxes;
 }
 
 /**
- * Call `onMove` when an element moves on screen without changing size: in
- * layout (a sibling above it grows, a margin changes) or because something
- * scrolled. ResizeObserver sees only size. The element is observed by an
- * IntersectionObserver whose root is the viewport shrunk, through
- * `rootMargin`, to the element's own rectangle (the layout-shift technique of
- * `@floating-ui/dom`'s `observeMove`), so any move changes the intersection
- * ratio and fires the callback, which calls `onMove` and re-arms on the new
- * rectangle. Intersection callbacks run after the frame that moved the
- * element has painted, so the caller corrects that move in the next frame.
- * The element's box and the viewport are read once, when observing starts.
- * Each re-arm takes them from the report itself (its target box and its root
- * box), so following a move reads no layout.
- *
- * A fresh observer's first report can already differ from its threshold: the
- * element is partly outside the viewport, or it kept moving between the
- * rectangle the observer was armed on and its first check, as it does every
- * frame of a smooth scroll. Any such report calls `onMove` and re-arms, at the
- * reported ratio, or at once on the element's new rectangle when the report
- * is 0 and the element moved, so a move that spans many frames is followed
- * frame by frame. A report of 0 for an element that has not moved means a
- * scrolled container clips it wholly; re-arming then would report 0 again
- * every frame. Instead a second IntersectionObserver, rooted at the viewport
- * with a threshold of 0 (it counts every ancestor's overflow clip), waits for
- * the element to come back into view, then calls `onMove` and re-arms. Nothing
- * runs on a timer. Returns the function that stops observing.
+ * Gives a shown layer's entrance its side. The boxes `keepAnchorClear` read
+ * stand when it left the layer in place; otherwise the side is read here,
+ * after the placement. Only an anchored layer has a side.
  */
-function observeMove(element: HTMLElement, onMove: () => void): () => void {
-  const doc = element.ownerDocument;
-  if (typeof IntersectionObserver === 'undefined') {
-    return () => {};
+function writeEntranceSide(
+  layer: HTMLElement,
+  trigger: HTMLElement | null,
+  boxes: AnchorBoxes | null,
+): void {
+  if (trigger == null || !layer.hasAttribute(LAYER_ANCHORED_ATTRIBUTE)) {
+    writeLayerEntranceSide(layer, null);
+    return;
   }
-  const root = doc.documentElement;
-  let observer: IntersectionObserver | null = null;
-  let visibility: IntersectionObserver | null = null;
-  const stop = () => {
-    observer?.disconnect();
-    observer = null;
-    visibility?.disconnect();
-    visibility = null;
+  writeLayerEntranceSide(
+    layer,
+    boxes == null
+      ? readLayerEntranceSide(layer, trigger)
+      : layerEntranceSide(boxes.layer, boxes.anchor),
+  );
+}
+
+/**
+ * How long a scroll must stay still, in ms, to count as stopped where the
+ * browser does not fire `scrollend`.
+ */
+const SCROLL_STILL_MS = 150;
+
+/**
+ * The shadow roots along `node`'s flat-tree path. `scroll` and `scrollend`
+ * are not composed, so a scroll inside a shadow tree reaches its shadow root
+ * but not the window.
+ */
+function shadowRootsAbove(node: Node): ShadowRoot[] {
+  const roots: ShadowRoot[] = [];
+  for (
+    let current: Node | null = node;
+    current;
+    current = parentAcrossShadow(current)
+  ) {
+    const root = current.getRootNode();
+    if (isShadowRoot(root) && !roots.includes(root)) {
+      roots.push(root);
+    }
+  }
+  return roots;
+}
+
+/**
+ * Calls `onStop` once each time a scroll of the page or of an ancestor of
+ * `anchor` stops, in the first frame painted after it stops. During a scroll,
+ * Chromium does not choose a layer's position option again, so the layer is
+ * checked once the scroll stops. A scroll stops at `scrollend`; where the
+ * browser does not fire it, a scroll stops after `SCROLL_STILL_MS` with no
+ * `scroll` event. A scroll that starts again before the check cancels it. No
+ * handler reads layout.
+ */
+function observeScrollStop(
+  view: Window,
+  anchor: HTMLElement,
+  onStop: () => void,
+): () => void {
+  let frame: number | null = null;
+  let timer: number | null = null;
+  const cancel = () => {
+    if (frame !== null) {
+      view.cancelAnimationFrame(frame);
+      frame = null;
+    }
+    if (timer !== null) {
+      view.clearTimeout(timer);
+      timer = null;
+    }
   };
-  const moved = (threshold: number, box: ClientBox, viewport: ViewportSize) => {
-    onMove();
-    arm(threshold, box, viewport);
+  // At `scrollend`, and in the frame after it, Chromium still reads the
+  // anchored layer at its position before the scroll. After one painted
+  // frame it reads the position the scroll gave it.
+  const callAfterNextPaint = () => {
+    cancel();
+    frame = view.requestAnimationFrame(() => {
+      frame = null;
+      timer = view.setTimeout(() => {
+        timer = null;
+        frame = view.requestAnimationFrame(() => {
+          frame = null;
+          onStop();
+        });
+      });
+    });
   };
-  const arm = (threshold: number, rect: ClientBox, viewport: ViewportSize) => {
-    stop();
-    if (rect.width === 0 || rect.height === 0) {
+  const firesScrollEnd =
+    (view as {onscrollend?: unknown}).onscrollend !== undefined;
+  const isAnchorScroll = (event: Event) =>
+    containsAlongFlatTree(event.target as Node, anchor);
+  const onScroll = (event: Event) => {
+    if (!isAnchorScroll(event)) {
       return;
     }
-    const top = Math.floor(rect.top);
-    const left = Math.floor(rect.left);
-    const right = Math.floor(viewport.width - rect.right);
-    const bottom = Math.floor(viewport.height - rect.bottom);
-    const hasMoved = (now: ClientBox) =>
-      now.top !== rect.top ||
-      now.left !== rect.left ||
-      now.width !== rect.width ||
-      now.height !== rect.height;
-    // A report's root box is the viewport, here shrunk by the root margin.
-    // If the report has no root box, read the viewport's size.
-    const viewportOf = (
-      rootBounds: DOMRectReadOnly | null,
-      marginRight: number,
-      marginBottom: number,
-    ): ViewportSize =>
-      rootBounds == null
-        ? {width: root.clientWidth, height: root.clientHeight}
-        : {
-            width: rootBounds.right + marginRight,
-            height: rootBounds.bottom + marginBottom,
-          };
-    // Clipped by a scrolled container: wait, without a timer, for the
-    // element to come back into view. A first report that already finds it
-    // in view only counts if it has moved, so a clip the move observer and
-    // this one judge differently cannot re-arm every frame.
-    const awaitVisible = () => {
-      let isFirstVisible = true;
-      visibility = new IntersectionObserver(
-        entries => {
-          const entry = entries[entries.length - 1];
-          const firstVisible = isFirstVisible;
-          isFirstVisible = false;
-          if (
-            entry?.isIntersecting &&
-            (!firstVisible || hasMoved(entry.boundingClientRect))
-          ) {
-            moved(
-              1,
-              entry.boundingClientRect,
-              viewportOf(entry.rootBounds, 0, 0),
-            );
-          }
-        },
-        {root: doc, threshold: 0},
-      );
-      visibility.observe(element);
-    };
-    let isFirst = true;
-    observer = new IntersectionObserver(
-      entries => {
-        const entry = entries[entries.length - 1];
-        if (entry == null) {
-          return;
-        }
-        const ratio = entry.intersectionRatio;
-        const box = entry.boundingClientRect;
-        const first = isFirst;
-        isFirst = false;
-        const followMove = (nextThreshold: number) =>
-          moved(
-            nextThreshold,
-            box,
-            viewportOf(entry.rootBounds, right, bottom),
-          );
-        if (ratio === threshold) {
-          // Still over its own rectangle, but a move smaller than the
-          // rounding of the root margin can leave the ratio at 1.
-          if (ratio === 1 && hasMoved(box)) {
-            followMove(1);
-          }
-          return;
-        }
-        if (!first || ratio > 0) {
-          followMove(first ? ratio : 1);
-          return;
-        }
-        if (hasMoved(box)) {
-          followMove(1);
-          return;
-        }
-        if (visibility === null) {
-          awaitVisible();
-        }
-      },
-      {
-        root: doc,
-        rootMargin: `${-top}px ${-right}px ${-bottom}px ${-left}px`,
-        threshold,
-      },
-    );
-    observer.observe(element);
+    cancel();
+    if (!firesScrollEnd) {
+      timer = view.setTimeout(() => {
+        timer = null;
+        callAfterNextPaint();
+      }, SCROLL_STILL_MS);
+    }
   };
-  arm(1, element.getBoundingClientRect(), {
-    width: root.clientWidth,
-    height: root.clientHeight,
-  });
-  return stop;
+  const onScrollEnd = (event: Event) => {
+    if (isAnchorScroll(event)) {
+      callAfterNextPaint();
+    }
+  };
+  const unsubscribes = [subscribeInput(view, 'scroll', onScroll)];
+  if (firesScrollEnd) {
+    unsubscribes.push(subscribeInput(view, 'scrollend', onScrollEnd));
+  }
+  const listening = {capture: true, passive: true};
+  const shadowRoots = shadowRootsAbove(anchor);
+  for (const shadowRoot of shadowRoots) {
+    shadowRoot.addEventListener('scroll', onScroll, listening);
+    if (firesScrollEnd) {
+      shadowRoot.addEventListener('scrollend', onScrollEnd, listening);
+    }
+  }
+  return () => {
+    for (const unsubscribe of unsubscribes) {
+      unsubscribe();
+    }
+    for (const shadowRoot of shadowRoots) {
+      shadowRoot.removeEventListener('scroll', onScroll, listening);
+      shadowRoot.removeEventListener('scrollend', onScrollEnd, listening);
+    }
+    cancel();
+  };
 }
 
 /**
  * Watch an open layer that keeps its anchor clear, and its anchor, for every
- * change that can re-settle the layer over the anchor or give it a scroll
- * range (spec:AST-059 FR4, FR8): the layer, its content or the anchor
- * resizing (ResizeObserver, before paint), the viewport resizing (before
- * paint), and the anchor moving on screen without resizing, in layout or by a
- * scroll (`observeMove`, reported after paint). Each calls `keepAnchorClear`
- * for this layer and anchor while `isCurrent` says they are still the live
- * pair. A move is read in the next animation frame, not in the task that
- * reports it: placing the layer afresh there, right after the frame that
- * scrolled its anchor, lets Chromium lay it out for one more frame against
- * the anchor's position before the scroll, over the anchor, so the second
- * painted frame would still cover it. Read in the next frame, before it
- * paints, the fresh placement uses the moved anchor. Reports in one frame
- * share one read. Returns the function that removes every observer and
- * listener it added.
+ * change that can re-settle the layer over the anchor (spec:AST-059 FR4, FR8):
+ * the layer, its content or the anchor resizing (ResizeObserver, before
+ * paint), the viewport resizing (before paint), and a scroll of the anchor
+ * stopping (`observeScrollStop`, in the first frame painted after it). Each
+ * calls `keepAnchorClear` for this layer and anchor while `isCurrent` says
+ * they are still the live pair, except that a scroll stop with the anchor in
+ * view (`isAnchorInView`) places the layer afresh. Returns the function that
+ * removes every observer and listener it added.
  */
 function observeAnchorClearance(
   layer: HTMLElement,
   anchor: HTMLElement,
   isCurrent: () => boolean,
+  isAnchorInView: () => boolean,
+  onPlacedAfresh: () => void,
 ): () => void {
   const view = layer.ownerDocument.defaultView;
   if (!view) {
@@ -835,25 +1022,142 @@ function observeAnchorClearance(
     }
     observer.observe(anchor);
   }
-  let moveFrame: number | null = null;
-  const stopObservingMove = observeMove(anchor, () => {
-    if (moveFrame !== null) {
+  view.addEventListener('resize', reread);
+  // At a scroll stop a layer whose anchor is in view is placed afresh, as
+  // every anchored layer is; otherwise it is checked against its anchor.
+  const stopObservingScrollStop = observeScrollStop(view, anchor, () => {
+    if (!isCurrent()) {
       return;
     }
-    moveFrame = view.requestAnimationFrame(() => {
-      moveFrame = null;
-      reread();
-    });
+    if (isAnchorInView() && layer.hasAttribute(LAYER_ANCHORED_ATTRIBUTE)) {
+      placeAfresh(layer);
+      onPlacedAfresh();
+    } else {
+      keepAnchorClear(layer, anchor);
+    }
   });
-  view.addEventListener('resize', reread);
   return () => {
     observer?.disconnect();
-    stopObservingMove();
-    if (moveFrame !== null) {
-      view.cancelAnimationFrame(moveFrame);
-      moveFrame = null;
-    }
+    stopObservingScrollStop();
     view.removeEventListener('resize', reread);
+  };
+}
+
+/**
+ * Whether `anchor` is a valid CSS anchor right now: it has a layout box, and
+ * any `<dialog>` it sits in is showing, as a modal (`open`) or as a popover
+ * (a non-modal `Drawer` is shown with `showPopover()` and never `open`).
+ * `Dialog` displays its element during render but only calls `showModal()` in
+ * a later Effect, so in that window the trigger already has a box while the
+ * dialog is not yet in the top layer; opening a layer then paints it before
+ * the dialog is modal. A `<dialog>` the page displays while it stays closed
+ * is never in the top layer; show() opens on it after one commit (see
+ * `isInClosedDialog`).
+ */
+function isAnchorReady(anchor: HTMLElement): boolean {
+  // No layout box at all: `display: none`, or inside a closed `<dialog>`. An
+  // element that renders but is empty (an inline `<span>` with no content, such
+  // as a ContextMenu's cursor anchor in a shadow root without Astryx's styles)
+  // still has one 0x0 client rect and is a valid anchor.
+  if (anchor.getClientRects().length === 0) {
+    return false;
+  }
+  const dialog = anchor.closest('dialog');
+  return dialog == null || isDialogShown(dialog);
+}
+
+/**
+ * Whether `anchor` has a layout box inside a `<dialog>` that is neither open
+ * nor shown as a popover. Such a dialog is about to open, in the Effects of
+ * the commit that displayed it. Or the page shows it in flow while it stays
+ * closed.
+ */
+function isInClosedDialog(anchor: HTMLElement): boolean {
+  if (anchor.getClientRects().length === 0) {
+    return false;
+  }
+  const dialog = anchor.closest('dialog');
+  return dialog != null && !isDialogShown(dialog);
+}
+
+/**
+ * Calls `onReady` one frame later, once every running animation that ends on
+ * its own, on the document timeline, on `anchor` or an ancestor, has finished.
+ * Calls it synchronously if `document.getAnimations` does not exist (jsdom).
+ * Returns a cancel function.
+ *
+ * `getBoundingClientRect()` reflects an ancestor's CSS transform, so an
+ * anchor sitting inside a running entry animation — Dialog's own
+ * scale/translate enter transition, e.g. — keeps reporting a different box
+ * every frame for as long as that animation runs, even though a
+ * `ResizeObserver` sees no size change at all (a transform never changes the
+ * anchor's own layout box). Anchoring a layer to the trigger's box mid
+ * transition, rather than the one it settles into, has produced a CSS
+ * anchor-positioning resolution that never gets revisited once the trigger
+ * stops moving: the layer is stranded at its unanchored fallback position
+ * for the rest of that open.
+ *
+ * The check itself waits one frame before reading `document.getAnimations()`:
+ * a CSS animation just triggered by a `display`/class change (exactly what
+ * unhides a Dialog's content) is not yet in that list in the same task —
+ * measured directly, not assumed — so checking synchronously would always see
+ * zero animations and defeat the whole guard. One frame is enough for the UA
+ * to have started it.
+ *
+ * The wait skips an animation that never ends by itself: a paused one, an
+ * infinite one such as `StatusDot`'s pulse, and a scroll- or view-driven one.
+ * `Animation.finished` never resolves for these, so waiting on them would
+ * block a layer that anchors to them from ever opening.
+ */
+
+function waitForAncestorAnimations(
+  anchor: HTMLElement,
+  onReady: () => void,
+): () => void {
+  // The anchor's own document and window: a trigger can sit in a frame or a
+  // pop-out window, whose animations and frames are its own.
+  const doc = anchor.ownerDocument;
+  const view = doc.defaultView;
+  if (typeof doc.getAnimations !== 'function' || view == null) {
+    onReady();
+    return () => {};
+  }
+  let cancelled = false;
+  const handle = view.requestAnimationFrame(() => {
+    if (cancelled) {
+      return;
+    }
+    const running = doc.getAnimations().filter(animation => {
+      const effect = animation.effect;
+      const target =
+        effect != null && 'target' in effect
+          ? (effect as KeyframeEffect).target
+          : null;
+      if (!isNode(target) || !(target === anchor || target.contains(anchor))) {
+        return false;
+      }
+      // A scroll- or view-driven animation finishes only when the person
+      // scrolls to the end of its range, so it is not a settle to wait on.
+      if (animation.timeline !== doc.timeline) {
+        return false;
+      }
+      return endsOnItsOwn(animation);
+    });
+    if (running.length === 0) {
+      onReady();
+      return;
+    }
+    void Promise.all(
+      running.map(async animation => animation.finished.catch(() => {})),
+    ).then(() => {
+      if (!cancelled) {
+        onReady();
+      }
+    });
+  });
+  return () => {
+    cancelled = true;
+    view.cancelAnimationFrame(handle);
   };
 }
 
@@ -918,10 +1222,12 @@ function ContextLayerSlot({
   mountStore,
   renderLayer,
   sentinelRef,
+  whileUnmounted,
 }: {
   readonly mountStore: ContextLayerMountStore;
   readonly renderLayer: (mount: ContextLayerMount) => ReactNode;
   readonly sentinelRef: RefCallback<HTMLTemplateElement>;
+  readonly whileUnmounted?: ReactNode;
 }) {
   const mount = useSyncExternalStore(
     mountStore.subscribe,
@@ -931,15 +1237,20 @@ function ContextLayerSlot({
   // Keep the marker mounted after resolving the layer. Apart from giving
   // us the real JSX parent on first show, this lets its ref report when a
   // persistent hook's render call moves to a different host.
-  const sentinel = <template ref={sentinelRef} />;
-  if (mount === null) {
-    return <>{sentinel}</>;
-  }
-  const layer = renderLayer(mount);
+  const sentinel = (
+    <template ref={sentinelRef} {...stylex.props(styles.marker)} />
+  );
+  // The stand-in and the layer share this render, so the commit that mounts
+  // the layer also removes the stand-in, and the reverse. Each child keeps
+  // its own position, so the marker never remounts.
+  const layer = mount === null ? null : renderLayer(mount);
   return (
     <>
+      {mount === null ? whileUnmounted : null}
       {sentinel}
-      {mount.portalTarget ? createPortal(layer, mount.portalTarget) : layer}
+      {mount !== null && mount.portalTarget
+        ? createPortal(layer, mount.portalTarget)
+        : layer}
     </>
   );
 }
@@ -973,161 +1284,136 @@ function readPortalWritingContext(
 }
 
 /**
- * Map logical placement/alignment to a CSS position-area value.
- *
- * Uses the self-* logical keyword family: the inline axis resolves against
- * the popover's own direction (inherited inline or preserved when portaled),
- * so it mirrors in RTL without placement-specific JS. The block axis is
- * direction-neutral but must come from the same keyword family — mixing
- * physical `top` with `self-inline-*` produces an invalid position-area
- * (computes to `none`, which pins the popover to the viewport corner because
- * styles.base zeroes the UA margins).
- *
- * Note the plain logical family (`inline-start`, no `self-`) is NOT a
- * substitute: it resolves against the containing block — the page root for
- * a top-layer popover — so it ignores `direction` set on a subtree, which
- * is exactly #3389's repro.
+ * The `dir` for a portalled layer whose writing context copies a direction the
+ * host lacks. A direction set in the caller's own `style` wins. The layer then
+ * gets no `dir`.
  */
-function getPositionArea(
-  placement: LayerPlacement = 'above',
-  alignment: LayerAlignment = 'center',
-): string {
-  if (placement === 'above' || placement === 'below') {
-    const block = placement === 'above' ? 'self-block-start' : 'self-block-end';
-    if (alignment === 'start') {
-      return `${block} span-self-inline-end`;
-    }
-    if (alignment === 'end') {
-      return `${block} span-self-inline-start`;
-    }
-    return block; // center
+function portalDir(
+  portalStyle: React.CSSProperties | null,
+  callerStyle: React.CSSProperties | undefined,
+): 'ltr' | 'rtl' | undefined {
+  const direction = portalStyle?.direction;
+  if (callerStyle?.direction != null) {
+    return undefined;
   }
-
-  const inline =
-    placement === 'start' ? 'self-inline-start' : 'self-inline-end';
-  if (alignment === 'start') {
-    return `${inline} span-self-block-end`;
-  }
-  if (alignment === 'end') {
-    return `${inline} span-self-block-start`;
-  }
-  return inline; // center
+  return direction === 'ltr' || direction === 'rtl' ? direction : undefined;
 }
 
 /**
- * Compute the `position-try-fallbacks` list for a placement/alignment pair
- * (spec:AST-059 FR4).
+ * Compute the `position-try-fallbacks` list for a placement. Chromium tries
+ * no more than five options after the layer's own position.
  *
- * Flips first; they mirror the placement-axis margins (clearance and gutter)
- * and the alignment-axis gutter with the area. Then the slide: named
- * `@position-try` options whose area spans the whole alignment axis
- * (`layerSlideRules.ts`), same side of the trigger first, opposite side
- * second. Flips alone cannot rescue a layer wider than the room on either
- * side of its trigger — every flipped option overflows the alignment axis
- * too, and the browser keeps the base option, so the layer never moves to the
- * side of the trigger that has room on the placement axis (#3671 for centered
- * layers, where a flip maps center → center). A slide option fits wherever
- * the layer fits the viewport; its anchor-center alignment plus the browser's
- * overflow shift keep the layer's margin box — and so the gutter on both
- * edges — inside the viewport. Centered layers keep their one-sided spans
- * ahead of the full span so they slide the least distance first.
+ * Flips first; they mirror the insets, margins, and self alignment of both
+ * axes, so the clearance stays on the anchor side and the gutter on the far
+ * side. Then the slide: named `@position-try` options whose insets span the
+ * whole alignment axis (`layerSlideRules.ts`), same side of the trigger
+ * first, opposite side second. Flips alone cannot rescue a layer wider than
+ * the room on either side of its trigger: every flipped option overflows the
+ * alignment axis too, and the browser keeps the base option, so the layer
+ * never moves to the side of the trigger that has room on the placement axis.
+ * A slide option fits wherever the layer fits the viewport; its
+ * `anchor-center` alignment keeps the layer's margin box, and so the gutter
+ * on both edges, inside the viewport. Content taller than either side fits
+ * no option, so the browser keeps the base option and its overflow alignment
+ * shifts the box into the viewport, which the software keyboard's cap and
+ * lift build on.
  */
 export function getPositionTryFallbacks(
   placement: LayerPlacement = 'above',
-  alignment: LayerAlignment = 'center',
 ): string {
-  const flips = 'flip-block, flip-inline, flip-block flip-inline';
-  const slides = `${slideRuleName(placement, alignment, 'same')}, ${slideRuleName(placement, alignment, 'opposite')}`;
-
-  if (alignment !== 'center') {
-    return `${flips}, ${slides}`;
-  }
-
-  if (placement === 'above' || placement === 'below') {
-    const [same, opposite] =
-      placement === 'above' ? ['top', 'bottom'] : ['bottom', 'top'];
-    return `${flips}, ${same} span-left, ${same} span-right, ${opposite} span-left, ${opposite} span-right, ${slides}`;
-  }
-
-  const [same, opposite] =
-    placement === 'start' ? ['left', 'right'] : ['right', 'left'];
-  return `${flips}, ${same} span-top, ${same} span-bottom, ${opposite} span-top, ${opposite} span-bottom, ${slides}`;
+  return `flip-block, flip-inline, flip-block flip-inline, ${slideRuleName(placement, 'same')}, ${slideRuleName(placement, 'opposite')}`;
 }
 
 /**
- * The self-alignment an aligned layer uses while its anchor is out of view
- * (spec:AST-059 FR5). A position-area box that overflows the room beside its
- * anchor is shifted by default to stay inside the viewport — the slide an
- * aligned layer relies on when it fits on neither side (FR4). Once the anchor
- * has left the viewport that shift would pin the layer into the narrowest
- * strip at the edge, so the alignment is pinned `unsafe` toward the anchor
- * instead and the layer holds the position its flips give it. `self-*`
- * keywords resolve against the layer's own direction, matching the `self-*`
- * position-area family; the flip tactics swap start/end with the area.
- *
- * Centered layers already slide through their span fallbacks and are
- * unchanged; a visible anchor keeps the browser's default alignment.
+ * The self alignment of an anchored layer, written inline because StyleX's
+ * types do not admit `anchor-center` or an overflow position. On the
+ * placement axis the box aligns toward its anchor. On the alignment axis an
+ * aligned layer aligns to its anchor's edge, and a centered one uses
+ * `anchor-center`, which shifts the box the least distance that keeps its
+ * margin box inside the viewport. While the anchor is out of view an aligned
+ * layer's alignment is `unsafe`, so the layer holds the position its flips
+ * give it.
  */
 export function getSelfAlignment(
   placement: LayerPlacement,
   alignment: LayerAlignment,
   isAnchorInView: boolean,
 ): React.CSSProperties {
-  if (isAnchorInView || alignment === 'center') {
-    return {};
-  }
-  const edge = alignment === 'start' ? 'unsafe self-start' : 'unsafe self-end';
-  return placement === 'above' || placement === 'below'
-    ? {justifySelf: edge}
-    : {alignSelf: edge};
+  const isBlockSide = placement === 'above' || placement === 'below';
+  const towardAnchor =
+    placement === 'above' || placement === 'start' ? 'self-end' : 'self-start';
+  const along =
+    alignment === 'center'
+      ? 'anchor-center'
+      : `${isAnchorInView ? '' : 'unsafe '}self-${alignment}`;
+  return isBlockSide
+    ? {alignSelf: towardAnchor, justifySelf: along}
+    : {justifySelf: towardAnchor, alignSelf: along};
 }
 
 /**
- * The gutter styles for a placement/alignment pair: the far viewport edge of
- * the alignment axis, or both edges when centered (spec:AST-059 FR1).
+ * The anchor geometry for a placement/alignment pair: the placement-axis
+ * insets, then the alignment-axis insets and gutter. An aligned layer whose
+ * anchor is out of view follows the anchor without the gutter's hold.
  */
-function getGutterStyles(
+function getAnchorGeometry(
   placement: LayerPlacement,
   alignment: LayerAlignment,
+  isAnchorInView: boolean,
 ): ReadonlyArray<StyleXStyles> {
-  if (placement === 'above' || placement === 'below') {
-    if (alignment === 'start') {
-      return [styles.gutterInlineEnd];
-    }
-    if (alignment === 'end') {
-      return [styles.gutterInlineStart];
-    }
-    return [styles.gutterInlineStart, styles.gutterInlineEnd];
+  const isBlockSide = placement === 'above' || placement === 'below';
+  const side =
+    placement === 'above'
+      ? styles.sideAbove
+      : placement === 'below'
+        ? styles.sideBelow
+        : placement === 'start'
+          ? styles.sideStart
+          : styles.sideEnd;
+  if (alignment === 'center') {
+    return [side, isBlockSide ? styles.centerInline : styles.centerBlock];
   }
-  if (alignment === 'start') {
-    return [styles.gutterBlockEnd];
-  }
-  if (alignment === 'end') {
-    return [styles.gutterBlockStart];
-  }
-  return [styles.gutterBlockStart, styles.gutterBlockEnd];
+  const isStart = alignment === 'start';
+  const aligned = isBlockSide
+    ? isStart
+      ? styles.alignInlineStart
+      : styles.alignInlineEnd
+    : isStart
+      ? styles.alignBlockStart
+      : styles.alignBlockEnd;
+  const held = isAnchorInView
+    ? null
+    : isBlockSide
+      ? isStart
+        ? styles.heldInlineStart
+        : styles.heldInlineEnd
+      : isStart
+        ? styles.heldBlockStart
+        : styles.heldBlockEnd;
+  return held == null ? [side, aligned] : [side, aligned, held];
 }
 
 /**
- * Internal props for controls that sit beside an open layer. This stays out of
- * the public useLayer/usePopover return types until the input family adopts it.
+ * Internal props for controls that sit beside an open layer. They are not part
+ * of the public useLayer or usePopover return types.
  */
 export function useKeepLayerOpenProps(
   id: string,
   isOpen: boolean,
 ): KeepLayerOpenProps {
-  const isOpenRef = useRef(isOpen);
-  isOpenRef.current = isOpen;
-
   return useMemo(
     () => ({
       onPointerDown: (event: React.PointerEvent<HTMLElement>) => {
-        if (!isOpenRef.current) {
+        const control = event.currentTarget;
+        const doc = control.ownerDocument;
+        // The runtime shows the layer before its open state commits. The
+        // layer renders in the control's own tree, a shadow root included.
+        const root = control.getRootNode();
+        const layer = (isShadowRoot(root) ? root : doc).getElementById(id);
+        if (!isOpen && (layer == null || !isShownAsPopover(layer))) {
           return;
         }
         // The browser reads the invoker relationship at both ends of the press.
-        const control = event.currentTarget;
-        const doc = control.ownerDocument;
         control.setAttribute('popovertarget', id);
         const onPressEnd = () => {
           doc.removeEventListener('pointerup', onPressEnd);
@@ -1149,7 +1435,7 @@ export function useKeepLayerOpenProps(
         }
       },
     }),
-    [id],
+    [id, isOpen],
   );
 }
 
@@ -1169,7 +1455,7 @@ export function useKeepLayerOpenProps(
  */
 function useLayerImplementation(
   options: InternalContextLayerOptions | FixedLayerOptions,
-): InternalContextLayerReturn | InternalFixedLayerReturn {
+): ContextLayerReturn | FixedLayerReturn {
   const {mode, onShow, onHide, lightDismiss = false} = options;
   const lazyMount = mode === 'context' ? (options.lazyMount ?? false) : false;
   const keepsMountAfterShow =
@@ -1178,9 +1464,23 @@ function useLayerImplementation(
       : false;
   const keepsAnchorClear =
     mode === 'context' ? (options.keepsAnchorClear ?? false) : false;
-  const onCloseStartRef = useRef<(() => void) | undefined>(undefined);
-  onCloseStartRef.current =
-    mode === 'context' ? options.onCloseStart : undefined;
+  const watchesOutside =
+    mode === 'context' ? options.watchesOutside : undefined;
+  const writesEntranceSide =
+    mode === 'context' ? (options.writesEntranceSide ?? false) : false;
+  const onPlacedAfreshRef = useCommittedRef(
+    mode === 'context' ? options.onPlacedAfresh : undefined,
+  );
+  const onCloseStart = mode === 'context' ? options.onCloseStart : undefined;
+  const onOpenPendingChange =
+    mode === 'context' ? options.onOpenPendingChange : undefined;
+  const waitsForAnchorRef = useCommittedRef(
+    mode === 'context' && options.waitsForAnchor === true,
+  );
+  const onCloseStartRef = useCommittedRef(onCloseStart);
+  const getInvokerRef = useCommittedRef(
+    mode === 'context' ? options.getInvoker : undefined,
+  );
   const id = useId();
   const anchorId = `--astryx-layer-${id.replace(/:/g, '')}`;
 
@@ -1197,6 +1497,46 @@ function useLayerImplementation(
       setIsAnchorInView(inView);
     }
   }, []);
+  // Anchor visibility (FR5). The first read is synchronous, against the
+  // visual viewport, so the frame that shows the layer is already right
+  // (FR8). IntersectionObserver then tracks changes; with no root it reports
+  // against the viewport and through every ancestor clip, so an anchor
+  // scrolled out of a panel reads as out of view too. `null` stops the watch.
+  const inViewObserverRef = useRef<IntersectionObserver | null>(null);
+  const watchAnchorInView = useCallback(
+    (anchor: Element | null) => {
+      inViewObserverRef.current?.disconnect();
+      inViewObserverRef.current = null;
+      if (anchor == null) {
+        return;
+      }
+      const view = anchor.ownerDocument.defaultView;
+      if (view) {
+        // Edge-adjacent counts as in view, as IntersectionObserver reports
+        // it; an engine with no layout (a zero rect) therefore reads as in
+        // view too.
+        const rect = anchor.getBoundingClientRect();
+        updateAnchorInView(
+          rect.bottom >= 0 &&
+            rect.right >= 0 &&
+            rect.top <= view.innerHeight &&
+            rect.left <= view.innerWidth,
+        );
+      }
+      if (typeof IntersectionObserver === 'undefined') {
+        return;
+      }
+      const observer = new IntersectionObserver(entries => {
+        const latest = entries[entries.length - 1];
+        if (latest) {
+          updateAnchorInView(latest.isIntersecting);
+        }
+      });
+      observer.observe(anchor);
+      inViewObserverRef.current = observer;
+    },
+    [updateAnchorInView],
+  );
   // The inset the app declared on LayerProvider (FR6). Read through context
   // and written inline on the layer, so a corrective portal cannot escape it
   // and no measurement is needed to apply it.
@@ -1208,6 +1548,13 @@ function useLayerImplementation(
   // reference lets the ref callback recognize and reopen its replacement.
   const openedPopoverRef = useRef<HTMLElement | null>(null);
   const triggerRef = useRef<HTMLElement | null>(null);
+  // A detach (contextRef(null)) still in its transient window — cancelled if
+  // the same element reattaches before the microtask runs, applied
+  // (removing the anchor name) otherwise. See contextRef below.
+  const pendingTriggerDetachRef = useRef<{
+    element: HTMLElement;
+    cancelled: boolean;
+  } | null>(null);
   // Context layers place a persistent inert marker at their real JSX position.
   // Its parent tells us whether the final layer can stay inline or needs a
   // corrective portal, including after the render call moves.
@@ -1225,6 +1572,8 @@ function useLayerImplementation(
   // one that arrives while another popover is mid show/hide runs once that
   // operation has unwound. hide() forgets it either way.
   const pendingShowRef = useRef(false);
+  // Cancels a show that waits for a press's release to be handled.
+  const cancelAfterReleaseRef = useRef<(() => void) | null>(null);
 
   // Ref mirrors isOpen for synchronous reads inside show/hide.
   // State drives re-renders; the ref lets the imperative calls avoid
@@ -1272,10 +1621,36 @@ function useLayerImplementation(
   );
 
   // The gesture during which the browser last closed this layer on its own.
-  // Read through wasJustDismissed by triggers deciding whether a click is
-  // theirs to act on.
+  // openNow reads it so that the same press cannot reopen the layer.
   const dismissedByGestureRef = useRef<number | null>(null);
+  // The trigger the layer was open for when the browser closed it. Only a
+  // show from that trigger is the dismissing press reopening it.
+  const dismissedTriggerRef = useRef<HTMLElement | null>(null);
+  // A hide the browser has started on its own (light dismiss, popover="auto"
+  // stack eviction, an Escape its close watcher answers), from `beforetoggle`
+  // until its `toggle`, with the trigger the layer was open for. `moved` is
+  // set when a show from another trigger reopens the layer during that hide.
+  const browserHideRef = useRef<{
+    popover: HTMLElement;
+    trigger: HTMLElement | null;
+    moved: boolean;
+  } | null>(null);
   const forgetDismissalRef = useRef<(() => void) | null>(null);
+
+  // Stops the owner's watch for pointers outside the open layer
+  // (`watchesOutside`).
+  const stopOutsideWatchRef = useRef<(() => void) | null>(null);
+  const stopOutsideWatch = useCallback(() => {
+    stopOutsideWatchRef.current?.();
+    stopOutsideWatchRef.current = null;
+  }, []);
+  // The owner's watch closes the layer through this. It is filled in once
+  // `hide` and the dismissal memory exist.
+  const dismissFromOutsideRef = useRef<() => void>(() => {});
+  const dismissFromOutside = useCallback(
+    () => dismissFromOutsideRef.current(),
+    [],
+  );
 
   const wasJustDismissed = useCallback(() => {
     const gesture = currentGesture();
@@ -1290,54 +1665,63 @@ function useLayerImplementation(
    * refusal outside such a hide, reaches the caller: a replay runs outside
    * the hide, so one that fails is not caught here.
    */
-  const showPopoverElement = useCallback((popover: HTMLElement): boolean => {
-    // Finding infra-4: the Popover API is unsupported on Safari <17 and
-    // Firefox <125. On those browsers `showPopover` does not exist, so fall
-    // back to plain visibility instead of throwing.
-    if (typeof popover.showPopover === 'function') {
-      const doc = popover.ownerDocument;
-      const duringBrowserHide = isBrowserHideInFlight(doc);
-      try {
-        runPopoverOperation(doc, () => {
-          // The trigger is passed as the popover's invoker `source`: a layer
-          // hosted away from its trigger then still takes its sequential
-          // focus order (and its popover nesting) from the trigger rather
-          // than from its own DOM position. Browsers without the option
-          // ignore it. `source` is declared as an `HTMLElement`. A
-          // caller-rendered icon trigger is an `SVGElement`, whose dictionary
-          // conversion throws before the popover opens. Omitting the option
-          // for it still anchors the layer, because positioning reads the
-          // anchor-name pair, and only gives up the invoker's focus order.
-          // The check asks the trigger's own window: an HTML trigger rendered
-          // into another document (an iframe, a Picture-in-Picture window) is
-          // not an instance of this window's `HTMLElement`, and keeps its
-          // source.
-          const trigger = triggerRef.current;
-          const triggerView = trigger?.ownerDocument.defaultView;
-          popover.showPopover({
-            source:
-              triggerView != null && trigger instanceof triggerView.HTMLElement
-                ? trigger
-                : undefined,
+  const showPopoverElement = useCallback(
+    (popover: HTMLElement): boolean => {
+      // Finding infra-4: the Popover API is unsupported on Safari <17 and
+      // Firefox <125. On those browsers `showPopover` does not exist, so fall
+      // back to plain visibility instead of throwing.
+      if (typeof popover.showPopover === 'function') {
+        const doc = popover.ownerDocument;
+        const duringBrowserHide = isBrowserHideInFlight(doc);
+        try {
+          runPopoverOperation(doc, () => {
+            // The invoker is passed as `source`. A layer hosted away from it
+            // still takes its focus order and popover nesting from it.
+            // Browsers without the option ignore it. `source` is declared as
+            // an `HTMLElement`. A caller-rendered icon trigger is an
+            // `SVGElement`, whose dictionary conversion throws before the
+            // popover opens. Omitting the option for it still anchors the
+            // layer, because positioning reads the anchor-name pair, and only
+            // gives up the invoker's focus order. The check asks the
+            // invoker's own window: an HTML element rendered into another
+            // document (an iframe, a Picture-in-Picture window) is not an
+            // instance of this window's `HTMLElement`, and keeps its source.
+            const invoker =
+              getInvokerRef.current != null
+                ? getInvokerRef.current()
+                : triggerRef.current;
+            const invokerView = invoker?.ownerDocument.defaultView;
+            const source =
+              invokerView != null && invoker instanceof invokerView.HTMLElement
+                ? invoker
+                : null;
+            // A browser that orders the popover after its source reads the
+            // option. A focus region then finds its first and last control
+            // in that order.
+            const {options, wasRead} = popoverSourceOptions(source);
+            popover.showPopover(options);
+            notePopoverSource(popover, wasRead() ? source : null);
           });
-        });
-      } catch (error) {
-        // The name, not the constructor: a popover in another document throws
-        // that document's `DOMException`.
-        if (
-          duringBrowserHide &&
-          (error as {name?: unknown} | null)?.name === 'InvalidStateError'
-        ) {
-          return false;
+        } catch (error) {
+          // The name, not the constructor: a popover in another document throws
+          // that document's `DOMException`.
+          if (
+            duringBrowserHide &&
+            (error as {name?: unknown} | null)?.name === 'InvalidStateError'
+          ) {
+            return false;
+          }
+          throw error;
         }
-        throw error;
+      } else {
+        popover.style.display = 'block';
+        notePopoverSource(popover, null);
       }
-    } else {
-      popover.style.display = 'block';
-    }
-    openedPopoverRef.current = popover;
-    return true;
-  }, []);
+      openedPopoverRef.current = popover;
+      return true;
+    },
+    [getInvokerRef],
+  );
 
   const isCurrentContextPopover = useCallback(
     (popover: HTMLElement): boolean => {
@@ -1416,6 +1800,7 @@ function useLayerImplementation(
       );
       if (portalStyle.direction != null && popover.style.direction === '') {
         popover.style.direction = portalStyle.direction;
+        popover.setAttribute('dir', portalStyle.direction);
       }
       if (portalStyle.writingMode != null && popover.style.writingMode === '') {
         popover.style.writingMode = portalStyle.writingMode;
@@ -1435,11 +1820,47 @@ function useLayerImplementation(
     mountStore.set(null);
   }, [mode, lazyMount, keepsMountAfterShow, mountStore]);
 
-  const show = useCallback(() => {
+  const openNow = useCallback(() => {
     // Every caller lands here, so this is where the dismissing press is
-    // absorbed: opening now would reopen the popup that same press closed.
-    if (wasJustDismissed()) {
+    // absorbed: opening now from the same trigger would reopen the popup that
+    // press closed. A show from another trigger of the layer opens it there.
+    if (
+      wasJustDismissed() &&
+      dismissedTriggerRef.current === triggerRef.current
+    ) {
       return;
+    }
+    // A light-dismiss layer asked to show while a press's release is handled
+    // (a menu row acts at the release) would be closed by that release's
+    // light dismiss, which runs after the handlers. It shows once the
+    // release is handled, so it stays a native auto popover.
+    if (lightDismiss && !isOpenRef.current && isReleaseInFlight()) {
+      const doc = popoverRef.current?.ownerDocument ?? document;
+      pendingShowRef.current = true;
+      cancelAfterReleaseRef.current?.();
+      cancelAfterReleaseRef.current = afterRelease(doc, () => {
+        cancelAfterReleaseRef.current = null;
+        if (pendingShowRef.current) {
+          pendingShowRef.current = false;
+          showRef.current();
+        }
+      });
+      return;
+    }
+    // A show from another trigger while the browser closes the layer for its
+    // old trigger: the layer moves to the new trigger. It opens there now, and
+    // the old trigger's close is not reported.
+    const browserHide = browserHideRef.current;
+    if (
+      browserHide != null &&
+      isOpenRef.current &&
+      browserHide.popover === popoverRef.current &&
+      browserHide.trigger !== triggerRef.current
+    ) {
+      browserHide.moved = true;
+      openedPopoverRef.current = null;
+      isOpenRef.current = false;
+      stopOutsideWatch();
     }
     // A context popover left over until React commits a previous hide must not
     // be reopened. The synchronous mount ref is the source of truth.
@@ -1472,8 +1893,6 @@ function useLayerImplementation(
       // before the writes of the show, so the read lays nothing out.
       const closeTransitionHolds = closeTransitionKeepsShown(popover);
       const closedAnimations = animationNames(popover);
-      popover.removeAttribute(LAYER_CLEARS_ANCHOR_ATTRIBUTE);
-      popover.removeAttribute(LAYER_SCROLLS_ATTRIBUTE);
       applyDeferredWritingContext(popover);
       // The trigger takes the layer's anchor name in the task that shows the
       // layer, so the layer's first frame is placed against it.
@@ -1503,8 +1922,21 @@ function useLayerImplementation(
         closedAnimations !== 'none' &&
         closedAnimations !== animationNames(popover);
       closeKeepsShownRef.current = closeTransitionHolds || closeStartsAnimation;
-      if (keepsAnchorClear) {
-        keepAnchorClear(popover, triggerRef.current);
+      if (lightDismiss) {
+        claimContextMenuPress(popover);
+      }
+      if (watchesOutside != null) {
+        stopOutsideWatch();
+        stopOutsideWatchRef.current = watchesOutside(
+          popover,
+          dismissFromOutside,
+        );
+      }
+      const anchorBoxes = keepsAnchorClear
+        ? keepAnchorClear(popover, triggerRef.current)
+        : null;
+      if (!writesEntranceSide) {
+        writeEntranceSide(popover, triggerRef.current, anchorBoxes);
       }
       isOpenRef.current = true;
       setIsOpen(true);
@@ -1514,6 +1946,11 @@ function useLayerImplementation(
     anchorId,
     onShow,
     keepsAnchorClear,
+    writesEntranceSide,
+    lightDismiss,
+    watchesOutside,
+    stopOutsideWatch,
+    dismissFromOutside,
     requestContextMount,
     applyDeferredWritingContext,
     showPopoverElement,
@@ -1521,7 +1958,243 @@ function useLayerImplementation(
     wasJustDismissed,
   ]);
 
+  // A wait for the trigger to get a layout box, started by a show() that
+  // found none. Cancelled by hide(), by a show() for another trigger, or by
+  // unmount, so a stale wait from a closed-then-reopened layer never fires
+  // openNow() after the fact.
+  const pendingAnchorWaitRef = useRef<(() => void) | null>(null);
+  // The element that wait is observing, so a trigger swapped out underneath it
+  // can restart the wait on the new element (see `contextRef`).
+  const pendingAnchorElementRef = useRef<HTMLElement | null>(null);
+
+  // The deferred restart `contextRef` queues after a trigger swap. Any
+  // show()/hide() or a new wait supersedes it, so a layer that was hidden in
+  // the same commit never reopens by itself.
+  const pendingRestartRef = useRef<{cancelled: boolean} | null>(null);
+
+  // A wait whose trigger sits in a closed `<dialog>` that renders decides in
+  // the next commit (see show()). The state update asks React for that commit,
+  // and the ref holds the decision.
+  const closedDialogDecisionRef = useRef<(() => void) | null>(null);
+  const [closedDialogCommit, requestClosedDialogCommit] = useState(0);
+  // Syncs that wait with the dialog's top-layer state, after the Effects of
+  // the commit before have run.
+  useIsomorphicLayoutEffect(() => {
+    const decide = closedDialogDecisionRef.current;
+    closedDialogDecisionRef.current = null;
+    decide?.();
+  }, [closedDialogCommit]);
+
+  const cancelPendingAnchorWait = useCallback(() => {
+    const wasPending = pendingAnchorWaitRef.current != null;
+    pendingAnchorWaitRef.current?.();
+    pendingAnchorWaitRef.current = null;
+    pendingAnchorElementRef.current = null;
+    if (pendingRestartRef.current) {
+      pendingRestartRef.current.cancelled = true;
+      pendingRestartRef.current = null;
+    }
+    if (wasPending) {
+      onOpenPendingChange?.(false);
+    }
+  }, [onOpenPendingChange]);
+
+  // A wait that reached its end: nothing is pending any more, so a later
+  // trigger swap must not restart it.
+  const finishAnchorWait = useCallback(() => {
+    const wasPending = pendingAnchorWaitRef.current != null;
+    pendingAnchorWaitRef.current = null;
+    pendingAnchorElementRef.current = null;
+    if (wasPending) {
+      onOpenPendingChange?.(false);
+    }
+  }, [onOpenPendingChange]);
+
+  // A trigger with no layout box (no client rect) is not a valid CSS anchor. Opening against it now resolves the popover to
+  // its fallback position (the viewport corner), and unlike a live layout
+  // change, that resolution does not get revisited once the trigger later
+  // gets a box: the popover is stuck there for the rest of this open.
+  //
+  // The concrete case this guards: a Dialog mounts its children before it
+  // opens (`isOpen` gates only `showModal()`, not rendering), so a context
+  // layer with `isDefaultOpen` or a controlled `isOpen={true}` inside one can
+  // mount, and show() can run, while the trigger sits inside a `<dialog>`
+  // that hasn't gone modal yet and so has no box. Anchor readiness lives here
+  // rather than in each caller because this is the one place that already
+  // owns the trigger element (`triggerRef`, set by `contextRef` below) and the
+  // one place every context-mode show() funnels through.
+  const show = useCallback(() => {
+    const anchor = mode === 'context' ? triggerRef.current : null;
+    // A wait for this trigger is already running, and its signals end it.
+    // Restarting it would cancel a settle wait that is under way. A wait in a
+    // closed `<dialog>` asks for a render. A controlled layer calls show() on
+    // each render while it is closed, so each restart would ask again.
+    if (
+      anchor != null &&
+      pendingAnchorWaitRef.current != null &&
+      pendingAnchorElementRef.current === anchor
+    ) {
+      return;
+    }
+    cancelPendingAnchorWait();
+
+    if (!anchor) {
+      if (waitsForAnchorRef.current) {
+        // No anchor element yet: the trigger ref below restarts this show()
+        // when one attaches.
+        pendingAnchorWaitRef.current = () => {};
+        if (!isOpenRef.current) {
+          onOpenPendingChange?.(true);
+        }
+        return;
+      }
+      openNow();
+      return;
+    }
+    if (isAnchorReady(anchor)) {
+      // A trigger that already has a layout box is a valid anchor: open now, in the
+      // same task as the interaction that asked, so a menu still opens on
+      // press and not on the next frame. Only a trigger with no layout box has to wait.
+      openNow();
+      return;
+    }
+    // No layout engine to wait on (jsdom, an old browser): same fallback
+    // sharedResizeObserver.ts uses for the same gap. Skip the wait rather than
+    // throw, and open against whatever box is available now. A missing
+    // `document.getAnimations` is the signal for "no real layout" here: jsdom
+    // reports every box as 0x0 forever, so a ResizeObserver stub that never
+    // fires would otherwise hold every layer closed.
+    if (
+      typeof ResizeObserver === 'undefined' ||
+      typeof document.getAnimations !== 'function'
+    ) {
+      openNow();
+      return;
+    }
+    // The wait is driven by signals, never by polling. Any of them re-reads `isAnchorReady`; the first that
+    // finds the anchor ready wins. None resolves against a boxless trigger, so
+    // a layer whose container gains layout much later still ends up anchored,
+    // not opened against a 0x0 box because a cap gave up first:
+    //
+    // - ResizeObserver: a block-level trigger gaining a box.
+    // - IntersectionObserver: reports a `display: inline` trigger, which
+    //   ResizeObserver never delivers an entry for, such as the wrapper
+    //   `<span>` of a text-only Tooltip or HoverCard. It also fires
+    //   when a hidden ancestor is displayed.
+    // - The enclosing `<dialog>`'s `open` attribute and `toggle` event: the
+    //   trigger can have a box before the dialog is modal (see
+    //   `isAnchorReady`), and a popover-shown dialog never sets `open`.
+    // - The next commit, for a trigger with a box in a closed `<dialog>`: a
+    //   dialog still closed then stays out of the top layer.
+    //
+    // A ResizeObserver stub that fires synchronously (several component tests
+    // use one) resolves exactly as fast as it always did. Environments with no
+    // real layout ever are excluded before this point.
+    const anchorElement: HTMLElement = anchor;
+    const hadBoxAtShow = anchor.getClientRects().length > 0;
+    const dialog = anchor.closest('dialog');
+    let cancelSettleWait: () => void = () => {};
+    let resolved = false;
+    // The shared observers hand back an unsubscribe for this
+    // registration only, so the teardown does not touch other observers of the
+    // same element.
+    let stopResize: () => void = () => {};
+    let stopMutations: () => void = () => {};
+    const release = () => {
+      stopResize();
+      intersection?.disconnect();
+      stopMutations();
+      dialog?.removeEventListener('toggle', check);
+    };
+    const resolve = () => {
+      resolved = true;
+      release();
+      // Once the box exists, a short settle wait lets an ancestor's running
+      // entry animation finish before the layer anchors to it.
+      cancelSettleWait = waitForAncestorAnimations(anchor, () => {
+        finishAnchorWait();
+        openNow();
+      });
+    };
+    // A closed `<dialog>` that renders enters the top layer only if something
+    // opens it. Astryx's dialogs open it in the Effects of the commit that
+    // displayed them. React runs a commit's Effects before it renders again,
+    // so the next commit decides. A dialog still closed then is one the page
+    // shows in flow. Its trigger is a valid anchor. A trigger that had its box
+    // when show() ran opens at once, as it does anywhere else. For a press,
+    // that commit runs before the press's task ends, so the layer's initial
+    // focus lands within the press. A trigger that got its box later, as the
+    // page displayed its dialog, takes the settle wait: the dialog can still
+    // be animating in.
+    const decideInNextCommit = () => {
+      closedDialogDecisionRef.current = () => {
+        if (resolved || !isInClosedDialog(anchorElement)) {
+          return;
+        }
+        if (hadBoxAtShow) {
+          resolved = true;
+          release();
+          finishAnchorWait();
+          openNow();
+        } else {
+          resolve();
+        }
+      };
+      requestClosedDialogCommit(count => count + 1);
+    };
+    function check() {
+      if (resolved) {
+        return;
+      }
+      if (isAnchorReady(anchorElement)) {
+        resolve();
+      } else if (isInClosedDialog(anchorElement)) {
+        decideInNextCommit();
+      }
+    }
+    const intersection =
+      typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(check);
+    stopResize = observeResize(anchor, check);
+    if (!resolved) {
+      intersection?.observe(anchor);
+      if (dialog) {
+        stopMutations = observeMutations(
+          dialog,
+          {attributes: true, attributeFilter: ['open']},
+          check,
+        );
+        dialog.addEventListener('toggle', check);
+      }
+    } else {
+      // The registration itself resolved the wait before its unsubscribe
+      // existed, so release it now.
+      release();
+    }
+    pendingAnchorWaitRef.current = () => {
+      resolved = true;
+      release();
+      cancelSettleWait();
+    };
+    pendingAnchorElementRef.current = anchor;
+    // An open that did not happen within this call now waits.
+    if (!isOpenRef.current) {
+      onOpenPendingChange?.(true);
+    }
+  }, [
+    mode,
+    openNow,
+    cancelPendingAnchorWait,
+    finishAnchorWait,
+    onOpenPendingChange,
+    waitsForAnchorRef,
+  ]);
+
   const hide = useCallback(() => {
+    cancelAfterReleaseRef.current?.();
+    cancelAfterReleaseRef.current = null;
+    cancelPendingAnchorWait();
     pendingShowRef.current = false;
     if (isOpenRef.current) {
       const el = popoverRef.current;
@@ -1534,6 +2207,7 @@ function useLayerImplementation(
       // dismissals from ours.
       openedPopoverRef.current = null;
       isOpenRef.current = false;
+      stopOutsideWatch();
       // See finding infra-4 note in `show`: mirror the same guard on hide so
       // unsupported browsers degrade gracefully instead of throwing.
       if (el) {
@@ -1554,12 +2228,19 @@ function useLayerImplementation(
     }
     releaseAnchor(popoverRef.current);
     clearContextMount();
-  }, [onHide, clearContextMount, releaseAnchor]);
+  }, [
+    onHide,
+    clearContextMount,
+    releaseAnchor,
+    cancelPendingAnchorWait,
+    stopOutsideWatch,
+    onCloseStartRef,
+  ]);
 
   // A deferred show() replays through a ref so the queued closure reaches the
   // current callback rather than the one captured when it was queued.
   const showRef = useRef(show);
-  showRef.current = show;
+  useCommittedRefInto(showRef, show);
 
   // The open-state geometry observers of a layer that keeps its anchor clear
   // (`observeAnchorClearance`), as their teardown. The open-state layout
@@ -1568,8 +2249,53 @@ function useLayerImplementation(
   const clearObserversRef = useRef<(() => void) | null>(null);
 
   // Stable ref for the trigger element (context mode only).
+  //
+  // A combined ref can call this ref with `null` and then with the same
+  // element. Removing `anchor-name` in that gap strands an open layer at its
+  // fallback position. So a `null` call removes the name one microtask later,
+  // unless the same element attaches again first. A different element takes
+  // over at once, and a `null` with nothing after it (an unmount) removes the
+  // name.
   const contextRef = useCallback(
     (el: HTMLElement | null) => {
+      if (!el) {
+        const stale = triggerRef.current;
+        if (!stale) {
+          return;
+        }
+        const pending = {element: stale, cancelled: false};
+        pendingTriggerDetachRef.current = pending;
+        const detach = () => {
+          if (pending.cancelled || triggerRef.current !== stale) {
+            return;
+          }
+          removeAnchorName(stale, anchorId);
+          triggerRef.current = null;
+          // A real unmount: stop waiting on an element that will never get a
+          // box, and release the observers an open layer kept on it.
+          if (pendingAnchorElementRef.current === stale) {
+            cancelPendingAnchorWait();
+          }
+          if (keepsAnchorClear && isOpenRef.current) {
+            clearObserversRef.current?.();
+            clearObserversRef.current = null;
+          }
+        };
+        // The owner of a named anchor passes `null` only to drop it, so the
+        // name comes off now.
+        if (waitsForAnchorRef.current) {
+          detach();
+        } else {
+          queueMicrotask(detach);
+        }
+        return;
+      }
+      // Reattaching the exact element a pending detach targeted: cancel it,
+      // the churn never happened as far as the anchor name is concerned.
+      if (pendingTriggerDetachRef.current?.element === el) {
+        pendingTriggerDetachRef.current.cancelled = true;
+        pendingTriggerDetachRef.current = null;
+      }
       // Remove only THIS layer's anchor name from the previous element so
       // other layers sharing the same trigger keep their anchors.
       if (triggerRef.current && triggerRef.current !== el) {
@@ -1586,26 +2312,63 @@ function useLayerImplementation(
 
       const previous = triggerRef.current;
       triggerRef.current = el;
+      // The in-view watch follows a trigger replaced while the layer is
+      // open.
+      if (mode === 'context' && isOpenRef.current && el !== previous) {
+        watchAnchorInView(el);
+      }
+      // A trigger in another document (a frame, a pop-out window) has its
+      // presses counted there too, before its first press.
+      listenForGestures(el.ownerDocument);
 
       // A trigger replaced while the layer is open (React detaches the old
       // node with `null`, then attaches the new one): the old trigger's
-      // observers are removed before the new trigger's are added (INV6), and
+      // observers are removed before the new trigger's are added, and
       // binding them reads the new trigger's geometry at once.
       if (keepsAnchorClear && isOpenRef.current && el !== previous) {
         clearObserversRef.current?.();
         clearObserversRef.current = null;
         const layer = popoverRef.current;
-        if (el && layer) {
+        if (layer) {
           clearObserversRef.current = observeAnchorClearance(
             layer,
             el,
             () => popoverRef.current === layer && triggerRef.current === el,
+            () => isAnchorInViewRef.current,
+            () => onPlacedAfreshRef.current?.(),
           );
           keepAnchorClear(layer, el);
         }
       }
+
+      // A show() still waits for a box on another trigger, or for any anchor.
+      // That wait never ends for this one. Restart it on the new trigger,
+      // after the commit that attached it.
+      const waitingOn = pendingAnchorElementRef.current;
+      if (pendingAnchorWaitRef.current != null && waitingOn !== el) {
+        cancelPendingAnchorWait();
+        const restart = {cancelled: false};
+        pendingRestartRef.current = restart;
+        queueMicrotask(() => {
+          if (restart.cancelled) {
+            return;
+          }
+          pendingRestartRef.current = null;
+          if (triggerRef.current === el && !isOpenRef.current) {
+            showRef.current();
+          }
+        });
+      }
     },
-    [anchorId, keepsAnchorClear],
+    [
+      anchorId,
+      cancelPendingAnchorWait,
+      keepsAnchorClear,
+      mode,
+      onPlacedAfreshRef,
+      waitsForAnchorRef,
+      watchAnchorInView,
+    ],
   );
 
   // Arm only when the dismissing gesture's click is still ahead of us. Some
@@ -1615,12 +2378,30 @@ function useLayerImplementation(
     if (currentGestureHasClicked()) {
       return;
     }
-    dismissedByGestureRef.current = currentGesture();
+    const gesture = currentGesture();
+    dismissedByGestureRef.current = gesture;
+    dismissedTriggerRef.current = triggerRef.current;
     const view = doc.defaultView;
     let forgetTimer: number | null = null;
+    // A dismissing press that composes no click (a cancelled touch, a touch
+    // that travels too far for a tap) never reaches scheduleForget. So its
+    // end forgets the dismissal. Any other release keeps it until its click,
+    // which can come later than the next task.
+    const forgetWithoutClick = () => {
+      if (
+        forgetDismissalRef.current === forget &&
+        currentGesture() === gesture &&
+        !currentGestureHasClicked()
+      ) {
+        forget();
+      }
+    };
+    let stopPressEnd = () => {};
     const forget = () => {
       dismissedByGestureRef.current = null;
+      dismissedTriggerRef.current = null;
       doc.removeEventListener('click', scheduleForget, true);
+      stopPressEnd();
       if (forgetTimer !== null) {
         view?.clearTimeout(forgetTimer);
         forgetTimer = null;
@@ -1645,15 +2426,36 @@ function useLayerImplementation(
     };
     doc.addEventListener('click', scheduleForget, true);
     forgetDismissalRef.current = forget;
+    // A dismissal after the press ended, with its click not yet come (the
+    // engines that close before the click), stays until that click, unless
+    // the release brings none.
+    stopPressEnd = afterPressEnd(bringsNoClick => {
+      if (bringsNoClick) {
+        forgetWithoutClick();
+      }
+    });
   }, []);
+  // A press outside is absorbed as the browser's own light dismiss is: the
+  // click of that press must not reopen the layer it closed.
+  useCommittedRefInto(dismissFromOutsideRef, () => {
+    rememberDismissal(popoverRef.current?.ownerDocument ?? document);
+    hide();
+  });
 
   // Syncs the document's capture-phase gesture tracking with this mount.
-  // Unmount forgets the layer's dismissal.
+  // Unmount forgets the layer's dismissal, releases a pending anchor wait and
+  // a show waiting for a release, and stops the owner's outside watch.
   useEffect(() => {
     // Install capture-phase gesture tracking before the first interaction.
     currentGesture();
-    return () => forgetDismissalRef.current?.();
-  }, []);
+    return () => {
+      forgetDismissalRef.current?.();
+      pendingAnchorWaitRef.current?.();
+      cancelAfterReleaseRef.current?.();
+      cancelAfterReleaseRef.current = null;
+      stopOutsideWatch();
+    };
+  }, [stopOutsideWatch]);
 
   // Reconcile browser-initiated closes (light-dismiss, popover="auto" stack
   // eviction). These are the only cases where the DOM mutates without going
@@ -1673,21 +2475,57 @@ function useLayerImplementation(
   // hide starts; the ledger counts the hide from there until the element's
   // own `toggle`, independent of this hook's bindings, which a render inside
   // the hide can replace.
-  const handleBeforeToggle = useCallback((e: Event) => {
-    const toggleEvent = e as ToggleEvent;
-    const el = e.currentTarget as HTMLElement | null;
-    if (toggleEvent.newState === 'closed' && isOpenRef.current && el != null) {
-      observeBrowserHide(el);
-      onCloseStartRef.current?.();
-    }
-  }, []);
+  const handleBeforeToggle = useCallback(
+    (e: Event) => {
+      const toggleEvent = e as ToggleEvent;
+      const el = e.currentTarget as HTMLElement | null;
+      if (toggleEvent.newState !== 'closed' || el == null) {
+        return;
+      }
+      if (isOpenRef.current) {
+        observeBrowserHide(el);
+        onCloseStartRef.current?.();
+        browserHideRef.current = {
+          popover: el,
+          trigger: triggerRef.current,
+          moved: false,
+        };
+        // The browser's own close releases the name from its toggle event.
+        return;
+      }
+      // Our hide drops its trigger's anchor name here, inside the hide, so the
+      // hide's own layout covers the change. A name dropped after that layout
+      // costs one more. A layer that the closed state keeps shown keeps the
+      // name until its exit ends.
+      const trigger = triggerRef.current;
+      if (
+        trigger != null &&
+        readAnchorNames(trigger).includes(anchorId) &&
+        !closeKeepsShownRef.current
+      ) {
+        exitRef.current = null;
+        removeAnchorName(trigger, anchorId);
+      }
+    },
+    [anchorId, onCloseStartRef],
+  );
 
   const handleToggle = useCallback(
     (e: Event) => {
       const toggleEvent = e as ToggleEvent;
+      const browserHide = browserHideRef.current;
+      if (browserHide != null && browserHide.popover === e.currentTarget) {
+        browserHideRef.current = null;
+        // The layer moved to another trigger during the hide: it is open, and
+        // the old trigger's close is not reported.
+        if (browserHide.moved) {
+          return;
+        }
+      }
       if (toggleEvent.newState === 'closed' && isOpenRef.current) {
         openedPopoverRef.current = null;
         isOpenRef.current = false;
+        stopOutsideWatch();
         rememberDismissal(
           (e.currentTarget as HTMLElement | null)?.ownerDocument ?? document,
         );
@@ -1697,7 +2535,13 @@ function useLayerImplementation(
         clearContextMount();
       }
     },
-    [onHide, clearContextMount, rememberDismissal, releaseAnchor],
+    [
+      onHide,
+      clearContextMount,
+      rememberDismissal,
+      releaseAnchor,
+      stopOutsideWatch,
+    ],
   );
 
   // Ref callback for popover element — sets up the `toggle` listener.
@@ -1740,6 +2584,7 @@ function useLayerImplementation(
   // block-start edge and ends clear of the keyboard.
   const {
     cap: keyboardCap,
+    lift: keyboardLift,
     inset: keyboardInset,
     followLayerElement,
   } = useLayerKeyboardClearance(isOpen && mode === 'context', popoverRef);
@@ -1763,10 +2608,20 @@ function useLayerImplementation(
         // that hide has ended, for the element still mounted then. The
         // keyboard cap follows the replacement element too.
         followLayerElement();
-        if (showPopoverElement(el)) {
-          if (keepsAnchorClear) {
-            keepAnchorClear(el, triggerRef.current);
+        const followShownReplacement = () => {
+          const anchorBoxes = keepsAnchorClear
+            ? keepAnchorClear(el, triggerRef.current)
+            : null;
+          writeEntranceSide(el, triggerRef.current, anchorBoxes);
+          // The owner's watch judges presses against the layer element.
+          if (stopOutsideWatchRef.current != null) {
+            stopOutsideWatch();
+            stopOutsideWatchRef.current =
+              watchesOutside?.(el, dismissFromOutside) ?? null;
           }
+        };
+        if (showPopoverElement(el)) {
+          followShownReplacement();
         } else {
           afterPopoverOperations(el.ownerDocument, () => {
             const current = popoverRef.current;
@@ -1774,10 +2629,9 @@ function useLayerImplementation(
               isOpenRef.current &&
               current === el &&
               openedPopoverRef.current !== el &&
-              showPopoverElement(el) &&
-              keepsAnchorClear
+              showPopoverElement(el)
             ) {
-              keepAnchorClear(el, triggerRef.current);
+              followShownReplacement();
             }
           });
         }
@@ -1791,6 +2645,9 @@ function useLayerImplementation(
       isCurrentContextPopover,
       keepsAnchorClear,
       followLayerElement,
+      stopOutsideWatch,
+      watchesOutside,
+      dismissFromOutside,
     ],
   );
 
@@ -1836,46 +2693,18 @@ function useLayerImplementation(
     };
   }, [handleToggle, bindToggleListener, handleBeforeToggle]);
 
-  // Anchor visibility (FR5). The first frame must already be right (FR8), so
-  // the opening read is synchronous — a layout effect runs before paint, and a
-  // state change inside it re-renders before paint — against the visual
-  // viewport. IntersectionObserver then tracks changes while open; with no
-  // root it reports against the viewport and through every ancestor clip, so
-  // an anchor scrolled out of a panel reads as out of view too.
+  // Syncs the in-view watch (IntersectionObserver) with the open layer's
+  // anchor. A layout effect runs before paint, and a state change inside it
+  // re-renders before paint, so the opening read reaches the first frame.
   useIsomorphicLayoutEffect(() => {
     if (!isOpen || mode !== 'context') {
       return;
     }
-    const anchor = triggerRef.current;
-    if (!anchor) {
-      return;
-    }
-    const view = anchor.ownerDocument.defaultView;
-    if (view) {
-      // Edge-adjacent counts as in view, as IntersectionObserver reports it;
-      // an engine with no layout (a zero rect) therefore reads as in view too.
-      const rect = anchor.getBoundingClientRect();
-      const inView =
-        rect.bottom >= 0 &&
-        rect.right >= 0 &&
-        rect.top <= view.innerHeight &&
-        rect.left <= view.innerWidth;
-      updateAnchorInView(inView);
-    }
-    if (typeof IntersectionObserver === 'undefined') {
-      return;
-    }
-    const observer = new IntersectionObserver(entries => {
-      const latest = entries[entries.length - 1];
-      if (latest) {
-        updateAnchorInView(latest.isIntersecting);
-      }
-    });
-    observer.observe(anchor);
-    return () => observer.disconnect();
-  }, [isOpen, mode, updateAnchorInView]);
+    watchAnchorInView(triggerRef.current);
+    return () => watchAnchorInView(null);
+  }, [isOpen, mode, watchAnchorInView]);
 
-  // A layer that keeps its anchor clear (FR4) re-reads its geometry while it
+  // A layer that keeps its anchor clear re-reads its geometry while it
   // is open: content that grows, an anchor that resizes or moves (in layout or
   // by a scroll) or a viewport resize can each re-settle the standard list over the anchor or
   // give the layer a scroll range (`observeAnchorClearance`). The external
@@ -1898,6 +2727,8 @@ function useLayerImplementation(
       layer,
       anchor,
       () => popoverRef.current === layer && triggerRef.current === anchor,
+      () => isAnchorInViewRef.current,
+      () => onPlacedAfreshRef.current?.(),
     );
     return () => {
       clearObserversRef.current?.();
@@ -1905,9 +2736,45 @@ function useLayerImplementation(
     };
   }, [keepsAnchorClear, isOpen, mode, mountGeneration]);
 
+  // A scroll only moves an anchored layer by the scroll distance. The browser
+  // keeps the insets it resolved at the last placement. While the anchor is
+  // out of view, the aligned inset follows the anchor, which the move keeps
+  // right. While the anchor is in view, the aligned inset can hold a gutter,
+  // and the browser can pick another option. A move updates neither. So a
+  // layer whose anchor is in view when a scroll stops is placed afresh
+  // (`observeScrollStop`). Nothing reads or forces layout during the scroll.
+  // A layer that keeps its anchor clear has its own scroll-stop listener
+  // (`observeAnchorClearance`), which places it afresh in the same way, so it
+  // is not placed twice.
+  // Effect: syncs the browser's last placement of the layer with the scroll
+  // position at each scroll stop. The scroll-stop listeners are bound while
+  // the layer is open and removed when it closes, unmounts or is remounted by
+  // a moved render call (`mountGeneration`).
+  useIsomorphicLayoutEffect(() => {
+    if (!isOpen || mode !== 'context' || keepsAnchorClear) {
+      return;
+    }
+    const layer = popoverRef.current;
+    const anchor = triggerRef.current;
+    const view = anchor?.ownerDocument.defaultView;
+    if (!layer || !anchor || !view) {
+      return;
+    }
+    return observeScrollStop(view, anchor, () => {
+      if (
+        isAnchorInViewRef.current &&
+        popoverRef.current === layer &&
+        layer.hasAttribute(LAYER_ANCHORED_ATTRIBUTE)
+      ) {
+        placeAfresh(layer);
+        onPlacedAfreshRef.current?.();
+      }
+    });
+  }, [isOpen, mode, keepsAnchorClear, mountGeneration, onPlacedAfreshRef]);
+
   // Render function for context mode
   const renderContext = useCallback(
-    (children: ReactNode, props?: ContextRenderProps) => {
+    (children: ReactNode, props?: InternalContextRenderProps) => {
       const {
         placement = 'above',
         alignment = 'center',
@@ -1921,19 +2788,17 @@ function useLayerImplementation(
         as: Container = 'div',
         onMouseEnter,
         onMouseLeave,
+        whileUnmounted,
       } = props || {};
 
       // CSS anchor positioning (dynamic, not in StyleX)
-      const standardFallbacks = getPositionTryFallbacks(placement, alignment);
-      // A layer that keeps its anchor clear carries a second list; `show()`
-      // switches to it when the standard list settles over the anchor (FR4).
+      const standardFallbacks = getPositionTryFallbacks(placement);
+      // An above or below layer that keeps its anchor clear uses one combined
+      // list whose options never overlap the anchor (FR4).
       const clearFallbacks =
         keepsAnchorClear && positioning === 'anchor'
           ? getAnchorClearFallbacks(placement)
           : '';
-      const clearFallbacksProperty: Record<string, string> = clearFallbacks
-        ? {[LAYER_CLEAR_FALLBACKS_PROPERTY]: clearFallbacks}
-        : {};
       const anchorStyle: React.CSSProperties =
         positioning === 'custom'
           ? // Consumer authors its own position styles via `style` — keep
@@ -1941,11 +2806,11 @@ function useLayerImplementation(
             {positionAnchor: anchorId}
           : {
               positionAnchor: anchorId,
-              positionArea: getPositionArea(placement, alignment),
-              positionTryFallbacks: clearFallbacks
-                ? `var(${LAYER_TRY_FALLBACKS_PROPERTY}, ${standardFallbacks})`
-                : standardFallbacks,
+              positionTryFallbacks: clearFallbacks || standardFallbacks,
               ...getSelfAlignment(placement, alignment, isAnchorInView),
+              ...(clearFallbacks
+                ? {alignSelf: anchorClearAlignment(placement)}
+                : {}),
             };
 
       const clearance = offset ? toCssLength(offset) : null;
@@ -1974,7 +2839,10 @@ function useLayerImplementation(
 
       const viewportStyles =
         positioning === 'anchor'
-          ? [styles.viewportFit, ...getGutterStyles(placement, alignment)]
+          ? [
+              styles.viewportFit,
+              ...getAnchorGeometry(placement, alignment, isAnchorInView),
+            ]
           : null;
 
       const stylexResult = stylex.props(
@@ -1987,6 +2855,7 @@ function useLayerImplementation(
           keyboardCap == null ? 'visible' : 'auto',
           keyboardInset == null ? 'initial' : `${keyboardInset}px`,
         ),
+        keepsAnchorClear && styles.scrollsOnOverflow,
         viewportStyles,
         offsetStyle,
         xstyle,
@@ -2011,13 +2880,22 @@ function useLayerImplementation(
             : {})}
           role={role}
           aria-label={ariaLabel}
+          // A copied direction also goes on `dir`, so `:dir()` inside the
+          // layer agrees with the direction its layout uses.
+          dir={portalDir(mount.portalStyle, extraStyle)}
           popover={lightDismiss ? 'auto' : 'manual'}
           className={combinedClassName}
           style={{
             ...stylexResult.style,
             ...anchorStyle,
+            // Each anchored layer writes its own lift, so a layer nested in a
+            // lifted layer does not inherit the host's lift.
+            ...(positioning === 'anchor'
+              ? (keyboardLiftStyle(keyboardLift) ?? {
+                  [LAYER_LIFT_PROPERTY]: '0px',
+                })
+              : null),
             ...clearanceProperty,
-            ...clearFallbacksProperty,
             ...layerInsetProperties(declaredInset),
             ...mount.portalStyle,
             ...extraStyle,
@@ -2036,6 +2914,7 @@ function useLayerImplementation(
           mountStore={mountStore}
           renderLayer={renderLayer}
           sentinelRef={sentinelRefCallback}
+          whileUnmounted={whileUnmounted}
         />
       );
     },
@@ -2047,6 +2926,7 @@ function useLayerImplementation(
       keepsAnchorClear,
       keyboardCap,
       keyboardInset,
+      keyboardLift,
       lightDismiss,
       mountStore,
       popoverRefCallback,
@@ -2103,39 +2983,28 @@ function useLayerImplementation(
     [popoverRefCallback, id, lightDismiss],
   );
 
-  const contextResult = useMemo<InternalContextLayerReturn>(
+  const contextResult = useMemo<ContextLayerReturn>(
     () => ({
       ref: contextRef,
       anchorId,
       show,
       hide,
       isOpen,
-      wasJustDismissed,
       id,
       render: renderContext,
     }),
-    [
-      contextRef,
-      anchorId,
-      show,
-      hide,
-      isOpen,
-      wasJustDismissed,
-      id,
-      renderContext,
-    ],
+    [contextRef, anchorId, show, hide, isOpen, id, renderContext],
   );
-  const fixedResult = useMemo<InternalFixedLayerReturn>(
+  const fixedResult = useMemo<FixedLayerReturn>(
     () => ({
       ref: undefined,
       show,
       hide,
       isOpen,
-      wasJustDismissed,
       id,
       render: renderFixed,
     }),
-    [show, hide, isOpen, wasJustDismissed, id, renderFixed],
+    [show, hide, isOpen, id, renderFixed],
   );
 
   return mode === 'context' ? contextResult : fixedResult;
@@ -2146,11 +3015,7 @@ export function useLayer(options: FixedLayerOptions): FixedLayerReturn;
 export function useLayer(
   options: ContextLayerOptions | FixedLayerOptions,
 ): ContextLayerReturn | FixedLayerReturn {
-  const internalLayer = useLayerImplementation(options);
-  return useMemo(() => {
-    const {wasJustDismissed: _, ...layer} = internalLayer;
-    return layer;
-  }, [internalLayer]);
+  return useLayerImplementation(options);
 }
 
 /**
@@ -2160,11 +3025,9 @@ export function useLayer(
 export function useLayerInternal(
   options: InternalContextLayerOptions,
 ): InternalContextLayerReturn;
-export function useLayerInternal(
-  options: FixedLayerOptions,
-): InternalFixedLayerReturn;
+export function useLayerInternal(options: FixedLayerOptions): FixedLayerReturn;
 export function useLayerInternal(
   options: InternalContextLayerOptions | FixedLayerOptions,
-): InternalContextLayerReturn | InternalFixedLayerReturn {
+): InternalContextLayerReturn | FixedLayerReturn {
   return useLayerImplementation(options);
 }

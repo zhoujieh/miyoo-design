@@ -123,8 +123,10 @@ export function exclusionReason(value) {
 
 export function placeholderNames(text) {
   // Markdown code contains JS imports/object syntax, not message placeholders.
-  const prose = String(text).replace(/(`+)[\s\S]*?\1/g, '');
-  return [...new Set([...prose.matchAll(/\{([A-Za-z_][\w]*)\}/g)]
+  const prose = String(text).replace(/(`+)(?:\\.|[\s\S])*?\1/g, '');
+  // Ignore JSX prop expressions like mobileNav={false} and template-literal
+  // interpolations like ${number}.
+  return [...new Set([...prose.matchAll(/(?<![=$])\{([A-Za-z_][\w]*)\}/g)]
     .map(m => m[1]))].sort();
 }
 export function translationProblem(source, target) {

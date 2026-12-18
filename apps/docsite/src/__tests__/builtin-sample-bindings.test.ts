@@ -12,7 +12,7 @@ it('binds only the reviewed finite fruit sources and leaves authored copy intact
   const code = builtinSamples(root).transform(original, file)!.code;
   expect(code).toContain('searchSource={incrementalPeopleSource}');
   expect(code).toContain('searchSource={slowFruitSource}');
-  expect((code.match(/<MiYooBuiltinFruitTypeahead/g) ?? []).length).toBe(11);
+  expect((code.match(/<MiYooBuiltinFruitTypeahead/g) ?? []).length).toBe(12);
   expect(readFileSync(file, 'utf8')).toBe(original);
   expect(
     builtinSamples(root).transform(original, path.join(root, 'other.tsx')),

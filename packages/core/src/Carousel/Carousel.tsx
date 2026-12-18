@@ -53,7 +53,7 @@ import {Button} from '../Button';
 import {Icon} from '../Icon';
 import {useLayer} from '../Layer';
 import {useAttachment} from '../hooks/useAttachment';
-import {useScrollOverflow} from '../hooks/useScrollOverflow';
+import {useShownScrollOverflow} from '../hooks/useScrollOverflow';
 import {isRtlElement} from '../hooks/isRtlElement';
 import type {BaseProps} from '../BaseProps';
 import {mergeProps, rtlStyles} from '../utils';
@@ -65,6 +65,7 @@ import {
   attachSnapPaging,
   isSnapPaging,
   moveHeldSnapPaging,
+  moveSnapPaging,
   nearestStop,
   type SnapPaging,
   snapStops,
@@ -74,6 +75,7 @@ import {
   useComponentTranslator,
 } from '../i18n/useComponentTranslator';
 import english from '../i18n/generated-english/Carousel/Carousel.generated';
+import {reducesMotion} from '../privateAttributes/reducedMotion.stylex';
 
 registerEnglishFallback(english);
 /**
@@ -167,10 +169,11 @@ export interface CarouselProps extends BaseProps<HTMLDivElement> {
    */
   padding?: SpacingStep;
   /**
-   * Accessible label for the carousel region.
+   * Names the carousel region for assistive technology, such as
+   * "Featured products".
    * @default 'Carousel'
    */
-  'aria-label'?: string;
+  label?: string;
   'data-testid'?: string;
 }
 
@@ -248,21 +251,27 @@ const styles = stylex.create({
     transitionDuration: durationVars['--duration-fast'],
     transitionTimingFunction: easeVars['--ease-standard'],
   },
+  // The overlay is in the top layer, above the root's focus ring. Each pill
+  // sits inside the ring, by the ring's offset and width, so it never covers it.
   buttonPillStart: {
-    transform: {
-      default: 'translateX(-50%)',
-      ':is([dir="rtl"] *)': 'translateX(50%)',
-    },
+    marginInlineStart: `calc(${focusVars['--focus-outline-offset']} + ${focusVars['--focus-outline-width']})`,
   },
   buttonPillEnd: {
-    transform: {
-      default: 'translateX(50%)',
-      ':is([dir="rtl"] *)': 'translateX(-50%)',
-    },
+    marginInlineEnd: `calc(${focusVars['--focus-outline-offset']} + ${focusVars['--focus-outline-width']})`,
   },
   buttonHidden: {
     opacity: 0,
     pointerEvents: 'none' as const,
+  },
+  // The first measurement sets the edges before any frame shows them. A pill
+  // takes them at once: a fade would paint the first frame without it.
+  buttonPillUnfaded: {
+    transitionProperty: 'none',
+  },
+  // Its button leaves the disabled state at once too. A hover and a press
+  // keep their transitions.
+  buttonUnfaded: {
+    transitionProperty: 'background-image, background-color, color, transform',
   },
   // eslint-disable-next-line @typescript-eslint/no-unnecessary-type-assertion, @typescript-eslint/consistent-type-assertions -- CSS custom property requires type widening for StyleX
   buttonRadiusOverride: {
@@ -328,6 +337,20 @@ const paddingStyles = stylex.create({
 });
 
 /**
+ * Runs one of Carousel's own calls into the paging: a scroll call or the
+ * detach. Such a call can run inside React's commit, so a report it raises
+ * takes React's scheduling.
+ */
+function ownCall<T>(depth: {current: number}, run: () => T): T {
+  depth.current += 1;
+  try {
+    return run();
+  } finally {
+    depth.current -= 1;
+  }
+}
+
+/**
  * Where an edge press under snap paging goes from offset `at`: about one view
  * on, to the nearest stop and at least one stop on. With `wraps`, a press past
  * an edge goes to the opposite edge.
@@ -391,6 +414,7 @@ export function Carousel({
   hasLoop = false,
   hasSnap = false,
   padding,
+  label,
   'aria-label': ariaLabelFromProps,
   xstyle,
   className,
@@ -399,8 +423,9 @@ export function Carousel({
   ...htmlProps
 }: CarouselProps) {
   const t = useComponentTranslator();
-  const ariaLabel = ariaLabelFromProps ?? t('@astryx.carousel.label');
+  const ariaLabel = label ?? ariaLabelFromProps ?? t('@astryx.carousel.label');
   const scrollElRef = useRef<HTMLElement | null>(null);
+  const runningOwnCallsRef = useRef(0);
   const startButtonRef = useRef<HTMLButtonElement>(null);
   const endButtonRef = useRef<HTMLButtonElement>(null);
   // Which nav button last held focus, and what the overflow state was on the
@@ -408,8 +433,14 @@ export function Carousel({
   // transition it is allowed to act on.
   const focusedNavRef = useRef<'start' | 'end' | null>(null);
   const prevCanScrollRef = useRef<{start: boolean; end: boolean} | null>(null);
-  const {scrollRef, overflowStart, overflowEnd, hasOverflow} =
-    useScrollOverflow();
+  const {
+    scrollRef,
+    followShown,
+    overflowStart,
+    overflowEnd,
+    hasOverflow,
+    isFirstMeasurement,
+  } = useShownScrollOverflow();
 
   // Children.toArray drops null/undefined/boolean children and assigns
   // stable keys, so slide numbering ("Slide N of M") matches what actually
@@ -447,12 +478,18 @@ export function Carousel({
     setAttachedPaging(snapPaging);
   }
   // Attaches snap paging to the scroll area, and follows a replaced one.
+  // While the paging holds the row, the edges follow the row as shown.
   useAttachment(
     scrollElRef,
-    scroller =>
-      attachedPaging == null
-        ? () => {}
-        : attachSnapPaging(attachedPaging, scroller),
+    scroller => {
+      if (attachedPaging == null) {
+        return () => {};
+      }
+      const detach = attachSnapPaging(attachedPaging, scroller, held =>
+        followShown(held, runningOwnCallsRef.current === 0),
+      );
+      return () => ownCall(runningOwnCallsRef, detach);
+    },
     attachedPaging,
   );
   // React's wheel listener is passive, so it can't stop the browser's own
@@ -506,22 +543,21 @@ export function Carousel({
       if (!el) {
         return;
       }
-      // While a flick's drag or settle holds the row, the paging moves it.
+      // Under snap paging the paging moves the row, held or at rest. A touch
+      // then catches the move, and the release rests on a page.
       if (
-        moveHeldSnapPaging(el, (at, end) =>
-          pagingStep(el, at, end, direction, hasLoop && hasOverflow),
+        ownCall(runningOwnCallsRef, () =>
+          moveSnapPaging(el, (at, end) =>
+            pagingStep(el, at, end, direction, hasLoop && hasOverflow),
+          ),
         )
       ) {
         return;
       }
-      // Respect the user's reduced-motion preference — mirrors the CSS
-      // scroll-behavior override so button-driven scrolling doesn't animate
-      // for users who opted out of motion.
-      const prefersReducedMotion =
-        typeof window !== 'undefined' &&
-        typeof window.matchMedia === 'function' &&
-        window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      const behavior = prefersReducedMotion ? 'auto' : 'smooth';
+      // Under reduced motion (the person's setting, or a theme's
+      // reducedMotion: 'always') button-driven scrolling does not animate,
+      // as the CSS scroll-behavior override does.
+      const behavior = reducesMotion(el) ? 'auto' : 'smooth';
       // Under RTL the scroll axis is inverted (start is scrollLeft 0, the end
       // is negative), so flip the physical delta sign.
       const rtlSign = isRtlElement(el) ? -1 : 1;
@@ -575,10 +611,7 @@ export function Carousel({
     }
     const clamped = Math.max(0, Math.min(index, items.length - 1));
     const target = items[clamped] as HTMLElement;
-    const prefersReducedMotion =
-      typeof window !== 'undefined' &&
-      typeof window.matchMedia === 'function' &&
-      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const isReducedMotion = reducesMotion(target);
     // Bring the item to the start edge by scrolling the container by the
     // measured gap between the item and the container edge. Using scrollBy
     // (not scrollIntoView) keeps the scroll contained to the carousel and
@@ -589,14 +622,23 @@ export function Carousel({
     const delta = isRtlElement(el)
       ? itemRect.right - containerRect.right
       : itemRect.left - containerRect.left;
+    // Under snap paging the row goes to the item's stop, inside the scroll
+    // padding, so the hand-back's snap does not pull it back.
     if (
-      moveHeldSnapPaging(el, at => at + (isRtlElement(el) ? -delta : delta))
+      ownCall(runningOwnCallsRef, () =>
+        moveSnapPaging(el, (at, end) =>
+          nearestStop(
+            snapStops(el, at, end),
+            at + (isRtlElement(el) ? -delta : delta),
+          ),
+        ),
+      )
     ) {
       return;
     }
     el.scrollBy({
       left: delta,
-      behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      behavior: isReducedMotion ? 'auto' : 'smooth',
     });
   }, []);
 
@@ -771,9 +813,13 @@ export function Carousel({
         layer.render(
           <>
             <div
+              // A hidden button is never a Tab stop or in the a11y tree. Its
+              // disabled state alone would keep it focusable.
+              inert={!canScrollStart || undefined}
               {...stylex.props(
                 styles.buttonPill,
                 styles.buttonPillStart,
+                isFirstMeasurement && styles.buttonPillUnfaded,
                 !canScrollStart && styles.buttonHidden,
               )}>
               <Button
@@ -790,29 +836,36 @@ export function Carousel({
                 size="sm"
                 isIconOnly
                 // Disabled when there's nothing to scroll toward. Keeps the
-                // button mounted (stable layout) but removes it from the tab
-                // order and a11y tree while it's visually hidden, so keyboard
-                // users don't land on an invisible control. The Effect above
-                // hands focus to the scroll area when the state behind this
-                // one flips it disabled.
+                // button mounted (stable layout). The Effect above hands focus
+                // to the scroll area when the state behind this one flips it
+                // disabled.
                 isDisabled={!canScrollStart}
                 onFocus={() => {
                   focusedNavRef.current = 'start';
                 }}
                 onBlur={event => {
                   // A disabled button was blurred by the commit, not the person.
-                  if (!event.currentTarget.disabled) {
+                  if (
+                    event.currentTarget.getAttribute('aria-disabled') !== 'true'
+                  ) {
                     focusedNavRef.current = null;
                   }
                 }}
                 onClick={() => scrollBy(-1)}
-                xstyle={styles.buttonRadiusOverride}
+                xstyle={[
+                  styles.buttonRadiusOverride,
+                  isFirstMeasurement && styles.buttonUnfaded,
+                ]}
               />
             </div>
             <div
+              // A hidden button is never a Tab stop or in the a11y tree. Its
+              // disabled state alone would keep it focusable.
+              inert={!canScrollEnd || undefined}
               {...stylex.props(
                 styles.buttonPill,
                 styles.buttonPillEnd,
+                isFirstMeasurement && styles.buttonPillUnfaded,
                 !canScrollEnd && styles.buttonHidden,
               )}>
               <Button
@@ -829,19 +882,24 @@ export function Carousel({
                 size="sm"
                 isIconOnly
                 // See "Scroll left" — disabled while visually hidden so the
-                // button stays mounted but out of the tab order / a11y tree.
+                // button stays mounted.
                 isDisabled={!canScrollEnd}
                 onFocus={() => {
                   focusedNavRef.current = 'end';
                 }}
                 onBlur={event => {
                   // A disabled button was blurred by the commit, not the person.
-                  if (!event.currentTarget.disabled) {
+                  if (
+                    event.currentTarget.getAttribute('aria-disabled') !== 'true'
+                  ) {
                     focusedNavRef.current = null;
                   }
                 }}
                 onClick={() => scrollBy(1)}
-                xstyle={styles.buttonRadiusOverride}
+                xstyle={[
+                  styles.buttonRadiusOverride,
+                  isFirstMeasurement && styles.buttonUnfaded,
+                ]}
               />
             </div>
           </>,

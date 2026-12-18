@@ -16,7 +16,7 @@
  * - /packages/cli/assets/templates/blocks/components/Text/ (showcase blocks)
  */
 
-import {lazy, Suspense, use, useRef, type ReactNode} from 'react';
+import {use, useRef, type ReactNode} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import type {
   TextType,
@@ -46,17 +46,21 @@ import {
   tabularNumbersStyle,
   truncationTooltipStyles,
 } from './text.stylex';
-import {useTruncation} from './useTruncation';
+import {useTruncationMeasure} from './useTruncation';
+import {
+  TruncationTooltip,
+  useTruncationTooltipInterest,
+} from './TruncationTooltip';
+import {composeEventHandlers} from '../utils/composeEventHandlers';
 import type {LayerPlacement} from '../Layer';
 import {mergeProps} from '../utils/mergeProps';
 import {useMergedRefs} from '../hooks/useMergedRefs';
 import type {BaseProps} from '../BaseProps';
 import {themeProps} from '../utils/themeProps';
-import {TextClampContext} from './textClampContext';
-
-const LazyXDSTooltip = lazy(async () =>
-  import('../Tooltip/Tooltip').then(mod => ({default: mod.Tooltip})),
-);
+import {
+  TextClampContext,
+  TextMeasureOnInterestContext,
+} from './textClampContext';
 
 export type {TextType, TextSize};
 
@@ -115,7 +119,7 @@ export interface TextProps extends Omit<BaseProps, 'children'> {
 
   /**
    * Word break behavior for truncated text.
-   * @default 'break-all' for maxLines=1, 'break-word' otherwise
+   * @default 'break-word'
    */
   wordBreak?: WordBreak;
 
@@ -254,28 +258,42 @@ export function Text({
   // class (see themeProps below).
   const styleColor = resolveStyleColor(resolvedColor);
 
-  // Resolve wordBreak with smart default
-  const resolvedWordBreak =
-    wordBreak ?? (maxLines === 1 ? 'break-all' : 'break-word');
+  // A single-line clamp does not wrap. If a caller restores wrapping,
+  // lines break where a multi-line clamp breaks them.
+  const resolvedWordBreak = wordBreak ?? 'break-word';
 
   // Resolve display - force block when maxLines > 0 or hasCapsize
   const resolvedDisplay = maxLines > 0 || hasCapsize ? 'block' : display;
 
+  // A Table's default cells mount many texts at once. Text in them measures at
+  // each hover, tap or focus, not at mount.
+  const measuresOnInterest =
+    use(TextMeasureOnInterestContext) &&
+    maxLines > 0 &&
+    hasTruncateTooltip !== false;
+
   // Truncation detection. Only the tooltip reads the measured overflow, so
   // with the tooltip off the text is clipped by CSS alone and nothing is
   // measured or observed.
-  const truncation = useTruncation({
+  const truncation = useTruncationMeasure({
     maxLines: hasTruncateTooltip === false ? 0 : maxLines,
+    measuresOnInterest,
   });
+
+  // Ref for the text element (used as tooltip anchor)
+  const textRef = useRef<HTMLElement>(null);
 
   // Tooltip for truncated text
   const tooltipPlacement: LayerPlacement =
     typeof hasTruncateTooltip === 'string' ? hasTruncateTooltip : 'above';
   const tooltipEnabled =
     maxLines > 0 && hasTruncateTooltip !== false && truncation.isTruncated;
-
-  // Ref for the text element (used as tooltip anchor)
-  const textRef = useRef<HTMLElement>(null);
+  // The tooltip mounts on the first hover, tap or focus, not with the text.
+  const tooltipInterest = useTruncationTooltipInterest(
+    tooltipEnabled,
+    truncation.measure,
+    textRef,
+  );
 
   // Keep the merged ref stable across rerenders.
   const mergedRef = useMergedRefs(ref, truncation.ref, textRef);
@@ -321,24 +339,37 @@ export function Text({
           className,
           {...style, ...inlineStyle},
         )}
-        {...props}>
+        {...props}
+        onPointerMove={composeEventHandlers(
+          tooltipInterest.onPointerMove,
+          props.onPointerMove,
+        )}
+        onPointerLeave={composeEventHandlers(
+          tooltipInterest.onPointerLeave,
+          props.onPointerLeave,
+        )}
+        onPointerDown={composeEventHandlers(
+          tooltipInterest.onPointerDown,
+          props.onPointerDown,
+        )}
+        onFocus={composeEventHandlers(tooltipInterest.onFocus, props.onFocus)}
+        onBlur={composeEventHandlers(tooltipInterest.onBlur, props.onBlur)}>
         {/* Always mounted, so a change of maxLines keeps every child mounted. */}
         <TextClampContext value={isClamped || isInClampedText}>
           {children}
         </TextClampContext>
       </Component>
-      {tooltipEnabled && (
-        <Suspense fallback={null}>
-          <LazyXDSTooltip
-            anchorRef={textRef}
-            content={
-              <span {...stylex.props(truncationTooltipStyles.content)}>
-                {truncation.fullText}
-              </span>
-            }
-            placement={tooltipPlacement}
-          />
-        </Suspense>
+      {tooltipEnabled && tooltipInterest.isWanted && (
+        <TruncationTooltip
+          anchorRef={textRef}
+          content={
+            <span {...stylex.props(truncationTooltipStyles.content)}>
+              {truncation.fullText}
+            </span>
+          }
+          placement={tooltipPlacement}
+          interest={tooltipInterest}
+        />
       )}
     </>
   );

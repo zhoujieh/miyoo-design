@@ -18,9 +18,19 @@ convert Markdown to and from serialized editor state headlessly (no mounted
 editor required). The server-safe serializers are also available from
 `@astryxdesign/richtext/markdown`.
 
+`validateUrl` and `sanitizeUrl` check and clean a user-entered link URL with
+the rules the toolbar applies, for your own link UI: only `http`, `https`, `mailto` and
+`tel` URLs pass, and `sanitizeUrl` returns `about:blank` for any other.
+
 `RichTextView` and core `Markdown` render the same document the same way, and
 Markdown imported into the editor exports back byte for byte when nothing was
 edited.
+
+Server rendering outputs no document content: `RichTextView` and
+`RichTextEditor` fill their blocks on the client. For content that must be in
+the server HTML, render it with core `Markdown`, which renders the same
+Markdown document on the server (affordances only RichText draws appear in
+their Markdown form), or convert it with `@astryxdesign/richtext/markdown`.
 
 ## Built on Lexical
 
@@ -71,8 +81,17 @@ if your app has its own reset) loads first.
 
 ## Editing code blocks
 
+In a code block, Tab and Shift+Tab indent and outdent every line the selection
+touches, by the indent the block already uses: a tab when one of its lines
+starts with a tab, otherwise the fewest leading spaces of any indented line,
+kept between 2 and 8, otherwise 2 spaces. Press Escape, then Tab, to move focus
+out of the editor.
+
 Backspace at the very start of a code block turns it into a paragraph of its
 lines, instead of merging the code into the block above.
+
+Pasting rich content into a code block inserts its plain text, one line per
+block: headings, lists, tables, and formatting never land inside the code.
 
 ## Examples
 

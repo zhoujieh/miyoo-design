@@ -20,7 +20,7 @@ const required = [
   'Layout direction of the button group.',
   'Seven radius tokens, from 0px to 9999px.',
   'Fifteen spacing tokens, from 0 to 3rem (0px to 48px at the default 16px root).',
-  'Components that accept an icon prop use IconType: either a semantic name string or a direct SVG component. The semantic names below are resolved through the global icon registry.',
+  '`Icon`\'s `icon` prop takes a built-in meaning name or a direct SVG component (`IconType`). So do the icon slots that components render through `Icon`, such as `TextInput`\'s `startIcon` and a `DropdownMenu` item\'s `icon`; each component\'s props say which. `Button` and `IconButton` take an element, such as `<Icon icon="close" />`. The built-in meanings below are resolved through the global icon registry.',
 ];
 for (const key of required) {
   const zh = catalog[key];
