@@ -1,11 +1,11 @@
 # MiYoo Design（米由设计）
 
-微柚相册的私有设计系统，基于 Astryx `v0.7.11` 二次开发。保留上游完整组件、Templates、主题编辑工具、CLI 和文档网站；自有主题、组件与模板逐步沉淀在 `packages/miyoo-design/`。
+MiYoo 开源设计系统，基于 Astryx `v0.7.28` 维护。保留上游完整组件、Templates、主题编辑工具、CLI 和文档网站；本仓库整体与自有扩展包 `packages/miyoo-design/` 按 Apache-2.0 开源分发（见 `LICENSE`），所含上游 Astryx 内容保留其原有 MIT 许可与版权声明（见 `LICENSE.astryx` 及各子包声明）。
 
 - 产品：[微柚相册](https://github.com/zhoujieh/miyoo-album)
 - Agent 入口：[AGENTS.md](AGENTS.md)
 - 品牌定位与视觉识别：[品牌规范文档](docs/brand/README.md)
-- 上游基线与许可：[UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE)、[MIYOO-NOTICE.md](MIYOO-NOTICE.md)
+- 上游基线与许可：[UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE)、[LICENSE.astryx](LICENSE.astryx)、[MIYOO-NOTICE.md](MIYOO-NOTICE.md)
 - 自有包：[packages/miyoo-design](packages/miyoo-design)
 - 网站源码：[apps/docsite](apps/docsite)
 
@@ -25,13 +25,13 @@ npx --yes pnpm@11.10.0 miyoo:check
 npx --yes pnpm@11.10.0 miyoo:site
 ```
 
-默认本地入口为 `http://localhost:3000`。首次启动前需完成上面的 workspace build；网站会读取同一源码基线的组件、主题、模板和文档。MiYoo 网站脚本固定读取本仓库源码，避免正式构建切换到上游公开包快照而遗漏私有资产。设计站通过 Vercel 的 Git 连接部署，`main` 对应正式站；域名与访问保护见 [部署与访问](docs/部署与访问.md)。
+默认本地入口为 `http://localhost:3000`。首次启动前需完成上面的 workspace build；网站会读取同一源码基线的组件、主题、模板和文档。MiYoo 网站脚本固定读取本仓库源码，避免正式构建切换到上游公开包快照而遗漏自有资产。根目录及 `apps/docsite/vercel.json` 默认关闭 Git 自动部署（`git.deploymentEnabled: false`），仅在明确授权时执行部署；域名与访问保护见 [部署与访问](docs/部署与访问.md)。
 
 开发验证、CI 范围和 AI 技能约定见 [开发说明](docs/development.md)；跟进 Astryx 版本见 [上游更新步骤](UPSTREAM.md#更新步骤)。
 
 ## 在产品中使用
 
-产品仓库已保存带版本的 MiYoo 联调包，克隆产品后可独立安装和运行，无需额外配置私有 registry 凭证。
+下游项目可通过 npm 或带版本的 `.tgz` 包引入 `@zhoujieh/miyoo-design`，并与固定精确版本的 `@astryxdesign/core`、`@astryxdesign/cli`、`@astryxdesign/theme-neutral` 配套使用。
 
 修改共享资产时，在本仓库提升包版本并构建检查，再执行：
 
@@ -39,13 +39,16 @@ npx --yes pnpm@11.10.0 miyoo:site
 npx --yes pnpm@11.10.0 miyoo:pack
 ```
 
-产物在 `artifacts/`。把新 tgz 交付到产品 `vendor/miyoo-design/`，同步产品依赖、lockfile 与来源记录，重新构建验收。该目录只存产物，自有源码仍在本仓库。
+产物在 `artifacts/`。可通过发布或将新 `.tgz` 交付到下游项目，同步依赖、lockfile 与来源记录，重新构建验收。自有源码统一在本仓库维护。
 
 ## 主题状态
 
-`0.1.0-rc.1` 延续 alpha.2 接入的用户提供的 `miyoo-theme.ts`，作为微柚相册主题。浅色、深色、字体、阴影、动效与组件覆盖均保留导出值；未覆盖的基础参数继承 Astryx Neutral。唯一源为 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`，JS/CSS 由同版本 CLI 构建。产品通过 `MiYooProvider` 应用主题，默认跟随系统，也支持显式浅色或深色。主题包可供设计网站引用；网站自身的界面主题配置独立维护。
+- `miyoo`（默认）：延续用户提供的 `miyoo-theme.ts` 作为微柚相册品牌主题。浅色、深色、字体、阴影、动效与组件覆盖均保留导出值；未覆盖的基础参数继承 Astryx Neutral。唯一源为 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`。
+- `studio`：面向画布工作台与默认中性场景的紧凑主题，继承 Astryx Neutral 并收紧语义圆角与容器内边距。唯一源为 `packages/miyoo-design/themes/studio/studioTheme.ts`。
 
-首个 RC 继续采用私有 tgz 交付，包含主线 `8bff37bf6` 的圆角级联修复：保留语义 radius token，由 Core 控制组合组件边缘及条件圆角。构建和自动检查不代替产品视觉验收。
+JS/CSS 由同版本 CLI 构建。产品通过 `MiYooProvider` 应用主题（默认使用 `miyooTheme`，支持通过 `theme` prop 传入 `studioTheme` 等主题），默认跟随系统，也支持显式浅色或深色。主题包可供设计网站引用；网站自身的界面主题配置独立维护。
+
+`@zhoujieh/miyoo-design` 采用 Apache-2.0 许可开源，保留圆角级联修复：保留语义 radius token，由 Core 控制组合组件边缘及条件圆角。构建和自动检查不代替产品视觉验收。
 
 ## 工作约定
 

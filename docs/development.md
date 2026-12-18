@@ -1,6 +1,6 @@
 # MiYoo 开发与上游兼容
 
-MiYoo 在固定 Astryx 版本上维护私有 integration。上游技术协议、工具和测试仍随源码保留；日常自有资产的工作方式由根 `AGENTS.md` 和本文说明。上游版本与升级步骤见 [UPSTREAM.md](../UPSTREAM.md)。
+MiYoo 在固定 Astryx 版本上维护开源 integration（`packages/miyoo-design/`，Apache-2.0 许可；上游保留 MIT 许可）。上游技术协议、工具和测试仍随源码保留；日常自有资产的工作方式由根 `AGENTS.md` 和本文说明。上游版本与升级步骤见 [UPSTREAM.md](../UPSTREAM.md)。
 
 ## 开始开发
 
@@ -42,4 +42,4 @@ npx --yes pnpm@11.10.0 miyoo:site
 
 Git 提交钩子继续执行 `lint-staged` 和完整 `check:repo`。其中视觉工作流归属检查在活动 `ci.yml` 缺席时读取明确的上游归档，核验保留协议；不会执行归档 CI，也不会接受缺失/无效 owner 或重复的活动视觉任务。
 
-MiYoo 组件包通过 `miyoo:pack` 生成私有 tgz，交付产品时记录版本、来源提交和 SHA-256。设计站部署、共享包交付和产品发布分别验收和授权。未经任务授权不推送、部署或发布。
+MiYoo 组件包通过 `miyoo:pack` 生成可分发的 `.tgz` 产物（`private: false`，Apache-2.0 许可），交付或发布时记录版本、来源提交和 SHA-256。设计站部署、共享包交付和产品发布分别验收和授权。未经任务授权不推送、部署或发布。

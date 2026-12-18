@@ -1,6 +1,6 @@
 # MiYoo Design（米由设计）
 
-本仓库是 `zhoujieh/miyoo-design`，独立私有维护。基于 Astryx 已发布源码，保留其组件、CLI、Templates、主题工具和文档网站。产品仓库是 `zhoujieh/miyoo-album`（微柚相册）；原 `zhoujieh/WEUX` 保持原状。全程中文，按自然语言需求直接推进，不要求迭代编号、Issue、PR、固定文档套件或独立验收会话。
+本仓库是 `zhoujieh/miyoo-design`，公开开源维护（本仓库整体与 MiYoo 自有扩展包 `packages/miyoo-design/` 按 Apache-2.0 开源分发；所含上游 Astryx 及第三方来源内容保留其原有 MIT 等许可证与版权声明，见 `LICENSE.astryx` 及各子包声明）。基于 Astryx 已发布源码，保留其组件、CLI、Templates、主题工具和文档网站。产品仓库是 `zhoujieh/miyoo-album`（微柚相册）及下游画布/工作台等项目；原 `zhoujieh/WEUX` 保持原状。全程中文，按自然语言需求直接推进，不要求迭代编号、Issue、PR、固定文档套件或独立验收会话。
 
 ## 从这里开始
 
@@ -23,13 +23,13 @@ Codex 技能引用原 Claude 协议，原文随上游保留；MiYoo 的范围和
 ## 资产与版本
 
 - `packages/core`、`packages/cli` 和上游主题等保留上游实现。先用 integration 扩展主题/组件/模板/文档；确需改 Core 时明确记录补丁，并让网站和产品消费同一派生版本。
-- 主题只有一个 authoring 源：`packages/miyoo-design/themes/miyoo/miyooTheme.ts`。生成的 JS/CSS 由脚本产出；网站和 MiYooProvider 消费同一构建主题。
+- 每个主题只有一个 authoring 源（如 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`、`packages/miyoo-design/themes/studio/studioTheme.ts`）。生成的 JS/CSS 由脚本产出；网站和 `MiYooProvider` 消费同一构建主题。
 - 微柚相册主题已接入用户提供的 `miyoo-theme.ts`。保留其显式参数，未覆盖的基础值继承 Neutral；后续修改继续维护唯一主题源，不从 Playground 选择状态推断新的设计决定。
 - 可发现资产使用 Astryx 规定的同名 `.doc.mjs` 和对应类型；manifest 定位目录，不另建一份手工资产目录。
 - 主题、公共组件和模板要包含适用说明及必要状态。模板复制进产品后由产品维护；共享组件依赖通过包版本升级生效。
 - 包必须带公共 JS/types/CSS，消费者不得引用本机路径或 workspace 内部文件。React/ReactDOM 由消费者提供，限定 React 19，避免重复运行时。
 - 产品使用带版本的构建包并记录 source commit 和 SHA-256。自有源码只在这里维护；产品 vendor 中的 tgz 是交付产物。
-- 本仓库与包保持私有；目前包 `private: true`，使用本地 tgz 交付。正式启用私有 registry 发布时另行设置 GitHub Packages 权限，不发布到公共 npm，不把 token 写入仓库。
+- `packages/miyoo-design` 采用 Apache-2.0 许可开源（`private: false`），支持公开发布或通过带版本的 `.tgz` 交付；不把任何 token 写入仓库。
 - 保留上游 MIT LICENSE、版权和第三方许可。MiYoo 新增内容的范围见 `MIYOO-NOTICE.md`。
 
 ## 简洁的工作与验证
@@ -43,7 +43,7 @@ Codex 技能引用原 Claude 协议，原文随上游保留；MiYoo 的范围和
 
 ## Git、网站与协作
 
-- `origin` 是私有 MiYoo 仓库；`upstream` 是只读 Astryx。禁止向上游推送。
+- `origin` 是 MiYoo 维护仓库；`upstream` 是只读 Astryx。禁止向上游推送。
 - 复用匹配分支；需隔离时使用清楚的主题名，不要求编号。Git 写操作串行，不强推或覆盖其他成果。按当前授权提交/同步，PR 按需。
 - 上游自动发布、外部服务和定时工作流已移到 `.github/upstream-workflows/`，不自动执行；MiYoo 基础 CI 在主分支推送、PR 和手动操作时检查构建与测试，不发布包。
 - 网站独立部署在 Vercel 的 `weux / miyoo-design` 项目，生产分支为 `main`。按用户最新要求，根目录及 `apps/docsite/vercel.json` 的 `git.deploymentEnabled` 统一保持 `false`，关闭所有分支的 Git 自动部署。Git 推送只同步代码；仅在用户明确要求部署时才执行对应部署，不因推送自动恢复部署开关。核对目标提交和部署状态，不把代码合并或构建通过视为全站汉化完成；历史暂停及质量标准见 `docs/i18n/offline-fix-20261108.md`。不误操作旧 WEUX 或产品站点，不修改 Vercel 访问保护。
