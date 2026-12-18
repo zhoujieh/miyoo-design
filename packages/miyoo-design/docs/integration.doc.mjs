@@ -16,7 +16,7 @@ export const docs = {
         {
           type: 'code',
           lang: 'bash',
-          code: '{@pm install /path/to/zhoujieh-miyoo-design-0.1.0-rc.1.tgz}',
+          code: '{@pm install /path/to/zhoujieh-miyoo-design-0.1.0.tgz}',
         },
         {
           type: 'code',
