@@ -34,6 +34,10 @@ export function Workbench() {
 
 Both themes inherit unspecified foundation tokens and component defaults from Astryx Neutral (`@astryxdesign/theme-neutral`). Semantic radius tokens own the shape so `@astryxdesign/core` keeps ownership of connected edges and conditional corners.
 
+## Workbench Primitives
+
+`@zhoujieh/miyoo-design` also exports decoupled workbench UI primitives (`PanelShell`, `PanelBody`, `PanelHeader`, `PanelClose`, `SectionHeader`, `ListRow`, `Segmented`, `ToolCapsule`) that preserve semantic `ui-*` class hooks, `data-design-*` attributes, and ARIA semantics while letting host apps supply custom icon or button renderers.
+
 ## Peers & CLI
 
 Pin exact matching versions of `@astryxdesign/core` (`0.7.28`), `@astryxdesign/theme-neutral` (`0.7.28`), and optionally `@astryxdesign/cli` (`>=0.7.28`). React and ReactDOM are consumer-owned React 19 peers. Register `@zhoujieh/miyoo-design` in `astryx.config.mjs` to discover themes, components, templates, and docs via `astryx`.

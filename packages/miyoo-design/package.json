@@ -1,6 +1,6 @@
 {
   "name": "@zhoujieh/miyoo-design",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "displayName": "MiYoo Design",
   "private": false,
   "description": "MiYoo Design integration for Astryx, providing the MiYoo Album brand theme and the compact neutral Studio workbench theme.",
@@ -14,8 +14,8 @@
   "sideEffects": [
     "**/*.css"
   ],
-  "main": "./dist/MiYooProvider.js",
-  "types": "./dist/MiYooProvider.d.ts",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
   "files": [
     "astryx.integration.mjs",
     "themes",
@@ -30,8 +30,8 @@
   ],
   "exports": {
     ".": {
-      "types": "./dist/MiYooProvider.d.ts",
-      "import": "./dist/MiYooProvider.js"
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
     },
     "./theme": {
       "types": "./dist/miyooTheme.d.ts",
