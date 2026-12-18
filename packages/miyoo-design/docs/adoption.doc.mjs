@@ -10,7 +10,6 @@ export const docs = {
     'adoption',
     'install',
     'themes',
-    'studio',
     'CLI',
     'canvas',
     'workbench',
@@ -48,7 +47,7 @@ export const docs = {
       content: [
         {
           type: 'prose',
-          text: 'Two built-in themes ship inside @zhoujieh/miyoo-design: miyoo (the default MiYoo Album brand theme) and studio (a compact neutral workbench theme suited to canvas editors and default tooling apps). Import the Core stylesheet and the matching theme stylesheet once in your app entry.',
+          text: 'Two built-in themes ship inside @zhoujieh/miyoo-design: miyoo (the default MiYoo Album brand theme) and canvas (a compact dual-mode workbench theme suited to MiYoo Canvas and editor tooling apps). Import the Core stylesheet and the matching theme stylesheet once in your app entry.',
         },
         {
           type: 'code',
@@ -58,11 +57,11 @@ export const docs = {
         {
           type: 'code',
           lang: 'tsx',
-          code: "// Compact neutral workbench theme (studio)\nimport '@astryxdesign/core/astryx.css';\nimport '@zhoujieh/miyoo-design/themes/studio.css';\nimport {MiYooProvider} from '@zhoujieh/miyoo-design';\nimport {studioTheme} from '@zhoujieh/miyoo-design/themes/studio';\n\nexport function WorkbenchApp() {\n  return (\n    <MiYooProvider theme={studioTheme} mode=\"system\">\n      <YourWorkbench />\n    </MiYooProvider>\n  );\n}",
+          code: "// Compact workbench theme (canvas)\nimport '@astryxdesign/core/astryx.css';\nimport '@zhoujieh/miyoo-design/themes/canvas.css';\nimport {MiYooProvider} from '@zhoujieh/miyoo-design';\nimport {canvasTheme} from '@zhoujieh/miyoo-design/themes/canvas';\n\nexport function WorkbenchApp() {\n  return (\n    <MiYooProvider theme={canvasTheme} mode=\"system\">\n      <YourWorkbench />\n    </MiYooProvider>\n  );\n}",
         },
         {
           type: 'prose',
-          text: 'To derive a project-specific theme, extend neutralTheme, miyooTheme, or studioTheme with defineTheme() and compile it with the pinned CLI (astryx theme build <path>). Override semantic radius tokens rather than blanket component borderRadius rules so Core keeps ownership of connected edges and conditional corners.',
+          text: 'To derive a project-specific theme, extend neutralTheme, miyooTheme, or canvasTheme with defineTheme() and compile it with the pinned CLI (astryx theme build <path>). Override semantic radius tokens rather than blanket component borderRadius rules so Core keeps ownership of connected edges and conditional corners.',
         },
       ],
     },

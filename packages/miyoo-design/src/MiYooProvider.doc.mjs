@@ -42,7 +42,7 @@ export const docs = {
       name: 'theme',
       type: 'DefinedTheme',
       description:
-        'Theme object applied to this subtree. Defaults to miyooTheme; pass studioTheme or a custom theme to override.',
+        'Theme object applied to this subtree. Defaults to miyooTheme; pass canvasTheme or a custom theme to override.',
       default: 'miyooTheme',
     },
   ],

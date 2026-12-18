@@ -7,7 +7,7 @@ export const docs = {
   category: 'guide',
   keywords: ['MiYoo', 'integration', 'theme', 'provider', 'React'],
   description:
-    'Install and use the MiYoo Astryx integration and its built-in miyoo and studio themes.',
+    'Install and use the MiYoo Astryx integration and its built-in miyoo and canvas themes.',
   sections: [
     {
       id: 'install',
@@ -16,7 +16,7 @@ export const docs = {
         {
           type: 'code',
           lang: 'bash',
-          code: '{@pm install https://github.com/zhoujieh/miyoo-design/releases/download/miyoo-design-v0.1.1/zhoujieh-miyoo-design-0.1.1.tgz}',
+          code: '{@pm install https://github.com/zhoujieh/miyoo-design/releases/download/miyoo-design-v0.2.0/zhoujieh-miyoo-design-0.2.0.tgz}',
         },
         {
           type: 'code',
@@ -35,7 +35,7 @@ export const docs = {
       content: [
         {
           type: 'prose',
-          text: 'This integration ships two themes: miyoo (themes/miyoo/miyooTheme.ts, the MiYoo Album brand theme) and studio (themes/studio/studioTheme.ts, a compact neutral workbench theme). Both inherit unspecified foundation defaults from Astryx Neutral and compile via astryx theme build. Edit only the theme authoring source, then rebuild and version the package before updating consumers.',
+          text: 'This integration ships two themes: miyoo (themes/miyoo/miyooTheme.ts, the MiYoo Album brand theme) and canvas (themes/canvas/canvasTheme.ts, a compact dual-mode workbench theme). Both inherit unspecified foundation defaults from Astryx Neutral and compile via astryx theme build. Edit only the theme authoring source, then rebuild and version the package before updating consumers.',
         },
       ],
     },

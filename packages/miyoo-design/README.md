@@ -1,6 +1,6 @@
 # @zhoujieh/miyoo-design
 
-Apache-2.0-licensed Astryx integration package for MiYoo Design, shipping the default `miyoo` brand theme and the compact neutral `studio` workbench theme.
+Apache-2.0-licensed Astryx integration package for MiYoo Design, shipping the default `miyoo` brand theme and the compact `canvas` workbench theme.
 
 ```tsx
 import '@astryxdesign/core/astryx.css';
@@ -15,17 +15,17 @@ export function App() {
 ## Themes
 
 - **`miyoo` (default)**: `themes/miyoo/miyooTheme.ts` — the MiYoo Album brand theme (exported via `./theme`, `./theme.css`, `./themes/miyoo`, `./themes/miyoo.css`).
-- **`studio`**: `themes/studio/studioTheme.ts` — a compact neutral workbench theme extending Astryx Neutral for canvas, editor, and default tooling scenarios (exported via `./themes/studio`, `./themes/studio.css`).
+- **`canvas`**: `themes/canvas/canvasTheme.ts` — a compact dual-mode workbench theme extending Astryx Neutral for MiYoo Canvas, editors, and tooling scenarios (exported via `./themes/canvas`, `./themes/canvas.css`).
 
 ```tsx
 import '@astryxdesign/core/astryx.css';
-import '@zhoujieh/miyoo-design/themes/studio.css';
+import '@zhoujieh/miyoo-design/themes/canvas.css';
 import {MiYooProvider} from '@zhoujieh/miyoo-design';
-import {studioTheme} from '@zhoujieh/miyoo-design/themes/studio';
+import {canvasTheme} from '@zhoujieh/miyoo-design/themes/canvas';
 
 export function Workbench() {
   return (
-    <MiYooProvider theme={studioTheme} mode="system">
+    <MiYooProvider theme={canvasTheme} mode="system">
       {/* workbench content */}
     </MiYooProvider>
   );

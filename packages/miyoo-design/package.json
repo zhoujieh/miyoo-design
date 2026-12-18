@@ -1,9 +1,9 @@
 {
   "name": "@zhoujieh/miyoo-design",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "displayName": "MiYoo Design",
   "private": false,
-  "description": "MiYoo Design integration for Astryx, providing the MiYoo Album brand theme and the compact neutral Studio workbench theme.",
+  "description": "MiYoo Design integration for Astryx, providing the MiYoo Album brand theme (miyoo) and the compact MiYoo Canvas workbench theme (canvas).",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
@@ -46,13 +46,13 @@
       "types": "./themes/miyoo/miyoo.css.d.ts",
       "default": "./themes/miyoo/miyoo.css"
     },
-    "./themes/studio": {
-      "types": "./themes/studio/studio.d.ts",
-      "import": "./themes/studio/studio.js"
+    "./themes/canvas": {
+      "types": "./themes/canvas/canvas.d.ts",
+      "import": "./themes/canvas/canvas.js"
     },
-    "./themes/studio.css": {
-      "types": "./themes/studio/studio.css.d.ts",
-      "default": "./themes/studio/studio.css"
+    "./themes/canvas.css": {
+      "types": "./themes/canvas/canvas.css.d.ts",
+      "default": "./themes/canvas/canvas.css"
     },
     "./theme.css": {
       "types": "./themes/miyoo/miyoo.css.d.ts",
@@ -61,7 +61,7 @@
   },
   "scripts": {
     "build": "npm run clean && npm run build:theme && npm run build:js && npm run build:types",
-    "build:theme": "astryx theme build themes/miyoo/miyooTheme.ts && astryx theme build themes/studio/studioTheme.ts",
+    "build:theme": "astryx theme build themes/miyoo/miyooTheme.ts && astryx theme build themes/canvas/canvasTheme.ts",
     "build:js": "babel src --out-dir dist --extensions .ts,.tsx --out-file-extension .js --ignore \"**/*.doc.mjs,**/*.d.ts\" --config-file ./babel.config.json",
     "build:types": "tsc --project tsconfig.build.json",
     "typecheck": "tsc --project tsconfig.json --noEmit",

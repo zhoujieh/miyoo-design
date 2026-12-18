@@ -44,9 +44,9 @@ npx --yes pnpm@11.10.0 miyoo:pack
 ## 主题状态
 
 - `miyoo`（默认）：延续用户提供的 `miyoo-theme.ts` 作为微柚相册品牌主题。浅色、深色、字体、阴影、动效与组件覆盖均保留导出值；未覆盖的基础参数继承 Astryx Neutral。唯一源为 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`。
-- `studio`：面向画布工作台与默认中性场景的紧凑主题，继承 Astryx Neutral 并收紧语义圆角与容器内边距。唯一源为 `packages/miyoo-design/themes/studio/studioTheme.ts`。
+- `canvas`：面向 MiYoo 画布工作台的紧凑双主题，继承 Astryx Neutral 并配置画布浅/深核心语义色、语义圆角与紧凑容器内边距。唯一源为 `packages/miyoo-design/themes/canvas/canvasTheme.ts`。
 
-JS/CSS 由同版本 CLI 构建。产品通过 `MiYooProvider` 应用主题（默认使用 `miyooTheme`，支持通过 `theme` prop 传入 `studioTheme` 等主题），默认跟随系统，也支持显式浅色或深色。主题包可供设计网站引用；网站自身的界面主题配置独立维护。
+JS/CSS 由同版本 CLI 构建。产品通过 `MiYooProvider` 应用主题（默认使用 `miyooTheme`，支持通过 `theme` prop 传入 `canvasTheme` 等主题），默认跟随系统，也支持显式浅色或深色。主题包可供设计网站引用；网站自身的界面主题配置独立维护。
 
 `@zhoujieh/miyoo-design` 采用 Apache-2.0 许可开源，保留圆角级联修复：保留语义 radius token，由 Core 控制组合组件边缘及条件圆角。构建和自动检查不代替产品视觉验收。
 

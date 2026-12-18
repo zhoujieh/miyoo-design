@@ -4,7 +4,7 @@ and licensed under the Apache License, Version 2.0 (see LICENSE).
 Astryx Core and @astryxdesign/theme-neutral are separate peer dependencies
 owned by their respective upstream authors and retain their own licenses and
 notices. This package does not relicense those dependencies. The MiYoo Album
-and Studio themes extend the official Neutral theme with MiYoo overrides.
+and Canvas themes extend the official Neutral theme with MiYoo overrides.
 
 Generated theme artifacts derive from Astryx Neutral. The upstream MIT
 copyright and permission notice is included in LICENSE.astryx.
