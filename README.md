@@ -4,7 +4,7 @@ MiYoo 开源设计系统，基于 Astryx `v0.7.28` 维护。保留上游完整�
 
 - 产品：[微柚相册](https://github.com/zhoujieh/miyoo-album)
 - Agent 入口：[AGENTS.md](AGENTS.md)
-- 品牌定位与视觉识别：[品牌规范文档](docs/brand/README.md)
+- 品牌定位与视觉资产库：[brand/README.md](brand/README.md)
 - 上游基线与许可：[UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE)、[LICENSE.astryx](LICENSE.astryx)、[MIYOO-NOTICE.md](MIYOO-NOTICE.md)
 - 自有包：[packages/miyoo-design](packages/miyoo-design)
 - 网站源码：[apps/docsite](apps/docsite)
@@ -27,7 +27,7 @@ npx --yes pnpm@11.10.0 miyoo:site
 
 默认本地入口为 `http://localhost:3000`。首次启动前需完成上面的 workspace build；网站会读取同一源码基线的组件、主题、模板和文档。MiYoo 网站脚本固定读取本仓库源码，避免正式构建切换到上游公开包快照而遗漏自有资产。根目录及 `apps/docsite/vercel.json` 默认关闭 Git 自动部署（`git.deploymentEnabled: false`），仅在明确授权时执行部署；域名与访问保护见 [部署与访问](docs/部署与访问.md)。
 
-开发验证、CI 范围和 AI 技能约定见 [开发说明](docs/development.md)；跟进 Astryx 版本见 [上游更新步骤](UPSTREAM.md#更新步骤)。
+开发验证、CI 范围和 AI 技能约定见 [开发说明](docs/development.md)；分支治理与里程碑规则见 [Git 分支与上游治理规范](docs/git-and-upstream-governance.md)；跟进 Astryx 版本见 [上游更新步骤](UPSTREAM.md#更新步骤)。
 
 ## 在产品中使用
 
