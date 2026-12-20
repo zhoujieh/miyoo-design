@@ -1,0 +1,259 @@
+{
+  "$schema": "https://miyoo.design/schemas/brand-tokens-v1.json",
+  "brand": {
+    "nameZh": "米由设计",
+    "nameEn": "MiYoo",
+    "systemName": "MiYoo Design",
+    "wordmarkAccentEn": "MiYoó",
+    "version": "1.1.0",
+    "purpleTier": "Iris Balanced（中间档位饱和度：#B091E2 / #764FD1 / #522E9E）",
+    "boundaryNote": "母品牌视觉令牌仅服务 MiYoo｜米由设计 品牌识别、官网、传播物料与设计系统文档；与业务产品 UI 主题 miyooTheme（微柚相册）及 canvasTheme（MiYoo UX Canvas）严格解耦，互不覆盖。"
+  },
+  "color": {
+    "core": {
+      "plum-ink": {
+        "hex": "#302833",
+        "nameZh": "梅墨黑",
+        "role": "Logo 主识别色、浅色主文字与稳定结构墨"
+      },
+      "iris-soft": {
+        "hex": "#B091E2",
+        "nameZh": "灵动鸢尾紫",
+        "role": "母品牌容器主底色、App Icon 与社媒主底板"
+      },
+      "iris-primary": {
+        "hex": "#764FD1",
+        "nameZh": "鸢尾主紫",
+        "role": "品牌主按钮、重点图形强调与声调短撇点缀"
+      },
+      "warm-paper": {
+        "hex": "#F7F3EE",
+        "nameZh": "暖米宣纸白",
+        "role": "浅色纸感画布基底、提案与海报留白底色"
+      },
+      "dark-plum": {
+        "hex": "#221C26",
+        "nameZh": "深梅暗底",
+        "role": "深色模式主底色、反白舞台与演示过渡页"
+      }
+    },
+    "scale": {
+      "iris": {
+        "50": "#F7F4FD",
+        "100": "#F1ECFC",
+        "200": "#DFD3F7",
+        "300": "#B091E2",
+        "400": "#926EDA",
+        "500": "#764FD1",
+        "600": "#623BB7",
+        "700": "#522E9E",
+        "800": "#3E2178",
+        "900": "#2A1552"
+      },
+      "neutralPlum": {
+        "0": "#FFFFFF",
+        "50": "#FAF8F5",
+        "100": "#F7F3EE",
+        "200": "#EAE4DC",
+        "300": "#D6CEC5",
+        "400": "#A398A6",
+        "500": "#6E6275",
+        "600": "#55495C",
+        "700": "#3D3342",
+        "800": "#302833",
+        "900": "#221C26",
+        "950": "#17131A"
+      }
+    },
+    "semantic": {
+      "light": {
+        "surfaceCanvas": "#F7F3EE",
+        "surfaceElevated": "#FFFFFF",
+        "surfaceBrandBand": "#B091E2",
+        "surfaceSubtleTint": "#F1ECFC",
+        "inkPrimary": "#302833",
+        "inkSecondary": "#55495C",
+        "inkMuted": "#6E6275",
+        "borderHairline": "#EAE4DC",
+        "accentPrimary": "#764FD1",
+        "accentSoft": "#B091E2",
+        "accentText": "#522E9E"
+      },
+      "dark": {
+        "surfaceCanvas": "#221C26",
+        "surfaceElevated": "#2C2532",
+        "surfaceDeep": "#17131A",
+        "surfaceBrandTint": "#3E2178",
+        "inkPrimary": "#F7F3EE",
+        "inkSecondary": "#DFD3F7",
+        "inkMuted": "#B091E2",
+        "borderHairline": "#3D3342",
+        "accentPrimary": "#B091E2",
+        "accentText": "#DFD3F7"
+      }
+    },
+    "contrastAudit": [
+      {
+        "fgName": "梅墨黑 Plum Ink",
+        "fg": "#302833",
+        "bgName": "暖米白 Warm Paper",
+        "bg": "#F7F3EE",
+        "usage": "浅色主文字与 Logo",
+        "ratio": 12.87,
+        "wcag": "AAA"
+      },
+      {
+        "fgName": "梅墨黑 Plum Ink",
+        "fg": "#302833",
+        "bgName": "灵动鸢尾紫 Soft",
+        "bg": "#B091E2",
+        "usage": "品牌容器底板与社媒封面",
+        "ratio": 5.41,
+        "wcag": "AA"
+      },
+      {
+        "fgName": "纯白 Pure White",
+        "fg": "#FFFFFF",
+        "bgName": "鸢尾主紫 Primary",
+        "bg": "#764FD1",
+        "usage": "主按钮与强调徽章",
+        "ratio": 5.51,
+        "wcag": "AA"
+      },
+      {
+        "fgName": "深鸢尾 Iris 700",
+        "fg": "#522E9E",
+        "bgName": "暖米白 Warm Paper",
+        "bg": "#F7F3EE",
+        "usage": "浅色链接与强调文字",
+        "ratio": 8.47,
+        "wcag": "AAA"
+      },
+      {
+        "fgName": "鸢尾主紫 Primary",
+        "fg": "#764FD1",
+        "bgName": "暖米白 Warm Paper",
+        "bg": "#F7F3EE",
+        "usage": "大字号重点/图形标点",
+        "ratio": 4.99,
+        "wcag": "AA"
+      },
+      {
+        "fgName": "副灰 Plum 600",
+        "fg": "#55495C",
+        "bgName": "暖米白 Warm Paper",
+        "bg": "#F7F3EE",
+        "usage": "浅色辅助说明文字",
+        "ratio": 7.62,
+        "wcag": "AAA"
+      },
+      {
+        "fgName": "暖米白 Warm Paper",
+        "fg": "#F7F3EE",
+        "bgName": "深梅暗底 Dark Plum",
+        "bg": "#221C26",
+        "usage": "暗色主文字与反白 Logo",
+        "ratio": 15.06,
+        "wcag": "AAA"
+      },
+      {
+        "fgName": "纯白 Pure White",
+        "fg": "#FFFFFF",
+        "bgName": "深梅暗底 Dark Plum",
+        "bg": "#221C26",
+        "usage": "暗色顶栏主导航标",
+        "ratio": 16.64,
+        "wcag": "AAA"
+      },
+      {
+        "fgName": "灵动鸢尾紫 Soft",
+        "fg": "#B091E2",
+        "bgName": "深梅暗底 Dark Plum",
+        "bg": "#221C26",
+        "usage": "暗色图标与高亮标点",
+        "ratio": 6.33,
+        "wcag": "AA"
+      },
+      {
+        "fgName": "浅紫灰 Iris 200",
+        "fg": "#DFD3F7",
+        "bgName": "深梅暗底 Dark Plum",
+        "bg": "#221C26",
+        "usage": "暗色说明正文与次级文案",
+        "ratio": 11.73,
+        "wcag": "AAA"
+      }
+    ]
+  },
+  "typography": {
+    "brandLogotype": "C1 雕版骨力人文体（轮廓化 SVG 交付，严禁使用系统字体拼打冒充）",
+    "stacks": {
+      "display": "'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif",
+      "editorial": "'Newsreader', 'Source Serif 4', 'Songti SC', Georgia, serif",
+      "body": "'Plus Jakarta Sans', 'Inter', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif",
+      "mono": "'Google Sans Code', 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace"
+    }
+  },
+  "curvature": {
+    "principle": "图形可以略圆润，文字仍需专业、利落；IP 可以更圆润。三者无需机械使用同一圆角。",
+    "tiers": [
+      {
+        "role": "核心图形标识 (Mark)",
+        "value": "原始轮廓锁定（0/255 偏差）"
+      },
+      {
+        "role": "定制中英文字标 (Wordmark)",
+        "value": "C1 雕版骨力人文体（4.0u–4.5u 微倒角）"
+      },
+      {
+        "role": "容器图标 (App Icon / Badge)",
+        "value": "22.5% 连续圆角（+7%H 光学上提）"
+      },
+      {
+        "role": "对外立体胶囊 IP (Mascot)",
+        "value": "饱满软体全胶囊曲率"
+      },
+      {
+        "role": "品牌传播板面 (Editorial Surfaces)",
+        "value": "12px–20px / 图版 0px 锐角"
+      }
+    ]
+  },
+  "supergraphics": [
+    {
+      "id": "SG-01",
+      "file": "supergraphics/supergraphic-01-cropped-mark-bleed.svg",
+      "name": "定稿图形巨幅出血剪影",
+      "usage": "官网首页 Hero、提案 PPT 章节过渡页、名片背面与包装封套"
+    },
+    {
+      "id": "SG-02",
+      "file": "supergraphics/supergraphic-02-slash-anchors.svg",
+      "name": "-44.6° 声调短撇语义标点",
+      "usage": "标题引题、重点编号旁强调、卡片压角与页眉定位符"
+    },
+    {
+      "id": "SG-03",
+      "file": "supergraphics/supergraphic-03-viewport-mask.svg",
+      "name": "倾斜双视窗案例蒙版",
+      "usage": "社媒海报、案例研究封面与公众号头图（真实截图/作品装窗）"
+    }
+  ],
+  "lockupConstants": {
+    "markViewBox": [
+      227,
+      223
+    ],
+    "containerOpticalLift": "+7%H",
+    "horizontalWordmarkRatio": 0.67,
+    "horizontalGapRatio": 0.27,
+    "horizontalOpticalCenterY": 132.5,
+    "horizontalOpticalCenterYRatio": 0.594,
+    "verticalCapsuleCenterX": 113.41,
+    "slashAngleDeg": -44.6,
+    "markSlashRatio": 3.77,
+    "wordmarkSlashRatio": 3.85,
+    "clearSpaceMin": "0.5H",
+    "cobrandDividerSpacing": "0.55H"
+  }
+}
