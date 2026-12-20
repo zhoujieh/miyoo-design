@@ -42,6 +42,12 @@ brand/
     └── site-identity-rollout.md    # 官网品牌去 Meta 化边界、国际化规则与待替换上游素材清单
 ```
 
+### 已沉淀可视化验收与规范看板（本地零依赖 HTML，双击随时查阅）
+
+每个阶段定稿验收的可视化对比与规范页面均以**零外部依赖单文件 HTML** 永久沉淀在对应场景目录下，离线可直接用浏览器打开查看矢量细节与实寸比例：
+
+- **标识母版分层与封闭容器 `+7%` 光学上提规范（已验收定稿）**：[brand/logos/previews/container-optical-calibration.html](logos/previews/container-optical-calibration.html)（配套高清长图：[container-optical-calibration-sheet.png](logos/previews/container-optical-calibration-sheet.png)）
+
 ## 三、核心视觉规范与设计红线
 
 ### 1. 图形、字标与 IP 的曲率及角色层级
@@ -52,9 +58,9 @@ brand/
 ### 2. 已定稿图形 Logo 与容器光学上提规则（`brand/logos/`）
 
 - **图形母版轮廓锁定**：`brand/logos/source/miyoo-mark.svg` 为已定稿图形标识，保持其倾斜双孔胶囊主体与右上悬浮二声调短撇的造型轮廓不变，仅做语义化图层拆分与标准化颜色变体。
-- **封闭容器内整体光学上提（`6%–8%`）**：
-  - 定稿图形右上角包含悬浮的 `yóo` 二声调短撇（约占外框上部 30% 高度），主要墨色质量集中在下方约 70% 的胶囊主体。
-  - 凡进入封闭容器（App Icon、圆形头像、圆角徽章、Favicon 底板），**严禁按完整几何外框（Bounding Box）机械居中**；必须以**胶囊主体视觉质量重心**为基准，将完整图形整体向上提拉约容器高度的 **`6%–8%`**（同时适度微调水平视觉中心），彻底消除 `baseline/icon-512.v0.png` 中视觉下坠与左上留白空洞的问题。
+- **封闭容器内整体光学上提（定稿基准 `+7%`）**：
+  - 定稿图形右上角包含悬浮的 `yóo` 二声调短撇（约占外框上部 30% 高度），主要墨色质量（`94.15%`）集中在下方约 70% 的胶囊主体。
+  - 凡进入封闭容器（App Icon、圆形头像、圆角徽章、Favicon 底板），**严禁按完整几何外框（Bounding Box）机械居中**；统一以胶囊主体视觉质量重心为基准，将完整图形整体向上提拉容器高度的 **`+7%`**（圆形头像同步微收安全边距至 `20.5%` 并左移 `0.8%` 避让圆弧顶角），消除视觉下坠与左上留白空洞。
 
 ### 3. 定制中英文品牌字标与组合占比规则（`brand/logos/`）
 
@@ -76,14 +82,14 @@ brand/
 
 ## 四、既有散落资产归档与线上同步映射表
 
-以下清单梳理了仓库内原有的全部品牌相关文件，已统一归档至 `brand/` 对应场景目录下。在各阶段新资产通过 Issue 验收前，`apps/docsite/public/` 内的运行时文件保持原位不动，确保文档站构建与 E2E 测试持续通过：
+以下清单记录了 `brand/` 各场景资产与 `apps/docsite/public/` 运行时文件的同步状态：
 
 | 应用场景 | `brand/` 统一归档路径 | `apps/docsite/public/` 线上对应路径 | 当前状态与后续动作 |
 | --- | --- | --- | --- |
-| 图形 Logo 母版 | `brand/logos/source/miyoo-mark.svg` | `miyoo-mark.svg`、`brand-icon.svg`、`favicon.svg` | **已定稿轮廓基准**；后续补充语义分层母版与反白/单色变体 |
-| 中文横排组合标 | `brand/logos/baseline/miyoo-lockup-zh.v0.svg` | `miyoo-lockup-zh.svg` | **v0 待升级基线**（当前字标偏大 `~0.89H`，待定制中文字标与比例优化后替换） |
-| 英文横排组合标 | `brand/logos/baseline/miyoo-lockup-en.v0.svg` | `miyoo-lockup-en.svg` | **v0 待升级基线**（当前字标偏大且缺定制细节，待 `MiYóo` 重设计后替换） |
-| 容器图标套件 | `brand/logos/baseline/icon-512.v0.png`、`icon-192.v0.png`、`apple-touch-icon.v0.png`、`favicon.v0.ico`、`manifest.v0.webmanifest` | `icon-512.png`、`icon-192.png`、`apple-touch-icon.png`、`favicon.ico`、`manifest.webmanifest` | **v0 待升级基线**（当前图形几何居中偏下，待整体光学上提 `6%–8%` 后全套替换） |
+| 图形 Logo 母版 | `brand/logos/source/miyoo-mark.svg`、`brand/logos/masters/miyoo-mark-{layered,plum,reverse,mono-black}.svg` | `miyoo-mark.svg`、`brand-icon.svg`、`favicon.svg` | **已验收定稿并同步线上**（3 层语义拆分，轮廓像素偏差 `0/255`，`favicon.svg` 支持明暗自适应） |
+| 中文横排组合标 | `brand/logos/baseline/miyoo-lockup-zh.v0.svg` | `miyoo-lockup-zh.svg` | **v0 待升级基线**（当前字标偏大 `~0.89H`，待阶段二定制中文字标与比例优化后替换） |
+| 英文横排组合标 | `brand/logos/baseline/miyoo-lockup-en.v0.svg` | `miyoo-lockup-en.svg` | **v0 待升级基线**（当前字标偏大且缺定制细节，待阶段二 `MiYóo` 重设计后替换） |
+| 容器图标套件 | `brand/logos/containers/{app-icon,avatar,favicon}/*`（旧版存档于 `brand/logos/baseline/`） | `icon-512.png`、`icon-192.png`、`apple-touch-icon.png`、`favicon.ico`、`manifest.webmanifest` | **已验收定稿并同步线上**（统一采用 `+7%` 整体光学上提，消除视觉下坠） |
 | 社交分享图 | `brand/posters-and-social/baseline/miyoo-social.v0.png` | `miyoo-social.png` | **v0 待升级基线**（`1200×630` OpenGraph 卡片，待新字标与版式定稿后升级） |
 | 官方渠道二维码 | `brand/posters-and-social/assets/miyoo-wechat-qr.jpg` | `images/miyoo-wechat-qr.jpg` | **正式渠道素材**（供页脚弹窗与传播海报复用，`site-footer.spec.ts` 校验依赖） |
 | 对外胶囊 IP 参考 | `brand/ip-and-stickers/references/capsule-mascot-concept-ref.jpg` | 暂无（后续新增至 `/brand` 资源页） | **已确认方向参考**（供对外立体胶囊人偶设定与动态表情包深化使用） |

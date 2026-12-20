@@ -1,16 +1,30 @@
 # 标识与字标场景（`brand/logos/`）
 
-本目录归档 **MiYoo｜米由设计** 的核心图形标识、定制中英文字标、图文组合与封闭容器图标资产。
+本目录归档 **MiYoo｜米由设计** 的核心图形标识、分层母版、封闭容器光学上提图标套件及后续定制中英文字标。
 
-## 目录结构与当前状态
+## 一、目录结构与阶段一（Issue #1）已交付资产
 
-- `source/miyoo-mark.svg`：**已定稿图形标识母版**（`viewBox="0 0 227 223"`，`#302833`，含倾斜胶囊主体、左右双视窗圆孔与右上二声调悬浮短撇，与线上 `miyoo-mark.svg` / `brand-icon.svg` / `favicon.svg` 一致）。
-- `baseline/`：从 `apps/docsite/public/` 归档的既有 v0 基线文件（仅作优化前后对比基准，**不作为最终定稿标准**）：
-  - `miyoo-lockup-zh.v0.svg`：旧版中文横排组合（问题：文字占比高达 `~0.89H` 压迫图形，且缺少工作室专属字形细节）。
-  - `miyoo-lockup-en.v0.svg`：旧版英文横排组合（问题：文字占比高达 `~0.88H`，缺少 `MiYóo` 专属几何结构与声标精修）。
-  - `icon-512.v0.png`、`icon-192.v0.png`、`apple-touch-icon.v0.png`、`favicon.v0.ico`、`manifest.v0.webmanifest`：旧版封闭容器图标基线（问题：按外框几何居中导致胶囊主体视觉偏下、左上留白空洞）。
+- `source/miyoo-mark.svg`：**已定稿原始图形标识基准**（保持原文件零改动）。
+- `masters/`：**纯图形三层语义矢量母版套件**（`viewBox="0 0 227 223"`，已烘焙消除旧版 `scale(0.25)` 嵌套，经像素级光栅比对轮廓最大 Alpha 偏差为 `0/255`）：
+  - `miyoo-mark-layered.svg`：3 层独立语义母版（`#layer-1-capsule-body` 胶囊轮廓 + `#layer-2-viewports` 双视窗透明遮罩 + `#layer-3-yoo-accent` 二声调悬浮短撇）。
+  - `miyoo-mark-plum.svg`：梅墨黑正式版（`#302833`）。
+  - `miyoo-mark-reverse.svg`：纯白反白正式版（`#FFFFFF`）。
+  - `miyoo-mark-mono-black.svg`：纯黑单色版（`#000000`）。
+- `containers/`：**封闭容器光学上提图标套件（默认采用 `+7%` 黄金光学上提档位）**
+  - `app-icon/`（方形圆角与满铺直角应用图标，18% 安全边距 / 图形宽占 `64%`，整体上提 `+7%`，全图形墨色重心由旧版 `56.3%` 校准至 `51.3%`）：
+    - 矢量母版：`app-icon-lavender.svg`（主色：烟紫 `#BCAAD2` + 梅墨黑 `#302833`）、`app-icon-lavender-fullbleed.svg`（系统级遮罩满铺母版）、`app-icon-warm-paper.svg`（暖米白 `#F7F3EE` + 梅墨黑）、`app-icon-dark-plum.svg`（深梅暗底 `#221C26` + 暖白 `#F7F3EE`）。
+    - 位图导出：`icon-512.png`（`512×512`）、`icon-192.png`（`192×192`）、`apple-touch-icon.png`（`180×180`）及三色圆角 `512px` 预览图。
+  - `avatar/`（圆形社交头像，针对右上 `45°` 圆弧边界收至 `20.5%` 安全边距 / 图形宽 `59%`，整体上提 `+7%` 并左向微调 `0.8%`）：
+    - `avatar-lavender.svg` / `-512.png`、`avatar-warm-paper.svg` / `-512.png`、`avatar-dark-plum.svg` / `-512.png`。
+  - `favicon/`（官网标签页与书签图标套件）：
+    - `favicon-adaptive-mark.svg`（支持 `prefers-color-scheme` 明暗自适应 `#302833` / `#F7F3EE` 纯图形版）。
+    - `favicon-badge-lavender.svg`（带底圆角徽章版，`+7%` 光学上提）。
+    - `favicon-64.png`、`favicon-32.png`、`favicon-16.png` 及内嵌 `16×16 + 32×32 + 48×48` 多尺寸复合 `favicon.ico`。
+- `previews/`：**阶段一视觉验收对比文件**
+  - `container-optical-calibration-sheet.png`：一图流高清对比板（旧版 `v0` vs `+6% / +7% / +8%` 三档、三容器 × 三配色矩阵、`16–64px` 浅深背景实寸清晰度）。
+  - `container-optical-calibration.html`：离线自包含矢量对比网页（可直接用浏览器打开 1:1 检验矢量细节）。
+- `baseline/`：从 `apps/docsite/public/` 归档的旧版 `v0` 对比基线。
 
-## 待落地目标产物（对应 Milestone 1 · Issue #1 & #2）
+## 二、后续待落地项（阶段二 · Issue #2）
 
-1. **图形标分层母版与容器光学上提套件**：拆分语义图层（胶囊主体 / 视窗负空间 / `yóo` 声调撇）及浅深反白变体；容器内按胶囊墨色重心整体光学上提 **`6%–8%`**，导出新版 `512 / 192 / 180 / 32 / 16` 图标与 `favicon.ico`。
-2. **定制中英文字标与均衡图文组合**：重新设计专业利落的 `米由设计` 与 `MiYóo` 纯净三次贝塞尔矢量字标（声标严格位于第一个 `o` 上方），将图文视觉占比校准至 **`0.64H–0.70H`** 黄金均衡区间，输出横排与竖排正式 SVG/PNG 母版。
+- 定制设计专业利落的中文 `米由设计` 与英文视觉字标 `MiYóo`（声标严格落于第一个 `o` 上方），将横/竖排组合视觉占比校准至 `0.64H–0.70H` 均衡区间。
