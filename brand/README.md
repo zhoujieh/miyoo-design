@@ -50,6 +50,7 @@ brand/
 - **定制中英文品牌字标与 12 类全场景组合规范（已验收定稿）**：[brand/logos/previews/logotypes-and-lockups-spec.html](logos/previews/logotypes-and-lockups-spec.html)（配套高清总览图：[logotypes-and-lockups-sheet.png](logos/previews/logotypes-and-lockups-sheet.png)）
 - **母品牌基础视觉规范与超级图形（已验收定稿 · Iris Balanced）**：[brand/foundations/previews/foundations-spec.html](foundations/previews/foundations-spec.html)（配套高清色卡长图：[foundations-spec-sheet.png](foundations/previews/foundations-spec-sheet.png)）
 - **对内产品 AI 形象与空状态微动效规范（已验收定稿 · Motion 弹簧版）**：[brand/product-illustrations/previews/product-illustrations-spec.html](product-illustrations/previews/product-illustrations-spec.html)（配套高清总览图：[product-illustrations-spec-sheet.png](product-illustrations/previews/product-illustrations-spec-sheet.png)）
+- **对外立体 IP 与真 3D 24fps 动态表情包规范（已验收定稿 · 系列 B 真 3D + 系列 A 保留）**：[brand/ip-and-stickers/previews/ip-and-stickers-spec.html](ip-and-stickers/previews/ip-and-stickers-spec.html)
 - **品牌定制字体三套风格方向选型对比（已锁定方案 C 摩登宋黑）**：[brand/logos/previews/font-styles-comparison.html](logos/previews/font-styles-comparison.html)（配套高清对比图：[font-styles-comparison-sheet.png](logos/previews/font-styles-comparison-sheet.png)）
 - **方案 C（摩登人文宋黑）两版细节深化拍板对比（C1 雕版骨力 vs C2 柔弧流韵）**：[brand/logos/previews/c1-vs-c2-refinement.html](logos/previews/c1-vs-c2-refinement.html)（配套高清对比图：[c1-vs-c2-refinement-sheet.png](logos/previews/c1-vs-c2-refinement-sheet.png)）
 
