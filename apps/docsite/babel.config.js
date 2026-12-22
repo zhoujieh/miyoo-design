@@ -33,7 +33,26 @@ const bindingsRevision = createHash('sha256')
 const dev = process.env.NODE_ENV !== 'production';
 
 module.exports = {
-  presets: ['next/babel'],
+  presets: [
+    [
+      'next/babel',
+      {
+        // `next-babel-turbo-loader` resolves `getFreshConfig` before attaching
+        // `cwd: apps/docsite`, so inside `webpackBuildWorker` (spawned at the
+        // monorepo root, which has no root `browserslist`), `@babel/preset-env`
+        // otherwise falls back to ES5 targets and crashes in Next's bundled
+        // `regexpu-core` (`e.charCodeAt is not a function`) on `@lexical/link`.
+        'preset-env': {
+          targets: {
+            chrome: '111',
+            edge: '111',
+            firefox: '115',
+            safari: '16.4',
+          },
+        },
+      },
+    ],
+  ],
   plugins: [
     [
       path.join(__dirname, '../../scripts/builtin-search-babel.cjs'),
