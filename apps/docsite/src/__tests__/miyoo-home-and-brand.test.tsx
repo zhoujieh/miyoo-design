@@ -95,6 +95,13 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     expect(html).toContain('miyooTheme');
     expect(html).toContain('canvasTheme');
     expect(html).toContain('110+');
+    expect(html).toContain('/brand/stickers/logo-buddy-03-focus.webp');
+    expect(html).toContain('/brand/stickers/logo-buddy-04-ship.webp');
+    expect(html).toContain('/brand/stickers/logo-buddy-01-ok.webp');
+    expect(html).toContain('/brand/avatars/illus-01-empty-state-light.svg');
+    expect(html).toContain('多端风格，');
+    expect(html).toContain('从主题令牌');
+    expect(html).toContain('品牌色盘已锁定');
     for (const primitive of ALL_EIGHT_PRIMITIVES) {
       expect(html).toContain(primitive);
     }
@@ -115,7 +122,11 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     );
 
     expect(homeEn).toContain('MiYoo Album');
-    expect(homeEn).toContain('miyooTheme (MiYoo Album)');
+    expect(homeEn).toContain('soft,');
+    expect(homeEn).toContain('Every surface,');
+    expect(homeEn).toContain('From theme token');
+    expect(homeEn).toContain('Brand kit locked');
+    expect(homeEn).toContain('Bring the next');
     expect(homeEn).not.toContain('微柚相册');
     expect(homeEn).not.toContain('微购');
 
@@ -172,9 +183,11 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
       expect(cssText).not.toMatch(/position:\s*fixed/);
     }
 
-    // Bounded sticky scroll handoff (never position: fixed)
+    // Bounded sticky scroll handoff (never position: fixed) and overflow: 'clip' on showcaseOverlay
     expect(homeSource).not.toMatch(/position:\s*['"]fixed['"]/);
     expect(homeSource).toContain("'sticky'");
+    expect(homeSource).toContain("overflow: 'clip'");
+    expect(homeSource).toContain('HERO_BAND_HEIGHT = 820');
   });
 
   it('tracks MotionValue updates cleanly without React re-renders', () => {

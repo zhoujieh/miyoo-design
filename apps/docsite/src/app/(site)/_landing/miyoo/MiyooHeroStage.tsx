@@ -3,13 +3,14 @@
 'use client';
 
 /**
- * Softfocus Frontier Hero Stage for MiYoo Design.
+ * Screen 1 — Full-Bleed Softfocus Hero Stage for MiYoo Design.
  *
- * - 60fps DPR-capped pointer-velocity fluid canvas along MiYoo's -44.6° axis
- * - Sculpted top-left inverted-fillet version notch
- * - Word-by-word two-tone blur-to-sharp headline reveal (`blur(11px) -> 0`)
- * - Live FLIP `layoutId` dual-theme switcher card (`微柚相册` & `UX Canvas`)
- * - Continuous scroll-linked spring recession handoff into `showcaseOverlay`
+ * - Clean 36px rounded translucent mist canvas with horizontal softfocus light trails
+ * - Center 3D MiYoo buddy (`/brand/stickers/logo-buddy-03-focus.webp`) with pointer parallax
+ * - Full-width giant translucent `MiYoó` wordmark anchored to the stage bottom edge
+ * - Left two-tone high-contrast display headline + signature `>>>` capsule CTA
+ * - Top-right stacked dark dual-theme live switcher (`微柚相册` / `UX Canvas`)
+ * - Minimalist downward scroll indicator centered below the stage
  */
 
 import React, {
@@ -24,7 +25,6 @@ import React, {
 } from 'react';
 import Link from 'next/link';
 import {useLocale} from '../../../../components/LocaleProvider';
-import {BrandLockup} from '../../../../components/BrandMark';
 import {useThemeMode} from '../../../providers';
 import {
   BlurRevealText,
@@ -43,9 +43,11 @@ interface HeroThemeSpec {
   id: RealProductThemeId;
   nameZh: string;
   nameEn: string;
-  productZh: string;
-  productEn: string;
+  exportName: string;
+  subpathShort: string;
   importSubpath: string;
+  taglineZh: string;
+  taglineEn: string;
   light: {
     body: string;
     surface: string;
@@ -71,9 +73,11 @@ export const REAL_PRODUCT_THEMES: Record<RealProductThemeId, HeroThemeSpec> = {
     id: 'miyoo',
     nameZh: '微柚相册',
     nameEn: 'MiYoo Album',
-    productZh: 'miyooTheme · 温润橄榄与暖宣纸',
-    productEn: 'miyooTheme · Olive & Warm Rice Paper',
+    exportName: 'miyooTheme',
+    subpathShort: './themes/miyoo',
     importSubpath: '@zhoujieh/miyoo-design/themes/miyoo',
+    taglineZh: '温润橄榄 · 暖宣纸阶',
+    taglineEn: 'Warm Olive · Rice Paper',
     light: {
       body: '#f0f0e0',
       surface: '#ffffff',
@@ -97,9 +101,11 @@ export const REAL_PRODUCT_THEMES: Record<RealProductThemeId, HeroThemeSpec> = {
     id: 'canvas',
     nameZh: 'UX Canvas',
     nameEn: 'UX Canvas',
-    productZh: 'canvasTheme · 高密度画布工作台',
-    productEn: 'canvasTheme · Compact Workbench',
+    exportName: 'canvasTheme',
+    subpathShort: './themes/canvas',
     importSubpath: '@zhoujieh/miyoo-design/themes/canvas',
+    taglineZh: '高密度中性锌灰工作台',
+    taglineEn: 'Compact Zinc Workbench',
     light: {
       body: '#F2F2F4',
       surface: '#FFFFFF',
@@ -165,15 +171,13 @@ export function MiyooHeroProvider({
   }, [mode]);
 
   const pointerRef = useRef({
-    nx: 0.62,
-    ny: 0.42,
-    tx: 0.62,
-    ty: 0.42,
-    energy: 0.2,
+    nx: 0.54,
+    ny: 0.48,
+    tx: 0.54,
+    ty: 0.48,
+    energy: 0.18,
   });
 
-  // Scroll-linked handoff: across the first 780px of heroScope scroll, smoothly
-  // recede scale & opacity as showcaseOverlay glides over the pinned hero.
   const {scrollYProgress} = useScroll({
     target: scopeRef,
     offset: ['start start', 'end start'],
@@ -183,9 +187,9 @@ export function MiyooHeroProvider({
     damping: 26,
     mass: 0.85,
   });
-  const stageScale = useTransform(smoothScroll, [0, 0.34], [1, 0.955]);
-  const stageY = useTransform(smoothScroll, [0, 0.34], [0, -26]);
-  const stageOpacity = useTransform(smoothScroll, [0, 0.36], [1, 0.34]);
+  const stageScale = useTransform(smoothScroll, [0, 0.3], [1, 0.96]);
+  const stageY = useTransform(smoothScroll, [0, 0.3], [0, -22]);
+  const stageOpacity = useTransform(smoothScroll, [0, 0.32], [1, 0.36]);
 
   return (
     <HeroStageContext
@@ -205,9 +209,9 @@ export function MiyooHeroProvider({
 }
 
 /**
- * 60fps pointer-velocity-reactive Softfocus fluid field Canvas.
- * Renders warm paper / Iris Balanced / product-theme refractive caustics along
- * MiYoo's -44.6° slash axis with DPR capped at 1.5.
+ * Full-bleed translucent Softfocus mist stage with horizontal light trails,
+ * centered 3D MiYoo buddy focal visual, full-width bottom `MiYoó` watermark,
+ * and centered minimalist downward scroll cue beneath the stage.
  */
 export function MiyooHeroFluidCanvas() {
   const {mode} = useThemeMode();
@@ -215,6 +219,7 @@ export function MiyooHeroFluidCanvas() {
   const {activeTheme, pointerRef, stageScale, stageY, stageOpacity} =
     useHeroStage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const buddyRef = useRef<HTMLDivElement | null>(null);
   const activeThemeRef = useRef(activeTheme);
   activeThemeRef.current = activeTheme;
   const isDark = mode === 'dark';
@@ -252,100 +257,119 @@ export function MiyooHeroFluidCanvas() {
     ro?.observe(canvas);
 
     const drawFrame = (timeMs: number) => {
-      const t = timeMs * 0.00055;
+      const t = timeMs * 0.00048;
       const ptr = pointerRef.current;
-      // Spring-like critically damped pointer follower + kinetic energy decay.
-      ptr.nx += (ptr.tx - ptr.nx) * 0.085;
-      ptr.ny += (ptr.ty - ptr.ny) * 0.085;
-      ptr.energy = Math.max(0.14, ptr.energy * 0.96);
+      ptr.nx += (ptr.tx - ptr.nx) * 0.08;
+      ptr.ny += (ptr.ty - ptr.ny) * 0.08;
+      ptr.energy = Math.max(0.12, ptr.energy * 0.96);
+
+      if (buddyRef.current && !reduced) {
+        const px = (ptr.nx - 0.5) * 22;
+        const py = (ptr.ny - 0.5) * 14;
+        buddyRef.current.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+      }
 
       const dark = isDarkRef.current;
       const prodTheme = activeThemeRef.current;
 
       ctx.clearRect(0, 0, width, height);
 
-      // Base warm tonal fill.
-      ctx.fillStyle = dark ? '#16121E' : '#F3EDE4';
+      // Clean luminous base (Warm Pearl Paper in light, Obsidian Plum in dark)
+      const baseGrad = ctx.createLinearGradient(0, 0, width, height);
+      if (dark) {
+        baseGrad.addColorStop(0, '#14101B');
+        baseGrad.addColorStop(0.5, '#191323');
+        baseGrad.addColorStop(1, '#120E19');
+      } else {
+        baseGrad.addColorStop(0, '#F5F1EC');
+        baseGrad.addColorStop(0.48, '#EFEAE4');
+        baseGrad.addColorStop(1, '#E7E1EC');
+      }
+      ctx.fillStyle = baseGrad;
       ctx.fillRect(0, 0, width, height);
 
       const minDim = Math.min(width, height);
-      const blobs = dark
+
+      // Horizontal softfocus light-band streaks (kinetic blur ribbon)
+      const ribbons = dark
         ? [
             {
-              x: width * (0.24 + Math.sin(t * 0.9) * 0.08),
-              y: height * (0.28 + Math.cos(t * 0.7) * 0.08),
-              r: minDim * 0.78,
-              color: 'rgba(118, 79, 209, 0.30)',
-            },
-            {
-              x: width * ptr.nx,
-              y: height * ptr.ny,
-              r: minDim * (0.58 + ptr.energy * 0.22),
-              color:
+              y: height * (0.44 + Math.sin(t * 0.8) * 0.03),
+              h: height * 0.22,
+              c0: 'rgba(109, 76, 246, 0)',
+              c1: 'rgba(169, 148, 255, 0.22)',
+              c2:
                 prodTheme === 'miyoo'
-                  ? 'rgba(192, 203, 169, 0.19)'
-                  : 'rgba(61, 176, 255, 0.19)',
+                  ? 'rgba(192, 203, 169, 0.14)'
+                  : 'rgba(61, 176, 255, 0.16)',
             },
             {
-              x: width * (0.78 + Math.cos(t * 0.85) * 0.07),
-              y: height * (0.68 + Math.sin(t * 0.65) * 0.09),
-              r: minDim * 0.72,
-              color: 'rgba(176, 145, 226, 0.22)',
+              y: height * (0.62 + Math.cos(t * 0.7) * 0.025),
+              h: height * 0.18,
+              c0: 'rgba(169, 148, 255, 0)',
+              c1: 'rgba(109, 76, 246, 0.18)',
+              c2: 'rgba(247, 243, 238, 0.06)',
             },
           ]
         : [
             {
-              x: width * (0.22 + Math.sin(t * 0.9) * 0.07),
-              y: height * (0.26 + Math.cos(t * 0.7) * 0.08),
-              r: minDim * 0.82,
-              color: 'rgba(255, 252, 247, 0.92)',
+              y: height * (0.42 + Math.sin(t * 0.8) * 0.025),
+              h: height * 0.24,
+              c0: 'rgba(255, 255, 255, 0)',
+              c1: 'rgba(255, 255, 255, 0.78)',
+              c2: 'rgba(109, 76, 246, 0.16)',
             },
             {
-              x: width * ptr.nx,
-              y: height * ptr.ny,
-              r: minDim * (0.56 + ptr.energy * 0.22),
-              color: 'rgba(176, 145, 226, 0.38)',
-            },
-            {
-              x: width * (0.78 + Math.cos(t * 0.82) * 0.07),
-              y: height * (0.66 + Math.sin(t * 0.62) * 0.08),
-              r: minDim * 0.74,
-              color:
+              y: height * (0.58 + Math.cos(t * 0.65) * 0.02),
+              h: height * 0.22,
+              c0: 'rgba(255, 255, 255, 0)',
+              c1:
                 prodTheme === 'miyoo'
-                  ? 'rgba(189, 198, 163, 0.32)'
-                  : 'rgba(184, 212, 245, 0.32)',
-            },
-            {
-              x: width * (0.52 + Math.sin(t * 1.15) * 0.06),
-              y: height * (0.82 + Math.cos(t * 0.95) * 0.05),
-              r: minDim * 0.62,
-              color: 'rgba(118, 79, 209, 0.16)',
+                  ? 'rgba(62, 72, 29, 0.11)'
+                  : 'rgba(109, 76, 246, 0.14)',
+              c2: 'rgba(255, 255, 255, 0.68)',
             },
           ];
 
-      for (const b of blobs) {
-        const grad = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-        grad.addColorStop(0, b.color);
-        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
-        ctx.fillStyle = grad;
-        ctx.fillRect(0, 0, width, height);
+      for (const r of ribbons) {
+        const g = ctx.createLinearGradient(0, r.y - r.h, 0, r.y + r.h);
+        g.addColorStop(0, r.c0);
+        g.addColorStop(0.45, r.c1);
+        g.addColorStop(0.7, r.c2);
+        g.addColorStop(1, r.c0);
+        ctx.fillStyle = g;
+        ctx.fillRect(0, r.y - r.h, width, r.h * 2);
       }
 
-      // Subtle -44.6° signature refractive ribbon tied to pointer parallax.
-      ctx.save();
-      ctx.translate(width * (0.58 + (ptr.nx - 0.5) * 0.08), height * 0.46);
-      ctx.rotate((-44.6 * Math.PI) / 180);
-      const bandW = minDim * 0.34;
-      const bandGrad = ctx.createLinearGradient(-bandW, 0, bandW, 0);
-      bandGrad.addColorStop(0, 'rgba(255, 255, 255, 0)');
-      bandGrad.addColorStop(
-        0.5,
-        dark ? 'rgba(176, 145, 226, 0.09)' : 'rgba(255, 255, 255, 0.42)',
+      // Pointer-responsive softfocus aura
+      const auraX = width * ptr.nx;
+      const auraY = height * ptr.ny;
+      const auraR = minDim * (0.62 + ptr.energy * 0.18);
+      const aura = ctx.createRadialGradient(
+        auraX,
+        auraY,
+        0,
+        auraX,
+        auraY,
+        auraR,
       );
-      bandGrad.addColorStop(1, 'rgba(255, 255, 255, 0)');
-      ctx.fillStyle = bandGrad;
-      ctx.fillRect(-bandW, -height, bandW * 2, height * 2);
-      ctx.restore();
+      aura.addColorStop(
+        0,
+        dark ? 'rgba(169, 148, 255, 0.22)' : 'rgba(109, 76, 246, 0.14)',
+      );
+      aura.addColorStop(
+        0.55,
+        dark
+          ? prodTheme === 'miyoo'
+            ? 'rgba(192, 203, 169, 0.09)'
+            : 'rgba(61, 176, 255, 0.09)'
+          : prodTheme === 'miyoo'
+            ? 'rgba(62, 72, 29, 0.06)'
+            : 'rgba(184, 212, 245, 0.14)',
+      );
+      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
+      ctx.fillStyle = aura;
+      ctx.fillRect(0, 0, width, height);
 
       if (!reduced) {
         rafId = window.requestAnimationFrame(drawFrame);
@@ -365,31 +389,58 @@ export function MiyooHeroFluidCanvas() {
     <div className={css.heroBackdropWrap}>
       <motion.div
         className={css.heroStageSurface}
-        style={{
-          scale: stageScale,
-          y: stageY,
-          opacity: stageOpacity,
-        }}>
-        <canvas
-          ref={canvasRef}
-          className={css.fluidCanvas}
-          aria-hidden="true"
-        />
-        <div className={css.heroGrainOverlay} aria-hidden="true" />
-        <div className={css.heroTopNotch}>
-          <span className={css.irisPulseDot} aria-hidden="true" />
-          <span>@zhoujieh/miyoo-design v0.2.0 · React 19</span>
+        style={
+          reduced
+            ? undefined
+            : {scale: stageScale, y: stageY, opacity: stageOpacity}
+        }>
+        <canvas ref={canvasRef} className={css.fluidCanvas} />
+        <div className={css.heroLightStreaks} aria-hidden="true" />
+
+        {/* Center 3D MiYoo buddy visual focal point */}
+        <div className={css.heroCenterFocal} aria-hidden="true">
+          <div ref={buddyRef} className={css.heroBuddyParallax}>
+            <img
+              src="/brand/stickers/logo-buddy-03-focus.webp"
+              alt=""
+              className={css.heroBuddyImage}
+            />
+          </div>
+        </div>
+
+        {/* Full-width bottom translucent brand wordmark watermark */}
+        <div className={css.heroWatermarkBand} aria-hidden="true">
+          <span className={css.heroWatermarkText}>MiYoó</span>
         </div>
       </motion.div>
+
+      {/* Centered minimalist scroll-down chevron below the rounded stage */}
+      <div className={css.heroScrollCue} aria-hidden="true">
+        <svg
+          width="20"
+          height="12"
+          viewBox="0 0 20 12"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M2.5 2.5L10 9.5L17.5 2.5"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
+      </div>
     </div>
   );
 }
 
 /**
- * Interactive Dual-Theme Switcher Card (`微柚相册` miyooTheme & `UX Canvas` canvasTheme).
- * Uses FLIP `layoutId` shared pill physics for silky tab transitions.
+ * Stacked dark floating preview card in the top-right corner of the Hero stage.
+ * Switches live between `微柚相册 (miyooTheme)` and `UX Canvas (canvasTheme)`
+ * as well as Light / Dark mode.
  */
-export function LiveDualThemeCard({layoutScope}: {layoutScope: string}) {
+function LiveDualThemeCard({layoutScope}: {layoutScope: 'desktop' | 'mobile'}) {
   const {locale} = useLocale();
   const isZh = locale === 'zh-CN';
   const {activeTheme, setActiveTheme, previewDark, setPreviewDark} =
@@ -397,127 +448,123 @@ export function LiveDualThemeCard({layoutScope}: {layoutScope: string}) {
 
   const spec = REAL_PRODUCT_THEMES[activeTheme];
   const palette = previewDark ? spec.dark : spec.light;
+  const themeOrder: readonly RealProductThemeId[] = ['miyoo', 'canvas'];
 
   return (
-    <div className={css.liveThemeStackCard}>
-      <div className={css.stackTabHeader}>
+    <div className={css.heroStackWrapper}>
+      {/* Peeking backplate creating physical stacked depth */}
+      <div className={css.heroStackBackplate} aria-hidden="true" />
+      <div
+        className={css.heroDarkCard}
+        aria-label={isZh ? '双主题实时预览卡' : 'Live dual-theme preview card'}>
+        <div className={css.heroDarkCardTop}>
+          <span className={css.heroCardVersionPill}>v0.2.0</span>
+          <button
+            type="button"
+            className={css.heroCardModeBtn}
+            onClick={() => setPreviewDark(prev => !prev)}
+            aria-label={
+              isZh
+                ? previewDark
+                  ? '切换浅色预览'
+                  : '切换深色预览'
+                : previewDark
+                  ? 'Switch to light preview'
+                  : 'Switch to dark preview'
+            }>
+            {previewDark ? (isZh ? '暗夜' : 'Dark') : isZh ? '浅色' : 'Light'}
+          </button>
+        </div>
+
+        {/* Segmented theme switcher */}
         <div
-          className={css.segmentedTrack}
+          className={css.heroCardSegment}
           role="tablist"
-          aria-label={isZh ? '实时切换生产主题' : 'Switch production themes'}>
-          {(['miyoo', 'canvas'] as const).map(id => {
+          aria-label={isZh ? '切换生产主题' : 'Switch production theme'}>
+          {themeOrder.map(id => {
             const item = REAL_PRODUCT_THEMES[id];
-            const selected = activeTheme === id;
+            const isSelected = activeTheme === id;
             return (
               <button
                 key={id}
                 type="button"
                 role="tab"
-                aria-selected={selected}
+                aria-selected={isSelected}
                 onClick={() => setActiveTheme(id)}
-                className={`${css.segmentedBtn} ${selected ? css.segmentedBtnActive : ''}`}>
-                {selected ? (
+                className={css.heroCardSegmentBtn}
+                data-active={isSelected ? 'true' : undefined}>
+                {isSelected && (
                   <motion.span
-                    layoutId={`hero-theme-pill-${layoutScope}`}
-                    className={css.segmentedActivePill}
+                    layoutId={`hero-dock-pill-${layoutScope}`}
+                    className={css.heroCardSegmentBg}
+                    transition={{type: 'spring', stiffness: 420, damping: 32}}
                   />
-                ) : null}
-                {isZh ? item.nameZh : item.nameEn}
+                )}
+                <span className={css.heroCardSegmentLabel}>
+                  {isZh ? item.nameZh : item.nameEn}
+                </span>
               </button>
             );
           })}
         </div>
 
-        <button
-          type="button"
-          onClick={() => setPreviewDark(prev => !prev)}
-          className={css.modeMiniToggle}
-          aria-label={
-            previewDark
-              ? isZh
-                ? '预览浅色主题'
-                : 'Preview light theme'
-              : isZh
-                ? '预览深色主题'
-                : 'Preview dark theme'
-          }
-          title={previewDark ? 'Dark' : 'Light'}>
-          {previewDark ? '☀' : '☾'}
-        </button>
-      </div>
-
-      <div
-        className={css.miniSurfacePreview}
-        style={{
-          backgroundColor: palette.body,
-          color: palette.ink,
-        }}>
-        <div className={css.miniPreviewTop}>
-          <span>{isZh ? spec.productZh : spec.productEn}</span>
-          <span
-            style={{
-              fontSize: 11,
-              padding: '2px 8px',
-              borderRadius: 999,
-              backgroundColor: palette.badge,
-              color: palette.ink,
-            }}>
-            {previewDark ? (isZh ? '深色' : 'Dark') : isZh ? '浅色' : 'Light'}
-          </span>
-        </div>
-
+        {/* Live miniature themed surface preview */}
         <div
+          className={css.heroCardViewport}
           style={{
-            borderRadius: 10,
-            padding: '10px 12px',
-            backgroundColor: palette.surface,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 8,
+            backgroundColor: palette.body,
+            color: palette.ink,
           }}>
-          <div className={css.miniTokenRow}>
+          <div className={css.heroViewportHeader}>
             <span
-              className={css.miniSwatchChip}
-              style={{backgroundColor: palette.body, color: palette.muted}}>
-              <span
-                className={css.miniSwatchDot}
-                style={{backgroundColor: palette.accent}}
-              />
-              accent {palette.accent}
+              className={css.heroViewportDot}
+              style={{backgroundColor: palette.accent}}
+            />
+            <span
+              className={css.heroViewportTitle}
+              style={{color: palette.ink}}>
+              {spec.exportName}
             </span>
             <span
-              className={css.miniSwatchChip}
-              style={{backgroundColor: palette.body, color: palette.muted}}>
-              body {palette.body}
+              className={css.heroViewportTag}
+              style={{backgroundColor: palette.badge, color: palette.ink}}>
+              {previewDark ? 'Dark' : 'Light'}
             </span>
           </div>
-
-          <div className={css.miniActionBar}>
+          <div
+            className={css.heroViewportSurface}
+            style={{backgroundColor: palette.surface}}>
+            <div className={css.heroViewportSwatches}>
+              <span
+                className={css.heroViewportSwatch}
+                style={{backgroundColor: palette.accent}}
+              />
+              <span
+                className={css.heroViewportSwatch}
+                style={{backgroundColor: palette.body}}
+              />
+              <span
+                className={css.heroViewportSwatch}
+                style={{backgroundColor: palette.muted}}
+              />
+            </div>
             <span
-              style={{
-                fontFamily: '"JetBrains Mono", ui-monospace, monospace',
-                fontSize: 11,
-                color: palette.muted,
-                overflowWrap: 'anywhere',
-                minWidth: 0,
-              }}>
-              {spec.importSubpath}
-            </span>
-            <span
-              className={css.miniAccentBtn}
+              className={css.heroViewportCta}
               style={{
                 backgroundColor: palette.accent,
                 color: palette.onAccent,
               }}>
-              {activeTheme === 'miyoo'
-                ? isZh
-                  ? '相册主题'
-                  : 'Album UI'
-                : isZh
-                  ? '工作台'
-                  : 'Workbench'}
+              {isZh ? spec.taglineZh : spec.taglineEn}
             </span>
           </div>
+        </div>
+
+        {/* Bottom metadata bar */}
+        <div className={css.heroDarkCardFooter}>
+          <span className={css.heroCardFooterName}>
+            {isZh ? spec.nameZh : spec.nameEn}
+          </span>
+          <code className={css.heroCardFooterPath}>{spec.subpathShort}</code>
         </div>
       </div>
     </div>
@@ -525,31 +572,30 @@ export function LiveDualThemeCard({layoutScope}: {layoutScope: string}) {
 }
 
 /**
- * Desktop floating dock layer inside bounded sticky rail.
+ * Desktop top-right floating dock inside `cardsStickyBox`.
  */
 export function MiyooHeroFloatingDock() {
+  const reduced = useReducedMotion();
   const {stageScale, stageY, stageOpacity} = useHeroStage();
+
   return (
     <motion.div
-      className={css.desktopFloatingDock}
-      initial={{opacity: 0, y: 20, filter: 'blur(10px)'}}
-      animate={{opacity: 1, y: 0, filter: 'blur(0px)'}}
-      transition={{duration: 0.68, delay: 0.22, ease: [0.22, 1, 0.36, 1]}}
-      style={{
-        scale: stageScale,
-        y: stageY,
-        opacity: stageOpacity,
-      }}>
+      className={css.floatingDockAnchor}
+      style={
+        reduced
+          ? undefined
+          : {scale: stageScale, y: stageY, opacity: stageOpacity}
+      }>
       <LiveDualThemeCard layoutScope="desktop" />
     </motion.div>
   );
 }
 
 /**
- * Editorial kinetic Hero headline, concise real facts, CTAs & CLI copy capsule.
+ * Left editorial two-tone H1 + concise subtitle + signature white `>>>` pill CTA.
  */
 export function MiyooHeroContentBody({
-  coreComponentCount,
+  coreComponentCount: _coreComponentCount,
 }: {
   coreComponentCount: number;
 }) {
@@ -566,63 +612,55 @@ export function MiyooHeroContentBody({
     setTimeout(() => setCopied(false), 1800);
   }, []);
 
-  const lead = isZh ? '面向真实产品，' : 'Built for real products,';
-  const emphasis = isZh ? '让设计持续复用。' : 'designed to be reused.';
-  const factsLine = isZh
-    ? `沉淀自微柚相册与 UX Canvas 实践 · 2 套生产级主题 · ${coreComponentCount}+ 可换肤组件 · 8 个工作台原语`
-    : `Validated in MiYoo Album & UX Canvas · 2 production themes · ${coreComponentCount}+ themeable components · 8 workbench primitives`;
+  const lead = isZh ? '始于柔焦，' : 'Start soft,';
+  const emphasis = isZh ? '落于真实产品。' : 'ship in focus.';
+  const subtitle = isZh
+    ? '@zhoujieh/miyoo-design v0.2.0 — 为微柚相册与 UX Canvas 提供生产级主题、组件与品牌资产。'
+    : '@zhoujieh/miyoo-design v0.2.0 — Production themes, components, and brand assets for MiYoo Album & UX Canvas.';
 
   return (
     <div className={css.heroInnerLayout}>
-      <motion.div
-        initial={{opacity: 0, y: 10, filter: 'blur(8px)'}}
-        animate={{opacity: 1, y: 0, filter: 'blur(0px)'}}
-        transition={{duration: 0.52, ease: [0.22, 1, 0.36, 1]}}
-        className={css.heroInteractiveBlock}>
-        <span role="img" aria-label={isZh ? '米由设计' : 'MiYoo Design'}>
-          <BrandLockup locale={locale} />
-        </span>
-      </motion.div>
-
       <h1 className={css.heroDisplayTitle}>
         <BlurRevealText
           lead={lead}
           emphasis={emphasis}
-          emphasisClassName={css.heroDisplayEmphasis}
+          emphasisClassName={css.heroDisplayMuted}
         />
       </h1>
 
       <motion.p
-        className={css.heroFactsLine}
+        className={css.heroSubtitle}
         initial={{opacity: 0, y: 12, filter: 'blur(8px)'}}
         animate={{opacity: 1, y: 0, filter: 'blur(0px)'}}
-        transition={{duration: 0.58, delay: 0.24, ease: [0.22, 1, 0.36, 1]}}>
-        {factsLine}
+        transition={{duration: 0.54, delay: 0.2, ease: [0.22, 1, 0.36, 1]}}>
+        {subtitle}
       </motion.p>
 
       <motion.div
         className={css.heroActionRow}
         initial={{opacity: 0, y: 14}}
         animate={{opacity: 1, y: 0}}
-        transition={{duration: 0.54, delay: 0.32, ease: [0.22, 1, 0.36, 1]}}>
-        <Link href="/docs/getting-started" className={css.primaryPillLink}>
-          {t('Get started')}
-          <span aria-hidden="true">→</span>
+        transition={{duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1]}}>
+        <Link href="/docs/getting-started" className={css.softfocusCtaPill}>
+          <span className={css.softfocusCtaBadge} aria-hidden="true">
+            <span className={css.softfocusChevrons}>»»</span>
+          </span>
+          <span className={css.softfocusCtaText}>
+            {isZh ? '开始使用' : t('Get started')}
+          </span>
         </Link>
-        <Link href="/components" className={css.secondaryPillLink}>
-          {isZh ? '浏览组件' : 'Browse components'}
-        </Link>
+
         <button
           type="button"
           onClick={copyCommand}
-          className={css.cliCopyPill}
+          className={css.heroQuietCopyBtn}
           aria-label={
             isZh
               ? '复制安装命令 pnpm add @zhoujieh/miyoo-design'
               : 'Copy install command pnpm add @zhoujieh/miyoo-design'
           }>
-          <span>pnpm add @zhoujieh/miyoo-design</span>
-          <span className={css.cliCopyBadge}>
+          <code>pnpm add @zhoujieh/miyoo-design</code>
+          <span className={css.heroQuietCopyState}>
             {copied ? (isZh ? '已复制' : 'Copied') : isZh ? '复制' : 'Copy'}
           </span>
         </button>
@@ -637,7 +675,7 @@ export function MiyooHeroContentBody({
 }
 
 /**
- * Pointer-velocity tracker wrapper for the Hero swipe/hover surface.
+ * Pointer-velocity tracker wrapper for the Hero stage.
  */
 export function MiyooHeroPointerSurface({
   children,
@@ -647,7 +685,7 @@ export function MiyooHeroPointerSurface({
   className?: string;
 }) {
   const {pointerRef} = useHeroStage();
-  const lastMoveRef = useRef({x: 0.6, y: 0.4});
+  const lastMoveRef = useRef({x: 0.54, y: 0.48});
 
   const handlePointerMove = useCallback(
     (e: React.PointerEvent<HTMLDivElement>) => {
@@ -667,7 +705,7 @@ export function MiyooHeroPointerSurface({
       pointerRef.current.ty = ny;
       pointerRef.current.energy = Math.min(
         1,
-        pointerRef.current.energy + speed * 3.2,
+        pointerRef.current.energy + speed * 2.8,
       );
     },
     [pointerRef],

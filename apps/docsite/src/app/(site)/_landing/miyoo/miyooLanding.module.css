@@ -1,30 +1,33 @@
 /* Copyright (c) MiYoo. */
 
-/* Softfocus tonal borderless architecture & responsive multi-device layout */
+/* ============================================================================
+ * MiYoo Design — 6-Screen Softfocus Visual System (100% Original)
+ * Concentric radius scale: 36px (stage) / 28-26px (card) / 18px (inset) / 999px (pill)
+ * All scroll choreography uses bounded sticky layers.
+ * ========================================================================== */
 
+/* --- Screen 1: Full-Bleed Softfocus Hero Stage --- */
 .heroBackdropWrap {
   width: 100%;
   height: 100%;
-  padding: 8px 16px 16px;
+  padding: 10px 18px 8px;
   box-sizing: border-box;
   display: flex;
+  flex-direction: column;
   align-items: stretch;
+  gap: 8px;
 }
 
 .heroStageSurface {
   position: relative;
+  flex: 1 1 auto;
   width: 100%;
-  height: 100%;
+  min-height: 0;
   border-radius: 36px;
   overflow: hidden;
   background: light-dark(
-    radial-gradient(
-      120% 100% at 18% 15%,
-      #f5efe7 0%,
-      #ece4da 52%,
-      #e6deec 100%
-    ),
-    radial-gradient(120% 100% at 18% 15%, #1d1726 0%, #15111c 56%, #211931 100%)
+    linear-gradient(135deg, #f5f1ec 0%, #efeae4 48%, #e7e1ec 100%),
+    linear-gradient(135deg, #14101b 0%, #1a1426 52%, #110e15 100%)
   );
   transform-origin: center top;
   will-change: transform, opacity;
@@ -39,228 +42,241 @@
   pointer-events: none;
 }
 
-.heroGrainOverlay {
+.heroLightStreaks {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(
-    135.4deg,
-    transparent 32%,
-    light-dark(rgba(255, 255, 255, 0.34), rgba(176, 145, 226, 0.09)) 49%,
-    transparent 66%
+  background: light-dark(
+    linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.42) 34%,
+      rgba(109, 76, 246, 0.12) 56%,
+      rgba(62, 72, 29, 0.08) 76%,
+      rgba(255, 255, 255, 0) 100%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(169, 148, 255, 0) 0%,
+      rgba(169, 148, 255, 0.14) 40%,
+      rgba(192, 203, 169, 0.08) 68%,
+      rgba(17, 14, 21, 0) 100%
+    )
   );
-  mix-blend-mode: normal;
+  filter: blur(28px);
 }
 
-/* Sculpted Softfocus top-left inverted-fillet notch badge */
-.heroTopNotch {
-  --miyoo-notch-bg: var(--color-background-body, var(--miyoo-bg-paper));
-  --miyoo-notch-clear: light-dark(
-    rgba(247, 243, 238, 0),
-    rgba(17, 14, 21, 0)
-  );
+.heroCenterFocal {
   position: absolute;
-  top: -1px;
-  left: -1px;
-  z-index: 3;
-  background: var(--miyoo-notch-bg);
-  padding: 11px 18px 12px 19px;
-  border-bottom-right-radius: 20px;
-  display: inline-flex;
+  inset: 0;
+  display: flex;
   align-items: center;
-  gap: 8px;
-  font-size: 12.5px;
-  font-weight: 500;
-  color: var(--miyoo-ink-secondary);
-  letter-spacing: -0.01em;
-}
-
-.heroTopNotch::after {
-  content: '';
-  position: absolute;
-  top: 0;
-  right: -20px;
-  width: 21px;
-  height: 21px;
-  background: radial-gradient(
-    circle 20px at 21px 21px,
-    var(--miyoo-notch-clear) 19.75px,
-    var(--miyoo-notch-bg) 20.5px
-  );
+  justify-content: center;
   pointer-events: none;
+  z-index: 1;
 }
 
-.heroTopNotch::before {
-  content: '';
+.heroBuddyParallax {
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+}
+
+.heroBuddyImage {
+  width: clamp(240px, 30vw, 410px);
+  height: auto;
+  display: block;
+  object-fit: contain;
+  opacity: light-dark(0.94, 0.9);
+  mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0.15) 86%, transparent 100%);
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 58%,
+    rgba(0, 0, 0, 0.15) 86%,
+    transparent 100%
+  );
+  filter: drop-shadow(0 28px 42px rgba(24, 19, 32, 0.16));
+}
+
+.heroWatermarkBand {
   position: absolute;
-  bottom: -20px;
   left: 0;
-  width: 21px;
-  height: 21px;
-  background: radial-gradient(
-    circle 20px at 21px 21px,
-    var(--miyoo-notch-clear) 19.75px,
-    var(--miyoo-notch-bg) 20.5px
-  );
+  right: 0;
+  bottom: -0.06em;
+  display: flex;
+  justify-content: center;
   pointer-events: none;
+  z-index: 2;
+  user-select: none;
 }
 
-.irisPulseDot {
-  width: 7px;
-  height: 7px;
-  border-radius: 999px;
-  background: var(--miyoo-iris-primary);
-  box-shadow: 0 0 0 4px var(--miyoo-iris-tint);
+.heroWatermarkText {
+  font-size: clamp(110px, 18.5vw, 260px);
+  font-weight: 700;
+  letter-spacing: -0.055em;
+  line-height: 0.78;
+  white-space: nowrap;
+  color: light-dark(rgba(255, 255, 255, 0.88), rgba(247, 243, 238, 0.12));
+}
+
+.heroScrollCue {
   flex: none;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: light-dark(#726a7d, #9e95ab);
+  opacity: 0.72;
 }
 
-/* Hero inner content grid: left/center editorial headline, bottom-right live stack */
+/* Hero inner left-aligned editorial layout */
 .heroInnerLayout {
+  position: relative;
+  z-index: 3;
   width: 100%;
-  max-width: 1280px;
+  max-width: 1320px;
   margin: 0 auto;
-  padding: 0 28px;
+  padding: 0 clamp(24px, 4vw, 56px);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  text-align: left;
-  gap: 22px;
+  gap: 20px;
   pointer-events: none;
-}
-
-.heroInteractiveBlock {
-  pointer-events: auto;
 }
 
 .heroDisplayTitle {
   margin: 0;
-  max-width: 740px;
-  font-size: clamp(2.25rem, 4.6vw, 4.2rem);
-  line-height: 1.08;
-  letter-spacing: -0.035em;
+  max-width: 13ch;
+  font-size: clamp(44px, 5vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   font-weight: 600;
-  color: var(--miyoo-ink-secondary);
+  color: light-dark(#181320, #f7f3ee);
 }
 
-.heroDisplayEmphasis {
-  color: var(--miyoo-ink-primary);
+.heroDisplayMuted {
+  color: light-dark(#726a7d, #9e95ab);
 }
 
-.heroFactsLine {
+.heroSubtitle {
   margin: 0;
-  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  font-size: 15px;
   line-height: 1.55;
-  color: var(--miyoo-ink-secondary);
-  max-width: 580px;
+  max-width: 36ch;
+  color: light-dark(#564e62, #b5acc2);
 }
 
 .heroActionRow {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 14px;
   pointer-events: auto;
+  margin-top: 4px;
 }
 
-.primaryPillLink,
-.secondaryPillLink {
+/* Signature white capsule CTA with nested >>> sub-pill */
+.softfocusCtaPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 22px 6px 6px;
+  border-radius: 999px;
+  background: light-dark(#ffffff, #f7f3ee);
+  color: #181320;
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  box-shadow: 0 10px 28px -10px rgba(24, 19, 32, 0.24);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 220ms ease;
+}
+
+.softfocusCtaPill:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -12px rgba(24, 19, 32, 0.32);
+}
+
+.softfocusCtaBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 46px;
-  padding: 0 22px;
+  width: 44px;
+  height: 36px;
   border-radius: 999px;
-  font-size: 14.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms ease,
-    opacity 200ms ease;
+  background: #ece6df;
+  color: #181320;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.08em;
 }
 
-.primaryPillLink {
-  background: var(--miyoo-ink-primary);
-  color: var(--miyoo-bg-paper);
+.softfocusChevrons {
+  display: inline-block;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.primaryPillLink:hover {
-  transform: translateY(-1.5px);
-  opacity: 0.92;
+.softfocusCtaPill:hover .softfocusChevrons {
+  transform: translateX(3px);
 }
 
-.secondaryPillLink {
-  background: light-dark(rgba(255, 255, 255, 0.72), rgba(36, 30, 44, 0.76));
-  backdrop-filter: blur(12px);
-  color: var(--miyoo-ink-primary);
+.softfocusCtaText {
+  padding-right: 4px;
 }
 
-.secondaryPillLink:hover {
-  transform: translateY(-1.5px);
-  background: light-dark(rgba(255, 255, 255, 0.94), rgba(46, 38, 56, 0.92));
-}
-
-.cliCopyPill {
+.heroQuietCopyBtn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 46px;
-  max-width: 100%;
-  box-sizing: border-box;
-  padding: 0 16px 0 18px;
-  border-radius: 999px;
+  min-height: 44px;
+  padding: 0 16px;
   border: none;
-  cursor: pointer;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 12.5px;
-  color: var(--miyoo-ink-secondary);
-  background: light-dark(rgba(247, 243, 238, 0.78), rgba(17, 14, 21, 0.68));
-  backdrop-filter: blur(12px);
-  transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 200ms ease;
-}
-
-.cliCopyPill:hover {
-  transform: translateY(-1px);
-  background: light-dark(rgba(255, 255, 255, 0.92), rgba(28, 23, 34, 0.88));
-}
-
-.cliCopyBadge {
-  padding: 3px 9px;
   border-radius: 999px;
+  background: light-dark(rgba(255, 255, 255, 0.56), rgba(28, 23, 34, 0.72));
+  backdrop-filter: blur(12px);
+  color: light-dark(#181320, #f7f3ee);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.heroQuietCopyBtn:hover {
+  background: light-dark(rgba(255, 255, 255, 0.86), rgba(38, 31, 48, 0.88));
+}
+
+.heroQuietCopyState {
   font-family: inherit;
   font-size: 11px;
   font-weight: 600;
-  background: var(--miyoo-iris-tint);
-  color: var(--miyoo-iris-text);
+  color: light-dark(#6d4cf6, #a994ff);
 }
 
-/* Desktop bottom-right floating live dual-theme workbench card */
-.desktopFloatingDock {
+/* Top-Right Floating Dark Stacked Card */
+.floatingDockAnchor {
   display: none;
 }
 
 @media (min-width: 1024px) {
-  .desktopFloatingDock {
+  .floatingDockAnchor {
     display: block;
     position: absolute;
-    right: 36px;
-    bottom: 36px;
-    width: 356px;
+    top: 44px;
+    right: 44px;
     z-index: 4;
     pointer-events: auto;
+    width: 312px;
   }
 }
 
 .mobileFloatingDock {
   display: block;
   width: 100%;
-  max-width: 460px;
-  margin-top: 8px;
+  max-width: 360px;
+  margin-top: 10px;
   pointer-events: auto;
 }
 
@@ -270,249 +286,899 @@
   }
 }
 
-.liveThemeStackCard {
+.heroStackWrapper {
+  position: relative;
+  padding-bottom: 10px;
+}
+
+.heroStackBackplate {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 28px;
+  border-radius: 26px;
+  background: light-dark(rgba(255, 255, 255, 0.78), rgba(247, 243, 238, 0.12));
+  box-shadow: 0 12px 28px -12px rgba(24, 19, 32, 0.25);
+}
+
+.heroDarkCard {
   position: relative;
   border-radius: 26px;
-  padding: 8px;
-  background: light-dark(rgba(255, 255, 255, 0.84), rgba(28, 23, 34, 0.86));
-  backdrop-filter: blur(18px);
-  box-shadow: 0 22px 50px -18px rgba(20, 14, 28, 0.16);
+  padding: 16px;
+  border: 3px solid light-dark(rgba(255, 255, 255, 0.94), rgba(247, 243, 238, 0.2));
+  background: radial-gradient(
+      110% 100% at 80% 0%,
+      rgba(109, 76, 246, 0.28) 0%,
+      rgba(24, 19, 32, 0.96) 62%
+    ),
+    #181320;
+  color: #f7f3ee;
+  box-shadow: 0 24px 50px -20px rgba(17, 14, 21, 0.48);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.heroDarkCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.heroCardVersionPill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(247, 243, 238, 0.12);
+  color: #f7f3ee;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.heroCardModeBtn {
+  border: none;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: rgba(247, 243, 238, 0.1);
+  color: #f7f3ee;
+  font-size: 11.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.heroCardModeBtn:hover {
+  background: rgba(247, 243, 238, 0.2);
+}
+
+.heroCardSegment {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding: 3px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.heroCardSegmentBtn {
+  position: relative;
+  border: none;
+  background: transparent;
+  color: rgba(247, 243, 238, 0.72);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 6px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.heroCardSegmentBtn[data-active='true'] {
+  color: #181320;
+}
+
+.heroCardSegmentBg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: #f7f3ee;
+  z-index: 0;
+}
+
+.heroCardSegmentLabel {
+  position: relative;
+  z-index: 1;
+}
+
+.heroCardViewport {
+  border-radius: 18px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition:
+    background-color 220ms ease,
+    color 220ms ease;
+}
+
+.heroViewportHeader {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.heroViewportDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.heroViewportTitle {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.heroViewportTag {
+  margin-left: auto;
+  padding: 2px 7px;
+  border-radius: 999px;
+  font-size: 10.5px;
+}
+
+.heroViewportSurface {
+  border-radius: 12px;
+  padding: 9px 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.heroViewportSwatches {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.heroViewportSwatch {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+}
+
+.heroViewportCta {
+  padding: 4px 9px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.heroDarkCardFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  padding-top: 2px;
+}
+
+.heroCardFooterName {
+  font-weight: 600;
+  color: #f7f3ee;
+}
+
+.heroCardFooterPath {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: rgba(247, 243, 238, 0.65);
+}
+
+/* ============================================================================
+ * Shared Sections Container
+ * ========================================================================== */
+.sectionsContainer {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(96px, 11vw, 156px);
+}
+
+/* ============================================================================
+ * Screen 2: Centered Giant Manifesto + 2x2 Notched Capability Cards
+ * ========================================================================== */
+.manifestoSection {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(44px, 5vw, 72px);
+}
+
+.manifestoHeader {
+  max-width: 1020px;
+  margin: 0 auto;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.manifestoHeadline {
+  margin: 0;
+  font-size: clamp(34px, 4.8vw, 66px);
+  line-height: 1.16;
+  letter-spacing: -0.036em;
+  font-weight: 500;
+}
+
+.manifestoInk {
+  color: light-dark(#181320, #f7f3ee);
+}
+
+.manifestoMuted {
+  color: light-dark(#726a7d, #9e95ab);
+}
+
+.inlineVisualPill {
+  display: inline-block;
+  height: 0.76em;
+  width: 2.05em;
+  border-radius: 999px;
+  vertical-align: -0.1em;
+  margin: 0 0.22em;
+  position: relative;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45);
+}
+
+.inlinePillOlive {
+  background: radial-gradient(
+      90% 90% at 25% 30%,
+      #d8e2c4 0%,
+      #3e481d 55%,
+      #1b210d 100%
+    );
+}
+
+.inlinePillIris {
+  background: radial-gradient(
+      90% 90% at 70% 25%,
+      #dfd4ff 0%,
+      #6d4cf6 52%,
+      #27195c 100%
+    );
+}
+
+.manifestoSubcopy {
+  margin: 0;
+  max-width: 62ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: light-dark(#726a7d, #9e95ab);
+}
+
+/* 2x2 Capability Cards with Top-Right Seamless Inverted-Fillet Notch */
+.capabilityGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 22px;
+}
+
+@media (min-width: 860px) {
+  .capabilityGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.capabilityCard {
+  position: relative;
+  border-radius: 28px;
+  min-height: 360px;
+  padding: 26px;
+  box-sizing: border-box;
+  text-decoration: none;
+  color: #f7f3ee;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capabilityCard:hover {
+  transform: translateY(-3px);
+}
+
+.capabilityCard_themes {
+  background: radial-gradient(
+      circle at 72% 38%,
+      rgba(192, 203, 169, 0.28) 0%,
+      rgba(62, 72, 29, 0.18) 38%,
+      transparent 70%
+    ),
+    radial-gradient(rgba(247, 243, 238, 0.14) 1px, transparent 1px),
+    #141219;
+  background-size: auto, 20px 20px, auto;
+}
+
+.capabilityCard_components {
+  background: linear-gradient(
+      135deg,
+      rgba(109, 76, 246, 0.36) 0%,
+      rgba(24, 19, 32, 0.94) 55%,
+      #130f1d 100%
+    ),
+    #161221;
+}
+
+.capabilityCard_templates {
+  background: radial-gradient(
+      circle at 22% 82%,
+      rgba(61, 176, 255, 0.2) 0%,
+      transparent 55%
+    ),
+    #151519;
+}
+
+.capabilityCard_brand {
+  background: radial-gradient(
+      circle at 60% 35%,
+      rgba(169, 148, 255, 0.34) 0%,
+      rgba(109, 76, 246, 0.16) 44%,
+      #1a1524 100%
+    ),
+    #1a1524;
+}
+
+/* Top-right inverted-fillet concave notch matching page background */
+.capabilityNotch {
+  --miyoo-notch-bg: var(--color-background-body, light-dark(#f7f3ee, #110e15));
+  --miyoo-notch-clear: light-dark(
+    rgba(247, 243, 238, 0),
+    rgba(17, 14, 21, 0)
+  );
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  z-index: 3;
+  background: var(--miyoo-notch-bg);
+  padding: 10px 10px 12px 12px;
+  border-bottom-left-radius: 26px;
+}
+
+.capabilityNotch::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -20px;
+  width: 21px;
+  height: 21px;
+  background: radial-gradient(
+    circle 20px at 0 21px,
+    var(--miyoo-notch-clear) 19.75px,
+    var(--miyoo-notch-bg) 20.5px
+  );
+  pointer-events: none;
+}
+
+.capabilityNotch::after {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  right: 0;
+  width: 21px;
+  height: 21px;
+  background: radial-gradient(
+    circle 20px at 0 21px,
+    var(--miyoo-notch-clear) 19.75px,
+    var(--miyoo-notch-bg) 20.5px
+  );
+  pointer-events: none;
+}
+
+.capabilityCircleBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  background: light-dark(#181320, #f7f3ee);
+  color: light-dark(#f7f3ee, #181320);
+  font-size: 18px;
+  font-weight: 600;
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capabilityCard:hover .capabilityCircleBtn {
+  transform: scale(1.06) translate(1px, -1px);
+}
+
+.capabilityTopRow {
+  display: flex;
+  align-items: center;
+}
+
+.capabilityTag {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(247, 243, 238, 0.12);
+  color: rgba(247, 243, 238, 0.9);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.capabilityVisual {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.capVisualThemes {
+  position: relative;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.capOrbitGlow {
+  position: absolute;
+  width: 180px;
+  height: 80px;
+  border-radius: 999px;
+  background: rgba(192, 203, 169, 0.22);
+  filter: blur(28px);
+}
+
+.capThemeChipRow {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.capSwatchChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 13px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(8px);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+}
+
+.capSwatchChip i {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+}
+
+.capVisualComponents {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.capLightRail {
+  width: 78%;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #a994ff, #6d4cf6, transparent);
+}
+
+.capMiniControlRow {
+  display: flex;
+  gap: 10px;
+}
+
+.capMiniPillPrimary {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #f7f3ee;
+  color: #181320;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.capMiniPillGhost {
+  padding: 8px 16px;
+  border-radius: 999px;
+  background: rgba(247, 243, 238, 0.12);
+  color: #f7f3ee;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.capVisualWorkbench {
+  width: min(290px, 88%);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 12px;
   display: flex;
   flex-direction: column;
   gap: 10px;
 }
 
-.stackTabHeader {
+.capWbBar {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  padding: 6px 6px 0;
+  gap: 6px;
 }
 
-.segmentedTrack {
-  display: inline-flex;
-  align-items: center;
-  padding: 3px;
+.capWbBar span {
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
-  background: var(--miyoo-surface-tonal);
-  position: relative;
+  background: rgba(247, 243, 238, 0.28);
 }
 
-.segmentedBtn {
-  position: relative;
-  border: none;
-  background: transparent;
-  padding: 6px 12px;
+.capWbBody {
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 10px;
+  height: 82px;
+}
+
+.capWbSidebar {
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.capWbCanvas {
+  border-radius: 10px;
+  background: rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px;
+}
+
+.capWbCapsule {
+  width: 72%;
+  height: 18px;
   border-radius: 999px;
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--miyoo-ink-secondary);
-  cursor: pointer;
-  z-index: 1;
-  transition: color 180ms ease;
+  background: rgba(169, 148, 255, 0.45);
 }
 
-.segmentedBtnActive {
-  color: var(--miyoo-ink-primary);
-}
-
-.segmentedActivePill {
-  position: absolute;
-  inset: 0;
-  border-radius: 999px;
-  background: var(--miyoo-surface-elevated);
-  box-shadow: 0 2px 8px rgba(20, 14, 28, 0.08);
-  z-index: -1;
-}
-
-.modeMiniToggle {
-  border: none;
-  background: var(--miyoo-surface-tonal);
-  color: var(--miyoo-ink-secondary);
-  width: 30px;
-  height: 30px;
-  border-radius: 999px;
-  display: inline-flex;
+.capVisualBrand {
+  display: flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  font-size: 12px;
-  transition: transform 180ms ease;
 }
 
-.modeMiniToggle:hover {
-  transform: scale(1.06);
+.capBrandSticker {
+  width: 140px;
+  height: 140px;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
 }
 
-.miniSurfacePreview {
-  border-radius: 18px;
-  padding: 8px;
-  transition:
-    background-color 280ms ease,
-    color 280ms ease;
+.capabilityFooter {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 6px;
 }
 
-.miniPreviewTop {
+.capabilityTitle {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  color: #f7f3ee;
+}
+
+.capabilityDesc {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(247, 243, 238, 0.72);
+  max-width: 44ch;
+}
+
+/* ============================================================================
+ * Screen 3: 150px+ Giant Background Text + Rotated Deck + Circle/Stepped Badges
+ * ========================================================================== */
+.deckStageSection {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.deckBadgesRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
-  padding: 4px 6px 0;
+  gap: 24px;
+}
+
+.circleDataBadge {
+  width: 152px;
+  height: 152px;
+  border-radius: 999px;
+  background: light-dark(#ece6df, #1c1722);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  box-sizing: border-box;
+  gap: 2px;
+}
+
+.circleDataValue {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: light-dark(#181320, #f7f3ee);
+}
+
+.circleDataLabel {
   font-size: 12px;
   font-weight: 600;
+  color: light-dark(#181320, #f7f3ee);
+  margin-top: 4px;
 }
 
-.miniTokenRow {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  flex-wrap: wrap;
-}
-
-.miniSwatchChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 4px 8px;
-  border-radius: 999px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
+.circleDataSub {
   font-size: 11px;
+  color: light-dark(#726a7d, #9e95ab);
 }
 
-.miniSwatchDot {
-  width: 9px;
-  height: 9px;
-  border-radius: 999px;
-  flex: none;
-}
-
-.miniActionBar {
+/* Stepped notched data card */
+.steppedDataWrap {
   display: flex;
-  flex-wrap: wrap;
+  flex-direction: column;
+  align-items: flex-end;
+  max-width: 390px;
+}
+
+.steppedDataTopTab {
+  position: relative;
+  background: light-dark(#ece6df, #1c1722);
+  padding: 12px 24px 10px;
+  border-top-left-radius: 22px;
+  border-top-right-radius: 22px;
+}
+
+.steppedDataTopTab::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -20px;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(
+    circle 20px at 0 0,
+    transparent 19.75px,
+    light-dark(#ece6df, #1c1722) 20.5px
+  );
+  pointer-events: none;
+}
+
+.steppedDataNum {
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: light-dark(#181320, #f7f3ee);
+}
+
+.steppedDataBody {
+  background: light-dark(#ece6df, #1c1722);
+  padding: 18px 24px;
+  border-radius: 26px 0 26px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  text-align: right;
+}
+
+.steppedDataTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: light-dark(#181320, #f7f3ee);
+}
+
+.steppedDataMeta {
+  font-size: 12.5px;
+  color: light-dark(#726a7d, #9e95ab);
+}
+
+.deckArena {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 28px;
+  padding: 20px 0;
+}
+
+.giantBackdropText {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: clamp(56px, 11vw, 168px);
+  font-weight: 500;
+  letter-spacing: -0.048em;
+  line-height: 0.96;
+  pointer-events: none;
+  user-select: none;
+  z-index: 1;
+}
+
+.giantTextMuted {
+  color: light-dark(rgba(114, 106, 125, 0.34), rgba(158, 149, 171, 0.24));
+}
+
+.giantTextInk {
+  color: light-dark(rgba(24, 19, 32, 0.88), rgba(247, 243, 238, 0.88));
+}
+
+.rotatedDeckStack {
+  position: relative;
+  z-index: 2;
+  width: min(410px, 86vw);
+  height: 430px;
+}
+
+.rotatedThemeCard {
+  position: absolute;
+  inset: 0;
+  border-radius: 26px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  box-shadow: 0 28px 60px -22px rgba(17, 14, 21, 0.34);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  user-select: none;
+}
+
+.themeCardScene {
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1 1 auto;
+}
+
+.themeCardSceneTop {
+  display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 8px;
-  padding-top: 4px;
 }
 
-.miniAccentBtn {
-  padding: 6px 13px;
+.themeCardModePill {
+  padding: 5px 12px;
   border-radius: 999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11.5px;
   font-weight: 600;
 }
 
-/* ==================== Homepage Sections ==================== */
+.themeCardDots {
+  display: flex;
+  gap: 6px;
+}
 
-.sectionsContainer {
-  width: 100%;
-  max-width: 1240px;
-  margin: 0 auto;
+.themeCardDots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.themeCardMiniPanel {
+  border-radius: 18px;
+  padding: 14px;
   display: flex;
   flex-direction: column;
-  gap: clamp(64px, 8vw, 112px);
-}
-
-.sectionHeaderRow {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.sectionEyebrow {
-  display: inline-flex;
-  align-items: center;
   gap: 8px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--miyoo-surface-tonal);
-  color: var(--miyoo-ink-secondary);
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.01em;
-  margin-bottom: 12px;
+  box-shadow: 0 10px 24px -14px rgba(0, 0, 0, 0.18);
 }
 
-.sectionTitle {
-  margin: 0;
-  font-size: clamp(1.65rem, 3vw, 2.55rem);
-  line-height: 1.14;
-  letter-spacing: -0.03em;
-  font-weight: 600;
-  color: var(--miyoo-ink-primary);
-}
-
-.sectionSubtitle {
-  margin: 8px 0 0;
-  font-size: 15px;
-  line-height: 1.6;
-  color: var(--miyoo-ink-secondary);
-  max-width: 540px;
-}
-
-.subtleActionLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: var(--miyoo-surface-tonal);
-  color: var(--miyoo-ink-primary);
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition:
-    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
-    background-color 180ms ease;
-}
-
-.subtleActionLink:hover {
-  transform: translateY(-1px);
-  background: var(--miyoo-surface-deep);
-}
-
-/* Section 1: Stacked Fan Theme Drag Deck */
-.fanStageShell {
-  position: relative;
-  border-radius: 36px;
-  background: var(--miyoo-surface-tonal);
-  padding: clamp(24px, 4vw, 44px);
-  overflow: hidden;
-}
-
-.fanStageHeader {
+.themeCardMiniRow {
   display: flex;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.themeCardMiniDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.themeCardCaptionBar {
+  background: rgba(17, 14, 21, 0.82);
+  backdrop-filter: blur(14px);
+  color: #f7f3ee;
+  padding: 14px 18px;
+  display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 24px;
 }
 
-.fanControls {
-  display: inline-flex;
+.themeCardCaptionLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.themeCardCaptionTitle {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f7f3ee;
+}
+
+.themeCardCaptionPath {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: rgba(247, 243, 238, 0.68);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.themeCardCounter {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: rgba(247, 243, 238, 0.84);
+  flex: none;
+}
+
+.deckNavControls {
+  position: relative;
+  z-index: 3;
+  display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 14px;
 }
 
 .circleControlBtn {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 999px;
   border: none;
-  background: var(--miyoo-surface-elevated);
-  color: var(--miyoo-ink-primary);
+  background: light-dark(#ece6df, #1c1722);
+  color: light-dark(#181320, #f7f3ee);
+  font-size: 16px;
+  cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  cursor: pointer;
-  font-size: 16px;
   transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -520,80 +1186,61 @@
   transform: scale(1.06);
 }
 
-.fanDeckArena {
-  position: relative;
-  height: clamp(320px, 38vw, 390px);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: grab;
+.deckNavIndicator {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12.5px;
+  color: light-dark(#726a7d, #9e95ab);
 }
 
-.fanDeckArena:active {
-  cursor: grabbing;
-}
-
-.fanCardSlot {
-  position: absolute;
-  width: min(100%, 520px);
-  border-radius: 26px;
-  padding: 8px;
-  box-sizing: border-box;
-  box-shadow: 0 24px 54px -20px rgba(17, 14, 21, 0.22);
-  will-change: transform, opacity, filter;
-  cursor: pointer;
-}
-
-.dragCursorPill {
-  display: none;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .dragCursorPill {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    position: absolute;
-    top: 0;
-    left: 0;
-    padding: 7px 14px;
-    border-radius: 999px;
-    background: var(--miyoo-ink-primary);
-    color: var(--miyoo-bg-paper);
-    font-size: 12px;
-    font-weight: 600;
-    pointer-events: none;
-    z-index: 20;
-    box-shadow: 0 10px 24px rgba(17, 14, 21, 0.22);
-  }
-}
-
-/* Section 2: 3-Move Soft-to-Sharp Sticky Scroll Resolver */
-.workflowScrollTrack {
+/* ============================================================================
+ * Screen 4: True Bounded-Sticky 3-Step Soft-to-Sharp Focus Stage
+ * ========================================================================== */
+.stickyWorkflowTrack {
   position: relative;
 }
 
 @media (min-width: 1024px) {
-  .workflowScrollTrack {
-    min-height: 195svh;
+  .stickyWorkflowTrack {
+    min-height: 220svh;
   }
 }
 
-.workflowStickyGrid {
+.stickyWorkflowFrame {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 24px;
-  align-items: start;
+  gap: 32px;
+  align-items: center;
 }
 
 @media (min-width: 1024px) {
-  .workflowStickyGrid {
+  .stickyWorkflowFrame {
     position: sticky;
-    top: calc(var(--appshell-header-height, 56px) + 28px);
+    top: calc(var(--appshell-header-height, 64px) + 32px);
     grid-template-columns: 5fr 7fr;
-    gap: 36px;
-    align-items: center;
+    gap: 44px;
   }
+}
+
+.workflowLeftCol {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.workflowHeading {
+  margin: 0;
+  font-size: clamp(40px, 5vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.036em;
+  font-weight: 600;
+}
+
+.workflowHeadingInk {
+  color: light-dark(#181320, #f7f3ee);
+}
+
+.workflowHeadingMuted {
+  color: light-dark(#726a7d, #9e95ab);
 }
 
 .workflowStepList {
@@ -602,334 +1249,828 @@
   gap: 12px;
 }
 
-.workflowStepBtn {
-  text-align: left;
+.workflowStepCard {
+  width: 100%;
   border: none;
-  border-radius: 26px;
-  padding: 20px 22px;
-  background: transparent;
+  text-align: left;
   cursor: pointer;
+  border-radius: 26px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
   transition:
     background-color 240ms ease,
     opacity 240ms ease,
     filter 240ms ease;
 }
 
-.workflowStepBtnInactive {
-  opacity: 0.46;
-  filter: blur(0.6px);
-}
-
-.workflowStepBtnActive {
-  background: var(--miyoo-surface-tonal);
+.workflowStepCardActive {
+  background: light-dark(#ece6df, #1c1722);
+  color: light-dark(#181320, #f7f3ee);
   opacity: 1;
   filter: none;
+}
+
+.workflowStepCardInactive {
+  background: transparent;
+  color: light-dark(#726a7d, #9e95ab);
+  opacity: 0.45;
+  filter: blur(1.2px);
+}
+
+.workflowStepCardInactive:hover {
+  opacity: 0.8;
+  filter: blur(0px);
+}
+
+.workflowStepHeader {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .workflowStepNum {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
-  font-weight: 600;
-  color: var(--miyoo-iris-text);
-  margin-bottom: 6px;
-  display: block;
+  font-weight: 700;
+  color: light-dark(#6d4cf6, #a994ff);
 }
 
 .workflowStepTitle {
-  font-size: 18px;
+  font-size: 19px;
   font-weight: 600;
-  color: var(--miyoo-ink-primary);
-  margin: 0 0 6px;
-  display: block;
+  letter-spacing: -0.02em;
 }
 
 .workflowStepDesc {
+  margin: 0;
   font-size: 14px;
   line-height: 1.55;
-  color: var(--miyoo-ink-secondary);
-  margin: 0;
-  display: block;
+  color: light-dark(#564e62, #b5acc2);
 }
 
-.workflowPreviewStage {
+/* Right visual focus stage */
+.workflowStageCanvas {
   position: relative;
+  min-height: 520px;
   border-radius: 36px;
-  background: var(--miyoo-surface-tonal);
-  padding: 18px;
   overflow: hidden;
+  padding: 28px 28px 84px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+      90% 80% at 30% 25%,
+      rgba(109, 76, 246, 0.28) 0%,
+      rgba(24, 19, 32, 0.96) 58%
+    ),
+    #14101b;
+  color: #f7f3ee;
 }
 
-.workflowCodeBlock {
-  margin: 0;
-  border-radius: 18px;
-  padding: 20px;
-  background: light-dark(#18141f, #130f18);
-  color: #f3eef8;
-  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 13px;
-  line-height: 1.65;
-  overflow-x: auto;
+.workflowStageDots {
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(
+    rgba(247, 243, 238, 0.14) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+  pointer-events: none;
 }
 
-/* Bottom-right sculpted Softfocus notch for progress indicator */
-.bottomRightNotch {
+.workflowStageGlow {
+  position: absolute;
+  width: 340px;
+  height: 240px;
+  border-radius: 999px;
+  background: radial-gradient(
+    circle,
+    rgba(169, 148, 255, 0.34),
+    rgba(192, 203, 169, 0.18),
+    transparent 70%
+  );
+  transition: filter 420ms ease;
+  pointer-events: none;
+}
+
+.workflowVisualMount {
   position: relative;
-  margin-top: 16px;
+  z-index: 2;
+  width: 100%;
+  max-width: 480px;
+}
+
+/* Step 1: Token Parameter Tuner */
+.tokenTunerPanel {
+  border-radius: 26px;
+  padding: 22px;
+  background: rgba(28, 23, 34, 0.76);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(247, 243, 238, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tunerHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  font-size: 13px;
+  font-weight: 600;
 }
 
-.progressTrack {
-  flex: 1;
-  height: 5px;
+.tunerHeader code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  color: #a994ff;
+}
+
+.tunerRow {
+  display: grid;
+  grid-template-columns: 12px 96px 1fr auto;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.tunerDot {
+  width: 10px;
+  height: 10px;
   border-radius: 999px;
-  background: light-dark(rgba(48, 40, 51, 0.1), rgba(247, 243, 238, 0.12));
+}
+
+.tunerKey {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  color: rgba(247, 243, 238, 0.82);
+}
+
+.tunerBar {
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
   overflow: hidden;
 }
 
-.progressFill {
+.tunerBar i {
+  display: block;
   height: 100%;
   border-radius: 999px;
-  background: var(--miyoo-iris-primary);
-  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* Section 3: Workbench Primitives Horizontal Interactive Rail */
-.primitivesShell {
-  border-radius: 36px;
-  background: var(--miyoo-surface-tonal);
-  padding: clamp(24px, 3.5vw, 40px);
+.tunerRow code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: rgba(247, 243, 238, 0.7);
 }
 
-.primitivesRail {
+/* Step 2: Dual-Theme Mount Preview */
+.providerMountPreview {
   display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(276px, 1fr);
-  gap: 16px;
-  overflow-x: auto;
-  padding-bottom: 6px;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
 }
 
-.primitivesRail::-webkit-scrollbar {
-  display: none;
-}
-
-.primitiveCard {
-  scroll-snap-align: start;
-  border-radius: 26px;
-  background: var(--miyoo-surface-elevated);
-  padding: 8px;
+.providerMiniCard {
+  border-radius: 22px;
+  padding: 20px;
   display: flex;
   flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 20px 40px -18px rgba(0, 0, 0, 0.4);
+}
+
+.providerTag {
+  align-self: flex-start;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.providerMiniCard strong {
+  font-size: 18px;
+}
+
+.providerMiniCard code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  opacity: 0.72;
+}
+
+/* Step 3: 8 Primitives Assembly Board */
+.primitivesAssemblyBoard {
+  border-radius: 26px;
+  background: rgba(24, 24, 27, 0.88);
+  border: 1px solid rgba(247, 243, 238, 0.14);
+  overflow: hidden;
+}
+
+.assemblyHeader {
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(247, 243, 238, 0.1);
+  display: flex;
+  align-items: center;
   justify-content: space-between;
-  gap: 14px;
-  min-height: 230px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
 }
 
-.primitiveCardTop {
-  padding: 14px 14px 0;
+.assemblyCloseBtn {
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: rgba(247, 243, 238, 0.1);
+  font-size: 11px;
 }
 
-.primitiveNameTag {
-  display: inline-block;
-  max-width: 100%;
-  box-sizing: border-box;
+.assemblyBody {
+  padding: 18px;
+}
+
+.assemblyPills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.assemblyPrimitivePill {
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(169, 148, 255, 0.16);
+  color: #e6dcff;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
   font-weight: 600;
-  line-height: 1.4;
-  color: var(--miyoo-iris-text);
-  background: var(--miyoo-iris-tint);
-  padding: 4px 10px;
+}
+
+/* Bottom-left frosted command bar */
+.workflowCmdBar {
+  position: absolute;
+  left: 20px;
+  bottom: 20px;
+  right: 176px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
   border-radius: 999px;
-  align-self: flex-start;
+  background: rgba(17, 14, 21, 0.76);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(247, 243, 238, 0.1);
+  overflow: hidden;
 }
 
-.primitiveDemoBox {
-  border-radius: 18px;
-  background: var(--miyoo-surface-tonal);
-  padding: 14px;
+.workflowCmdPrompt {
+  color: #a994ff;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
 }
 
-/* Section 4: Brand Portal Teaser & Quick Closing Split */
-.closingSplitGrid {
+.workflowCmdCode {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  color: rgba(247, 243, 238, 0.88);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Bottom-right seamless inverted-fillet concave notch */
+.workflowNotch {
+  --miyoo-notch-bg: var(--color-background-body, light-dark(#f7f3ee, #110e15));
+  --miyoo-notch-clear: light-dark(
+    rgba(247, 243, 238, 0),
+    rgba(17, 14, 21, 0)
+  );
+  position: absolute;
+  right: -1px;
+  bottom: -1px;
+  z-index: 4;
+  background: var(--miyoo-notch-bg);
+  padding: 14px 18px 12px 22px;
+  border-top-left-radius: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.workflowNotch::before {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: -20px;
+  width: 21px;
+  height: 21px;
+  background: radial-gradient(
+    circle 20px at 0 0,
+    var(--miyoo-notch-clear) 19.75px,
+    var(--miyoo-notch-bg) 20.5px
+  );
+  pointer-events: none;
+}
+
+.workflowNotch::after {
+  content: '';
+  position: absolute;
+  top: -20px;
+  right: 0;
+  width: 21px;
+  height: 21px;
+  background: radial-gradient(
+    circle 20px at 0 0,
+    var(--miyoo-notch-clear) 19.75px,
+    var(--miyoo-notch-bg) 20.5px
+  );
+  pointer-events: none;
+}
+
+.workflowNotchText {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: light-dark(#181320, #f7f3ee);
+  white-space: nowrap;
+}
+
+.workflowProgressTrack {
+  width: 62px;
+  height: 4px;
+  border-radius: 999px;
+  background: light-dark(rgba(24, 19, 32, 0.14), rgba(247, 243, 238, 0.16));
+  overflow: hidden;
+}
+
+.workflowProgressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: light-dark(#6d4cf6, #a994ff);
+  transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ============================================================================
+ * Screen 5: 3-Column Giant Softfocus Headings + Staggered Editorial Collage
+ * ========================================================================== */
+.collageSection {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.collageHeadingsGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 12px;
 }
 
 @media (min-width: 900px) {
-  .closingSplitGrid {
+  .collageHeadingsGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+.collageGiantWord {
+  margin: 0;
+  font-size: clamp(44px, 7.2vw, 108px);
+  line-height: 0.98;
+  letter-spacing: -0.045em;
+  font-weight: 500;
+  background: light-dark(
+    linear-gradient(180deg, #181320 0%, rgba(114, 106, 125, 0.56) 100%),
+    linear-gradient(180deg, #f7f3ee 0%, rgba(158, 149, 171, 0.45) 100%)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.collageVisualGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 36px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .collageVisualGrid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+}
+
+.collageCol {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .collageColProduct {
+    margin-top: 34px;
+  }
+
+  .collageColMotion {
+    margin-top: 12px;
+  }
+}
+
+.collageBrandAvatarCard {
+  border-radius: 26px;
+  background: light-dark(#ece6df, #1c1722);
+  padding: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 240px;
+}
+
+.collageAvatarImg {
+  width: 168px;
+  height: 168px;
+  object-fit: contain;
+}
+
+.collageBrandPlaque {
+  align-self: flex-end;
+  margin-top: -46px;
+  margin-right: 14px;
+  z-index: 2;
+  border-radius: 18px;
+  background: #181320;
+  color: #f7f3ee;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 18px 36px -14px rgba(17, 14, 21, 0.36);
+}
+
+.plaqueBadge {
+  padding: 4px 8px;
+  border-radius: 999px;
+  background: rgba(169, 148, 255, 0.22);
+  color: #a994ff;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.plaqueMetric {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+}
+
+.plaqueSub {
+  font-size: 12px;
+  color: rgba(247, 243, 238, 0.72);
+}
+
+.collageWorkbenchCard {
+  border-radius: 26px;
+  background: #141418;
+  color: #f4f4f5;
+  padding: 22px;
+  min-height: 250px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.workbenchCardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.workbenchCardTop code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: #a8a8b3;
+}
+
+.workbenchPrimitiveGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.workbenchPrimitiveChip {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(244, 244, 245, 0.09);
+  color: #f4f4f5;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 500;
+}
+
+.collageOliveOverlayCard {
+  align-self: flex-start;
+  margin-top: -38px;
+  margin-left: 14px;
+  z-index: 2;
+  border-radius: 18px;
+  background: #f0f0e0;
+  color: #222614;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 18px 34px -14px rgba(24, 19, 32, 0.25);
+}
+
+.oliveCardDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  background: #3e481d;
+  flex: none;
+}
+
+.collageOliveOverlayCard strong {
+  display: block;
+  font-size: 13px;
+}
+
+.collageOliveOverlayCard span {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: #5d6447;
+}
+
+.collageMotionCard {
+  border-radius: 26px;
+  min-height: 250px;
+  padding: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(
+      90% 90% at 30% 25%,
+      #a994ff 0%,
+      #6d4cf6 54%,
+      #27195c 100%
+    );
+}
+
+.collageMotionSticker {
+  width: 176px;
+  height: 176px;
+  object-fit: contain;
+  filter: drop-shadow(0 20px 30px rgba(24, 19, 32, 0.34));
+}
+
+.collageSwatchPillCard {
+  align-self: flex-start;
+  margin-top: -36px;
+  margin-left: 14px;
+  z-index: 2;
+  border-radius: 18px;
+  background: light-dark(#ffffff, #241e2c);
+  padding: 12px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  box-shadow: 0 18px 36px -14px rgba(24, 19, 32, 0.22);
+}
+
+.swatchDotsRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.swatchDotsRow span {
+  width: 22px;
+  height: 22px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 19, 32, 0.08);
+}
+
+.swatchPillCaption {
+  font-size: 12px;
+  font-weight: 600;
+  color: light-dark(#181320, #f7f3ee);
+}
+
+.collageEditorialCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 6px;
+}
+
+.collageEditorialCopy h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: light-dark(#181320, #f7f3ee);
+}
+
+.collageEditorialCopy p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.6;
+  color: light-dark(#726a7d, #9e95ab);
+}
+
+/* ============================================================================
+ * Screen 6: Full-Bleed Softfocus Closing Stage
+ * ========================================================================== */
+.closingStageSection {
+  position: relative;
+  border-radius: 36px;
+  overflow: hidden;
+  padding: clamp(36px, 6vw, 76px);
+  display: grid;
+  grid-template-columns: 1fr;
+  align-items: center;
+  gap: 32px;
+  background: light-dark(
+    linear-gradient(135deg, #f5f1ec 0%, #efeae4 48%, #e7e1ec 100%),
+    linear-gradient(135deg, #161120 0%, #1d162a 52%, #120e19 100%)
+  );
+}
+
+@media (min-width: 900px) {
+  .closingStageSection {
     grid-template-columns: 7fr 5fr;
   }
 }
 
-.brandPortalCard {
+.closingLightTrail {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: light-dark(
+    radial-gradient(
+      60% 80% at 78% 50%,
+      rgba(109, 76, 246, 0.16) 0%,
+      rgba(62, 72, 29, 0.08) 45%,
+      transparent 75%
+    ),
+    radial-gradient(
+      60% 80% at 78% 50%,
+      rgba(169, 148, 255, 0.22) 0%,
+      rgba(192, 203, 169, 0.1) 45%,
+      transparent 75%
+    )
+  );
+}
+
+.closingContentCol {
   position: relative;
-  border-radius: 36px;
-  background: var(--miyoo-surface-tonal);
-  padding: 18px;
+  z-index: 2;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
+  align-items: flex-start;
   gap: 20px;
-  overflow: hidden;
 }
 
-.brandPortalTop {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
-  padding: 14px 14px 0;
-}
-
-.brandPortalActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  padding: 0 14px 14px;
-}
-
-.quickStartCard {
-  border-radius: 36px;
-  background: light-dark(#302833, #231c2b);
-  color: #f7f3ee;
-  padding: clamp(24px, 3.5vw, 36px);
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 24px;
-}
-
-.quickStartTitle {
+.closingHeadline {
   margin: 0;
-  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
-  line-height: 1.2;
-  letter-spacing: -0.025em;
+  font-size: clamp(42px, 6vw, 90px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   font-weight: 600;
-  color: #f7f3ee;
 }
 
-.quickStartDesc {
-  margin: 8px 0 0;
-  font-size: 14.5px;
+.closingHeadlineInk {
+  color: light-dark(#181320, #f7f3ee);
+}
+
+.closingHeadlineMuted {
+  color: light-dark(#726a7d, #9e95ab);
+}
+
+.closingSubcopy {
+  margin: 0;
+  font-size: 15px;
   line-height: 1.6;
-  color: rgba(247, 243, 238, 0.74);
+  max-width: 44ch;
+  color: light-dark(#564e62, #b5acc2);
 }
 
-.lightOnDarkPill {
-  display: inline-flex;
+.closingActions {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 20px;
-  border-radius: 999px;
-  background: #f7f3ee;
-  color: #241d29;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.closingBrandLink {
   font-size: 14px;
   font-weight: 600;
+  color: light-dark(#181320, #f7f3ee);
   text-decoration: none;
-  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 180ms ease;
 }
 
-.lightOnDarkPill:hover {
-  transform: translateY(-1.5px);
+.closingBrandLink:hover {
+  opacity: 0.72;
 }
 
-.ghostOnDarkPill {
-  display: inline-flex;
+.closingVisualCol {
+  position: relative;
+  z-index: 2;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  min-height: 44px;
-  padding: 0 18px;
-  border-radius: 999px;
-  background: rgba(247, 243, 238, 0.12);
-  color: #f7f3ee;
-  font-size: 13.5px;
-  font-weight: 600;
-  text-decoration: none;
-  transition: background-color 180ms ease;
 }
 
-.ghostOnDarkPill:hover {
-  background: rgba(247, 243, 238, 0.2);
+.closingBuddyImg {
+  width: clamp(210px, 24vw, 320px);
+  height: auto;
+  object-fit: contain;
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  filter: drop-shadow(0 24px 36px rgba(24, 19, 32, 0.2));
 }
 
+/* ============================================================================
+ * Responsive Refinements (390px mobile / 768px tablet)
+ * ========================================================================== */
 @media (max-width: 767px) {
   .heroBackdropWrap {
-    padding: 6px 12px 12px;
+    padding: 6px 12px 6px;
   }
 
-  .heroStageSurface {
-    border-radius: 28px;
+  .heroStageSurface,
+  .workflowStageCanvas,
+  .closingStageSection {
+    border-radius: 26px;
   }
 
   .heroInnerLayout {
     padding: 0 20px;
-    gap: 18px;
+    gap: 16px;
   }
 
-  .heroActionRow {
-    width: 100%;
-  }
-
-  .primaryPillLink,
-  .secondaryPillLink {
-    flex: 1 1 auto;
-  }
-
-  .cliCopyPill {
+  .heroQuietCopyBtn {
     width: 100%;
     justify-content: space-between;
     font-size: 11.5px;
-    padding: 0 12px 0 14px;
-    gap: 8px;
   }
 
-  .fanStageShell,
-  .workflowPreviewStage,
-  .primitivesShell,
-  .brandPortalCard,
-  .quickStartCard {
-    border-radius: 26px;
+  .providerMountPreview {
+    grid-template-columns: 1fr;
+  }
+
+  .workflowCmdBar {
+    right: 20px;
+    bottom: 72px;
+  }
+
+  .deckArena {
+    min-height: 490px;
+  }
+
+  .rotatedDeckStack {
+    height: 390px;
   }
 }
 
+/* ============================================================================
+ * Reduced Motion Accessibility Override
+ * ========================================================================== */
 @media (prefers-reduced-motion: reduce) {
-  .primaryPillLink,
-  .secondaryPillLink,
-  .cliCopyPill,
-  .segmentedBtn,
-  .modeMiniToggle,
-  .miniSurfacePreview,
-  .subtleActionLink,
+  .softfocusCtaPill,
+  .softfocusChevrons,
+  .heroQuietCopyBtn,
+  .heroCardModeBtn,
+  .heroCardViewport,
+  .capabilityCard,
+  .capabilityCircleBtn,
   .circleControlBtn,
-  .workflowStepBtn,
-  .progressFill,
-  .lightOnDarkPill,
-  .ghostOnDarkPill {
+  .workflowStepCard,
+  .workflowStageGlow,
+  .workflowProgressFill,
+  .closingBrandLink {
     transition: none;
   }
 
-  .workflowStepBtnInactive {
+  .workflowStepCardInactive {
     filter: none;
   }
 
-  .primaryPillLink:hover,
-  .secondaryPillLink:hover,
-  .cliCopyPill:hover,
-  .modeMiniToggle:hover,
-  .subtleActionLink:hover,
-  .circleControlBtn:hover,
-  .lightOnDarkPill:hover {
+  .softfocusCtaPill:hover,
+  .softfocusCtaPill:hover .softfocusChevrons,
+  .capabilityCard:hover,
+  .capabilityCard:hover .capabilityCircleBtn,
+  .circleControlBtn:hover {
     transform: none;
   }
 }

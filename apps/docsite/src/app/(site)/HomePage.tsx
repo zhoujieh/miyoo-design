@@ -15,7 +15,7 @@ import {
 } from './_landing/miyoo/MiyooHeroStage';
 import {MiyooHomeSections} from './_landing/miyoo/MiyooHomeSections';
 
-const HERO_BAND_HEIGHT = 760;
+const HERO_BAND_HEIGHT = 820;
 
 const styles = stylex.create({
   // Wraps hero + showcase so the pin-and-cover stays bounded to this container
@@ -119,14 +119,15 @@ const styles = stylex.create({
     },
   },
   // Tonal Softfocus surface that glides smoothly over the pinned hero stage.
+  // Uses overflow: 'clip' (never 'hidden') so inner sticky stages pin cleanly.
   showcaseOverlay: {
     position: 'relative',
-    overflow: 'hidden',
+    overflow: 'clip',
     borderTopLeftRadius: '36px',
     borderTopRightRadius: '36px',
     backgroundColor: 'var(--color-background-body)',
-    boxShadow: '0 -20px 52px -16px rgba(17, 14, 21, 0.10)',
-    paddingBlockStart: 'calc(var(--spacing-12) * 1.35)',
+    boxShadow: '0 -20px 52px -16px rgba(17, 14, 21, 0.08)',
+    paddingBlockStart: 'calc(var(--spacing-12) * 1.4)',
     paddingBlockEnd: spacingVars['--spacing-12'],
     paddingInline: spacingVars['--spacing-5'],
     gap: 'var(--astryx-marketing-section-gap)',
