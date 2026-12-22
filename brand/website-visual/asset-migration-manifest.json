@@ -1,0 +1,133 @@
+{
+  "stage": "Milestone 2 · Stage 7 -> Stage 8 Migration Blueprint",
+  "issueRef": "#7 -> #8",
+  "generatedAt": "2026-12-21",
+  "shellThemeRefactor": {
+    "sourceFile": "apps/docsite/src/themes/astryxTheme.ts",
+    "constantsFile": "apps/docsite/src/constants.ts",
+    "brandCopyFile": "apps/docsite/src/lib/miyooBrand.ts",
+    "tokenReplacements": {
+      "--color-background-body": {
+        "from": "light-dark(#F8F4ED, #111112)",
+        "to": "light-dark(#F7F3EE, #221C26)"
+      },
+      "--color-background-surface": {
+        "from": "default neutral",
+        "to": "light-dark(#FFFFFF, #2C2532)"
+      },
+      "--color-text-primary": {
+        "from": "light-dark(#15110C, #DFE2E5)",
+        "to": "light-dark(#302833, #F7F3EE)"
+      },
+      "--color-brand": {
+        "from": "light-dark(#225BFF, #3D87FF)",
+        "to": "light-dark(#764FD1, #B091E2)"
+      },
+      "--color-accent": {
+        "from": "light-dark(#15110C, #DFE2E5)",
+        "to": "light-dark(#764FD1, #B091E2)"
+      },
+      "--radius-page": {
+        "from": "32px",
+        "to": "16px"
+      },
+      "--radius-container": {
+        "from": "16px",
+        "to": "16px"
+      },
+      "--radius-element": {
+        "from": "12px",
+        "to": "12px"
+      },
+      "--radius-inner": {
+        "from": "8px",
+        "to": "8px"
+      }
+    },
+    "socialLinksCleanup": {
+      "remove": [
+        "DISCORD_URL (discord.com/invite/XnsUcFykEP)",
+        "FACEBOOK_URL (facebook.com/astryxdesign)",
+        "INSTAGRAM_URL (instagram.com/astryxdesign)",
+        "THREADS_URL (threads.com/@astryxdesign)",
+        "X_URL (x.com/Astryxdesign)"
+      ],
+      "keep": [
+        "GITHUB_REPO (https://github.com/zhoujieh/miyoo-design)",
+        "Official WeChat QR modal (/images/miyoo-wechat-qr.jpg)"
+      ]
+    }
+  },
+  "publicAssetsAudit": {
+    "keepVerified": [
+      "apps/docsite/public/miyoo-mark.svg",
+      "apps/docsite/public/brand-icon.svg",
+      "apps/docsite/public/favicon.svg",
+      "apps/docsite/public/favicon.ico",
+      "apps/docsite/public/apple-touch-icon.png",
+      "apps/docsite/public/icon-192.png",
+      "apps/docsite/public/icon-512.png",
+      "apps/docsite/public/manifest.webmanifest",
+      "apps/docsite/public/miyoo-lockup-zh.svg",
+      "apps/docsite/public/miyoo-lockup-en.svg",
+      "apps/docsite/public/miyoo-social.png",
+      "apps/docsite/public/images/miyoo-wechat-qr.jpg"
+    ],
+    "deleteUpstreamPromo": [
+      "apps/docsite/public/images/Astryx-Banner.png",
+      "apps/docsite/public/hero-bg.png",
+      "apps/docsite/public/feature-brand.png",
+      "apps/docsite/public/feature-bug.png",
+      "apps/docsite/public/feature-cli.png",
+      "apps/docsite/public/feature-components.png",
+      "apps/docsite/public/feature-docs.png",
+      "apps/docsite/public/feature-measured-and-tested.png",
+      "apps/docsite/public/feature-templates.png",
+      "apps/docsite/public/discover-card-1.png",
+      "apps/docsite/public/discover-card-2.png",
+      "apps/docsite/public/discover-card-3.png",
+      "apps/docsite/public/discover-card-4.png",
+      "apps/docsite/public/FoundationsColors.png",
+      "apps/docsite/public/FoundationsIcons.png",
+      "apps/docsite/public/FoundationsShape.png",
+      "apps/docsite/public/FoundationsSpacing.png",
+      "apps/docsite/public/FoundationsTypogrpahy.png",
+      "apps/docsite/public/LibrariesCli.png",
+      "apps/docsite/public/LibrariesCore.png",
+      "apps/docsite/public/theme-butter-preview.png",
+      "apps/docsite/public/theme-gothic-preview.png",
+      "apps/docsite/public/theme-matcha-preview.png",
+      "apps/docsite/public/theme-neutral-preview.png",
+      "apps/docsite/public/theme-stone-preview.png",
+      "apps/docsite/public/theme-y2k-preview.png",
+      "apps/docsite/public/images/theme-*-picker*.png",
+      "apps/docsite/public/images/{butter,gothic,matcha,stone,y2k}/"
+    ],
+    "addForBrandRoute": [
+      "apps/docsite/public/brand/miyoo-social-en.png",
+      "apps/docsite/public/brand/brand-tokens.css",
+      "apps/docsite/public/brand/brand-tokens.json",
+      "apps/docsite/public/brand/avatars/illus-01..05-{light,dark}.svg",
+      "apps/docsite/public/brand/stickers/logo-buddy-01..08.webp",
+      "apps/docsite/public/brand/3d/miyoo-logo-buddy.glb"
+    ]
+  },
+  "routesAndMotion": {
+    "newRoutes": [
+      "apps/docsite/src/app/(site)/brand/page.tsx"
+    ],
+    "packagesToAddInStage8": [
+      "motion",
+      "lenis"
+    ],
+    "motionGovernance": {
+      "reducedMotionSupport": "mandatory",
+      "checkMotionRoles": "AST-094 compliant",
+      "defaultLooping": false
+    },
+    "deploymentGate": {
+      "vercelGitDeploymentEnabled": false,
+      "requireExplicitUserApproval": true
+    }
+  }
+}
