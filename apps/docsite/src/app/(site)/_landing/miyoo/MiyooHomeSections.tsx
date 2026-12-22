@@ -18,6 +18,7 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {useLocale} from '../../../../components/LocaleProvider';
+import {useThemeMode} from '../../../providers';
 import {
   motion,
   useMotionValue,
@@ -26,6 +27,7 @@ import {
   useSpring,
   type DragInfo,
 } from '../../../../lib/motionRuntime';
+import {MiyooSilkShaderCanvas} from './MiyooSilkShaderCanvas';
 import css from './miyooLanding.module.css';
 
 const ALL_EIGHT_PRIMITIVES = [
@@ -314,11 +316,15 @@ function ManifestoAndCapabilities({
 
               {card.variant === 'brand' && (
                 <div className={css.capVisualBrand}>
-                  <img
-                    src="/brand/stickers/logo-buddy-02-idea.webp"
-                    alt=""
-                    className={css.capBrandSticker}
-                  />
+                  <div className={css.capBrandSpecimen}>
+                    <span className={css.capBrandMark}>MiYoó</span>
+                    <div className={css.capBrandPaletteDots}>
+                      <i style={{background: '#6D4CF6'}} />
+                      <i style={{background: '#3E481D'}} />
+                      <i style={{background: '#18181B'}} />
+                      <i style={{background: '#D9D1C7'}} />
+                    </div>
+                  </div>
                 </div>
               )}
             </div>
@@ -908,9 +914,9 @@ function EditorialCollageSection() {
                   x2="340"
                   y2="70"
                   gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#6D4CF6" stopOpacity="0.4" />
-                  <stop offset="45%" stopColor="#A994FF" stopOpacity="1" />
-                  <stop offset="100%" stopColor="#C0CBA9" stopOpacity="0.9" />
+                  <stop offset="0%" stopColor="#6D4CF6" stopOpacity="0.45" />
+                  <stop offset="50%" stopColor="#6D4CF6" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#3E481D" stopOpacity="0.85" />
                 </linearGradient>
               </defs>
               {/* Concentric optical depth rings */}
@@ -918,24 +924,24 @@ function EditorialCollageSection() {
                 cx="236"
                 cy="92"
                 r="74"
-                stroke="#A994FF"
-                strokeOpacity="0.18"
+                stroke="#6D4CF6"
+                strokeOpacity="0.16"
                 strokeWidth="1"
               />
               <circle
                 cx="236"
                 cy="92"
                 r="48"
-                stroke="#A994FF"
-                strokeOpacity="0.28"
+                stroke="#6D4CF6"
+                strokeOpacity="0.24"
                 strokeWidth="1"
               />
               <circle
                 cx="236"
                 cy="92"
                 r="22"
-                stroke="#C0CBA9"
-                strokeOpacity="0.45"
+                stroke="#3E481D"
+                strokeOpacity="0.32"
                 strokeWidth="1.2"
               />
               {/* Rest baseline */}
@@ -944,8 +950,8 @@ function EditorialCollageSection() {
                 y1="92"
                 x2="340"
                 y2="92"
-                stroke="#F7F3EE"
-                strokeOpacity="0.14"
+                stroke="currentColor"
+                strokeOpacity="0.16"
                 strokeDasharray="3 5"
               />
               {/* Damped harmonic spring trajectory */}
@@ -957,8 +963,8 @@ function EditorialCollageSection() {
               />
               {/* Keyframe anchor nodes */}
               <circle cx="20" cy="168" r="4" fill="#6D4CF6" />
-              <circle cx="138" cy="56" r="4.5" fill="#A994FF" />
-              <circle cx="236" cy="92" r="5" fill="#F7F3EE" />
+              <circle cx="138" cy="56" r="4.5" fill="#8F78F8" />
+              <circle cx="236" cy="92" r="5" fill="#6D4CF6" />
             </svg>
 
             {/* Signature inset light brand swatch pill card */}
@@ -998,11 +1004,16 @@ function EditorialCollageSection() {
  * ========================================================================== */
 function ClosingFocusStage() {
   const {locale, t} = useLocale();
+  const {mode} = useThemeMode();
   const isZh = locale === 'zh-CN';
 
   return (
     <section className={css.closingStageSection}>
-      <div className={css.closingLightTrail} aria-hidden="true" />
+      <MiyooSilkShaderCanvas
+        variant="closing"
+        mode={mode === 'dark' ? 'dark' : 'light'}
+        className={css.closingSilkCanvas}
+      />
 
       <div className={css.closingContentCol}>
         <h2 className={css.closingHeadline}>
@@ -1033,55 +1044,6 @@ function ClosingFocusStage() {
           <Link href="/brand" className={css.closingBrandLink}>
             {isZh ? '探索品牌视觉中心 /brand' : 'Explore Brand Studio /brand'} →
           </Link>
-        </div>
-      </div>
-
-      <div className={css.closingVisualCol} aria-hidden="true">
-        <div className={css.closingOpticalStage}>
-          <div className={css.closingOpticalHalo} />
-          <svg
-            className={css.closingOpticalSvg}
-            viewBox="0 0 320 320"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <linearGradient
-                id="miyoo-closing-ring-1"
-                x1="36"
-                y1="36"
-                x2="284"
-                y2="284"
-                gradientUnits="userSpaceOnUse">
-                <stop offset="0%" stopColor="#6D4CF6" stopOpacity="0.52" />
-                <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.82" />
-                <stop offset="100%" stopColor="#3E481D" stopOpacity="0.34" />
-              </linearGradient>
-            </defs>
-            <circle
-              cx="160"
-              cy="160"
-              r="134"
-              stroke="url(#miyoo-closing-ring-1)"
-              strokeWidth="1.2"
-              strokeDasharray="2 6"
-            />
-            <circle
-              cx="160"
-              cy="160"
-              r="102"
-              stroke="url(#miyoo-closing-ring-1)"
-              strokeWidth="1.8"
-            />
-            <circle
-              cx="160"
-              cy="160"
-              r="64"
-              stroke="#A994FF"
-              strokeOpacity="0.45"
-              strokeWidth="1.2"
-            />
-            <circle cx="160" cy="160" r="5" fill="#6D4CF6" fillOpacity="0.72" />
-          </svg>
         </div>
       </div>
     </section>

@@ -96,11 +96,14 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     expect(html).toContain('canvasTheme');
     expect(html).toContain('110+');
     expect(html).not.toContain('/brand/stickers/logo-buddy-03-focus.webp');
+    expect(html).not.toContain('/brand/stickers/logo-buddy-02-idea.webp');
     expect(html).not.toContain('/brand/stickers/logo-buddy-04-ship.webp');
     expect(html).not.toContain('/brand/stickers/logo-buddy-01-ok.webp');
-    expect(html).toContain('miyoo-prism-arc-1');
+    expect(html).not.toContain('miyoo-prism-arc-1');
+    expect(html).not.toContain('miyoo-closing-ring-1');
+    expect(html).toContain('data-silk-shader="hero"');
+    expect(html).toContain('data-silk-shader="closing"');
     expect(html).toContain('miyoo-spring-stroke');
-    expect(html).toContain('miyoo-closing-ring-1');
     expect(html).toContain('多端风格，');
     expect(html).toContain('从主题令牌');
     expect(html).toContain('品牌色盘已锁定');
