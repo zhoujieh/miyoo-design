@@ -182,7 +182,11 @@ export function BrandStudioPage() {
       <header className={css.heroBanner}>
         <div className={css.topRightNotchBadge}>
           <span className={css.irisDot} aria-hidden="true" />
-          <span>Brand VI System v1.0 · Finalized</span>
+          <span>
+            {isZh
+              ? '品牌视觉规范 v1.0 · 定稿'
+              : 'Brand VI System v1.0 · Finalized'}
+          </span>
         </div>
 
         <span className={css.eyebrowPill}>
@@ -269,7 +273,7 @@ export function BrandStudioPage() {
               className={css.logoCanvas}
               style={{backgroundColor: logoBg, color: logoInk}}>
               <span
-                aria-label="MiYoo Graphic Mark"
+                aria-label={isZh ? '米由图形母版' : 'MiYoo Graphic Mark'}
                 className="miyoo-brand-mark"
                 style={{width: 68, height: 68}}
               />
@@ -364,7 +368,7 @@ export function BrandStudioPage() {
 
         {/* +7% Container Optical Lift Interactive Comparator */}
         <div className={css.opticalCompareCard}>
-          <div>
+          <div className={css.opticalCopyPad}>
             <span className={css.eyebrowPill} style={{marginBottom: 10}}>
               {isZh
                 ? '封闭容器光学准则 · +7% 上提'
@@ -654,7 +658,7 @@ export function BrandStudioPage() {
           {isZh ? '04 · 核心视觉红线速查' : '04 · Core Identity Guardrails'}
         </h2>
         <div className={css.guardrailGrid}>
-          <div className={css.tonalCard}>
+          <div className={css.guardrailCard}>
             <div style={{fontWeight: 600, fontSize: 15.5}}>
               {isZh
                 ? '1. 中英字标独立成套，不混锁'
@@ -673,7 +677,7 @@ export function BrandStudioPage() {
             </p>
           </div>
 
-          <div className={css.tonalCard}>
+          <div className={css.guardrailCard}>
             <div style={{fontWeight: 600, fontSize: 15.5}}>
               {isZh
                 ? '2. 曲率分层，拒绝幼态泡泡字'
@@ -692,7 +696,7 @@ export function BrandStudioPage() {
             </p>
           </div>
 
-          <div className={css.tonalCard}>
+          <div className={css.guardrailCard}>
             <div style={{fontWeight: 600, fontSize: 15.5}}>
               {isZh
                 ? '3. 母品牌与业务主题色彩解耦'

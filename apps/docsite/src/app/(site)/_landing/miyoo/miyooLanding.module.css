@@ -54,13 +54,18 @@
 
 /* Sculpted Softfocus top-left inverted-fillet notch badge */
 .heroTopNotch {
+  --miyoo-notch-bg: var(--color-background-body, var(--miyoo-bg-paper));
+  --miyoo-notch-clear: light-dark(
+    rgba(247, 243, 238, 0),
+    rgba(17, 14, 21, 0)
+  );
   position: absolute;
-  top: 0;
-  left: 0;
+  top: -1px;
+  left: -1px;
   z-index: 3;
-  background: var(--color-background-body);
-  padding: 10px 18px 12px 18px;
-  border-bottom-right-radius: 22px;
+  background: var(--miyoo-notch-bg);
+  padding: 11px 18px 12px 19px;
+  border-bottom-right-radius: 20px;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -75,12 +80,12 @@
   position: absolute;
   top: 0;
   right: -20px;
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   background: radial-gradient(
-    circle at 100% 100%,
-    transparent 20px,
-    var(--color-background-body) 20.5px
+    circle 20px at 21px 21px,
+    var(--miyoo-notch-clear) 19.75px,
+    var(--miyoo-notch-bg) 20.5px
   );
   pointer-events: none;
 }
@@ -90,12 +95,12 @@
   position: absolute;
   bottom: -20px;
   left: 0;
-  width: 20px;
-  height: 20px;
+  width: 21px;
+  height: 21px;
   background: radial-gradient(
-    circle at 100% 100%,
-    transparent 20px,
-    var(--color-background-body) 20.5px
+    circle 20px at 21px 21px,
+    var(--miyoo-notch-clear) 19.75px,
+    var(--miyoo-notch-bg) 20.5px
   );
   pointer-events: none;
 }
@@ -203,6 +208,8 @@
   align-items: center;
   gap: 10px;
   min-height: 46px;
+  max-width: 100%;
+  box-sizing: border-box;
   padding: 0 16px 0 18px;
   border-radius: 999px;
   border: none;
@@ -266,13 +273,13 @@
 .liveThemeStackCard {
   position: relative;
   border-radius: 26px;
-  padding: 16px;
+  padding: 8px;
   background: light-dark(rgba(255, 255, 255, 0.84), rgba(28, 23, 34, 0.86));
   backdrop-filter: blur(18px);
   box-shadow: 0 22px 50px -18px rgba(20, 14, 28, 0.16);
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .stackTabHeader {
@@ -280,6 +287,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding: 6px 6px 0;
 }
 
 .segmentedTrack {
@@ -339,19 +347,21 @@
 
 .miniSurfacePreview {
   border-radius: 18px;
-  padding: 14px;
+  padding: 8px;
   transition:
     background-color 280ms ease,
     color 280ms ease;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
 }
 
 .miniPreviewTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
+  padding: 4px 6px 0;
   font-size: 12px;
   font-weight: 600;
 }
@@ -382,8 +392,10 @@
 
 .miniActionBar {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
+  gap: 8px;
   padding-top: 4px;
 }
 
@@ -524,8 +536,8 @@
 .fanCardSlot {
   position: absolute;
   width: min(100%, 520px);
-  border-radius: 28px;
-  padding: clamp(20px, 3vw, 28px);
+  border-radius: 26px;
+  padding: 8px;
   box-sizing: border-box;
   box-shadow: 0 24px 54px -20px rgba(17, 14, 21, 0.22);
   will-change: transform, opacity, filter;
@@ -593,7 +605,7 @@
 .workflowStepBtn {
   text-align: left;
   border: none;
-  border-radius: 24px;
+  border-radius: 26px;
   padding: 20px 22px;
   background: transparent;
   cursor: pointer;
@@ -603,8 +615,15 @@
     filter 240ms ease;
 }
 
+.workflowStepBtnInactive {
+  opacity: 0.46;
+  filter: blur(0.6px);
+}
+
 .workflowStepBtnActive {
   background: var(--miyoo-surface-tonal);
+  opacity: 1;
+  filter: none;
 }
 
 .workflowStepNum {
@@ -634,15 +653,15 @@
 
 .workflowPreviewStage {
   position: relative;
-  border-radius: 32px;
+  border-radius: 36px;
   background: var(--miyoo-surface-tonal);
-  padding: clamp(20px, 3vw, 32px);
+  padding: 18px;
   overflow: hidden;
 }
 
 .workflowCodeBlock {
   margin: 0;
-  border-radius: 22px;
+  border-radius: 18px;
   padding: 20px;
   background: light-dark(#18141f, #130f18);
   color: #f3eef8;
@@ -703,18 +722,26 @@
   scroll-snap-align: start;
   border-radius: 26px;
   background: var(--miyoo-surface-elevated);
-  padding: 22px;
+  padding: 8px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
   min-height: 230px;
 }
 
+.primitiveCardTop {
+  padding: 14px 14px 0;
+}
+
 .primitiveNameTag {
+  display: inline-block;
+  max-width: 100%;
+  box-sizing: border-box;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.4;
   color: var(--miyoo-iris-text);
   background: var(--miyoo-iris-tint);
   padding: 4px 10px;
@@ -743,13 +770,13 @@
 
 .brandPortalCard {
   position: relative;
-  border-radius: 34px;
+  border-radius: 36px;
   background: var(--miyoo-surface-tonal);
-  padding: clamp(24px, 3.5vw, 38px);
+  padding: 18px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 24px;
+  gap: 20px;
   overflow: hidden;
 }
 
@@ -759,13 +786,21 @@
   align-items: center;
   justify-content: space-between;
   gap: 20px;
+  padding: 14px 14px 0;
+}
+
+.brandPortalActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 0 14px 14px;
 }
 
 .quickStartCard {
-  border-radius: 34px;
+  border-radius: 36px;
   background: light-dark(#302833, #231c2b);
   color: #f7f3ee;
-  padding: clamp(24px, 3.5vw, 38px);
+  padding: clamp(24px, 3.5vw, 36px);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -854,12 +889,47 @@
   .cliCopyPill {
     width: 100%;
     justify-content: space-between;
+    font-size: 11.5px;
+    padding: 0 12px 0 14px;
+    gap: 8px;
   }
 
   .fanStageShell,
+  .workflowPreviewStage,
   .primitivesShell,
   .brandPortalCard,
   .quickStartCard {
     border-radius: 26px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .primaryPillLink,
+  .secondaryPillLink,
+  .cliCopyPill,
+  .segmentedBtn,
+  .modeMiniToggle,
+  .miniSurfacePreview,
+  .subtleActionLink,
+  .circleControlBtn,
+  .workflowStepBtn,
+  .progressFill,
+  .lightOnDarkPill,
+  .ghostOnDarkPill {
+    transition: none;
+  }
+
+  .workflowStepBtnInactive {
+    filter: none;
+  }
+
+  .primaryPillLink:hover,
+  .secondaryPillLink:hover,
+  .cliCopyPill:hover,
+  .modeMiniToggle:hover,
+  .subtleActionLink:hover,
+  .circleControlBtn:hover,
+  .lightOnDarkPill:hover {
+    transform: none;
   }
 }

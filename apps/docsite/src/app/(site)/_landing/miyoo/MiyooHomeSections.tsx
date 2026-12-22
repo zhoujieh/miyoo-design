@@ -315,60 +315,65 @@ function ThemeFanDeck() {
                   color: card.ink,
                   zIndex: 10 - absRel,
                 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: 12,
-                    marginBottom: 14,
-                  }}>
-                  <div>
-                    <div
-                      style={{
-                        fontFamily: '"JetBrains Mono", ui-monospace, monospace',
-                        fontSize: 11.5,
-                        color: card.muted,
-                      }}>
-                      {card.importPath}
-                    </div>
-                    <h3
-                      style={{
-                        margin: '4px 0 0',
-                        fontSize: '1.25rem',
-                        fontWeight: 600,
-                      }}>
-                      {isZh ? card.titleZh : card.titleEn}
-                    </h3>
-                  </div>
-                  <span
+                <div style={{padding: '14px 14px 6px'}}>
+                  <div
                     style={{
-                      padding: '5px 12px',
-                      borderRadius: 999,
-                      fontSize: 12,
-                      fontWeight: 600,
-                      backgroundColor: card.accent,
-                      color: card.onAccent,
+                      display: 'flex',
+                      flexWrap: 'wrap',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      gap: 10,
+                      marginBottom: 12,
                     }}>
-                    {card.exportName}
-                  </span>
-                </div>
+                    <div style={{minWidth: 0}}>
+                      <div
+                        style={{
+                          fontFamily:
+                            '"JetBrains Mono", ui-monospace, monospace',
+                          fontSize: 11.5,
+                          color: card.muted,
+                          overflowWrap: 'anywhere',
+                        }}>
+                        {card.importPath}
+                      </div>
+                      <h3
+                        style={{
+                          margin: '4px 0 0',
+                          fontSize: '1.25rem',
+                          fontWeight: 600,
+                        }}>
+                        {isZh ? card.titleZh : card.titleEn}
+                      </h3>
+                    </div>
+                    <span
+                      style={{
+                        padding: '5px 12px',
+                        borderRadius: 999,
+                        fontSize: 12,
+                        fontWeight: 600,
+                        backgroundColor: card.accent,
+                        color: card.onAccent,
+                      }}>
+                      {card.exportName}
+                    </span>
+                  </div>
 
-                <p
-                  style={{
-                    margin: '0 0 16px',
-                    fontSize: 13.5,
-                    lineHeight: 1.55,
-                    color: card.muted,
-                  }}>
-                  {isZh ? card.summaryZh : card.summaryEn}
-                </p>
+                  <p
+                    style={{
+                      margin: '0 0 10px',
+                      fontSize: 13.5,
+                      lineHeight: 1.55,
+                      color: card.muted,
+                    }}>
+                    {isZh ? card.summaryZh : card.summaryEn}
+                  </p>
+                </div>
 
                 <div
                   style={{
                     borderRadius: 18,
                     backgroundColor: card.surface,
-                    padding: 14,
+                    padding: 12,
                     display: 'flex',
                     flexDirection: 'column',
                     gap: 8,
@@ -461,8 +466,7 @@ npx @astryxdesign/cli theme build themes/canvas/canvasTheme.ts`,
       num: '02',
       titleZh: `挂载 MiYooProvider 驱动 ${coreComponentCount}+ 组件`,
       titleEn: `Mount MiYooProvider across ${coreComponentCount}+ components`,
-      descZh:
-        '引入预编译主题 CSS 并包裹 MiYooProvider，超过 110 个无障碍基础组件自动适配明暗模式与间距规范。',
+      descZh: `引入预编译主题 CSS 并包裹 MiYooProvider，超过 ${coreComponentCount} 个无障碍基础组件自动适配明暗模式与间距规范。`,
       descEn:
         'Import prebuilt theme CSS and wrap with MiYooProvider to theme every core component with automatic light/dark support.',
       fileLabel: 'app/providers.tsx',
@@ -531,11 +535,7 @@ export function App() {
                   role="tab"
                   aria-selected={selected}
                   onClick={() => setActiveStep(idx)}
-                  className={`${css.workflowStepBtn} ${selected ? css.workflowStepBtnActive : ''}`}
-                  style={{
-                    opacity: selected ? 1 : 0.46,
-                    filter: selected ? 'none' : 'blur(0.6px)',
-                  }}>
+                  className={`${css.workflowStepBtn} ${selected ? css.workflowStepBtnActive : css.workflowStepBtnInactive}`}>
                   <span className={css.workflowStepNum}>STEP {step.num}</span>
                   <span className={css.workflowStepTitle}>
                     {isZh ? step.titleZh : step.titleEn}
@@ -571,7 +571,7 @@ export function App() {
               }}>
               {current.fileLabel}
             </span>
-            <span>Apache-2.0 · React 19</span>
+            <span>Apache-2.0 · @astryxdesign/core 0.7.28 · React 19</span>
           </div>
 
           <pre className={css.workflowCodeBlock}>
@@ -668,7 +668,7 @@ function WorkbenchPrimitivesRail() {
         <div ref={railRef} className={css.primitivesRail}>
           {/* Card 1: Segmented */}
           <article className={css.primitiveCard}>
-            <div>
+            <div className={css.primitiveCardTop}>
               <span className={css.primitiveNameTag}>Segmented</span>
               <p
                 style={{
@@ -712,9 +712,9 @@ function WorkbenchPrimitivesRail() {
 
           {/* Card 2: PanelShell + PanelHeader + PanelBody + PanelClose */}
           <article className={css.primitiveCard}>
-            <div>
+            <div className={css.primitiveCardTop}>
               <span className={css.primitiveNameTag}>
-                PanelShell · Header · Body · Close
+                PanelShell · PanelHeader · PanelBody · PanelClose
               </span>
               <p
                 style={{
@@ -772,7 +772,7 @@ function WorkbenchPrimitivesRail() {
 
           {/* Card 3: ToolCapsule */}
           <article className={css.primitiveCard}>
-            <div>
+            <div className={css.primitiveCardTop}>
               <span className={css.primitiveNameTag}>ToolCapsule</span>
               <p
                 style={{
@@ -835,7 +835,7 @@ function WorkbenchPrimitivesRail() {
 
           {/* Card 4: SectionHeader + ListRow */}
           <article className={css.primitiveCard}>
-            <div>
+            <div className={css.primitiveCardTop}>
               <span className={css.primitiveNameTag}>
                 SectionHeader · ListRow
               </span>
@@ -863,36 +863,37 @@ function WorkbenchPrimitivesRail() {
                 }}>
                 {isZh ? '已导出主题' : 'EXPORTED THEMES'}
               </div>
-              {['miyooTheme (微柚相册)', 'canvasTheme (UX Canvas)'].map(
-                (label, idx) => (
-                  <button
-                    key={label}
-                    type="button"
-                    onClick={() => setActiveRow(idx)}
-                    style={{
-                      width: '100%',
-                      border: 'none',
-                      borderRadius: 10,
-                      padding: '6px 10px',
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'space-between',
-                      fontSize: 12,
-                      fontWeight: activeRow === idx ? 600 : 400,
-                      cursor: 'pointer',
-                      background:
-                        activeRow === idx
-                          ? 'var(--miyoo-surface-elevated)'
-                          : 'transparent',
-                      color: 'var(--miyoo-ink-primary)',
-                    }}>
-                    <span>{label}</span>
-                    <span style={{color: 'var(--miyoo-iris-primary)'}}>
-                      {activeRow === idx ? '●' : '○'}
-                    </span>
-                  </button>
-                ),
-              )}
+              {(isZh
+                ? ['miyooTheme (微柚相册)', 'canvasTheme (UX Canvas)']
+                : ['miyooTheme (MiYoo Album)', 'canvasTheme (UX Canvas)']
+              ).map((label, idx) => (
+                <button
+                  key={label}
+                  type="button"
+                  onClick={() => setActiveRow(idx)}
+                  style={{
+                    width: '100%',
+                    border: 'none',
+                    borderRadius: 10,
+                    padding: '6px 10px',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    fontSize: 12,
+                    fontWeight: activeRow === idx ? 600 : 400,
+                    cursor: 'pointer',
+                    background:
+                      activeRow === idx
+                        ? 'var(--miyoo-surface-elevated)'
+                        : 'transparent',
+                    color: 'var(--miyoo-ink-primary)',
+                  }}>
+                  <span>{label}</span>
+                  <span style={{color: 'var(--miyoo-iris-primary)'}}>
+                    {activeRow === idx ? '●' : '○'}
+                  </span>
+                </button>
+              ))}
             </div>
           </article>
         </div>
@@ -954,7 +955,7 @@ function BrandPortalAndCta({coreComponentCount}: {coreComponentCount: number}) {
 
           <div
             style={{
-              borderRadius: 24,
+              borderRadius: 18,
               background: 'var(--miyoo-surface-elevated)',
               padding: '12px 16px',
               display: 'flex',
@@ -978,7 +979,7 @@ function BrandPortalAndCta({coreComponentCount}: {coreComponentCount: number}) {
           </div>
         </div>
 
-        <div style={{display: 'flex', flexWrap: 'wrap', gap: 10}}>
+        <div className={css.brandPortalActions}>
           <Link href="/brand" className={css.primaryPillLink}>
             {isZh ? '进入品牌栏目' : 'Explore Brand Studio'} →
           </Link>

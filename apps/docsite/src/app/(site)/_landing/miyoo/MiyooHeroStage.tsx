@@ -462,13 +462,13 @@ export function LiveDualThemeCard({layoutScope}: {layoutScope: string}) {
               backgroundColor: palette.badge,
               color: palette.ink,
             }}>
-            {previewDark ? 'Dark' : 'Light'}
+            {previewDark ? (isZh ? '深色' : 'Dark') : isZh ? '浅色' : 'Light'}
           </span>
         </div>
 
         <div
           style={{
-            borderRadius: 12,
+            borderRadius: 10,
             padding: '10px 12px',
             backgroundColor: palette.surface,
             display: 'flex',
@@ -498,6 +498,8 @@ export function LiveDualThemeCard({layoutScope}: {layoutScope: string}) {
                 fontFamily: '"JetBrains Mono", ui-monospace, monospace',
                 fontSize: 11,
                 color: palette.muted,
+                overflowWrap: 'anywhere',
+                minWidth: 0,
               }}>
               {spec.importSubpath}
             </span>
