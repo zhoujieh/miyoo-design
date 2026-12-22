@@ -52,3 +52,4 @@ Codex 技能引用原 Claude 协议，原文随上游保留；MiYoo 的范围和
 - Issue 与看板约定（仅在使用 Issue/里程碑时遵守，不强制日常小改建单）：沿用 MiYoo 统一 9 个全中文标签（`需求`/`缺陷`、`已排期`、`待开发`/`开发中`/`评审中`/`待验收`、`高优先`/`阻塞`）；挂入 Milestone 同步加 `已排期`、移出版本同步摘掉，正常关单保留作记录。
 - 对应看板：GitHub Project #2「MiYoo Design」（`PVT_kwHOALfIWM4BwuPW`，Status 字段 `PVTSSF_lAHOALfIWM4BwuPWzhupZE0`：`待定池=2c6dac9b`、`待开发=257e8f4d`、`开发中=e64d7ad4`、`评审中=5c074457`、`待验收=f91ad870`、`已完成=9380835a`）。
 - 切换状态时同步更新互斥标签、看板列与 Orca 工作区状态（`开发中`/`in-progress`、`评审中`/`in-review`、`待验收`/`in-review --unread`、`已完成`/`completed`）。
+- **分支与提交规范（MiYoo 全线统一）**：唯一常驻主干 `main`（禁强推）；任务切短分支（`version/v<x.y.z>`、`hotfix/v<x.y.z>`、`feat|fix|refactor|brand|docs/<topic>`，上游升级专用 `upstream/astryx-v<x.y.z>`）且合入即删，编码 Worker 严禁直推 `main`；提交格式 `<type>(<scope>): <中文简述> (Refs #<n>)`（`type` 限于 `feat/fix/perf/refactor/style/docs/test/chore`，过程提交禁写 `Closes/Fixes #n`）。
