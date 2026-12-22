@@ -1384,8 +1384,43 @@
       "aliases": []
     },
     {
+      "name": "component-zhoujieh-miyoo-design-list-row",
+      "path": "components/zhoujieh-miyoo-design/list-row",
+      "aliases": []
+    },
+    {
       "name": "component-zhoujieh-miyoo-design-mi-yoo-provider",
       "path": "components/zhoujieh-miyoo-design/mi-yoo-provider",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-panel-body",
+      "path": "components/zhoujieh-miyoo-design/panel-body",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-panel-header",
+      "path": "components/zhoujieh-miyoo-design/panel-header",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-panel-shell",
+      "path": "components/zhoujieh-miyoo-design/panel-shell",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-section-header",
+      "path": "components/zhoujieh-miyoo-design/section-header",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-segmented",
+      "path": "components/zhoujieh-miyoo-design/segmented",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-tool-capsule",
+      "path": "components/zhoujieh-miyoo-design/tool-capsule",
       "aliases": []
     },
     {
