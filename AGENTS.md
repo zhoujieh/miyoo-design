@@ -49,3 +49,6 @@ Codex 技能引用原 Claude 协议，原文随上游保留；MiYoo 的范围和
 - 网站独立部署在 Vercel 的 `weux / miyoo-design` 项目，生产分支为 `main`。按用户最新要求，根目录及 `apps/docsite/vercel.json` 的 `git.deploymentEnabled` 统一保持 `false`，关闭所有分支的 Git 自动部署。Git 推送只同步代码；仅在用户明确要求部署时才执行对应部署，不因推送自动恢复部署开关。核对目标提交和部署状态，不把代码合并或构建通过视为全站汉化完成；历史暂停及质量标准见 `docs/i18n/offline-fix-20261108.md`。不误操作旧 WEUX 或产品站点，不修改 Vercel 访问保护。
 - 网站使用 `miyoo:site` / `miyoo:site:build` 固定读取本仓库资产，不切到上游 `latest` 公开包快照。生产与预览都保持 Vercel Authentication `All Deployments`；`noindex` 不是访问控制。域名、区域和环境配置见 `docs/部署与访问.md`。设计站发布与产品组件包升级、产品发布分别执行。
 - 子代理默认 Luna（`gpt-6-luna`），显式推理等级、任务自包含、按文件职责分工；主代理复核后统一同步。
+- Issue 与看板约定（仅在使用 Issue/里程碑时遵守，不强制日常小改建单）：沿用 MiYoo 统一 9 个全中文标签（`需求`/`缺陷`、`已排期`、`待开发`/`开发中`/`评审中`/`待验收`、`高优先`/`阻塞`）；挂入 Milestone 同步加 `已排期`、移出版本同步摘掉，正常关单保留作记录。
+- 对应看板：GitHub Project #2「MiYoo Design」（`PVT_kwHOALfIWM4BwuPW`，Status 字段 `PVTSSF_lAHOALfIWM4BwuPWzhupZE0`：`待定池=2c6dac9b`、`待开发=257e8f4d`、`开发中=e64d7ad4`、`评审中=5c074457`、`待验收=f91ad870`、`已完成=9380835a`）。
+- 切换状态时同步更新互斥标签、看板列与 Orca 工作区状态（`开发中`/`in-progress`、`评审中`/`in-review`、`待验收`/`in-review --unread`、`已完成`/`completed`）。
