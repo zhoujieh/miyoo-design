@@ -1,0 +1,91 @@
+/* MiYoo｜米由设计 · Master Brand Foundation Tokens v1.1 (Iris Balanced)
+ * Scope: 母品牌视觉识别、官网、传播物料与设计系统文档
+ * Notice: 与业务产品 UI 主题 miyooTheme（微柚相册）及 canvasTheme（UX Canvas）严格解耦。
+ */
+:root {
+  /* Core Brand Palette */
+  --miyoo-brand-plum-ink: #302833;
+  --miyoo-brand-iris-soft: #B091E2;
+  --miyoo-brand-iris-primary: #764FD1;
+  --miyoo-brand-warm-paper: #F7F3EE;
+  --miyoo-brand-dark-plum: #221C26;
+
+  /* Iris Balanced Tonal Ramp (S55–59%) */
+  --miyoo-iris-50: #F7F4FD;
+  --miyoo-iris-100: #F1ECFC;
+  --miyoo-iris-200: #DFD3F7;
+  --miyoo-iris-300: #B091E2;
+  --miyoo-iris-400: #926EDA;
+  --miyoo-iris-500: #764FD1;
+  --miyoo-iris-600: #623BB7;
+  --miyoo-iris-700: #522E9E;
+  --miyoo-iris-800: #3E2178;
+  --miyoo-iris-900: #2A1552;
+
+  /* Neutral Plum Tonal Ramp */
+  --miyoo-plum-0: #FFFFFF;
+  --miyoo-plum-50: #FAF8F5;
+  --miyoo-plum-100: #F7F3EE;
+  --miyoo-plum-200: #EAE4DC;
+  --miyoo-plum-300: #D6CEC5;
+  --miyoo-plum-400: #A398A6;
+  --miyoo-plum-500: #6E6275;
+  --miyoo-plum-600: #55495C;
+  --miyoo-plum-700: #3D3342;
+  --miyoo-plum-800: #302833;
+  --miyoo-plum-900: #221C26;
+  --miyoo-plum-950: #17131A;
+
+  /* Semantic Surfaces & Ink (Light Mode Default) */
+  --miyoo-surface-canvas: var(--miyoo-plum-100);
+  --miyoo-surface-elevated: var(--miyoo-plum-0);
+  --miyoo-surface-brand-band: var(--miyoo-iris-300);
+  --miyoo-surface-subtle-tint: var(--miyoo-iris-100);
+  --miyoo-ink-primary: var(--miyoo-plum-800);
+  --miyoo-ink-secondary: var(--miyoo-plum-600);
+  --miyoo-ink-muted: var(--miyoo-plum-500);
+  --miyoo-border-hairline: var(--miyoo-plum-200);
+  --miyoo-accent-primary: var(--miyoo-iris-500);
+  --miyoo-accent-soft: var(--miyoo-iris-300);
+  --miyoo-accent-text: var(--miyoo-iris-700);
+
+  /* Typography Stacks */
+  --miyoo-font-display: 'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --miyoo-font-editorial: 'Newsreader', 'Source Serif 4', 'Songti SC', Georgia, serif;
+  --miyoo-font-body: 'Plus Jakarta Sans', 'Inter', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
+  --miyoo-font-mono: 'Google Sans Code', 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace;
+
+  /* Brand Curvature Tokens */
+  --miyoo-radius-panel: 16px;
+  --miyoo-radius-media: 12px;
+  --miyoo-radius-badge: 8px;
+  --miyoo-radius-sharp: 0px;
+}
+
+[data-theme="dark"] {
+  --miyoo-surface-canvas: var(--miyoo-plum-900);
+  --miyoo-surface-elevated: #2C2532;
+  --miyoo-surface-brand-band: var(--miyoo-iris-800);
+  --miyoo-surface-subtle-tint: var(--miyoo-iris-900);
+  --miyoo-ink-primary: var(--miyoo-plum-100);
+  --miyoo-ink-secondary: var(--miyoo-iris-200);
+  --miyoo-ink-muted: var(--miyoo-iris-300);
+  --miyoo-border-hairline: var(--miyoo-plum-700);
+  --miyoo-accent-primary: var(--miyoo-iris-300);
+  --miyoo-accent-text: var(--miyoo-iris-200);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --miyoo-surface-canvas: var(--miyoo-plum-900);
+    --miyoo-surface-elevated: #2C2532;
+    --miyoo-surface-brand-band: var(--miyoo-iris-800);
+    --miyoo-surface-subtle-tint: var(--miyoo-iris-900);
+    --miyoo-ink-primary: var(--miyoo-plum-100);
+    --miyoo-ink-secondary: var(--miyoo-iris-200);
+    --miyoo-ink-muted: var(--miyoo-iris-300);
+    --miyoo-border-hairline: var(--miyoo-plum-700);
+    --miyoo-accent-primary: var(--miyoo-iris-300);
+    --miyoo-accent-text: var(--miyoo-iris-200);
+  }
+}

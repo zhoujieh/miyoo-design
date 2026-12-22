@@ -121,6 +121,7 @@ const NAV_ITEMS = [
   {key: 'templates', label: 'Templates', href: '/templates'},
   {key: 'themes', label: 'Themes', href: '/themes'},
   {key: 'playground', label: 'Playground', href: '/playground'},
+  {key: 'brand', label: 'Brand', href: '/brand'},
 ] as const;
 
 export function SharedTopNav() {
@@ -195,6 +196,9 @@ export function SharedTopNav() {
     }
     if (pathname.startsWith('/playground')) {
       return 'playground';
+    }
+    if (pathname.startsWith('/brand')) {
+      return 'brand';
     }
     return undefined;
   };

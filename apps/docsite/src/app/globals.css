@@ -39,11 +39,23 @@
      20%-alpha saturated wash that prints too vivid against the showcase's
      white surface; this gives the cards a soft pastel band the eye reads
      as a single related group. */
-  --astryx-marketing-feature-card-bg: light-dark(#e6f0ff, #1a2333);
+  --astryx-marketing-feature-card-bg: light-dark(#ECE6DF, #1C1722);
+
+  /* MiYoo Softfocus tonal surfaces & Iris Balanced kinetic accents */
+  --miyoo-bg-paper: light-dark(#F7F3EE, #110E15);
+  --miyoo-surface-tonal: light-dark(#ECE6DF, #1C1722);
+  --miyoo-surface-elevated: light-dark(#FFFFFF, #241E2C);
+  --miyoo-surface-deep: light-dark(#E3DDD4, #2B2435);
+  --miyoo-ink-primary: light-dark(#302833, #F7F3EE);
+  --miyoo-ink-secondary: light-dark(#5C5063, #B7ACBF);
+  --miyoo-ink-muted: light-dark(#85788D, #84788E);
+  --miyoo-iris-primary: light-dark(#764FD1, #B091E2);
+  --miyoo-iris-text: light-dark(#522E9E, #CEB8F4);
+  --miyoo-iris-tint: light-dark(rgba(118, 79, 209, 0.11), rgba(176, 145, 226, 0.15));
 
   /* Spacing between major home-page sections (the Astryx scale tops out at 48px,
      too tight for a section break). Shrinks on mobile (below). */
-  --astryx-marketing-section-gap: 100px;
+  --astryx-marketing-section-gap: 96px;
 }
 
 @media (max-width: 767px) {

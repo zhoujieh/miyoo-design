@@ -1115,7 +1115,10 @@ export default defineConfig(
   // that runs in Node, and their components load images and platform modules
   // with `require`, the way React Native resolves assets.
   {
-    files: ['packages/react-native/**/*.{js,cjs}', 'packages/react-native-expo/**/*.{js,cjs}'],
+    files: [
+      'packages/react-native/**/*.{js,cjs}',
+      'packages/react-native-expo/**/*.{js,cjs}',
+    ],
     languageOptions: {
       sourceType: 'commonjs',
       globals: {
@@ -1144,7 +1147,10 @@ export default defineConfig(
     },
   },
   {
-    files: ['packages/react-native/**/*.{js,cjs,ts,tsx}', 'packages/react-native-expo/**/*.{js,cjs,ts,tsx}'],
+    files: [
+      'packages/react-native/**/*.{js,cjs,ts,tsx}',
+      'packages/react-native-expo/**/*.{js,cjs,ts,tsx}',
+    ],
     plugins: {
       'react-hooks': reactHooks,
     },
@@ -1159,7 +1165,10 @@ export default defineConfig(
   // applies at full strength, so new drift of other kinds is an error from
   // the first push. Remove an entry here as its backlog closes.
   {
-    files: ['packages/react-native/**/*.{js,cjs,ts,tsx}', 'packages/react-native-expo/**/*.{js,cjs,ts,tsx}'],
+    files: [
+      'packages/react-native/**/*.{js,cjs,ts,tsx}',
+      'packages/react-native-expo/**/*.{js,cjs,ts,tsx}',
+    ],
     rules: {
       '@typescript-eslint/no-explicit-any': 'warn',
       'react-hooks/exhaustive-deps': 'warn',
@@ -1273,6 +1282,12 @@ export default defineConfig(
       'apps/docsite/e2e/components-localization.spec.ts',
       'apps/docsite/e2e/templates-localization.spec.ts',
       'apps/docsite/e2e/preview-apps-localization.spec.ts',
+      'apps/docsite/src/lib/motionRuntime.tsx',
+      'apps/docsite/src/components/miyooAvatarPresets.ts',
+      'apps/docsite/src/components/MiyooAvatar.tsx',
+      'apps/docsite/src/app/(site)/_landing/miyoo/**/*.{ts,tsx}',
+      'apps/docsite/src/app/(site)/brand/**/*.{ts,tsx}',
+      'apps/docsite/src/__tests__/miyoo-home-and-brand.test.tsx',
     ],
     ignores: ['**/*.d.ts', '**/dist/**'],
     rules: {

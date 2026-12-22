@@ -1,0 +1,865 @@
+/* Copyright (c) MiYoo. */
+
+/* Softfocus tonal borderless architecture & responsive multi-device layout */
+
+.heroBackdropWrap {
+  width: 100%;
+  height: 100%;
+  padding: 8px 16px 16px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: stretch;
+}
+
+.heroStageSurface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: 36px;
+  overflow: hidden;
+  background: light-dark(
+    radial-gradient(
+      120% 100% at 18% 15%,
+      #f5efe7 0%,
+      #ece4da 52%,
+      #e6deec 100%
+    ),
+    radial-gradient(120% 100% at 18% 15%, #1d1726 0%, #15111c 56%, #211931 100%)
+  );
+  transform-origin: center top;
+  will-change: transform, opacity;
+}
+
+.fluidCanvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  pointer-events: none;
+}
+
+.heroGrainOverlay {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    135.4deg,
+    transparent 32%,
+    light-dark(rgba(255, 255, 255, 0.34), rgba(176, 145, 226, 0.09)) 49%,
+    transparent 66%
+  );
+  mix-blend-mode: normal;
+}
+
+/* Sculpted Softfocus top-left inverted-fillet notch badge */
+.heroTopNotch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  background: var(--color-background-body);
+  padding: 10px 18px 12px 18px;
+  border-bottom-right-radius: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--miyoo-ink-secondary);
+  letter-spacing: -0.01em;
+}
+
+.heroTopNotch::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -20px;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(
+    circle at 100% 100%,
+    transparent 20px,
+    var(--color-background-body) 20.5px
+  );
+  pointer-events: none;
+}
+
+.heroTopNotch::before {
+  content: '';
+  position: absolute;
+  bottom: -20px;
+  left: 0;
+  width: 20px;
+  height: 20px;
+  background: radial-gradient(
+    circle at 100% 100%,
+    transparent 20px,
+    var(--color-background-body) 20.5px
+  );
+  pointer-events: none;
+}
+
+.irisPulseDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--miyoo-iris-primary);
+  box-shadow: 0 0 0 4px var(--miyoo-iris-tint);
+  flex: none;
+}
+
+/* Hero inner content grid: left/center editorial headline, bottom-right live stack */
+.heroInnerLayout {
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 0 28px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  gap: 22px;
+  pointer-events: none;
+}
+
+.heroInteractiveBlock {
+  pointer-events: auto;
+}
+
+.heroDisplayTitle {
+  margin: 0;
+  max-width: 740px;
+  font-size: clamp(2.25rem, 4.6vw, 4.2rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  color: var(--miyoo-ink-secondary);
+}
+
+.heroDisplayEmphasis {
+  color: var(--miyoo-ink-primary);
+}
+
+.heroFactsLine {
+  margin: 0;
+  font-size: clamp(0.92rem, 1.15vw, 1.05rem);
+  line-height: 1.55;
+  color: var(--miyoo-ink-secondary);
+  max-width: 580px;
+}
+
+.heroActionRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  pointer-events: auto;
+}
+
+.primaryPillLink,
+.secondaryPillLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    opacity 200ms ease;
+}
+
+.primaryPillLink {
+  background: var(--miyoo-ink-primary);
+  color: var(--miyoo-bg-paper);
+}
+
+.primaryPillLink:hover {
+  transform: translateY(-1.5px);
+  opacity: 0.92;
+}
+
+.secondaryPillLink {
+  background: light-dark(rgba(255, 255, 255, 0.72), rgba(36, 30, 44, 0.76));
+  backdrop-filter: blur(12px);
+  color: var(--miyoo-ink-primary);
+}
+
+.secondaryPillLink:hover {
+  transform: translateY(-1.5px);
+  background: light-dark(rgba(255, 255, 255, 0.94), rgba(46, 38, 56, 0.92));
+}
+
+.cliCopyPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 46px;
+  padding: 0 16px 0 18px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 12.5px;
+  color: var(--miyoo-ink-secondary);
+  background: light-dark(rgba(247, 243, 238, 0.78), rgba(17, 14, 21, 0.68));
+  backdrop-filter: blur(12px);
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease;
+}
+
+.cliCopyPill:hover {
+  transform: translateY(-1px);
+  background: light-dark(rgba(255, 255, 255, 0.92), rgba(28, 23, 34, 0.88));
+}
+
+.cliCopyBadge {
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--miyoo-iris-tint);
+  color: var(--miyoo-iris-text);
+}
+
+/* Desktop bottom-right floating live dual-theme workbench card */
+.desktopFloatingDock {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .desktopFloatingDock {
+    display: block;
+    position: absolute;
+    right: 36px;
+    bottom: 36px;
+    width: 356px;
+    z-index: 4;
+    pointer-events: auto;
+  }
+}
+
+.mobileFloatingDock {
+  display: block;
+  width: 100%;
+  max-width: 460px;
+  margin-top: 8px;
+  pointer-events: auto;
+}
+
+@media (min-width: 1024px) {
+  .mobileFloatingDock {
+    display: none;
+  }
+}
+
+.liveThemeStackCard {
+  position: relative;
+  border-radius: 26px;
+  padding: 16px;
+  background: light-dark(rgba(255, 255, 255, 0.84), rgba(28, 23, 34, 0.86));
+  backdrop-filter: blur(18px);
+  box-shadow: 0 22px 50px -18px rgba(20, 14, 28, 0.16);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.stackTabHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.segmentedTrack {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px;
+  border-radius: 999px;
+  background: var(--miyoo-surface-tonal);
+  position: relative;
+}
+
+.segmentedBtn {
+  position: relative;
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--miyoo-ink-secondary);
+  cursor: pointer;
+  z-index: 1;
+  transition: color 180ms ease;
+}
+
+.segmentedBtnActive {
+  color: var(--miyoo-ink-primary);
+}
+
+.segmentedActivePill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--miyoo-surface-elevated);
+  box-shadow: 0 2px 8px rgba(20, 14, 28, 0.08);
+  z-index: -1;
+}
+
+.modeMiniToggle {
+  border: none;
+  background: var(--miyoo-surface-tonal);
+  color: var(--miyoo-ink-secondary);
+  width: 30px;
+  height: 30px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 12px;
+  transition: transform 180ms ease;
+}
+
+.modeMiniToggle:hover {
+  transform: scale(1.06);
+}
+
+.miniSurfacePreview {
+  border-radius: 18px;
+  padding: 14px;
+  transition:
+    background-color 280ms ease,
+    color 280ms ease;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.miniPreviewTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.miniTokenRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.miniSwatchChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 8px;
+  border-radius: 999px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+}
+
+.miniSwatchDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.miniActionBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 4px;
+}
+
+.miniAccentBtn {
+  padding: 6px 13px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* ==================== Homepage Sections ==================== */
+
+.sectionsContainer {
+  width: 100%;
+  max-width: 1240px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(64px, 8vw, 112px);
+}
+
+.sectionHeaderRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.sectionEyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--miyoo-surface-tonal);
+  color: var(--miyoo-ink-secondary);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  margin-bottom: 12px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.55rem);
+  line-height: 1.14;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+  color: var(--miyoo-ink-primary);
+}
+
+.sectionSubtitle {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--miyoo-ink-secondary);
+  max-width: 540px;
+}
+
+.subtleActionLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  background: var(--miyoo-surface-tonal);
+  color: var(--miyoo-ink-primary);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
+}
+
+.subtleActionLink:hover {
+  transform: translateY(-1px);
+  background: var(--miyoo-surface-deep);
+}
+
+/* Section 1: Stacked Fan Theme Drag Deck */
+.fanStageShell {
+  position: relative;
+  border-radius: 36px;
+  background: var(--miyoo-surface-tonal);
+  padding: clamp(24px, 4vw, 44px);
+  overflow: hidden;
+}
+
+.fanStageHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.fanControls {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.circleControlBtn {
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  border: none;
+  background: var(--miyoo-surface-elevated);
+  color: var(--miyoo-ink-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.circleControlBtn:hover {
+  transform: scale(1.06);
+}
+
+.fanDeckArena {
+  position: relative;
+  height: clamp(320px, 38vw, 390px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+}
+
+.fanDeckArena:active {
+  cursor: grabbing;
+}
+
+.fanCardSlot {
+  position: absolute;
+  width: min(100%, 520px);
+  border-radius: 28px;
+  padding: clamp(20px, 3vw, 28px);
+  box-sizing: border-box;
+  box-shadow: 0 24px 54px -20px rgba(17, 14, 21, 0.22);
+  will-change: transform, opacity, filter;
+  cursor: pointer;
+}
+
+.dragCursorPill {
+  display: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .dragCursorPill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    position: absolute;
+    top: 0;
+    left: 0;
+    padding: 7px 14px;
+    border-radius: 999px;
+    background: var(--miyoo-ink-primary);
+    color: var(--miyoo-bg-paper);
+    font-size: 12px;
+    font-weight: 600;
+    pointer-events: none;
+    z-index: 20;
+    box-shadow: 0 10px 24px rgba(17, 14, 21, 0.22);
+  }
+}
+
+/* Section 2: 3-Move Soft-to-Sharp Sticky Scroll Resolver */
+.workflowScrollTrack {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .workflowScrollTrack {
+    min-height: 195svh;
+  }
+}
+
+.workflowStickyGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .workflowStickyGrid {
+    position: sticky;
+    top: calc(var(--appshell-header-height, 56px) + 28px);
+    grid-template-columns: 5fr 7fr;
+    gap: 36px;
+    align-items: center;
+  }
+}
+
+.workflowStepList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.workflowStepBtn {
+  text-align: left;
+  border: none;
+  border-radius: 24px;
+  padding: 20px 22px;
+  background: transparent;
+  cursor: pointer;
+  transition:
+    background-color 240ms ease,
+    opacity 240ms ease,
+    filter 240ms ease;
+}
+
+.workflowStepBtnActive {
+  background: var(--miyoo-surface-tonal);
+}
+
+.workflowStepNum {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--miyoo-iris-text);
+  margin-bottom: 6px;
+  display: block;
+}
+
+.workflowStepTitle {
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--miyoo-ink-primary);
+  margin: 0 0 6px;
+  display: block;
+}
+
+.workflowStepDesc {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--miyoo-ink-secondary);
+  margin: 0;
+  display: block;
+}
+
+.workflowPreviewStage {
+  position: relative;
+  border-radius: 32px;
+  background: var(--miyoo-surface-tonal);
+  padding: clamp(20px, 3vw, 32px);
+  overflow: hidden;
+}
+
+.workflowCodeBlock {
+  margin: 0;
+  border-radius: 22px;
+  padding: 20px;
+  background: light-dark(#18141f, #130f18);
+  color: #f3eef8;
+  font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 13px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+/* Bottom-right sculpted Softfocus notch for progress indicator */
+.bottomRightNotch {
+  position: relative;
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.progressTrack {
+  flex: 1;
+  height: 5px;
+  border-radius: 999px;
+  background: light-dark(rgba(48, 40, 51, 0.1), rgba(247, 243, 238, 0.12));
+  overflow: hidden;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--miyoo-iris-primary);
+  transition: width 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Section 3: Workbench Primitives Horizontal Interactive Rail */
+.primitivesShell {
+  border-radius: 36px;
+  background: var(--miyoo-surface-tonal);
+  padding: clamp(24px, 3.5vw, 40px);
+}
+
+.primitivesRail {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(276px, 1fr);
+  gap: 16px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.primitivesRail::-webkit-scrollbar {
+  display: none;
+}
+
+.primitiveCard {
+  scroll-snap-align: start;
+  border-radius: 26px;
+  background: var(--miyoo-surface-elevated);
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 230px;
+}
+
+.primitiveNameTag {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--miyoo-iris-text);
+  background: var(--miyoo-iris-tint);
+  padding: 4px 10px;
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.primitiveDemoBox {
+  border-radius: 18px;
+  background: var(--miyoo-surface-tonal);
+  padding: 14px;
+}
+
+/* Section 4: Brand Portal Teaser & Quick Closing Split */
+.closingSplitGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 900px) {
+  .closingSplitGrid {
+    grid-template-columns: 7fr 5fr;
+  }
+}
+
+.brandPortalCard {
+  position: relative;
+  border-radius: 34px;
+  background: var(--miyoo-surface-tonal);
+  padding: clamp(24px, 3.5vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  overflow: hidden;
+}
+
+.brandPortalTop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.quickStartCard {
+  border-radius: 34px;
+  background: light-dark(#302833, #231c2b);
+  color: #f7f3ee;
+  padding: clamp(24px, 3.5vw, 38px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.quickStartTitle {
+  margin: 0;
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  font-weight: 600;
+  color: #f7f3ee;
+}
+
+.quickStartDesc {
+  margin: 8px 0 0;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: rgba(247, 243, 238, 0.74);
+}
+
+.lightOnDarkPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  background: #f7f3ee;
+  color: #241d29;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.lightOnDarkPill:hover {
+  transform: translateY(-1.5px);
+}
+
+.ghostOnDarkPill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: rgba(247, 243, 238, 0.12);
+  color: #f7f3ee;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 180ms ease;
+}
+
+.ghostOnDarkPill:hover {
+  background: rgba(247, 243, 238, 0.2);
+}
+
+@media (max-width: 767px) {
+  .heroBackdropWrap {
+    padding: 6px 12px 12px;
+  }
+
+  .heroStageSurface {
+    border-radius: 28px;
+  }
+
+  .heroInnerLayout {
+    padding: 0 20px;
+    gap: 18px;
+  }
+
+  .heroActionRow {
+    width: 100%;
+  }
+
+  .primaryPillLink,
+  .secondaryPillLink {
+    flex: 1 1 auto;
+  }
+
+  .cliCopyPill {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .fanStageShell,
+  .primitivesShell,
+  .brandPortalCard,
+  .quickStartCard {
+    border-radius: 26px;
+  }
+}

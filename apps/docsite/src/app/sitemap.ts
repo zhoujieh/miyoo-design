@@ -72,6 +72,12 @@ export async function getSitemapPages(): Promise<SitemapPage[]> {
       priority: 0.6,
     },
     {
+      url: url('/brand'),
+      title: 'Brand',
+      changeFrequency: 'monthly',
+      priority: 0.7,
+    },
+    {
       url: url('/llms.txt'),
       title: 'LLMs.txt',
       changeFrequency: 'weekly',
@@ -111,7 +117,6 @@ export async function getSitemapPages(): Promise<SitemapPage[]> {
     changeFrequency: 'monthly',
     priority: 0.6,
   }));
-
 
   return [
     ...staticEntries,

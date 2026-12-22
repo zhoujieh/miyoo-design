@@ -25,6 +25,7 @@ export const chromeZhCN: Record<string, string> = {
   Templates: '模板',
   Themes: '主题',
   Playground: '实验室',
+  Brand: '品牌',
   'MiYoo Design navigation': 'MiYoo Design 导航',
   Search: '搜索',
   'Search docs, components, and templates': '搜索文档、组件和模板',

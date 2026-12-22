@@ -2,15 +2,10 @@
 
 export const GITHUB_REPO = 'https://github.com/zhoujieh/miyoo-design';
 
-export const DISCORD_URL = 'https://discord.com/invite/XnsUcFykEP';
-export const FACEBOOK_URL = 'https://www.facebook.com/astryxdesign';
-export const INSTAGRAM_URL = 'https://www.instagram.com/astryxdesign';
-export const THREADS_URL = 'https://www.threads.com/@astryxdesign';
-export const X_URL = 'https://x.com/Astryxdesign';
-
 /**
- * Astryx brand blue — logo/wordmark only (not wired to any semantic token).
- * Lives here, not in astryxTheme.ts, so it can be imported without pulling in
- * the unbuilt source theme object (which triggers runtime style injection).
+ * MiYoo mother brand accent — Iris Balanced (灵动鸢尾紫).
+ * Exported as BRAND_IRIS and aliased as BRAND_BLUE so existing theme helpers
+ * and unit tests continue resolving cleanly without runtime style injection.
  */
-export const BRAND_BLUE = 'light-dark(#225BFF, #3D87FF)';
+export const BRAND_IRIS = 'light-dark(#764FD1, #B091E2)';
+export const BRAND_BLUE = BRAND_IRIS;
