@@ -621,11 +621,12 @@ export function MiyooHeroContentBody({
   return (
     <div className={css.heroInnerLayout}>
       <h1 className={css.heroDisplayTitle}>
-        <BlurRevealText
-          lead={lead}
-          emphasis={emphasis}
-          emphasisClassName={css.heroDisplayMuted}
-        />
+        <span className={css.heroHeadlineLine}>
+          <BlurRevealText lead={lead} />
+        </span>
+        <span className={`${css.heroHeadlineLine} ${css.heroDisplayMuted}`}>
+          <BlurRevealText lead={emphasis} />
+        </span>
       </h1>
 
       <motion.p

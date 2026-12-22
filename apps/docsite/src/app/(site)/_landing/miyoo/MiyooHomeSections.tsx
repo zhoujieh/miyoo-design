@@ -946,7 +946,6 @@ function ClosingFocusStage() {
           <span className={css.closingHeadlineInk}>
             {isZh ? '让下一次产品迭代' : 'Bring the next'}
           </span>
-          <br />
           <span className={css.closingHeadlineMuted}>
             {isZh ? '清晰聚焦。' : 'product into focus.'}
           </span>

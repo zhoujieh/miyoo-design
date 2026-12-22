@@ -82,7 +82,7 @@
 }
 
 .heroBuddyImage {
-  width: clamp(240px, 30vw, 410px);
+  width: clamp(220px, 26vw, 370px);
   height: auto;
   display: block;
   object-fit: contain;
@@ -147,12 +147,22 @@
 
 .heroDisplayTitle {
   margin: 0;
-  max-width: 13ch;
-  font-size: clamp(44px, 5vw, 72px);
-  line-height: 1.04;
+  max-width: 440px;
+  font-size: clamp(36px, 4.1vw, 62px);
+  line-height: 1.08;
   letter-spacing: -0.04em;
   font-weight: 600;
   color: light-dark(#181320, #f7f3ee);
+}
+
+.heroHeadlineLine {
+  display: block;
+}
+
+@media (min-width: 768px) {
+  .heroHeadlineLine {
+    white-space: nowrap;
+  }
 }
 
 .heroDisplayMuted {
@@ -248,11 +258,20 @@
   background: light-dark(rgba(255, 255, 255, 0.86), rgba(38, 31, 48, 0.88));
 }
 
+.heroQuietCopyBtn code {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .heroQuietCopyState {
   font-family: inherit;
   font-size: 11px;
   font-weight: 600;
   color: light-dark(#6d4cf6, #a994ff);
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 /* Top-Right Floating Dark Stacked Card */
@@ -1014,35 +1033,58 @@
 }
 
 .giantBackdropText {
-  position: absolute;
-  inset: 0;
+  position: relative;
+  width: 100%;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: clamp(56px, 11vw, 168px);
+  font-size: clamp(42px, 6.8vw, 108px);
   font-weight: 500;
-  letter-spacing: -0.048em;
-  line-height: 0.96;
+  letter-spacing: -0.045em;
+  line-height: 1.02;
   pointer-events: none;
   user-select: none;
   z-index: 1;
 }
 
+@media (min-width: 960px) {
+  .giantBackdropText {
+    position: absolute;
+    inset: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 8px;
+    box-sizing: border-box;
+    text-align: left;
+  }
+
+  .giantTextMuted {
+    text-align: left;
+    max-width: 44%;
+  }
+
+  .giantTextInk {
+    text-align: right;
+    max-width: 44%;
+  }
+}
+
 .giantTextMuted {
-  color: light-dark(rgba(114, 106, 125, 0.34), rgba(158, 149, 171, 0.24));
+  color: light-dark(rgba(114, 106, 125, 0.42), rgba(158, 149, 171, 0.34));
 }
 
 .giantTextInk {
-  color: light-dark(rgba(24, 19, 32, 0.88), rgba(247, 243, 238, 0.88));
+  color: light-dark(rgba(24, 19, 32, 0.9), rgba(247, 243, 238, 0.9));
 }
 
 .rotatedDeckStack {
   position: relative;
   z-index: 2;
-  width: min(410px, 86vw);
-  height: 430px;
+  width: min(390px, 86vw);
+  height: 420px;
 }
 
 .rotatedThemeCard {
@@ -1906,7 +1948,7 @@
 
 @media (min-width: 900px) {
   .closingStageSection {
-    grid-template-columns: 7fr 5fr;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.85fr);
   }
 }
 
@@ -1941,18 +1983,27 @@
 
 .closingHeadline {
   margin: 0;
-  font-size: clamp(42px, 6vw, 90px);
-  line-height: 1.04;
-  letter-spacing: -0.04em;
+  font-size: clamp(32px, 4.2vw, 64px);
+  line-height: 1.08;
+  letter-spacing: -0.038em;
   font-weight: 600;
 }
 
 .closingHeadlineInk {
+  display: block;
   color: light-dark(#181320, #f7f3ee);
 }
 
 .closingHeadlineMuted {
+  display: block;
   color: light-dark(#726a7d, #9e95ab);
+}
+
+@media (min-width: 640px) {
+  .closingHeadlineInk,
+  .closingHeadlineMuted {
+    white-space: nowrap;
+  }
 }
 
 .closingSubcopy {
@@ -2006,6 +2057,17 @@
 @media (max-width: 767px) {
   .heroBackdropWrap {
     padding: 6px 12px 6px;
+  }
+
+  .heroCenterFocal {
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 16px 10px 0 0;
+  }
+
+  .heroBuddyImage {
+    width: 148px;
+    opacity: light-dark(0.42, 0.36);
   }
 
   .heroStageSurface,
