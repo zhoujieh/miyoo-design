@@ -209,9 +209,9 @@ export function MiyooHeroProvider({
 }
 
 /**
- * Full-bleed translucent Softfocus mist stage with horizontal light trails,
- * centered 3D MiYoo buddy focal visual, full-width bottom `MiYoó` watermark,
- * and centered minimalist downward scroll cue beneath the stage.
+ * Full-bleed translucent Softfocus optical aurora stage with viewport-paused
+ * low-res GPU canvas, concentric optical prism & aperture focal centerpiece,
+ * full-width bottom `MiYoó` watermark, and centered downward scroll cue.
  */
 export function MiyooHeroFluidCanvas() {
   const {mode} = useThemeMode();
@@ -219,7 +219,7 @@ export function MiyooHeroFluidCanvas() {
   const {activeTheme, pointerRef, stageScale, stageY, stageOpacity} =
     useHeroStage();
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const buddyRef = useRef<HTMLDivElement | null>(null);
+  const apertureRef = useRef<HTMLDivElement | null>(null);
   const activeThemeRef = useRef(activeTheme);
   activeThemeRef.current = activeTheme;
   const isDark = mode === 'dark';
@@ -239,15 +239,163 @@ export function MiyooHeroFluidCanvas() {
     let width = 0;
     let height = 0;
     let rafId: number | null = null;
+    let isVisible = true;
+    let lastDrawTime = 0;
 
+    // 0.5x logical resolution capped at 960px wide: softfocus gradients upscale
+    // seamlessly while slashing GPU pixel fill cost ~10x on Retina displays.
     const resize = () => {
       const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      width = Math.max(1, Math.floor(rect.width * dpr));
-      height = Math.max(1, Math.floor(rect.height * dpr));
-      if (canvas.width !== width || canvas.height !== height) {
+      if (rect.width <= 0 || rect.height <= 0) {
+        return;
+      }
+      const nextW = Math.min(960, Math.max(1, Math.floor(rect.width * 0.5)));
+      const scale = nextW / rect.width;
+      const nextH = Math.max(1, Math.floor(rect.height * scale));
+      if (canvas.width !== nextW || canvas.height !== nextH) {
+        width = nextW;
+        height = nextH;
         canvas.width = width;
         canvas.height = height;
+      }
+    };
+
+    const drawFrame = (timeMs: number) => {
+      rafId = null;
+      if (!isVisible) {
+        return;
+      }
+
+      const ptr = pointerRef.current;
+      const isIdle = ptr.energy <= 0.22;
+      const minInterval = isIdle ? 40 : 16; // ~25fps idle, 60fps on pointer move
+      if (lastDrawTime > 0 && timeMs - lastDrawTime < minInterval) {
+        if (!reduced) {
+          rafId = window.requestAnimationFrame(drawFrame);
+        }
+        return;
+      }
+      lastDrawTime = timeMs;
+
+      const t = timeMs * 0.00038;
+      ptr.nx += (ptr.tx - ptr.nx) * 0.08;
+      ptr.ny += (ptr.ty - ptr.ny) * 0.08;
+      ptr.energy = Math.max(0.12, ptr.energy * 0.94);
+
+      if (apertureRef.current && !reduced) {
+        const px = (ptr.nx - 0.5) * 20;
+        const py = (ptr.ny - 0.5) * 14;
+        apertureRef.current.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
+      }
+
+      const dark = isDarkRef.current;
+      const prodTheme = activeThemeRef.current;
+
+      ctx.clearRect(0, 0, width, height);
+
+      // Silky luminous pearl-paper (light) or obsidian-plum velvet (dark) base
+      const baseGrad = ctx.createLinearGradient(0, 0, width, height);
+      if (dark) {
+        baseGrad.addColorStop(0, '#110E15');
+        baseGrad.addColorStop(0.52, '#171222');
+        baseGrad.addColorStop(1, '#120E19');
+      } else {
+        baseGrad.addColorStop(0, '#F7F3EE');
+        baseGrad.addColorStop(0.54, '#EFEAE2');
+        baseGrad.addColorStop(1, '#EBE5EE');
+      }
+      ctx.fillStyle = baseGrad;
+      ctx.fillRect(0, 0, width, height);
+
+      const minDim = Math.min(width, height);
+
+      // Large-radius silky radial aurora fields (zero harsh horizontal stripes)
+      const fields = dark
+        ? [
+            {
+              x: width * (0.28 + Math.sin(t * 0.7) * 0.06),
+              y: height * (0.34 + Math.cos(t * 0.6) * 0.05),
+              r: minDim * 0.92,
+              inner: 'rgba(109, 76, 246, 0.22)',
+              mid: 'rgba(169, 148, 255, 0.08)',
+            },
+            {
+              x: width * (0.72 + Math.cos(t * 0.65) * 0.06),
+              y: height * (0.52 + Math.sin(t * 0.55) * 0.06),
+              r: minDim * 0.88,
+              inner:
+                prodTheme === 'miyoo'
+                  ? 'rgba(192, 203, 169, 0.12)'
+                  : 'rgba(61, 176, 255, 0.14)',
+              mid: 'rgba(169, 148, 255, 0.05)',
+            },
+            {
+              x: width * ptr.nx,
+              y: height * ptr.ny,
+              r: minDim * (0.64 + ptr.energy * 0.14),
+              inner: 'rgba(169, 148, 255, 0.16)',
+              mid: 'rgba(109, 76, 246, 0.04)',
+            },
+          ]
+        : [
+            {
+              x: width * (0.24 + Math.sin(t * 0.7) * 0.05),
+              y: height * (0.28 + Math.cos(t * 0.55) * 0.05),
+              r: minDim * 0.95,
+              inner: 'rgba(255, 252, 247, 0.85)',
+              mid: 'rgba(255, 250, 244, 0.36)',
+            },
+            {
+              x: width * (0.58 + Math.cos(t * 0.6) * 0.06),
+              y: height * (0.46 + Math.sin(t * 0.5) * 0.06),
+              r: minDim * 0.85,
+              inner: 'rgba(109, 76, 246, 0.14)',
+              mid: 'rgba(169, 148, 255, 0.05)',
+            },
+            {
+              x: width * (0.76 + Math.sin(t * 0.52) * 0.05),
+              y: height * (0.66 + Math.cos(t * 0.62) * 0.05),
+              r: minDim * 0.82,
+              inner:
+                prodTheme === 'miyoo'
+                  ? 'rgba(62, 72, 29, 0.08)'
+                  : 'rgba(120, 175, 235, 0.11)',
+              mid: 'rgba(255, 252, 247, 0.08)',
+            },
+            {
+              x: width * ptr.nx,
+              y: height * ptr.ny,
+              r: minDim * (0.58 + ptr.energy * 0.12),
+              inner: 'rgba(255, 255, 255, 0.52)',
+              mid: 'rgba(109, 76, 246, 0.06)',
+            },
+          ];
+
+      for (const f of fields) {
+        const g = ctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, f.r);
+        g.addColorStop(0, f.inner);
+        g.addColorStop(0.5, f.mid);
+        g.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, width, height);
+      }
+
+      if (!reduced && isVisible) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    };
+
+    const startLoop = () => {
+      if (rafId === null && isVisible) {
+        lastDrawTime = 0;
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
       }
     };
 
@@ -256,132 +404,32 @@ export function MiyooHeroFluidCanvas() {
       typeof ResizeObserver !== 'undefined' ? new ResizeObserver(resize) : null;
     ro?.observe(canvas);
 
-    const drawFrame = (timeMs: number) => {
-      const t = timeMs * 0.00048;
-      const ptr = pointerRef.current;
-      ptr.nx += (ptr.tx - ptr.nx) * 0.08;
-      ptr.ny += (ptr.ty - ptr.ny) * 0.08;
-      ptr.energy = Math.max(0.12, ptr.energy * 0.96);
-
-      if (buddyRef.current && !reduced) {
-        const px = (ptr.nx - 0.5) * 22;
-        const py = (ptr.ny - 0.5) * 14;
-        buddyRef.current.style.transform = `translate3d(${px.toFixed(1)}px, ${py.toFixed(1)}px, 0)`;
-      }
-
-      const dark = isDarkRef.current;
-      const prodTheme = activeThemeRef.current;
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Clean luminous base (Warm Pearl Paper in light, Obsidian Plum in dark)
-      const baseGrad = ctx.createLinearGradient(0, 0, width, height);
-      if (dark) {
-        baseGrad.addColorStop(0, '#14101B');
-        baseGrad.addColorStop(0.5, '#191323');
-        baseGrad.addColorStop(1, '#120E19');
-      } else {
-        baseGrad.addColorStop(0, '#F5F1EC');
-        baseGrad.addColorStop(0.48, '#EFEAE4');
-        baseGrad.addColorStop(1, '#E7E1EC');
-      }
-      ctx.fillStyle = baseGrad;
-      ctx.fillRect(0, 0, width, height);
-
-      const minDim = Math.min(width, height);
-
-      // Horizontal softfocus light-band streaks (kinetic blur ribbon)
-      const ribbons = dark
-        ? [
-            {
-              y: height * (0.44 + Math.sin(t * 0.8) * 0.03),
-              h: height * 0.22,
-              c0: 'rgba(109, 76, 246, 0)',
-              c1: 'rgba(169, 148, 255, 0.22)',
-              c2:
-                prodTheme === 'miyoo'
-                  ? 'rgba(192, 203, 169, 0.14)'
-                  : 'rgba(61, 176, 255, 0.16)',
+    // Pause canvas completely whenever Hero scrolls out of viewport
+    const io =
+      typeof IntersectionObserver !== 'undefined'
+        ? new IntersectionObserver(
+            entries => {
+              const entry = entries[0];
+              if (!entry) {
+                return;
+              }
+              isVisible = entry.isIntersecting;
+              if (isVisible) {
+                startLoop();
+              } else {
+                stopLoop();
+              }
             },
-            {
-              y: height * (0.62 + Math.cos(t * 0.7) * 0.025),
-              h: height * 0.18,
-              c0: 'rgba(169, 148, 255, 0)',
-              c1: 'rgba(109, 76, 246, 0.18)',
-              c2: 'rgba(247, 243, 238, 0.06)',
-            },
-          ]
-        : [
-            {
-              y: height * (0.42 + Math.sin(t * 0.8) * 0.025),
-              h: height * 0.24,
-              c0: 'rgba(255, 255, 255, 0)',
-              c1: 'rgba(255, 255, 255, 0.78)',
-              c2: 'rgba(109, 76, 246, 0.16)',
-            },
-            {
-              y: height * (0.58 + Math.cos(t * 0.65) * 0.02),
-              h: height * 0.22,
-              c0: 'rgba(255, 255, 255, 0)',
-              c1:
-                prodTheme === 'miyoo'
-                  ? 'rgba(62, 72, 29, 0.11)'
-                  : 'rgba(109, 76, 246, 0.14)',
-              c2: 'rgba(255, 255, 255, 0.68)',
-            },
-          ];
-
-      for (const r of ribbons) {
-        const g = ctx.createLinearGradient(0, r.y - r.h, 0, r.y + r.h);
-        g.addColorStop(0, r.c0);
-        g.addColorStop(0.45, r.c1);
-        g.addColorStop(0.7, r.c2);
-        g.addColorStop(1, r.c0);
-        ctx.fillStyle = g;
-        ctx.fillRect(0, r.y - r.h, width, r.h * 2);
-      }
-
-      // Pointer-responsive softfocus aura
-      const auraX = width * ptr.nx;
-      const auraY = height * ptr.ny;
-      const auraR = minDim * (0.62 + ptr.energy * 0.18);
-      const aura = ctx.createRadialGradient(
-        auraX,
-        auraY,
-        0,
-        auraX,
-        auraY,
-        auraR,
-      );
-      aura.addColorStop(
-        0,
-        dark ? 'rgba(169, 148, 255, 0.22)' : 'rgba(109, 76, 246, 0.14)',
-      );
-      aura.addColorStop(
-        0.55,
-        dark
-          ? prodTheme === 'miyoo'
-            ? 'rgba(192, 203, 169, 0.09)'
-            : 'rgba(61, 176, 255, 0.09)'
-          : prodTheme === 'miyoo'
-            ? 'rgba(62, 72, 29, 0.06)'
-            : 'rgba(184, 212, 245, 0.14)',
-      );
-      aura.addColorStop(1, 'rgba(0, 0, 0, 0)');
-      ctx.fillStyle = aura;
-      ctx.fillRect(0, 0, width, height);
-
-      if (!reduced) {
-        rafId = window.requestAnimationFrame(drawFrame);
-      }
-    };
+            {threshold: 0.01},
+          )
+        : null;
+    io?.observe(canvas);
 
     drawFrame(0);
     return () => {
       ro?.disconnect();
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-      }
+      io?.disconnect();
+      stopLoop();
     };
   }, [pointerRef, reduced]);
 
@@ -395,16 +443,118 @@ export function MiyooHeroFluidCanvas() {
             : {scale: stageScale, y: stageY, opacity: stageOpacity}
         }>
         <canvas ref={canvasRef} className={css.fluidCanvas} />
-        <div className={css.heroLightStreaks} aria-hidden="true" />
 
-        {/* Center 3D MiYoo buddy visual focal point */}
+        {/* Center Optical Prism & Iridescent Aperture Focal Rings (no stickers) */}
         <div className={css.heroCenterFocal} aria-hidden="true">
-          <div ref={buddyRef} className={css.heroBuddyParallax}>
-            <img
-              src="/brand/stickers/logo-buddy-03-focus.webp"
-              alt=""
-              className={css.heroBuddyImage}
-            />
+          <div ref={apertureRef} className={css.heroOpticalAperture}>
+            <div className={css.opticalPrismHalo} />
+            <svg
+              className={css.opticalLensSvg}
+              viewBox="0 0 420 420"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient
+                  id="miyoo-prism-arc-1"
+                  x1="60"
+                  y1="40"
+                  x2="360"
+                  y2="380"
+                  gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#6D4CF6" stopOpacity="0.48" />
+                  <stop offset="48%" stopColor="#FFFFFF" stopOpacity="0.82" />
+                  <stop offset="100%" stopColor="#3E481D" stopOpacity="0.28" />
+                </linearGradient>
+                <linearGradient
+                  id="miyoo-prism-arc-2"
+                  x1="340"
+                  y1="70"
+                  x2="90"
+                  y2="350"
+                  gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#A994FF" stopOpacity="0.56" />
+                  <stop offset="55%" stopColor="#FFFFFF" stopOpacity="0.32" />
+                  <stop offset="100%" stopColor="#6D4CF6" stopOpacity="0.12" />
+                </linearGradient>
+              </defs>
+              {/* Outer fine calibration circle */}
+              <circle
+                cx="210"
+                cy="210"
+                r="176"
+                stroke="url(#miyoo-prism-arc-1)"
+                strokeWidth="1.25"
+                strokeDasharray="2 6"
+              />
+              {/* Primary luminous refractive ring */}
+              <circle
+                cx="210"
+                cy="210"
+                r="142"
+                stroke="url(#miyoo-prism-arc-1)"
+                strokeWidth="1.8"
+              />
+              {/* Secondary inner prism arc */}
+              <circle
+                cx="210"
+                cy="210"
+                r="98"
+                stroke="url(#miyoo-prism-arc-2)"
+                strokeWidth="1.4"
+              />
+              {/* Subtle focal crosshairs */}
+              <line
+                x1="210"
+                y1="22"
+                x2="210"
+                y2="46"
+                stroke="currentColor"
+                strokeOpacity="0.24"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="210"
+                y1="374"
+                x2="210"
+                y2="398"
+                stroke="currentColor"
+                strokeOpacity="0.24"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="22"
+                y1="210"
+                x2="46"
+                y2="210"
+                stroke="currentColor"
+                strokeOpacity="0.24"
+                strokeWidth="1.2"
+              />
+              <line
+                x1="374"
+                y1="210"
+                x2="398"
+                y2="210"
+                stroke="currentColor"
+                strokeOpacity="0.24"
+                strokeWidth="1.2"
+              />
+              {/* Crisp focal core */}
+              <circle
+                cx="210"
+                cy="210"
+                r="42"
+                stroke="url(#miyoo-prism-arc-2)"
+                strokeWidth="1.1"
+              />
+              <circle
+                cx="210"
+                cy="210"
+                r="4"
+                fill="#6D4CF6"
+                fillOpacity="0.65"
+              />
+            </svg>
           </div>
         </div>
 

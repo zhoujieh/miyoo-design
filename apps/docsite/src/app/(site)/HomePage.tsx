@@ -22,6 +22,8 @@ const styles = stylex.create({
   // (never pinned through the footer, preserving native macOS/mobile overscroll).
   heroScope: {
     position: 'relative',
+    zIndex: 0,
+    isolation: 'isolate',
     backgroundColor: 'var(--color-background-body)',
     '--hero-gap': 'calc(var(--spacing-12) * 2)',
   },
@@ -122,6 +124,8 @@ const styles = stylex.create({
   // Uses overflow: 'clip' (never 'hidden') so inner sticky stages pin cleanly.
   showcaseOverlay: {
     position: 'relative',
+    zIndex: 0,
+    isolation: 'isolate',
     overflow: 'clip',
     borderTopLeftRadius: '36px',
     borderTopRightRadius: '36px',
@@ -210,40 +214,64 @@ export function HomePage({
   }, []);
 
   // Switch SharedTopNav from transparent hero glass to frosted surface bar
-  // once showcaseOverlay reaches the header seam.
+  // once showcaseOverlay reaches the header seam. Batched via rAF with cached
+  // navHeight and state diffing to eliminate scroll layout thrashing.
   useEffect(() => {
     const el = showcaseRef.current;
     if (!el) {
       return;
     }
 
-    function readNavHeight() {
+    let cachedNavHeight = 64;
+    let isSurface = false;
+    let rafId: number | null = null;
+
+    function measureNavHeight() {
       const raw = getComputedStyle(document.documentElement).getPropertyValue(
         '--appshell-header-height',
       );
-      return parseFloat(raw) || 64;
+      cachedNavHeight = parseFloat(raw) || 64;
     }
 
-    function update() {
+    function applyNavMode() {
+      rafId = null;
       if (!el) {
         return;
       }
-      const navHeight = readNavHeight();
-      const top = el.getBoundingClientRect().top;
-      if (top <= navHeight) {
+      const nextSurface = el.getBoundingClientRect().top <= cachedNavHeight;
+      if (nextSurface === isSurface) {
+        return;
+      }
+      isSurface = nextSurface;
+      if (isSurface) {
         document.body.setAttribute('data-nav-mode', 'surface');
       } else {
         document.body.removeAttribute('data-nav-mode');
       }
     }
 
-    update();
-    window.addEventListener('scroll', update, {passive: true});
-    window.addEventListener('resize', update, {passive: true});
+    function scheduleCheck() {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(applyNavMode);
+      }
+    }
+
+    function handleResize() {
+      measureNavHeight();
+      scheduleCheck();
+    }
+
+    measureNavHeight();
+    applyNavMode();
+    window.addEventListener('scroll', scheduleCheck, {passive: true});
+    window.addEventListener('resize', handleResize, {passive: true});
 
     return () => {
-      window.removeEventListener('scroll', update);
-      window.removeEventListener('resize', update);
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('scroll', scheduleCheck);
+      window.removeEventListener('resize', handleResize);
       document.body.removeAttribute('data-nav-mode');
     };
   }, []);

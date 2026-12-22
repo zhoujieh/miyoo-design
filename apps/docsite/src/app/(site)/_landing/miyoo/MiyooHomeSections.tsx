@@ -18,7 +18,6 @@
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {useLocale} from '../../../../components/LocaleProvider';
-import {useThemeMode} from '../../../providers';
 import {
   motion,
   useMotionValue,
@@ -672,13 +671,14 @@ function StickyFocusWorkflow({
           <div
             className={css.workflowStageGlow}
             style={{
-              filter: reduced
-                ? 'none'
+              transform: reduced
+                ? 'scale(1)'
                 : activeStep === 0
-                  ? 'blur(26px)'
+                  ? 'scale(1.18)'
                   : activeStep === 1
-                    ? 'blur(14px)'
-                    : 'blur(0px)',
+                    ? 'scale(1.04)'
+                    : 'scale(0.92)',
+              opacity: activeStep === 0 ? 0.55 : activeStep === 1 ? 0.78 : 1,
             }}
             aria-hidden="true"
           />
@@ -799,44 +799,44 @@ function StickyFocusWorkflow({
 }
 
 /* ============================================================================
- * Screen 5: 3-Column Giant Softfocus Headings + Staggered Editorial Collage
+ * Screen 5: 3-Column Aligned Editorial Showcase (`Brand.` / `Product.` / `Motion.`)
  * ========================================================================== */
 function EditorialCollageSection() {
   const {locale} = useLocale();
   const isZh = locale === 'zh-CN';
-  const {mode} = useThemeMode();
-  const avatarSrc =
-    mode === 'dark'
-      ? '/brand/avatars/illus-01-empty-state-dark.svg'
-      : '/brand/avatars/illus-01-empty-state-light.svg';
 
   return (
     <section className={css.collageSection}>
-      {/* Top 3-column giant softfocus headings */}
+      {/* Top 3-column baseline-aligned display headings */}
       <div className={css.collageHeadingsGrid}>
         <h2 className={css.collageGiantWord}>{isZh ? '品牌.' : 'Brand.'}</h2>
         <h2 className={css.collageGiantWord}>{isZh ? '产品.' : 'Product.'}</h2>
         <h2 className={css.collageGiantWord}>{isZh ? '动效.' : 'Motion.'}</h2>
       </div>
 
-      {/* Middle 3-column staggered free-form collage */}
+      {/* Middle 3-column strictly aligned visual stages + identical text baseline */}
       <div className={css.collageVisualGrid}>
-        {/* Column 1: Brand */}
-        <div className={`${css.collageCol} ${css.collageColBrand}`}>
-          <div className={css.collageBrandAvatarCard}>
-            <img
-              src={avatarSrc}
-              alt={isZh ? '米由品牌灰阶头像' : 'MiYoo grayscale brand avatar'}
-              className={css.collageAvatarImg}
-            />
+        {/* Column 1: Brand — Editorial Type Specimen & +7% Optical Lift */}
+        <div className={css.collageCol}>
+          <div className={`${css.collageStageCard} ${css.collageBrandStage}`}>
+            <div className={css.specimenGuideLines} aria-hidden="true">
+              <span className={css.specimenRuleTop}>+7%</span>
+              <span className={css.specimenRuleBase}>baseline</span>
+            </div>
+            <div className={css.specimenWordmarkRow}>
+              <span className={css.specimenLatin}>MiYoó</span>
+              <span className={css.specimenDivider}>/</span>
+              <span className={css.specimenCjk}>米由</span>
+            </div>
+            <div className={css.collageBrandPlaque}>
+              <span className={css.plaqueBadge}>C1</span>
+              <strong className={css.plaqueMetric}>+7%</strong>
+              <span className={css.plaqueSub}>
+                {isZh ? '光学字高平衡' : 'Optical lift'}
+              </span>
+            </div>
           </div>
-          <div className={css.collageBrandPlaque}>
-            <span className={css.plaqueBadge}>C1</span>
-            <strong className={css.plaqueMetric}>+7%</strong>
-            <span className={css.plaqueSub}>
-              {isZh ? '光学字高平衡' : 'Optical lift'}
-            </span>
-          </div>
+
           <div className={css.collageEditorialCopy}>
             <h3>
               {isZh
@@ -845,18 +845,21 @@ function EditorialCollageSection() {
             </h3>
             <p>
               {isZh
-                ? 'C1 雕版人文体字标与五阶灰阶头像沉淀于 /brand，兼顾专业工具冷静感与品牌温度。'
-                : 'C1 humanist wordmarks and 5-step grayscale avatars live in /brand with calm editorial clarity.'}
+                ? 'C1 雕版人文体字标与光学字高基准沉淀于 /brand，兼顾专业工具冷静感与品牌温度。'
+                : 'C1 humanist wordmarks and optical lift baselines live in /brand with calm editorial clarity.'}
             </p>
           </div>
         </div>
 
-        {/* Column 2: Product (includes all 8 exact exported primitive names) */}
-        <div className={`${css.collageCol} ${css.collageColProduct}`}>
-          <div className={css.collageWorkbenchCard}>
+        {/* Column 2: Product — Dual-Theme Workbench UI + 8 Exact Primitives */}
+        <div className={css.collageCol}>
+          <div className={`${css.collageStageCard} ${css.collageProductStage}`}>
             <div className={css.workbenchCardTop}>
               <span>UX Canvas · Workbench</span>
-              <code>@zhoujieh/miyoo-design</code>
+              <span className={css.workbenchMiniSeg}>
+                <i>Light</i>
+                <b data-active="true">Dark</b>
+              </span>
             </div>
             <div className={css.workbenchPrimitiveGrid}>
               {ALL_EIGHT_PRIMITIVES.map(primitive => (
@@ -865,13 +868,12 @@ function EditorialCollageSection() {
                 </span>
               ))}
             </div>
-          </div>
-
-          <div className={css.collageOliveOverlayCard}>
-            <span className={css.oliveCardDot} />
-            <div>
-              <strong>{isZh ? '微柚相册' : 'MiYoo Album'}</strong>
-              <span>#3E481D · #F0F0E0</span>
+            <div className={css.collageOliveOverlayCard}>
+              <span className={css.oliveCardDot} />
+              <div>
+                <strong>{isZh ? '微柚相册' : 'MiYoo Album'}</strong>
+                <span>#3E481D · #F0F0E0</span>
+              </div>
             </div>
           </div>
 
@@ -889,27 +891,88 @@ function EditorialCollageSection() {
           </div>
         </div>
 
-        {/* Column 3: Motion */}
-        <div className={`${css.collageCol} ${css.collageColMotion}`}>
-          <div className={css.collageMotionCard}>
-            <img
-              src="/brand/stickers/logo-buddy-04-ship.webp"
-              alt={isZh ? 'MiYoo 3D 交付精灵' : 'MiYoo 3D ship buddy'}
-              className={css.collageMotionSticker}
-            />
-          </div>
+        {/* Column 3: Motion — Optical Spring Physics Curve + Brand Swatch Kit */}
+        <div className={css.collageCol}>
+          <div className={`${css.collageStageCard} ${css.collageMotionStage}`}>
+            <svg
+              className={css.motionPhysicsSvg}
+              viewBox="0 0 360 220"
+              fill="none"
+              aria-hidden="true"
+              xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <linearGradient
+                  id="miyoo-spring-stroke"
+                  x1="20"
+                  y1="170"
+                  x2="340"
+                  y2="70"
+                  gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stopColor="#6D4CF6" stopOpacity="0.4" />
+                  <stop offset="45%" stopColor="#A994FF" stopOpacity="1" />
+                  <stop offset="100%" stopColor="#C0CBA9" stopOpacity="0.9" />
+                </linearGradient>
+              </defs>
+              {/* Concentric optical depth rings */}
+              <circle
+                cx="236"
+                cy="92"
+                r="74"
+                stroke="#A994FF"
+                strokeOpacity="0.18"
+                strokeWidth="1"
+              />
+              <circle
+                cx="236"
+                cy="92"
+                r="48"
+                stroke="#A994FF"
+                strokeOpacity="0.28"
+                strokeWidth="1"
+              />
+              <circle
+                cx="236"
+                cy="92"
+                r="22"
+                stroke="#C0CBA9"
+                strokeOpacity="0.45"
+                strokeWidth="1.2"
+              />
+              {/* Rest baseline */}
+              <line
+                x1="20"
+                y1="92"
+                x2="340"
+                y2="92"
+                stroke="#F7F3EE"
+                strokeOpacity="0.14"
+                strokeDasharray="3 5"
+              />
+              {/* Damped harmonic spring trajectory */}
+              <path
+                d="M20 168 C 72 168, 92 42, 138 56 C 176 68, 188 112, 224 96 C 254 83, 274 95, 304 92 L 340 92"
+                stroke="url(#miyoo-spring-stroke)"
+                strokeWidth="2.4"
+                strokeLinecap="round"
+              />
+              {/* Keyframe anchor nodes */}
+              <circle cx="20" cy="168" r="4" fill="#6D4CF6" />
+              <circle cx="138" cy="56" r="4.5" fill="#A994FF" />
+              <circle cx="236" cy="92" r="5" fill="#F7F3EE" />
+            </svg>
 
-          {/* Signature floating light brand swatch pill card */}
-          <div className={css.collageSwatchPillCard}>
-            <div className={css.swatchDotsRow} aria-hidden="true">
-              <span style={{background: '#6D4CF6'}} />
-              <span style={{background: '#3E481D'}} />
-              <span style={{background: '#18181B'}} />
-              <span style={{background: '#ECE6DF'}} />
+            {/* Signature inset light brand swatch pill card */}
+            <div className={css.collageSwatchPillCard}>
+              <div className={css.swatchDotsRow} aria-hidden="true">
+                <span style={{background: '#6D4CF6'}} />
+                <span style={{background: '#3E481D'}} />
+                <span style={{background: '#18181B'}} />
+                <span style={{background: '#ECE6DF'}} />
+              </div>
+              <span className={css.swatchPillCaption}>
+                {isZh ? '品牌色盘已锁定' : 'Brand kit locked'}
+              </span>
             </div>
-            <span className={css.swatchPillCaption}>
-              {isZh ? '品牌色盘已锁定' : 'Brand kit locked'}
-            </span>
           </div>
 
           <div className={css.collageEditorialCopy}>
@@ -920,8 +983,8 @@ function EditorialCollageSection() {
             </h3>
             <p>
               {isZh
-                ? '单循环 rAF 弹簧驱动与 24fps 3D 精灵无缝融合，减弱动态偏好下瞬时静默定焦。'
-                : 'Single-loop rAF spring physics paired with 24fps 3D buddies, instantly static under reduced motion.'}
+                ? '单循环 rAF 弹簧曲线与光学柔焦景深协同驱动，减弱动态偏好下瞬时静默定焦。'
+                : 'Single-loop rAF spring curves paired with optical depth, instantly static under reduced motion.'}
             </p>
           </div>
         </div>
@@ -974,11 +1037,52 @@ function ClosingFocusStage() {
       </div>
 
       <div className={css.closingVisualCol} aria-hidden="true">
-        <img
-          src="/brand/stickers/logo-buddy-01-ok.webp"
-          alt=""
-          className={css.closingBuddyImg}
-        />
+        <div className={css.closingOpticalStage}>
+          <div className={css.closingOpticalHalo} />
+          <svg
+            className={css.closingOpticalSvg}
+            viewBox="0 0 320 320"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient
+                id="miyoo-closing-ring-1"
+                x1="36"
+                y1="36"
+                x2="284"
+                y2="284"
+                gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stopColor="#6D4CF6" stopOpacity="0.52" />
+                <stop offset="50%" stopColor="#FFFFFF" stopOpacity="0.82" />
+                <stop offset="100%" stopColor="#3E481D" stopOpacity="0.34" />
+              </linearGradient>
+            </defs>
+            <circle
+              cx="160"
+              cy="160"
+              r="134"
+              stroke="url(#miyoo-closing-ring-1)"
+              strokeWidth="1.2"
+              strokeDasharray="2 6"
+            />
+            <circle
+              cx="160"
+              cy="160"
+              r="102"
+              stroke="url(#miyoo-closing-ring-1)"
+              strokeWidth="1.8"
+            />
+            <circle
+              cx="160"
+              cy="160"
+              r="64"
+              stroke="#A994FF"
+              strokeOpacity="0.45"
+              strokeWidth="1.2"
+            />
+            <circle cx="160" cy="160" r="5" fill="#6D4CF6" fillOpacity="0.72" />
+          </svg>
+        </div>
       </div>
     </section>
   );

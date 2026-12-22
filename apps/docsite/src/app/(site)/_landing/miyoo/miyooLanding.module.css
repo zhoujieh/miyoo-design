@@ -26,11 +26,10 @@
   border-radius: 36px;
   overflow: hidden;
   background: light-dark(
-    linear-gradient(135deg, #f5f1ec 0%, #efeae4 48%, #e7e1ec 100%),
-    linear-gradient(135deg, #14101b 0%, #1a1426 52%, #110e15 100%)
+    linear-gradient(135deg, #f7f3ee 0%, #efeae2 52%, #ebe5ee 100%),
+    linear-gradient(135deg, #110e15 0%, #171222 52%, #120e19 100%)
   );
   transform-origin: center top;
-  will-change: transform, opacity;
 }
 
 .fluidCanvas {
@@ -40,30 +39,6 @@
   height: 100%;
   display: block;
   pointer-events: none;
-}
-
-.heroLightStreaks {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: light-dark(
-    linear-gradient(
-      90deg,
-      rgba(255, 255, 255, 0) 0%,
-      rgba(255, 255, 255, 0.42) 34%,
-      rgba(109, 76, 246, 0.12) 56%,
-      rgba(62, 72, 29, 0.08) 76%,
-      rgba(255, 255, 255, 0) 100%
-    ),
-    linear-gradient(
-      90deg,
-      rgba(169, 148, 255, 0) 0%,
-      rgba(169, 148, 255, 0.14) 40%,
-      rgba(192, 203, 169, 0.08) 68%,
-      rgba(17, 14, 21, 0) 100%
-    )
-  );
-  filter: blur(28px);
 }
 
 .heroCenterFocal {
@@ -76,25 +51,44 @@
   z-index: 1;
 }
 
-.heroBuddyParallax {
-  will-change: transform;
+.heroOpticalAperture {
+  position: relative;
+  width: clamp(270px, 32vw, 420px);
+  height: clamp(270px, 32vw, 420px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: light-dark(#181320, #f7f3ee);
   transform: translate3d(0, 0, 0);
 }
 
-.heroBuddyImage {
-  width: clamp(220px, 26vw, 370px);
-  height: auto;
-  display: block;
-  object-fit: contain;
-  opacity: light-dark(0.94, 0.9);
-  mask-image: linear-gradient(to bottom, #000 58%, rgba(0, 0, 0, 0.15) 86%, transparent 100%);
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    #000 58%,
-    rgba(0, 0, 0, 0.15) 86%,
-    transparent 100%
+.opticalPrismHalo {
+  position: absolute;
+  inset: -12%;
+  border-radius: 999px;
+  background: light-dark(
+    radial-gradient(
+      circle,
+      rgba(255, 252, 247, 0.78) 0%,
+      rgba(109, 76, 246, 0.14) 38%,
+      rgba(62, 72, 29, 0.06) 62%,
+      rgba(247, 243, 238, 0) 76%
+    ),
+    radial-gradient(
+      circle,
+      rgba(169, 148, 255, 0.24) 0%,
+      rgba(109, 76, 246, 0.14) 38%,
+      rgba(192, 203, 169, 0.06) 62%,
+      rgba(17, 14, 21, 0) 76%
+    )
   );
-  filter: drop-shadow(0 28px 42px rgba(24, 19, 32, 0.16));
+}
+
+.opticalLensSvg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 .heroWatermarkBand {
@@ -245,8 +239,8 @@
   padding: 0 16px;
   border: none;
   border-radius: 999px;
-  background: light-dark(rgba(255, 255, 255, 0.56), rgba(28, 23, 34, 0.72));
-  backdrop-filter: blur(12px);
+  background: light-dark(rgba(255, 255, 255, 0.72), rgba(28, 23, 34, 0.84));
+  backdrop-filter: blur(6px);
   color: light-dark(#181320, #f7f3ee);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12.5px;
@@ -514,6 +508,7 @@
   display: flex;
   flex-direction: column;
   gap: clamp(44px, 5vw, 72px);
+  contain: layout style;
 }
 
 .manifestoHeader {
@@ -749,11 +744,15 @@
 
 .capOrbitGlow {
   position: absolute;
-  width: 180px;
-  height: 80px;
+  width: 240px;
+  height: 120px;
   border-radius: 999px;
-  background: rgba(192, 203, 169, 0.22);
-  filter: blur(28px);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(192, 203, 169, 0.28) 0%,
+    rgba(192, 203, 169, 0.08) 48%,
+    transparent 74%
+  );
 }
 
 .capThemeChipRow {
@@ -770,8 +769,7 @@
   gap: 7px;
   padding: 8px 13px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.08);
-  backdrop-filter: blur(8px);
+  background: rgba(255, 255, 255, 0.1);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
 }
@@ -883,7 +881,6 @@
   width: 140px;
   height: 140px;
   object-fit: contain;
-  filter: drop-shadow(0 18px 28px rgba(0, 0, 0, 0.35));
 }
 
 .capabilityFooter {
@@ -916,6 +913,7 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
+  contain: layout style;
 }
 
 .deckBadgesRow {
@@ -1161,8 +1159,7 @@
 }
 
 .themeCardCaptionBar {
-  background: rgba(17, 14, 21, 0.82);
-  backdrop-filter: blur(14px);
+  background: rgba(17, 14, 21, 0.9);
   color: #f7f3ee;
   padding: 14px 18px;
   display: flex;
@@ -1385,16 +1382,18 @@
 
 .workflowStageGlow {
   position: absolute;
-  width: 340px;
-  height: 240px;
+  width: 440px;
+  height: 320px;
   border-radius: 999px;
   background: radial-gradient(
     circle,
-    rgba(169, 148, 255, 0.34),
-    rgba(192, 203, 169, 0.18),
-    transparent 70%
+    rgba(169, 148, 255, 0.34) 0%,
+    rgba(192, 203, 169, 0.14) 44%,
+    transparent 72%
   );
-  transition: filter 420ms ease;
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 420ms ease;
   pointer-events: none;
 }
 
@@ -1409,8 +1408,7 @@
 .tokenTunerPanel {
   border-radius: 26px;
   padding: 22px;
-  background: rgba(28, 23, 34, 0.76);
-  backdrop-filter: blur(18px);
+  background: rgba(28, 23, 34, 0.92);
   border: 1px solid rgba(247, 243, 238, 0.12);
   display: flex;
   flex-direction: column;
@@ -1561,9 +1559,8 @@
   gap: 8px;
   padding: 10px 14px;
   border-radius: 999px;
-  background: rgba(17, 14, 21, 0.76);
-  backdrop-filter: blur(12px);
-  border: 1px solid rgba(247, 243, 238, 0.1);
+  background: rgba(17, 14, 21, 0.9);
+  border: 1px solid rgba(247, 243, 238, 0.12);
   overflow: hidden;
 }
 
@@ -1656,36 +1653,38 @@
 }
 
 /* ============================================================================
- * Screen 5: 3-Column Giant Softfocus Headings + Staggered Editorial Collage
+ * Screen 5: 3-Column Strictly Aligned Editorial Showcase
  * ========================================================================== */
 .collageSection {
   display: flex;
   flex-direction: column;
-  gap: 44px;
+  gap: 32px;
+  contain: layout style;
 }
 
 .collageHeadingsGrid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 12px;
+  align-items: baseline;
 }
 
 @media (min-width: 900px) {
   .collageHeadingsGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
   }
 }
 
 .collageGiantWord {
   margin: 0;
-  font-size: clamp(44px, 7.2vw, 108px);
-  line-height: 0.98;
-  letter-spacing: -0.045em;
+  font-size: clamp(38px, 5vw, 72px);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
   font-weight: 500;
   background: light-dark(
-    linear-gradient(180deg, #181320 0%, rgba(114, 106, 125, 0.56) 100%),
-    linear-gradient(180deg, #f7f3ee 0%, rgba(158, 149, 171, 0.45) 100%)
+    linear-gradient(180deg, #181320 0%, rgba(114, 106, 125, 0.62) 100%),
+    linear-gradient(180deg, #f7f3ee 0%, rgba(158, 149, 171, 0.5) 100%)
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -1695,146 +1694,209 @@
 .collageVisualGrid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 36px;
+  gap: 32px;
   align-items: start;
 }
 
 @media (min-width: 900px) {
   .collageVisualGrid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 28px;
   }
 }
 
 .collageCol {
-  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 18px;
+  gap: 20px;
+  min-width: 0;
 }
 
-@media (min-width: 900px) {
-  .collageColProduct {
-    margin-top: 34px;
-  }
-
-  .collageColMotion {
-    margin-top: 12px;
-  }
-}
-
-.collageBrandAvatarCard {
+.collageStageCard {
+  position: relative;
+  height: 300px;
   border-radius: 26px;
-  background: light-dark(#ece6df, #1c1722);
-  padding: 28px;
+  overflow: hidden;
+  padding: 22px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+/* Column 1: Brand Editorial Specimen Card */
+.collageBrandStage {
+  background: light-dark(
+    radial-gradient(rgba(24, 19, 32, 0.08) 1px, transparent 1px),
+    radial-gradient(rgba(247, 243, 238, 0.08) 1px, transparent 1px)
+  ),
+    light-dark(#ece6df, #1c1722);
+  background-size: 18px 18px, auto;
+  color: light-dark(#181320, #f7f3ee);
+}
+
+.specimenGuideLines {
+  position: relative;
   display: flex;
   align-items: center;
-  justify-content: center;
-  min-height: 240px;
+  justify-content: space-between;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  color: light-dark(#726a7d, #9e95ab);
+  border-bottom: 1px dashed light-dark(rgba(24, 19, 32, 0.16), rgba(247, 243, 238, 0.16));
+  padding-bottom: 8px;
 }
 
-.collageAvatarImg {
-  width: 168px;
-  height: 168px;
-  object-fit: contain;
+.specimenRuleTop {
+  color: light-dark(#6d4cf6, #a994ff);
+  font-weight: 600;
+}
+
+.specimenRuleBase {
+  opacity: 0.72;
+}
+
+.specimenWordmarkRow {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 14px;
+  padding: 8px 0;
+}
+
+.specimenLatin {
+  font-size: clamp(40px, 3.6vw, 52px);
+  font-weight: 700;
+  letter-spacing: -0.05em;
+  line-height: 1;
+}
+
+.specimenDivider {
+  font-size: 24px;
+  font-weight: 300;
+  color: light-dark(#726a7d, #9e95ab);
+}
+
+.specimenCjk {
+  font-size: clamp(36px, 3.3vw, 48px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  transform: translateY(-3px);
 }
 
 .collageBrandPlaque {
   align-self: flex-end;
-  margin-top: -46px;
-  margin-right: 14px;
-  z-index: 2;
   border-radius: 18px;
   background: #181320;
   color: #f7f3ee;
-  padding: 14px 18px;
-  display: flex;
+  padding: 10px 14px;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: 0 18px 36px -14px rgba(17, 14, 21, 0.36);
+  gap: 10px;
+  box-shadow: 0 12px 28px -12px rgba(17, 14, 21, 0.32);
 }
 
 .plaqueBadge {
-  padding: 4px 8px;
+  padding: 3px 8px;
   border-radius: 999px;
   background: rgba(169, 148, 255, 0.22);
   color: #a994ff;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 700;
 }
 
 .plaqueMetric {
-  font-size: 20px;
+  font-size: 16px;
   font-weight: 700;
   letter-spacing: -0.03em;
 }
 
 .plaqueSub {
-  font-size: 12px;
+  font-size: 11.5px;
   color: rgba(247, 243, 238, 0.72);
 }
 
-.collageWorkbenchCard {
-  border-radius: 26px;
-  background: #141418;
+/* Column 2: Product Dual-Theme Workbench Card */
+.collageProductStage {
+  background: radial-gradient(
+      90% 80% at 85% 15%,
+      rgba(61, 176, 255, 0.14) 0%,
+      transparent 60%
+    ),
+    #141418;
   color: #f4f4f5;
-  padding: 22px;
-  min-height: 250px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 18px;
+  gap: 14px;
 }
 
 .workbenchCardTop {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  font-size: 12.5px;
+  gap: 8px;
+  font-size: 12px;
   font-weight: 600;
 }
 
-.workbenchCardTop code {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 11px;
-  color: #a8a8b3;
+.workbenchMiniSeg {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  font-size: 10.5px;
+  font-style: normal;
+}
+
+.workbenchMiniSeg i,
+.workbenchMiniSeg b {
+  font-style: normal;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.workbenchMiniSeg i {
+  color: rgba(244, 244, 245, 0.56);
+}
+
+.workbenchMiniSeg b[data-active='true'] {
+  background: #f4f4f5;
+  color: #141418;
 }
 
 .workbenchPrimitiveGrid {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 6px;
 }
 
 .workbenchPrimitiveChip {
-  padding: 6px 11px;
+  padding: 5px 9px;
   border-radius: 999px;
   background: rgba(244, 244, 245, 0.09);
   color: #f4f4f5;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 500;
 }
 
 .collageOliveOverlayCard {
   align-self: flex-start;
-  margin-top: -38px;
-  margin-left: 14px;
-  z-index: 2;
   border-radius: 18px;
   background: #f0f0e0;
   color: #222614;
-  padding: 12px 16px;
-  display: flex;
+  padding: 9px 14px;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
-  box-shadow: 0 18px 34px -14px rgba(24, 19, 32, 0.25);
+  gap: 10px;
+  box-shadow: 0 12px 26px -12px rgba(0, 0, 0, 0.35);
 }
 
 .oliveCardDot {
-  width: 24px;
-  height: 24px;
+  width: 20px;
+  height: 20px;
   border-radius: 999px;
   background: #3e481d;
   flex: none;
@@ -1842,66 +1904,64 @@
 
 .collageOliveOverlayCard strong {
   display: block;
-  font-size: 13px;
+  font-size: 12.5px;
+  line-height: 1.2;
 }
 
 .collageOliveOverlayCard span {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   color: #5d6447;
 }
 
-.collageMotionCard {
-  border-radius: 26px;
-  min-height: 250px;
-  padding: 24px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Column 3: Motion Optical Spring Physics Card */
+.collageMotionStage {
   background: radial-gradient(
-      90% 90% at 30% 25%,
-      #a994ff 0%,
-      #6d4cf6 54%,
-      #27195c 100%
-    );
+      95% 85% at 72% 32%,
+      rgba(109, 76, 246, 0.38) 0%,
+      rgba(26, 20, 38, 0.96) 60%
+    ),
+    #14101b;
+  color: #f7f3ee;
 }
 
-.collageMotionSticker {
-  width: 176px;
-  height: 176px;
-  object-fit: contain;
-  filter: drop-shadow(0 20px 30px rgba(24, 19, 32, 0.34));
+.motionPhysicsSvg {
+  position: absolute;
+  inset: 12px 10px 64px;
+  width: calc(100% - 20px);
+  height: calc(100% - 76px);
+  display: block;
 }
 
 .collageSwatchPillCard {
-  align-self: flex-start;
-  margin-top: -36px;
-  margin-left: 14px;
+  position: relative;
   z-index: 2;
+  margin-top: auto;
+  align-self: flex-start;
   border-radius: 18px;
   background: light-dark(#ffffff, #241e2c);
-  padding: 12px 16px;
-  display: flex;
+  padding: 10px 14px;
+  display: inline-flex;
   flex-direction: column;
-  gap: 8px;
-  box-shadow: 0 18px 36px -14px rgba(24, 19, 32, 0.22);
+  gap: 6px;
+  box-shadow: 0 14px 30px -12px rgba(17, 14, 21, 0.36);
 }
 
 .swatchDotsRow {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 7px;
 }
 
 .swatchDotsRow span {
-  width: 22px;
-  height: 22px;
+  width: 18px;
+  height: 18px;
   border-radius: 999px;
   border: 1px solid rgba(24, 19, 32, 0.08);
 }
 
 .swatchPillCaption {
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 600;
   color: light-dark(#181320, #f7f3ee);
 }
@@ -1910,12 +1970,12 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  padding-top: 6px;
 }
 
 .collageEditorialCopy h3 {
   margin: 0;
   font-size: 18px;
+  line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.02em;
   color: light-dark(#181320, #f7f3ee);
@@ -1940,9 +2000,10 @@
   grid-template-columns: 1fr;
   align-items: center;
   gap: 32px;
+  contain: layout style;
   background: light-dark(
-    linear-gradient(135deg, #f5f1ec 0%, #efeae4 48%, #e7e1ec 100%),
-    linear-gradient(135deg, #161120 0%, #1d162a 52%, #120e19 100%)
+    linear-gradient(135deg, #f7f3ee 0%, #efeae2 52%, #ebe5ee 100%),
+    linear-gradient(135deg, #14101c 0%, #1b1528 52%, #110e15 100%)
   );
 }
 
@@ -2042,13 +2103,42 @@
   justify-content: center;
 }
 
-.closingBuddyImg {
-  width: clamp(210px, 24vw, 320px);
-  height: auto;
-  object-fit: contain;
-  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-  filter: drop-shadow(0 24px 36px rgba(24, 19, 32, 0.2));
+.closingOpticalStage {
+  position: relative;
+  width: clamp(210px, 24vw, 310px);
+  height: clamp(210px, 24vw, 310px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closingOpticalHalo {
+  position: absolute;
+  inset: -14%;
+  border-radius: 999px;
+  background: light-dark(
+    radial-gradient(
+      circle,
+      rgba(255, 252, 247, 0.78) 0%,
+      rgba(109, 76, 246, 0.16) 42%,
+      rgba(62, 72, 29, 0.06) 66%,
+      transparent 78%
+    ),
+    radial-gradient(
+      circle,
+      rgba(169, 148, 255, 0.24) 0%,
+      rgba(109, 76, 246, 0.14) 42%,
+      rgba(192, 203, 169, 0.06) 66%,
+      transparent 78%
+    )
+  );
+}
+
+.closingOpticalSvg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: block;
 }
 
 /* ============================================================================
@@ -2062,12 +2152,13 @@
   .heroCenterFocal {
     align-items: flex-start;
     justify-content: flex-end;
-    padding: 16px 10px 0 0;
+    padding: 12px 8px 0 0;
   }
 
-  .heroBuddyImage {
-    width: 148px;
-    opacity: light-dark(0.42, 0.36);
+  .heroOpticalAperture {
+    width: 180px;
+    height: 180px;
+    opacity: 0.52;
   }
 
   .heroStageSurface,
