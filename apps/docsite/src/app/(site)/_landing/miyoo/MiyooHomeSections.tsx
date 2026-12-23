@@ -163,8 +163,8 @@ function ManifestoAndCapabilities({
         <h2 className={css.manifestoHeadline}>
           {isZh ? (
             <>
-              <span className={css.manifestoInk}>
-                为真实产品而生的
+              <span className={`${css.manifestoLine} ${css.manifestoInk}`}>
+                <span>为真实产品而生的</span>
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillOlive}`}
                   aria-hidden="true">
@@ -174,10 +174,10 @@ function ManifestoAndCapabilities({
                     className={css.inlinePillSticker}
                   />
                 </span>
-                设计系统。
-              </span>{' '}
-              <span className={css.manifestoMuted}>
-                一套主题令牌，直达
+                <span>设计系统。</span>
+              </span>
+              <span className={`${css.manifestoLine} ${css.manifestoMuted}`}>
+                <span>一套主题令牌，直达</span>
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillIris}`}
                   aria-hidden="true">
@@ -187,13 +187,13 @@ function ManifestoAndCapabilities({
                     className={css.inlinePillSticker}
                   />
                 </span>
-                多端交付。
+                <span>多端交付。</span>
               </span>
             </>
           ) : (
             <>
-              <span className={css.manifestoInk}>
-                Built for teams crafting
+              <span className={`${css.manifestoLine} ${css.manifestoInk}`}>
+                <span>Built for teams crafting</span>
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillOlive}`}
                   aria-hidden="true">
@@ -203,10 +203,10 @@ function ManifestoAndCapabilities({
                     className={css.inlinePillSticker}
                   />
                 </span>
-                real products.
-              </span>{' '}
-              <span className={css.manifestoMuted}>
-                One theme system, from token to
+                <span>real products.</span>
+              </span>
+              <span className={`${css.manifestoLine} ${css.manifestoMuted}`}>
+                <span>One theme system, from token to</span>
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillIris}`}
                   aria-hidden="true">
@@ -216,7 +216,7 @@ function ManifestoAndCapabilities({
                     className={css.inlinePillSticker}
                   />
                 </span>
-                shipping UI.
+                <span>shipping UI.</span>
               </span>
             </>
           )}
@@ -336,27 +336,46 @@ function ThemeCardMiniScene({
     return (
       <div className={css.themeCardScene}>
         <div className={css.miniTopBar}>
-          <span className={css.miniTopTitle}>
-            <i className={css.miniDot} style={{background: '#3E481D'}} />
-            {isZh ? '春季胶片选集' : 'Spring Film Roll'}
+          <span className={css.specSegOlive}>
+            <b data-active="true">{isZh ? '全部' : 'All'}</b>
+            <i>{isZh ? '精选' : 'Curated'}</i>
+            <i>{isZh ? '同步' : 'Synced'}</i>
           </span>
-          <span
-            className={css.miniActionPill}
-            style={{background: '#3E481D', color: '#FFFFFF'}}>
-            {isZh ? '发布' : 'Publish'}
+          <span className={css.specSearchPillLight} aria-hidden="true">
+            ⌘F
           </span>
         </div>
 
-        <div className={css.albumGrid2x2}>
-          <div
-            className={`${css.albumFrame} ${css.albumFrameWheat} ${css.albumFrameSelected}`}>
-            <span className={css.albumCountPill}>
-              {isZh ? '36 张' : '36 shots'}
+        <div className={css.specCardLight}>
+          <div className={css.specRowBetween}>
+            <strong className={css.specCardHeadingLight}>
+              {isZh ? '微柚相册同步' : 'MiYoo Album Sync'}
+            </strong>
+            <span className={css.specStatusOlive}>
+              {isZh ? '已同步 · 36 项' : 'Synced · 36 items'}
             </span>
           </div>
-          <div className={`${css.albumFrame} ${css.albumFrameMist}`} />
-          <div className={`${css.albumFrame} ${css.albumFramePaper}`} />
-          <div className={`${css.albumFrame} ${css.albumFrameOlive}`} />
+
+          <div className={css.specSettingRowLight}>
+            <span>{isZh ? '原图云端备份' : 'Original Cloud Backup'}</span>
+            <span
+              className={css.specSwitchOn}
+              style={{background: '#3E481D'}}
+              aria-hidden="true">
+              <i />
+            </span>
+          </div>
+
+          <div className={css.specButtonRow}>
+            <span
+              className={css.specBtnPrimary}
+              style={{background: '#3E481D', color: '#FFFFFF'}}>
+              {isZh ? '保存设置' : 'Save'}
+            </span>
+            <span className={css.specBtnOutlineLight}>
+              {isZh ? '预览' : 'Preview'}
+            </span>
+          </div>
         </div>
 
         <div className={css.tokenStripLight}>
@@ -383,29 +402,47 @@ function ThemeCardMiniScene({
         <div className={css.miniTopBar}>
           <span className={css.miniSegLight}>
             <b data-active="true">{isZh ? '画布' : 'Canvas'}</b>
-            <i>{isZh ? '标注' : 'Inspect'}</i>
+            <i>{isZh ? '属性' : 'Inspect'}</i>
           </span>
           <span className={css.miniZoomTagLight}>100%</span>
         </div>
 
-        <div className={css.canvasSplitLight}>
-          <div className={css.canvasDotPaneLight}>
-            <div className={css.canvasFlowRow}>
-              <span className={css.canvasNodeLight} />
-              <span className={css.canvasLinkLight} />
-              <span className={css.canvasNodeLightActive} />
+        <div className={css.specCardLight}>
+          <div className={css.specInputPair}>
+            <div className={css.specInputBoxLight}>
+              <em>W</em>
+              <strong>390</strong>
             </div>
-            <div className={css.canvasToolCapsuleLight}>
-              <i />
-              <i />
-              <i />
+            <div className={css.specInputBoxLight}>
+              <em>H</em>
+              <strong>844</strong>
             </div>
           </div>
-          <div className={css.canvasInspectorLight}>
-            <span className={css.inspectorLabelLight}>PanelShell</span>
-            <span className={css.inspectorRowLight}>Radius 18</span>
-            <span className={css.inspectorRowLight}>Zero-hue Zinc</span>
-            <span className={css.inspectorRowLight}>#18181B</span>
+
+          <div className={css.specSliderBlockLight}>
+            <div className={css.specRowBetween}>
+              <span>Radius</span>
+              <code>18px</code>
+            </div>
+            <div className={css.specSliderTrackLight}>
+              <span style={{width: '62%', background: '#18181B'}} />
+              <i style={{left: '62%', borderColor: '#18181B'}} />
+            </div>
+          </div>
+
+          <div className={css.specSettingRowLight}>
+            <span>{isZh ? '辅助线吸附' : 'Snap Guides'}</span>
+            <span
+              className={css.specSwitchOn}
+              style={{background: '#18181B'}}
+              aria-hidden="true">
+              <i />
+            </span>
+          </div>
+
+          <div className={css.specToolCapsuleLight}>
+            <span>ToolCapsule</span>
+            <code>PanelShell</code>
           </div>
         </div>
 
@@ -428,9 +465,9 @@ function ThemeCardMiniScene({
     return (
       <div className={css.themeCardScene}>
         <div className={css.miniTopBar}>
-          <span className={css.miniTopTitle} style={{color: '#EEF0E4'}}>
-            <i className={css.miniDot} style={{background: '#C0CBA9'}} />
-            {isZh ? '暗房审片' : 'Darkroom Review'}
+          <span className={css.specSegDarkOlive}>
+            <b data-active="true">{isZh ? '色彩' : 'Tone'}</b>
+            <i>{isZh ? '导出' : 'Export'}</i>
           </span>
           <span
             className={css.miniActionPill}
@@ -439,22 +476,38 @@ function ThemeCardMiniScene({
           </span>
         </div>
 
-        <div className={css.darkroomStage}>
-          <div className={css.darkroomMainFrame}>
-            <span className={css.darkroomFrameBadge}>RAW · 16-bit</span>
+        <div className={css.specCardDarkOlive}>
+          <div className={css.specSliderBlockDark}>
+            <div className={css.specRowBetween}>
+              <span>{isZh ? '对比度' : 'Contrast'}</span>
+              <code>+12%</code>
+            </div>
+            <div className={css.specSliderTrackDark}>
+              <span style={{width: '68%', background: '#C0CBA9'}} />
+              <i style={{left: '68%', borderColor: '#C0CBA9'}} />
+            </div>
           </div>
-          <div className={css.darkroomSideCol}>
-            <div className={css.darkroomThumbA} />
-            <div className={css.darkroomThumbB} />
-          </div>
-        </div>
 
-        <div className={css.darkroomMeterBar}>
-          <span>EV +0.3</span>
-          <div className={css.darkroomTrack}>
-            <i />
+          <div className={css.specSettingRowDark}>
+            <span>{isZh ? '低眩光深色' : 'Low-Glare Dark'}</span>
+            <span
+              className={css.specSwitchOnDark}
+              style={{background: '#C0CBA9'}}
+              aria-hidden="true">
+              <i />
+            </span>
           </div>
-          <span>ISO 200</span>
+
+          <div className={css.specButtonRow}>
+            <span
+              className={css.specBtnPrimary}
+              style={{background: '#C0CBA9', color: '#141710'}}>
+              {isZh ? '应用主题' : 'Apply'}
+            </span>
+            <span className={css.specBtnGhostDark}>
+              {isZh ? '重置' : 'Reset'}
+            </span>
+          </div>
         </div>
 
         <div className={css.tokenStripDark}>
@@ -476,7 +529,7 @@ function ThemeCardMiniScene({
     <div className={css.themeCardScene}>
       <div className={css.miniTopBar}>
         <span className={css.miniTopTitle} style={{color: '#F4F4F5'}}>
-          UX Canvas · Dark
+          Inspector
         </span>
         <span className={css.miniBlueStatus}>
           <i />
@@ -484,23 +537,27 @@ function ThemeCardMiniScene({
         </span>
       </div>
 
-      <div className={css.canvasSplitDark}>
-        <div className={css.canvasDotPaneDark}>
-          <div className={css.canvasArtboardDark}>
-            <span className={css.canvasArtboardBar} />
-            <span className={css.canvasArtboardAccent} />
-          </div>
-          <div className={css.canvasToolCapsuleDark}>
-            <i />
-            <i />
-            <i />
-          </div>
+      <div className={css.specCardDarkZinc}>
+        <div className={css.specListRowFocused}>
+          <span>PanelShell</span>
+          <kbd className={css.specKbdDark}>⌘K</kbd>
         </div>
-        <div className={css.canvasInspectorDark}>
-          <span className={css.inspectorLabelDark}>PanelShell</span>
-          <span className={css.inspectorRowDark}>8 Primitives</span>
-          <span className={css.inspectorRowDark}>#0E0E10</span>
-          <span className={css.inspectorRowDark}>#3DB0FF</span>
+        <div className={css.specListRowDark}>
+          <span>ToolCapsule</span>
+          <kbd className={css.specKbdDark}>⌘A</kbd>
+        </div>
+        <div className={css.specListRowDark}>
+          <span>Segmented</span>
+          <span className={css.specRowMetaDark}>active</span>
+        </div>
+
+        <div className={css.specButtonRow}>
+          <span
+            className={css.specBtnPrimary}
+            style={{background: '#F4F4F5', color: '#0E0E10'}}>
+            {isZh ? '导出代码' : 'Export'}
+          </span>
+          <span className={css.specBtnGhostDark}>{isZh ? '复制' : 'Copy'}</span>
         </div>
       </div>
 
@@ -915,11 +972,15 @@ function StickyFocusWorkflow({
                       {isZh ? step.titleZh : step.titleEn}
                     </span>
                   </div>
-                  {isActive && (
-                    <p className={css.workflowStepDesc}>
-                      {isZh ? step.descZh : step.descEn}
-                    </p>
-                  )}
+                  <div
+                    className={css.workflowStepDescCollapse}
+                    data-open={isActive ? 'true' : 'false'}>
+                    <div className={css.workflowStepDescInner}>
+                      <p className={css.workflowStepDesc}>
+                        {isZh ? step.descZh : step.descEn}
+                      </p>
+                    </div>
+                  </div>
                 </button>
               );
             })}
@@ -945,7 +1006,11 @@ function StickyFocusWorkflow({
           />
 
           <div className={css.workflowVisualMount}>
-            {activeStep === 0 && (
+            {/* Step 0: Token Parameter Tuner */}
+            <div
+              className={css.workflowSceneLayer}
+              data-step-state={activeStep === 0 ? 'active' : 'before'}
+              aria-hidden={activeStep !== 0}>
               <div className={css.tokenTunerPanel}>
                 <div className={css.tunerHeader}>
                   <span>
@@ -987,9 +1052,19 @@ function StickyFocusWorkflow({
                   <code>36 / 26 / 18px</code>
                 </div>
               </div>
-            )}
+            </div>
 
-            {activeStep === 1 && (
+            {/* Step 1: Dual-Theme Provider Mount */}
+            <div
+              className={css.workflowSceneLayer}
+              data-step-state={
+                activeStep === 1
+                  ? 'active'
+                  : activeStep > 1
+                    ? 'before'
+                    : 'after'
+              }
+              aria-hidden={activeStep !== 1}>
               <div className={css.providerMountPreview}>
                 <div
                   className={css.providerMiniCard}
@@ -1014,9 +1089,13 @@ function StickyFocusWorkflow({
                   <code>./themes/canvas</code>
                 </div>
               </div>
-            )}
+            </div>
 
-            {activeStep === 2 && (
+            {/* Step 2: 8 Primitives Assembly Board */}
+            <div
+              className={css.workflowSceneLayer}
+              data-step-state={activeStep === 2 ? 'active' : 'after'}
+              aria-hidden={activeStep !== 2}>
               <div className={css.primitivesAssemblyBoard}>
                 <div className={css.assemblyHeader}>
                   <span>PanelShell · PanelHeader</span>
@@ -1032,13 +1111,15 @@ function StickyFocusWorkflow({
                   </div>
                 </div>
               </div>
-            )}
+            </div>
           </div>
 
           {/* Bottom-left frosted live command bar */}
           <div className={css.workflowCmdBar}>
             <span className={css.workflowCmdPrompt}>$</span>
-            <code className={css.workflowCmdCode}>{current.cmd}</code>
+            <code key={activeStep} className={css.workflowCmdCode}>
+              {current.cmd}
+            </code>
           </div>
 
           {/* Bottom-right seamless inverted-fillet concave notch */}

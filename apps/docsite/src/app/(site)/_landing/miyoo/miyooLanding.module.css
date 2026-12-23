@@ -484,10 +484,21 @@
 .manifestoHeadline {
   margin: 0;
   font-size: clamp(30px, 4.1vw, 60px);
-  line-height: 1.22;
+  line-height: 1.2;
   letter-spacing: -0.036em;
   font-weight: 500;
-  text-wrap: balance;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.24em;
+}
+
+.manifestoLine {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.14em 0.16em;
 }
 
 .manifestoInk {
@@ -498,36 +509,29 @@
   color: light-dark(#726a7d, #9e95ab);
 }
 
-@media (min-width: 960px) {
-  .manifestoInk,
-  .manifestoMuted {
-    display: block;
-  }
-}
-
 .inlineVisualPill {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  height: 0.92em;
-  width: 1.85em;
+  height: 0.88em;
+  width: 1.72em;
   border-radius: 999px;
-  vertical-align: -0.16em;
-  margin-inline: 0.14em;
   position: relative;
   overflow: hidden;
+  flex: none;
   box-shadow: light-dark(
-    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.72),
     inset 0 1px 2px rgba(255, 255, 255, 0.18)
   ),
     0 6px 16px -8px rgba(24, 19, 32, 0.22);
 }
 
 .inlinePillSticker {
-  width: 86%;
-  height: 86%;
+  width: 92%;
+  height: 92%;
   object-fit: contain;
   display: block;
+  transform: scale(1.16) translateY(-2%);
 }
 
 .inlinePillOlive {
@@ -1166,63 +1170,33 @@
   font-family: 'JetBrains Mono', ui-monospace, monospace;
 }
 
-/* Card 1: MiYoo Album Light 2x2 editorial photo grid */
-.albumGrid2x2 {
-  flex: 1 1 auto;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  grid-template-rows: 1fr 1fr;
-  gap: 10px;
-}
-
-.albumFrame {
-  position: relative;
-  border-radius: 14px;
-  overflow: hidden;
-  padding: 8px;
-  display: flex;
-  align-items: flex-end;
-}
-
-.albumFrameSelected {
-  box-shadow: inset 0 0 0 2px #3e481d;
-}
-
-.albumFrameWheat {
-  background: linear-gradient(145deg, #e7d9b6 0%, #c8b88a 58%, #9d9468 100%);
-}
-
-.albumFrameMist {
-  background: linear-gradient(145deg, #d8e1cf 0%, #a9b899 60%, #708062 100%);
-}
-
-.albumFramePaper {
-  background: linear-gradient(145deg, #f8f5ec 0%, #e4decb 65%, #cfc6ae 100%);
-}
-
-.albumFrameOlive {
-  background: linear-gradient(145deg, #d2d7be 0%, #8b9467 60%, #4e592d 100%);
-}
-
-.albumCountPill {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(62, 72, 29, 0.86);
-  color: #f7f6ec;
-  font-size: 10.5px;
-  font-weight: 600;
-}
-
-/* Card 2: UX Canvas Light miniature workbench */
+/* Real Component Specimen UIs inside Screen 3 Theme Cards */
+.specSegOlive,
+.specSegDarkOlive,
 .miniSegLight {
   display: inline-flex;
   align-items: center;
   padding: 2px;
   border-radius: 999px;
-  background: rgba(24, 24, 27, 0.07);
   font-size: 11px;
 }
 
+.specSegOlive {
+  background: rgba(62, 72, 29, 0.08);
+}
+
+.specSegDarkOlive {
+  background: rgba(192, 203, 169, 0.12);
+}
+
+.miniSegLight {
+  background: rgba(24, 24, 27, 0.07);
+}
+
+.specSegOlive b,
+.specSegOlive i,
+.specSegDarkOlive b,
+.specSegDarkOlive i,
 .miniSegLight b,
 .miniSegLight i {
   font-style: normal;
@@ -1231,19 +1205,34 @@
   border-radius: 999px;
 }
 
+.specSegOlive b[data-active='true'],
 .miniSegLight b[data-active='true'] {
   background: #ffffff;
   color: #18181b;
   box-shadow: 0 2px 5px rgba(24, 24, 27, 0.08);
 }
 
+.specSegOlive i {
+  color: #5d6447;
+}
+
 .miniSegLight i {
   color: #71717a;
 }
 
+.specSegDarkOlive b[data-active='true'] {
+  background: #c0cba9;
+  color: #141710;
+}
+
+.specSegDarkOlive i {
+  color: #9ea68b;
+}
+
+.specSearchPillLight,
 .miniZoomTagLight {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 11px;
+  font-size: 10.5px;
   font-weight: 600;
   color: #52525b;
   padding: 3px 8px;
@@ -1251,170 +1240,6 @@
   background: rgba(24, 24, 27, 0.06);
 }
 
-.canvasSplitLight {
-  flex: 1 1 auto;
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
-  gap: 10px;
-}
-
-.canvasDotPaneLight {
-  border-radius: 16px;
-  background: radial-gradient(rgba(24, 24, 27, 0.14) 1px, transparent 1px),
-    #ffffff;
-  background-size: 12px 12px, auto;
-  border: 1px solid rgba(24, 24, 27, 0.07);
-  padding: 14px 12px 10px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.canvasFlowRow {
-  width: 100%;
-  flex: 1 1 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0;
-}
-
-.canvasNodeLight {
-  width: 54px;
-  height: 68px;
-  border-radius: 10px;
-  background: #f4f4f5;
-  border: 1px solid rgba(24, 24, 27, 0.14);
-}
-
-.canvasLinkLight {
-  width: 24px;
-  height: 1.5px;
-  background: rgba(24, 24, 27, 0.35);
-}
-
-.canvasNodeLightActive {
-  width: 58px;
-  height: 74px;
-  border-radius: 10px;
-  background: #ffffff;
-  border: 1.5px solid #18181b;
-  box-shadow: 0 8px 18px -10px rgba(24, 24, 27, 0.24);
-}
-
-.canvasToolCapsuleLight {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: #18181b;
-}
-
-.canvasToolCapsuleLight i {
-  width: 6px;
-  height: 6px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
-}
-
-.canvasInspectorLight {
-  border-radius: 16px;
-  background: #ffffff;
-  border: 1px solid rgba(24, 24, 27, 0.07);
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.inspectorLabelLight {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 700;
-  color: #18181b;
-}
-
-.inspectorRowLight {
-  padding: 6px 8px;
-  border-radius: 9px;
-  background: #f4f4f5;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10.5px;
-  color: #3f3f46;
-}
-
-/* Card 3: MiYoo Album Dark 3-frame darkroom light-table */
-.darkroomStage {
-  flex: 1 1 auto;
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 10px;
-}
-
-.darkroomMainFrame {
-  border-radius: 14px;
-  background: linear-gradient(150deg, #323c26 0%, #202719 56%, #141910 100%);
-  box-shadow: inset 0 0 0 1.5px rgba(192, 203, 169, 0.72);
-  padding: 10px;
-  display: flex;
-  align-items: flex-end;
-}
-
-.darkroomFrameBadge {
-  padding: 3px 8px;
-  border-radius: 999px;
-  background: rgba(20, 23, 16, 0.78);
-  color: #c0cba9;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10px;
-  font-weight: 600;
-}
-
-.darkroomSideCol {
-  display: grid;
-  grid-template-rows: 1fr 1fr;
-  gap: 10px;
-}
-
-.darkroomThumbA {
-  border-radius: 12px;
-  background: linear-gradient(145deg, #3f4a31 0%, #252d1d 100%);
-}
-
-.darkroomThumbB {
-  border-radius: 12px;
-  background: linear-gradient(145deg, #2d3424 0%, #1a1f15 100%);
-}
-
-.darkroomMeterBar {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10.5px;
-  color: #9ea68b;
-}
-
-.darkroomTrack {
-  flex: 1 1 auto;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(192, 203, 169, 0.16);
-  overflow: hidden;
-}
-
-.darkroomTrack i {
-  display: block;
-  width: 64%;
-  height: 100%;
-  border-radius: 999px;
-  background: #c0cba9;
-}
-
-/* Card 4: UX Canvas Dark night workbench */
 .miniBlueStatus {
   display: inline-flex;
   align-items: center;
@@ -1435,96 +1260,282 @@
   background: #3db0ff;
 }
 
-.canvasSplitDark {
+.specCardLight {
   flex: 1 1 auto;
-  display: grid;
-  grid-template-columns: 1.35fr 1fr;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid rgba(24, 19, 32, 0.07);
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   gap: 10px;
 }
 
-.canvasDotPaneDark {
-  border-radius: 16px;
-  background: radial-gradient(rgba(244, 244, 245, 0.14) 1px, transparent 1px),
-    #0e0e10;
-  background-size: 12px 12px, auto;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 14px 12px 10px;
+.specCardDarkOlive {
+  flex: 1 1 auto;
+  border-radius: 18px;
+  background: #1a1d14;
+  border: 1px solid rgba(192, 203, 169, 0.14);
+  padding: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  align-items: center;
+  gap: 10px;
 }
 
-.canvasArtboardDark {
-  width: 82%;
-  height: 112px;
-  border-radius: 12px;
+.specCardDarkZinc {
+  flex: 1 1 auto;
+  border-radius: 18px;
   background: #18181b;
-  border: 1px solid rgba(61, 176, 255, 0.55);
-  padding: 10px;
-  box-sizing: border-box;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 14px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 8px;
 }
 
-.canvasArtboardBar {
-  display: block;
-  width: 55%;
-  height: 7px;
+.specRowBetween {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.specCardHeadingLight {
+  font-size: 13px;
+  font-weight: 600;
+  color: #222614;
+}
+
+.specStatusOlive {
+  padding: 3px 8px;
   border-radius: 999px;
-  background: rgba(244, 244, 245, 0.25);
+  background: rgba(62, 72, 29, 0.1);
+  color: #3e481d;
+  font-size: 10.5px;
+  font-weight: 600;
 }
 
-.canvasArtboardAccent {
-  display: block;
-  width: 40%;
+.specSettingRowLight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: #f6f6ef;
+  font-size: 12px;
+  font-weight: 500;
+  color: #222614;
+}
+
+.specSettingRowDark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 11px;
+  border-radius: 12px;
+  background: rgba(192, 203, 169, 0.08);
+  font-size: 12px;
+  font-weight: 500;
+  color: #eef0e4;
+}
+
+.specSwitchOn,
+.specSwitchOnDark {
+  width: 32px;
   height: 18px;
   border-radius: 999px;
-  background: rgba(61, 176, 255, 0.3);
-}
-
-.canvasToolCapsuleDark {
+  padding: 2px;
+  box-sizing: border-box;
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  padding: 5px 10px;
-  border-radius: 999px;
-  background: rgba(244, 244, 245, 0.12);
+  justify-content: flex-end;
+  flex: none;
 }
 
-.canvasToolCapsuleDark i {
-  width: 6px;
-  height: 6px;
+.specSwitchOn i {
+  width: 14px;
+  height: 14px;
   border-radius: 999px;
+  background: #ffffff;
+  display: block;
+}
+
+.specSwitchOnDark i {
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: #141710;
+  display: block;
+}
+
+.specButtonRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.specBtnPrimary {
+  flex: 1 1 auto;
+  text-align: center;
+  padding: 8px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.specBtnOutlineLight {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(62, 72, 29, 0.24);
+  color: #3e481d;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.specBtnGhostDark {
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #d4d4d8;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.specInputPair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.specInputBoxLight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: 10px;
   background: #f4f4f5;
+  border: 1px solid rgba(24, 24, 27, 0.08);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
 }
 
-.canvasInspectorDark {
-  border-radius: 16px;
-  background: #18181b;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  padding: 12px;
+.specInputBoxLight em {
+  font-style: normal;
+  color: #71717a;
+}
+
+.specInputBoxLight strong {
+  color: #18181b;
+}
+
+.specSliderBlockLight,
+.specSliderBlockDark {
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 6px;
-}
-
-.inspectorLabelDark {
+  gap: 7px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11px;
-  font-weight: 700;
+}
+
+.specSliderBlockLight {
+  color: #52525b;
+}
+
+.specSliderBlockDark {
+  color: #c0cba9;
+}
+
+.specSliderTrackLight,
+.specSliderTrackDark {
+  position: relative;
+  height: 5px;
+  border-radius: 999px;
+}
+
+.specSliderTrackLight {
+  background: rgba(24, 24, 27, 0.1);
+}
+
+.specSliderTrackDark {
+  background: rgba(192, 203, 169, 0.16);
+}
+
+.specSliderTrackLight span,
+.specSliderTrackDark span {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+}
+
+.specSliderTrackLight i,
+.specSliderTrackDark i {
+  position: absolute;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-radius: 999px;
+  background: #ffffff;
+  border: 2px solid #18181b;
+  transform: translate(-50%, -50%);
+}
+
+.specToolCapsuleLight {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: #18181b;
+  color: #f4f4f5;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+}
+
+.specToolCapsuleLight code {
+  opacity: 0.65;
+}
+
+.specListRowFocused,
+.specListRowDark {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+}
+
+.specListRowFocused {
+  background: rgba(61, 176, 255, 0.1);
+  border: 1px solid rgba(61, 176, 255, 0.55);
   color: #f4f4f5;
 }
 
-.inspectorRowDark {
-  padding: 6px 8px;
-  border-radius: 9px;
-  background: rgba(255, 255, 255, 0.06);
+.specListRowDark {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  color: #d4d4d8;
+}
+
+.specKbdDark {
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  color: #f4f4f5;
+  font-size: 10px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10.5px;
-  color: #a8a8b3;
+}
+
+.specRowMetaDark {
+  font-size: 10px;
+  color: #7cc8ff;
 }
 
 /* Compact token strip at the bottom of each card's scene */
@@ -1725,37 +1736,57 @@
 }
 
 .workflowStepCard {
+  position: relative;
   width: 100%;
   border: none;
   text-align: left;
   cursor: pointer;
   border-radius: 26px;
-  padding: 18px 22px;
+  padding: 18px 22px 18px 26px;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: 0;
+  overflow: hidden;
   transition:
-    background-color 240ms ease,
-    opacity 240ms ease,
-    filter 240ms ease;
+    background-color 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    filter 320ms ease;
+}
+
+.workflowStepCard::before {
+  content: '';
+  position: absolute;
+  left: 10px;
+  top: 18px;
+  bottom: 18px;
+  width: 3px;
+  border-radius: 999px;
+  background: light-dark(#6d4cf6, #a994ff);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .workflowStepCardActive {
   background: light-dark(#ece6df, #1c1722);
   color: light-dark(#181320, #f7f3ee);
   opacity: 1;
-  filter: none;
+  filter: blur(0px);
+}
+
+.workflowStepCardActive::before {
+  transform: scaleY(1);
 }
 
 .workflowStepCardInactive {
   background: transparent;
   color: light-dark(#726a7d, #9e95ab);
-  opacity: 0.45;
+  opacity: 0.44;
   filter: blur(1.2px);
 }
 
 .workflowStepCardInactive:hover {
-  opacity: 0.8;
+  opacity: 0.82;
   filter: blur(0px);
 }
 
@@ -1778,8 +1809,29 @@
   letter-spacing: -0.02em;
 }
 
+.workflowStepDescCollapse {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-4px);
+  transition:
+    grid-template-rows 380ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 320ms ease,
+    transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workflowStepDescCollapse[data-open='true'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.workflowStepDescInner {
+  overflow: hidden;
+}
+
 .workflowStepDesc {
-  margin: 0;
+  margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.55;
   color: light-dark(#564e62, #b5acc2);
@@ -1848,6 +1900,41 @@
   z-index: 2;
   width: 100%;
   max-width: 480px;
+  min-height: 270px;
+  display: grid;
+  align-items: center;
+}
+
+.workflowSceneLayer {
+  grid-area: 1 / 1;
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 460ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 460ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.workflowSceneLayer[data-step-state='active'] {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.workflowSceneLayer[data-step-state='before'] {
+  opacity: 0;
+  transform: translate3d(0, -24px, 0) scale(0.95);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.workflowSceneLayer[data-step-state='after'] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.95);
+  filter: blur(8px);
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Step 1: Token Parameter Tuner */
@@ -2023,6 +2110,17 @@
   font-weight: 700;
 }
 
+@keyframes workflowCmdIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 .workflowCmdCode {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
@@ -2030,6 +2128,7 @@
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+  animation: workflowCmdIn 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* Bottom-right seamless inverted-fillet concave notch */
@@ -2550,14 +2649,24 @@
   .rotatedThemeCard,
   .circleControlBtn,
   .workflowStepCard,
+  .workflowStepCard::before,
+  .workflowStepDescCollapse,
+  .workflowSceneLayer,
   .workflowStageGlow,
   .workflowProgressFill,
   .closingBrandLink {
     transition: none;
   }
 
-  .workflowStepCardInactive {
+  .workflowCmdCode {
+    animation: none;
+  }
+
+  .workflowStepCardInactive,
+  .workflowSceneLayer[data-step-state='before'],
+  .workflowSceneLayer[data-step-state='after'] {
     filter: none;
+    transform: none;
   }
 
   .softfocusCtaPill:hover,
