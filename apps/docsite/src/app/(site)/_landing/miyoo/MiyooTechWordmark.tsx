@@ -52,6 +52,25 @@ interface WordmarkLayout {
   glyphs: GlyphLayout[];
 }
 
+function getTightVerticalBounds(char: string): {top: number; bottom: number} {
+  if (char === 'ó') {
+    return {top: BASELINE_Y - FONT_SIZE * 0.9, bottom: BASELINE_Y + 1};
+  }
+  if (char === 'i') {
+    return {top: BASELINE_Y - FONT_SIZE * 0.75, bottom: BASELINE_Y + 1};
+  }
+  if (char === 'M' || char === 'Y' || char === 'D') {
+    return {top: BASELINE_Y - FONT_SIZE * 0.73, bottom: BASELINE_Y + 1};
+  }
+  if (char === 'g') {
+    return {
+      top: BASELINE_Y - FONT_SIZE * 0.54,
+      bottom: BASELINE_Y + FONT_SIZE * 0.24,
+    };
+  }
+  return {top: BASELINE_Y - FONT_SIZE * 0.54, bottom: BASELINE_Y + 1};
+}
+
 function buildFallbackLayout(): WordmarkLayout {
   const advances = WORDMARK_CHARS.map(
     ch => (FALLBACK_ADVANCE[ch] ?? 0.56) * FONT_SIZE,
@@ -61,17 +80,14 @@ function buildFallbackLayout(): WordmarkLayout {
   let cursor = (vbWidth - totalWidth) * 0.5;
   const glyphs: GlyphLayout[] = WORDMARK_CHARS.map((char, i) => {
     const w = advances[i] ?? 0.56 * FONT_SIZE;
-    const isTall = char === 'M' || char === 'Y' || char === 'D' || char === 'ó';
-    const hasDescender = char === 'g';
-    const top = isTall ? BASELINE_Y - 148 : BASELINE_Y - 112;
-    const height = hasDescender ? 154 : BASELINE_Y - top;
+    const {top, bottom} = getTightVerticalBounds(char);
     const item: GlyphLayout = {
       char,
       x: cursor,
       bboxX: cursor + 2,
       bboxY: top,
       bboxW: Math.max(12, w - 4),
-      bboxH: height,
+      bboxH: bottom - top,
     };
     cursor += w;
     return item;
@@ -145,13 +161,14 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
         const glyphs: GlyphLayout[] = WORDMARK_CHARS.map((char, i) => {
           const pos = textEl.getStartPositionOfChar(i);
           const ext = textEl.getExtentOfChar(i);
+          const {top, bottom} = getTightVerticalBounds(char);
           return {
             char,
             x: startX + pos.x,
             bboxX: startX + ext.x,
-            bboxY: ext.y,
+            bboxY: top,
             bboxW: Math.max(8, ext.width),
-            bboxH: Math.max(12, ext.height),
+            bboxH: Math.max(12, bottom - top),
           };
         });
         setLayout({vbWidth, glyphs});
@@ -473,7 +490,7 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
         if (g.char === ' ') {
           return null;
         }
-        const pad = 4;
+        const pad = 3;
         const fx = g.bboxX - pad;
         const fy = g.bboxY - pad;
         const fw = g.bboxW + pad * 2;
