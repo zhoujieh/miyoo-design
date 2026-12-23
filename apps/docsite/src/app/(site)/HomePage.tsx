@@ -99,12 +99,14 @@ const styles = stylex.create({
     },
     justifyContent: 'flex-start',
     paddingBlockStart: {
-      default: 'calc(var(--spacing-12) + var(--spacing-10))',
-      '@media (min-width: 768px)':
-        'calc(var(--spacing-12) + var(--spacing-12))',
+      default: 'calc(var(--spacing-8) + var(--spacing-4))',
+      '@media (min-width: 768px)': 'calc(var(--spacing-10) + var(--spacing-4))',
       '@media (min-width: 1024px)': 'clamp(56px, 7.5vh, 96px)',
     },
-    paddingBlockEnd: spacingVars['--spacing-10'],
+    paddingBlockEnd: {
+      default: 'clamp(150px, 28vw, 250px)',
+      '@media (min-width: 1024px)': spacingVars['--spacing-10'],
+    },
     width: '100%',
     marginInline: 'auto',
     paddingInline: spacingVars['--spacing-4'],
@@ -197,7 +199,7 @@ export function HomePage({
       const total = content.getBoundingClientRect().height;
       scope.style.setProperty(
         '--hero-content-height',
-        `${Math.max(520, Math.round(total))}px`,
+        `${Math.max(540, Math.ceil(total))}px`,
       );
     };
     setVar();

@@ -222,7 +222,7 @@ export function MiyooSilkShaderCanvas({
     try {
       gl =
         (canvas.getContext('webgl', {
-          alpha: false,
+          alpha: true,
           antialias: false,
           depth: false,
           stencil: false,
@@ -274,6 +274,7 @@ export function MiyooSilkShaderCanvas({
     }
 
     gl.useProgram(program);
+    gl.clearColor(0, 0, 0, 0);
 
     const buffer = gl.createBuffer();
     gl.bindBuffer(gl.ARRAY_BUFFER, buffer);
@@ -299,6 +300,35 @@ export function MiyooSilkShaderCanvas({
     let isVisible = true;
     let contextLost = false;
     const startTime = performance.now();
+
+    const drawFrameNow = (now: number) => {
+      if (!gl || contextLost || canvas.width <= 0 || canvas.height <= 0) {
+        return;
+      }
+      const ptr = pointerRef?.current;
+      let px = 0.64;
+      let py = 0.44;
+      let energy = 0.14;
+      if (ptr) {
+        ptr.nx += (ptr.tx - ptr.nx) * 0.075;
+        ptr.ny += (ptr.ty - ptr.ny) * 0.075;
+        ptr.energy = Math.max(0.12, ptr.energy * 0.94);
+        px = ptr.nx;
+        py = ptr.ny;
+        energy = ptr.energy;
+      }
+
+      const elapsed = reduced ? 1.8 : (now - startTime) * 0.001;
+      gl.uniform2f(uRes, canvas.width, canvas.height);
+      gl.uniform1f(uTime, elapsed);
+      gl.uniform2f(uPointer, px, py);
+      gl.uniform1f(uEnergy, energy);
+      gl.uniform1f(uDark, modeRef.current === 'dark' ? 1.0 : 0.0);
+      gl.uniform1f(uTheme, themeRef.current === 'canvas' ? 1.0 : 0.0);
+      gl.uniform1f(uVariant, variant === 'closing' ? 1.0 : 0.0);
+
+      gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
 
     // Cap internal WebGL buffer at 1280x720 with DPR <= 1.25 for locked 60fps
     const resize = () => {
@@ -327,6 +357,8 @@ export function MiyooSilkShaderCanvas({
         canvas.height = h;
       }
       gl.viewport(0, 0, canvas.width, canvas.height);
+      // Synchronously paint immediately after buffer resize so no blank/black frame ever shows
+      drawFrameNow(performance.now());
     };
 
     const renderFrame = (now: number) => {
@@ -334,30 +366,7 @@ export function MiyooSilkShaderCanvas({
       if (!gl || !isVisible || contextLost) {
         return;
       }
-
-      const ptr = pointerRef?.current;
-      let px = 0.64;
-      let py = 0.44;
-      let energy = 0.14;
-      if (ptr) {
-        ptr.nx += (ptr.tx - ptr.nx) * 0.075;
-        ptr.ny += (ptr.ty - ptr.ny) * 0.075;
-        ptr.energy = Math.max(0.12, ptr.energy * 0.94);
-        px = ptr.nx;
-        py = ptr.ny;
-        energy = ptr.energy;
-      }
-
-      const elapsed = reduced ? 1.8 : (now - startTime) * 0.001;
-      gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uTime, elapsed);
-      gl.uniform2f(uPointer, px, py);
-      gl.uniform1f(uEnergy, energy);
-      gl.uniform1f(uDark, modeRef.current === 'dark' ? 1.0 : 0.0);
-      gl.uniform1f(uTheme, themeRef.current === 'canvas' ? 1.0 : 0.0);
-      gl.uniform1f(uVariant, variant === 'closing' ? 1.0 : 0.0);
-
-      gl.drawArrays(gl.TRIANGLES, 0, 6);
+      drawFrameNow(now);
 
       if (!reduced && isVisible && !contextLost) {
         rafId = window.requestAnimationFrame(renderFrame);

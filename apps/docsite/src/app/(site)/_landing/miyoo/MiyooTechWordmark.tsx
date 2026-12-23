@@ -3,220 +3,289 @@
 'use client';
 
 /**
- * 100% Original Unified-SVG Interactive Blueprint Wordmark (`MiYoó Design`).
+ * 100% Original 2D-Canvas Marching-Squares Interactive Tech Wordmark (`MiYoó Design`).
  *
- * - Single `<svg>` coordinate space guarantees 0.000px alignment error between
- *   solid fill, dashed vector outline, blueprint selection frame, and the
- *   architectural splice of `g`'s descender protruding below `y = BASELINE_Y`.
- * - ViewBox bottom equals `BASELINE_Y`, anchoring `M / i / Y / D / n` flush
- *   against the hero stage's bottom edge while `g` crosses into the paper band
- *   as an Iris blueprint wireframe splice.
- * - Direct DOM rAF updates paused via IntersectionObserver when offscreen;
- *   honors `prefers-reduced-motion: reduce`.
+ * - Extracts clean, crossing-free outer + hole contours via Marching Squares on
+ *   an offscreen 2x alpha mask per glyph (eliminating variable-font interior
+ *   stroke overlaps on `M`, `Y`, `g`) and computes exact 1px ink bounding boxes.
+ * - Anchors `y = BASELINE_Y` flush with the hero stage's bottom edge (`0px`)
+ *   while `g`'s descender protrudes below into the paper band as an Iris
+ *   blueprint wireframe splice with dual cut-seam anchor squares.
+ * - Hover / click activates flowing marching-ants contour (`[4, 2]`), exact
+ *   1px selection frame + 4 solid 5x5 corner handles, monospace dimension ruler
+ *   (`${char}  W × H`), and 14 drifting micro-specks.
+ * - Pauses rAF immediately via IntersectionObserver when offscreen; renders a
+ *   single static frame under `prefers-reduced-motion: reduce`.
  */
 
-import React, {useEffect, useId, useRef, useState} from 'react';
+import React, {useEffect, useRef} from 'react';
 import {useReducedMotion} from '../../../../lib/motionRuntime';
 import css from './miyooLanding.module.css';
 
 const WORDMARK_TEXT = 'MiYoó Design';
 const WORDMARK_CHARS = Array.from(WORDMARK_TEXT);
-const FONT_SIZE = 200;
-const BASELINE_Y = 178;
 
-const FALLBACK_ADVANCE: Record<string, number> = {
-  M: 0.88,
-  i: 0.26,
-  Y: 0.64,
-  o: 0.59,
-  ó: 0.59,
-  ' ': 0.26,
-  D: 0.72,
-  e: 0.57,
-  s: 0.51,
-  g: 0.61,
-  n: 0.59,
-};
+interface SpeckSeed {
+  side: number; // 0=top, 1=right, 2=bottom, 3=left
+  t: number; // 0..1 along edge
+  offset: number; // px outward
+  size: number; // 2..6 px
+  hollow: boolean;
+  phase: number;
+  amp: number;
+}
 
-interface GlyphLayout {
+function createSpecks(charIdx: number): SpeckSeed[] {
+  const specs: SpeckSeed[] = [];
+  let s = (charIdx + 1) * 9301 + 49297;
+  const rand = () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+  for (let i = 0; i < 14; i++) {
+    specs.push({
+      side: i % 4,
+      t: 0.05 + rand() * 0.9,
+      offset: 6 + rand() * 18,
+      size: 2 + Math.floor(rand() * 4.5),
+      hollow: rand() > 0.55,
+      phase: rand() * Math.PI * 2,
+      amp: 1.4 + rand() * 2.4,
+    });
+  }
+  return specs;
+}
+
+interface GlyphCache {
   char: string;
-  x: number;
-  bboxX: number;
-  bboxY: number;
-  bboxW: number;
-  bboxH: number;
-}
-
-interface WordmarkLayout {
-  vbWidth: number;
-  glyphs: GlyphLayout[];
-}
-
-function getTightVerticalBounds(char: string): {top: number; bottom: number} {
-  if (char === 'ó') {
-    return {top: BASELINE_Y - FONT_SIZE * 0.9, bottom: BASELINE_Y + 1};
-  }
-  if (char === 'i') {
-    return {top: BASELINE_Y - FONT_SIZE * 0.75, bottom: BASELINE_Y + 1};
-  }
-  if (char === 'M' || char === 'Y' || char === 'D') {
-    return {top: BASELINE_Y - FONT_SIZE * 0.73, bottom: BASELINE_Y + 1};
-  }
-  if (char === 'g') {
-    return {
-      top: BASELINE_Y - FONT_SIZE * 0.54,
-      bottom: BASELINE_Y + FONT_SIZE * 0.24,
-    };
-  }
-  return {top: BASELINE_Y - FONT_SIZE * 0.54, bottom: BASELINE_Y + 1};
-}
-
-function buildFallbackLayout(): WordmarkLayout {
-  const advances = WORDMARK_CHARS.map(
-    ch => (FALLBACK_ADVANCE[ch] ?? 0.56) * FONT_SIZE,
-  );
-  const totalWidth = advances.reduce((acc, w) => acc + w, 0);
-  const vbWidth = totalWidth / 0.91;
-  let cursor = (vbWidth - totalWidth) * 0.5;
-  const glyphs: GlyphLayout[] = WORDMARK_CHARS.map((char, i) => {
-    const w = advances[i] ?? 0.56 * FONT_SIZE;
-    const {top, bottom} = getTightVerticalBounds(char);
-    const item: GlyphLayout = {
-      char,
-      x: cursor,
-      bboxX: cursor + 2,
-      bboxY: top,
-      bboxW: Math.max(12, w - 4),
-      bboxH: bottom - top,
-    };
-    cursor += w;
-    return item;
-  });
-  return {vbWidth, glyphs};
-}
-
-interface GlyphAnimState {
-  current: number;
-  kickVel: number;
-  kickOffset: number;
+  drawX: number;
+  inkX: number;
+  inkY: number;
+  inkW: number;
+  inkH: number;
   cx: number;
   cy: number;
-  left: number;
-  right: number;
-  top: number;
-  bottom: number;
+  contourPath: Path2D | null;
+  specks: SpeckSeed[];
+}
+
+interface GlyphAnim {
+  reveal: number;
+  kickVel: number;
+  kickOffset: number;
+}
+
+/**
+ * Extract clean closed contour loops from a binary alpha grid via Marching Squares
+ * and compile them into a Path2D in main-canvas coordinates.
+ */
+function buildMarchingSquaresPath(
+  alphaGrid: Uint8Array,
+  gw: number,
+  gh: number,
+  originX: number,
+  originY: number,
+  invScale: number,
+): Path2D | null {
+  if (typeof Path2D === 'undefined') {
+    return null;
+  }
+
+  // Directed edge segments on cell boundaries: [x1, y1, x2, y2] in grid coords (half-units)
+  const segments: [number, number, number, number][] = [];
+
+  for (let y = 0; y < gh - 1; y++) {
+    const row0 = y * gw;
+    const row1 = (y + 1) * gw;
+    for (let x = 0; x < gw - 1; x++) {
+      const tl = alphaGrid[row0 + x] ? 8 : 0;
+      const tr = alphaGrid[row0 + x + 1] ? 4 : 0;
+      const br = alphaGrid[row1 + x + 1] ? 2 : 0;
+      const bl = alphaGrid[row1 + x] ? 1 : 0;
+      const state = tl | tr | br | bl;
+      if (state === 0 || state === 15) {
+        continue;
+      }
+
+      // Edge midpoints in grid space
+      const tx = x + 0.5;
+      const ty = y;
+      const rx = x + 1;
+      const ry = y + 0.5;
+      const bx = x + 0.5;
+      const by = y + 1;
+      const lx = x;
+      const ly = y + 0.5;
+
+      switch (state) {
+        case 1:
+          segments.push([lx, ly, bx, by]);
+          break;
+        case 2:
+          segments.push([bx, by, rx, ry]);
+          break;
+        case 3:
+          segments.push([lx, ly, rx, ry]);
+          break;
+        case 4:
+          segments.push([rx, ry, tx, ty]);
+          break;
+        case 5:
+          segments.push([lx, ly, tx, ty], [bx, by, rx, ry]);
+          break;
+        case 6:
+          segments.push([bx, by, tx, ty]);
+          break;
+        case 7:
+          segments.push([lx, ly, tx, ty]);
+          break;
+        case 8:
+          segments.push([tx, ty, lx, ly]);
+          break;
+        case 9:
+          segments.push([tx, ty, bx, by]);
+          break;
+        case 10:
+          segments.push([tx, ty, rx, ry], [lx, ly, bx, by]);
+          break;
+        case 11:
+          segments.push([tx, ty, rx, ry]);
+          break;
+        case 12:
+          segments.push([rx, ry, lx, ly]);
+          break;
+        case 13:
+          segments.push([rx, ry, bx, by]);
+          break;
+        case 14:
+          segments.push([bx, by, lx, ly]);
+          break;
+      }
+    }
+  }
+
+  if (segments.length === 0) {
+    return null;
+  }
+
+  // Stitch segments into closed polyline loops via integer half-grid key
+  const keyOf = (x: number, y: number) =>
+    `${Math.round(x * 2)},${Math.round(y * 2)}`;
+
+  const nextMap = new Map<string, number[]>();
+  for (let i = 0; i < segments.length; i++) {
+    const seg = segments[i];
+    if (!seg) {
+      continue;
+    }
+    const k = keyOf(seg[0], seg[1]);
+    const list = nextMap.get(k);
+    if (list) {
+      list.push(i);
+    } else {
+      nextMap.set(k, [i]);
+    }
+  }
+
+  const visited = new Uint8Array(segments.length);
+  const path = new Path2D();
+
+  for (let i = 0; i < segments.length; i++) {
+    if (visited[i]) {
+      continue;
+    }
+    const loop: [number, number][] = [];
+    let currIdx = i;
+
+    while (currIdx !== -1 && !visited[currIdx]) {
+      visited[currIdx] = 1;
+      const seg = segments[currIdx];
+      if (!seg) {
+        break;
+      }
+      loop.push([seg[0], seg[1]]);
+      const endKey = keyOf(seg[2], seg[3]);
+      const candidates = nextMap.get(endKey);
+      let nextIdx = -1;
+      if (candidates) {
+        for (const c of candidates) {
+          if (!visited[c]) {
+            nextIdx = c;
+            break;
+          }
+        }
+      }
+      currIdx = nextIdx;
+    }
+
+    if (loop.length < 3) {
+      continue;
+    }
+
+    // 1 gentle smoothing pass (removes pixel stair-stepping cleanly)
+    const n = loop.length;
+    const smooth: [number, number][] = [];
+    for (let j = 0; j < n; j++) {
+      const prev = loop[(j - 1 + n) % n];
+      const cur = loop[j];
+      const next = loop[(j + 1) % n];
+      if (!prev || !cur || !next) {
+        continue;
+      }
+      smooth.push([
+        prev[0] * 0.25 + cur[0] * 0.5 + next[0] * 0.25,
+        prev[1] * 0.25 + cur[1] * 0.5 + next[1] * 0.25,
+      ]);
+    }
+
+    const p0 = smooth[0];
+    if (!p0) {
+      continue;
+    }
+    path.moveTo(originX + p0[0] * invScale, originY + p0[1] * invScale);
+    for (let j = 1; j < smooth.length; j++) {
+      const pt = smooth[j];
+      if (!pt) {
+        continue;
+      }
+      path.lineTo(originX + pt[0] * invScale, originY + pt[1] * invScale);
+    }
+    path.closePath();
+  }
+
+  return path;
 }
 
 export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
   const reduced = useReducedMotion();
-  const uid = useId().replace(/:/g, '');
-  const insideClipId = `miyoo-wm-in-${uid}`;
-  const spliceClipId = `miyoo-wm-out-${uid}`;
+  const wrapRef = useRef<HTMLDivElement | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const modeRef = useRef(mode);
+  modeRef.current = mode;
 
-  const svgRef = useRef<SVGSVGElement | null>(null);
-  const measureTextRef = useRef<SVGTextElement | null>(null);
-  const groupRefs = useRef<(SVGGElement | null)[]>([]);
-  const solidRefs = useRef<(SVGTextElement | null)[]>([]);
-  const spliceRefs = useRef<(SVGGElement | null)[]>([]);
-  const strokeRefs = useRef<(SVGTextElement | null)[]>([]);
-  const frameRefs = useRef<(SVGGElement | null)[]>([]);
-
-  const [layout, setLayout] = useState<WordmarkLayout>(buildFallbackLayout);
-
-  const isDark = mode === 'dark';
-  const solidFill = isDark
-    ? 'rgba(247, 243, 238, 0.16)'
-    : 'rgba(34, 26, 54, 0.145)';
-  const strokeColor = isDark ? '#A994FF' : '#6D4CF6';
-  const spliceFill = isDark
-    ? 'rgba(169, 148, 255, 0.12)'
-    : 'rgba(109, 76, 246, 0.08)';
-  const spliceStroke = isDark
-    ? 'rgba(169, 148, 255, 0.62)'
-    : 'rgba(109, 76, 246, 0.54)';
-  const anchorCore = isDark ? '#14101B' : '#FFFFFF';
-  const frameBorder = isDark
-    ? 'rgba(169, 148, 255, 0.65)'
-    : 'rgba(109, 76, 246, 0.55)';
-
-  // Measure real kerning positions & tight per-glyph bounding boxes in SVG user space
   useEffect(() => {
-    const measure = () => {
-      const textEl = measureTextRef.current;
-      if (
-        !textEl ||
-        typeof textEl.getComputedTextLength !== 'function' ||
-        typeof textEl.getStartPositionOfChar !== 'function' ||
-        typeof textEl.getExtentOfChar !== 'function'
-      ) {
-        return;
-      }
-      try {
-        const totalWidth = textEl.getComputedTextLength();
-        if (!Number.isFinite(totalWidth) || totalWidth <= 10) {
-          return;
-        }
-        const vbWidth = totalWidth / 0.91;
-        const startX = (vbWidth - totalWidth) * 0.5;
-        const glyphs: GlyphLayout[] = WORDMARK_CHARS.map((char, i) => {
-          const pos = textEl.getStartPositionOfChar(i);
-          const ext = textEl.getExtentOfChar(i);
-          const {top, bottom} = getTightVerticalBounds(char);
-          return {
-            char,
-            x: startX + pos.x,
-            bboxX: startX + ext.x,
-            bboxY: top,
-            bboxW: Math.max(8, ext.width),
-            bboxH: Math.max(12, bottom - top),
-          };
-        });
-        setLayout({vbWidth, glyphs});
-      } catch {
-        // Fallback layout stays active in environments without SVG text metrics
-      }
-    };
-
-    measure();
-    let cancelled = false;
-    if (typeof document !== 'undefined' && document.fonts?.ready) {
-      document.fonts.ready.then(() => {
-        if (!cancelled) {
-          measure();
-        }
-      });
+    const wrap = wrapRef.current;
+    const canvas = canvasRef.current;
+    if (!wrap || !canvas) {
+      return;
     }
-    const svg = svgRef.current;
-    const ro =
-      typeof ResizeObserver !== 'undefined' && svg
-        ? new ResizeObserver(measure)
-        : null;
-    if (svg && ro) {
-      ro.observe(svg);
-    }
-    return () => {
-      cancelled = true;
-      ro?.disconnect();
-    };
-  }, []);
-
-  // Direct-DOM rAF proximity, auto-sweep, and elastic click-kick loop
-  useEffect(() => {
-    const svg = svgRef.current;
-    if (!svg || reduced) {
+    const ctx = canvas.getContext('2d');
+    if (!ctx) {
       return;
     }
 
-    const states: GlyphAnimState[] = WORDMARK_CHARS.map(() => ({
-      current: 0,
+    let cssW = 0;
+    let cssH = 0;
+    let dpr = 1;
+    let fontSize = 160;
+    let fontCss = '';
+    let baselineY = 160;
+    let bottomPad = 48;
+    let glyphs: GlyphCache[] = [];
+    const anims: GlyphAnim[] = WORDMARK_CHARS.map(() => ({
+      reveal: 0,
       kickVel: 0,
       kickOffset: 0,
-      cx: 0,
-      cy: 0,
-      left: 0,
-      right: 0,
-      top: 0,
-      bottom: 0,
     }));
 
     const pointer = {
@@ -230,20 +299,423 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
     let isVisible = true;
     let lastTime = performance.now();
 
-    const measureScreenRects = () => {
+    const rebuildGlyphCache = () => {
+      const rect = wrap.getBoundingClientRect();
+      if (rect.width <= 10) {
+        return;
+      }
+
+      const stageW = rect.width;
+      const computedStyle = window.getComputedStyle(wrap);
+      const fontFamily =
+        computedStyle.fontFamily ||
+        '"Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif';
+
+      // Measure width at reference 100px size to fill ~90% of stage width
+      const refSize = 100;
+      const trackingRatio = -0.045;
+      ctx.font = `700 ${refSize}px ${fontFamily}`;
+
+      const measureTrackedWidth = (sz: number) => {
+        ctx.font = `700 ${sz}px ${fontFamily}`;
+        const tr = sz * trackingRatio;
+        let total = 0;
+        for (let i = 0; i < WORDMARK_CHARS.length; i++) {
+          const ch = WORDMARK_CHARS[i];
+          if (!ch) {
+            continue;
+          }
+          total += ctx.measureText(ch).width;
+          if (i < WORDMARK_CHARS.length - 1) {
+            total += tr;
+          }
+        }
+        return total;
+      };
+
+      const refTotalW = measureTrackedWidth(refSize);
+      const maxCapH = stageW < 768 ? 78 : Math.min(220, stageW * 0.135);
+      const fitFontSize =
+        refTotalW > 1 ? stageW * 0.9 * (refSize / refTotalW) : 120;
+      fontSize = Math.max(36, Math.min(fitFontSize, maxCapH / 0.75));
+      fontCss = `700 ${fontSize.toFixed(2)}px ${fontFamily}`;
+
+      const topPad = Math.ceil(fontSize * 0.24) + 28;
+      baselineY = Math.round(topPad + fontSize * 0.76);
+      bottomPad = Math.ceil(fontSize * 0.34) + 24;
+      cssW = Math.ceil(stageW);
+      cssH = baselineY + bottomPad;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      canvas.style.width = `${cssW}px`;
+      canvas.style.height = `${cssH}px`;
+      canvas.style.bottom = `-${bottomPad}px`;
+      canvas.width = Math.max(1, Math.floor(cssW * dpr));
+      canvas.height = Math.max(1, Math.floor(cssH * dpr));
+
+      // Compute exact character X positions centered horizontally
+      ctx.font = fontCss;
+      const tracking = fontSize * trackingRatio;
+      const totalW = measureTrackedWidth(fontSize);
+      let cursorX = (cssW - totalW) * 0.5;
+
+      // Offscreen 2x high-res rasterizer for Marching Squares + exact 1px ink bbox
+      const sampleScale = 2;
+      const offCanvas = document.createElement('canvas');
+      const offCtx = offCanvas.getContext('2d', {willReadFrequently: true});
+
+      const nextGlyphs: GlyphCache[] = [];
       for (let i = 0; i < WORDMARK_CHARS.length; i++) {
-        const g = groupRefs.current[i];
-        const st = states[i];
+        const ch = WORDMARK_CHARS[i];
+        if (!ch) {
+          continue;
+        }
+        const adv = ctx.measureText(ch).width;
+        if (ch === ' ') {
+          cursorX += adv + tracking;
+          continue;
+        }
+
+        const padPx = Math.ceil(fontSize * 0.25);
+        const boxW = Math.ceil(adv + padPx * 2);
+        const boxH = Math.ceil(fontSize * 1.65);
+        const offBaselineY = Math.ceil(fontSize * 1.12);
+
+        let inkX = cursorX;
+        let inkY = baselineY - fontSize * 0.7;
+        let inkW = adv;
+        let inkH = fontSize * 0.7;
+        let contourPath: Path2D | null = null;
+
+        if (offCtx) {
+          const gw = Math.max(4, Math.ceil(boxW * sampleScale));
+          const gh = Math.max(4, Math.ceil(boxH * sampleScale));
+          if (offCanvas.width !== gw || offCanvas.height !== gh) {
+            offCanvas.width = gw;
+            offCanvas.height = gh;
+          }
+          offCtx.setTransform(1, 0, 0, 1, 0, 0);
+          offCtx.clearRect(0, 0, gw, gh);
+          offCtx.scale(sampleScale, sampleScale);
+          offCtx.font = fontCss;
+          offCtx.textBaseline = 'alphabetic';
+          offCtx.fillStyle = '#000000';
+          offCtx.fillText(ch, padPx, offBaselineY);
+
+          const img = offCtx.getImageData(0, 0, gw, gh).data;
+          const alphaGrid = new Uint8Array(gw * gh);
+          let minX = gw;
+          let maxX = 0;
+          let minY = gh;
+          let maxY = 0;
+
+          for (let py = 0; py < gh; py++) {
+            const rowOffset = py * gw;
+            for (let px = 0; px < gw; px++) {
+              const a = img[(rowOffset + px) * 4 + 3] ?? 0;
+              if (a > 120) {
+                alphaGrid[rowOffset + px] = 1;
+                if (px < minX) {
+                  minX = px;
+                }
+                if (px > maxX) {
+                  maxX = px;
+                }
+                if (py < minY) {
+                  minY = py;
+                }
+                if (py > maxY) {
+                  maxY = py;
+                }
+              }
+            }
+          }
+
+          if (maxX >= minX && maxY >= minY) {
+            const inv = 1 / sampleScale;
+            const originX = cursorX - padPx;
+            const originY = baselineY - offBaselineY;
+            inkX = originX + minX * inv;
+            inkY = originY + minY * inv;
+            inkW = (maxX - minX + 1) * inv;
+            inkH = (maxY - minY + 1) * inv;
+            contourPath = buildMarchingSquaresPath(
+              alphaGrid,
+              gw,
+              gh,
+              originX,
+              originY,
+              inv,
+            );
+          }
+        }
+
+        nextGlyphs.push({
+          char: ch,
+          drawX: cursorX,
+          inkX,
+          inkY,
+          inkW,
+          inkH,
+          cx: inkX + inkW * 0.5,
+          cy: inkY + inkH * 0.5,
+          contourPath,
+          specks: createSpecks(i),
+        });
+
+        cursorX += adv + tracking;
+      }
+
+      glyphs = nextGlyphs;
+    };
+
+    const drawFrame = (now: number) => {
+      rafId = null;
+      if (!isVisible) {
+        return;
+      }
+
+      const dt = Math.min(0.05, Math.max(0.004, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const dark = modeRef.current === 'dark';
+      const solidFill = dark
+        ? 'rgba(247, 243, 238, 0.16)'
+        : 'rgba(34, 26, 54, 0.145)';
+      const irisStroke = dark ? '#A994FF' : '#6D4CF6';
+      const handleColor = dark ? '#A994FF' : '#6D4CF6';
+      const frameColor = dark
+        ? 'rgba(169, 148, 255, 0.58)'
+        : 'rgba(109, 76, 246, 0.52)';
+      const spliceFill = dark
+        ? 'rgba(169, 148, 255, 0.12)'
+        : 'rgba(109, 76, 246, 0.08)';
+      const spliceStroke = dark
+        ? 'rgba(169, 148, 255, 0.62)'
+        : 'rgba(109, 76, 246, 0.54)';
+      const anchorCore = dark ? '#14101B' : '#FFFFFF';
+      const rulerColor = dark ? '#C8B8FF' : '#5335D4';
+
+      const canvasRect = canvas.getBoundingClientRect();
+      const localPx = pointer.x - canvasRect.left;
+      const localPy = pointer.y - canvasRect.top;
+
+      // Idle gentle single-letter sweep every ~5.8s
+      const idleElapsed = now - pointer.lastMoveAt;
+      const showSweep = !reduced && (!pointer.active || idleElapsed > 2600);
+      const cycle = (now * 0.001) % 5.8;
+      const sweepIdx =
+        showSweep && cycle < 2.2
+          ? (cycle / 2.2) * (glyphs.length + 1.5) - 0.75
+          : -10;
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, cssW, cssH);
+      ctx.font = fontCss;
+      ctx.textBaseline = 'alphabetic';
+
+      for (let i = 0; i < glyphs.length; i++) {
+        const g = glyphs[i];
+        const st = anims[i];
         if (!g || !st) {
           continue;
         }
-        const rect = g.getBoundingClientRect();
-        st.cx = rect.left + rect.width * 0.5;
-        st.cy = rect.top + rect.height * 0.5;
-        st.left = rect.left;
-        st.right = rect.right;
-        st.top = rect.top;
-        st.bottom = rect.bottom;
+
+        let target = 0;
+        if (!reduced) {
+          if (pointer.active) {
+            const reach = Math.max(g.inkW * 1.05, 76);
+            const dist = Math.hypot(localPx - g.cx, localPy - g.cy);
+            if (dist < reach) {
+              const norm = 1 - dist / reach;
+              target = norm * norm * (3 - 2 * norm);
+            }
+          }
+          if (sweepIdx > -5) {
+            const sDist = Math.abs(i - sweepIdx);
+            if (sDist < 1.25) {
+              const sVal = Math.cos((sDist / 1.25) * Math.PI * 0.5);
+              target = Math.max(target, sVal * 0.85);
+            }
+          }
+
+          st.reveal += (target - st.reveal) * Math.min(1, dt * 13);
+          if (st.reveal < 0.003) {
+            st.reveal = 0;
+          }
+
+          const force = -220 * st.kickOffset - 18 * st.kickVel;
+          st.kickVel += force * dt;
+          st.kickOffset += st.kickVel * dt;
+          if (Math.abs(st.kickOffset) < 0.05 && Math.abs(st.kickVel) < 0.5) {
+            st.kickOffset = 0;
+            st.kickVel = 0;
+          }
+        } else {
+          st.reveal = 0;
+          st.kickOffset = 0;
+        }
+
+        const p = st.reveal;
+        const liftY = reduced ? 0 : -p * 3.5 + st.kickOffset;
+        const isSplice = g.char === 'g';
+
+        ctx.save();
+        if (Math.abs(liftY) > 0.04) {
+          ctx.translate(0, liftY);
+        }
+
+        // 1. Inside-stage solid fill (clipped strictly to y <= BASELINE_Y)
+        const solidAlpha = Math.max(0, 1 - p);
+        if (solidAlpha > 0.01) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, 0, cssW, baselineY - liftY);
+          ctx.clip();
+          ctx.globalAlpha = solidAlpha;
+          ctx.fillStyle = solidFill;
+          ctx.fillText(g.char, g.drawX, baselineY);
+          ctx.restore();
+        }
+
+        // 2. Outside-stage `g` architectural blueprint splice (y > BASELINE_Y)
+        if (isSplice && g.contourPath && solidAlpha > 0.02) {
+          ctx.save();
+          ctx.beginPath();
+          ctx.rect(0, baselineY - liftY, cssW, bottomPad + 40);
+          ctx.clip();
+          ctx.globalAlpha = solidAlpha;
+          ctx.fillStyle = spliceFill;
+          ctx.fill(g.contourPath);
+          ctx.strokeStyle = spliceStroke;
+          ctx.lineWidth = 1.35;
+          ctx.setLineDash([4, 2]);
+          ctx.lineDashOffset = 0;
+          ctx.stroke(g.contourPath);
+          ctx.restore();
+
+          // Dual 3.5px cut-seam splice anchor squares right on y = BASELINE_Y
+          ctx.save();
+          ctx.globalAlpha = solidAlpha;
+          ctx.fillStyle = anchorCore;
+          ctx.strokeStyle = spliceStroke;
+          ctx.lineWidth = 1.1;
+          const seamY = baselineY - liftY;
+          for (const ax of [g.inkX, g.inkX + g.inkW]) {
+            ctx.fillRect(ax - 1.75, seamY - 1.75, 3.5, 3.5);
+            ctx.strokeRect(ax - 1.75, seamY - 1.75, 3.5, 3.5);
+          }
+          ctx.restore();
+        }
+
+        // 3. Activated Marching-Ants pure contour (zero interior crossing lines)
+        if (p > 0.01 && g.contourPath) {
+          ctx.save();
+          ctx.globalAlpha = p;
+          ctx.strokeStyle = irisStroke;
+          ctx.lineWidth = 1.5;
+          ctx.lineJoin = 'round';
+          ctx.lineCap = 'round';
+          ctx.setLineDash([4, 2]);
+          ctx.lineDashOffset = -(now * 0.016);
+          ctx.stroke(g.contourPath);
+          ctx.restore();
+        }
+
+        // 4. Exact 1px ink selection frame + 4 solid 5x5 handles + ruler + 14 specks
+        if (p > 0.04) {
+          const uiAlpha = Math.min(1, p * 1.18);
+          const fx = Math.round(g.inkX - 3) + 0.5;
+          const fy = Math.round(g.inkY - 3) + 0.5;
+          const fw = Math.round(g.inkW + 6);
+          const fh = Math.round(g.inkH + 6);
+
+          ctx.save();
+          ctx.globalAlpha = uiAlpha;
+
+          // 1px crisp solid bounding box
+          ctx.strokeStyle = frameColor;
+          ctx.lineWidth = 1;
+          ctx.setLineDash([]);
+          ctx.strokeRect(fx, fy, fw, fh);
+
+          // 4 solid 5x5 corner handles
+          ctx.fillStyle = handleColor;
+          const hs = 5;
+          const half = hs * 0.5;
+          ctx.fillRect(fx - half, fy - half, hs, hs);
+          ctx.fillRect(fx + fw - half, fy - half, hs, hs);
+          ctx.fillRect(fx - half, fy + fh - half, hs, hs);
+          ctx.fillRect(fx + fw - half, fy + fh - half, hs, hs);
+
+          // Monospace dimension ruler 8px above top-left corner
+          ctx.font =
+            '600 10.5px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace';
+          ctx.fillStyle = rulerColor;
+          ctx.textBaseline = 'bottom';
+          ctx.fillText(
+            `${g.char}  ${Math.round(g.inkW)} × ${Math.round(g.inkH)}`,
+            fx,
+            fy - 8,
+          );
+
+          // 14 drifting micro-specks around the selection perimeter
+          const tSec = now * 0.0022;
+          for (const sp of g.specks) {
+            const driftX = Math.sin(tSec + sp.phase) * sp.amp;
+            const driftY = Math.cos(tSec * 0.85 + sp.phase) * sp.amp;
+            let sx: number;
+            let sy: number;
+            if (sp.side === 0) {
+              sx = fx + sp.t * fw + driftX;
+              sy = fy - sp.offset + driftY;
+            } else if (sp.side === 1) {
+              sx = fx + fw + sp.offset + driftX;
+              sy = fy + sp.t * fh + driftY;
+            } else if (sp.side === 2) {
+              sx = fx + sp.t * fw + driftX;
+              sy = fy + fh + sp.offset + driftY;
+            } else {
+              sx = fx - sp.offset + driftX;
+              sy = fy + sp.t * fh + driftY;
+            }
+            ctx.globalAlpha =
+              uiAlpha * (0.45 + 0.35 * Math.sin(tSec + sp.phase));
+            if (sp.hollow) {
+              ctx.strokeStyle = irisStroke;
+              ctx.lineWidth = 1;
+              ctx.strokeRect(sx, sy, sp.size, sp.size);
+            } else {
+              ctx.fillStyle = irisStroke;
+              ctx.fillRect(sx, sy, sp.size, sp.size);
+            }
+          }
+
+          ctx.restore();
+          // Restore main wordmark font for subsequent glyphs
+          ctx.font = fontCss;
+          ctx.textBaseline = 'alphabetic';
+        }
+
+        ctx.restore();
+      }
+
+      if (!reduced && isVisible) {
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    };
+
+    const startLoop = () => {
+      if (rafId === null && isVisible) {
+        lastTime = performance.now();
+        rafId = window.requestAnimationFrame(drawFrame);
+      }
+    };
+
+    const stopLoop = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
       }
     };
 
@@ -263,141 +735,50 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
       if (target && target.closest('a, button, input, [role="button"]')) {
         return;
       }
-      measureScreenRects();
-      for (let i = 0; i < WORDMARK_CHARS.length; i++) {
-        if (WORDMARK_CHARS[i] === ' ') {
+      const rect = canvas.getBoundingClientRect();
+      const lx = e.clientX - rect.left;
+      const ly = e.clientY - rect.top;
+      for (let i = 0; i < glyphs.length; i++) {
+        const g = glyphs[i];
+        if (!g) {
           continue;
         }
-        const st = states[i];
         if (
-          st &&
-          e.clientX >= st.left - 8 &&
-          e.clientX <= st.right + 8 &&
-          e.clientY >= st.top - 10 &&
-          e.clientY <= st.bottom + 14
+          lx >= g.inkX - 6 &&
+          lx <= g.inkX + g.inkW + 6 &&
+          ly >= g.inkY - 6 &&
+          ly <= g.inkY + g.inkH + 8
         ) {
-          st.kickVel = -240;
+          const st = anims[i];
+          if (st) {
+            st.kickVel = -240;
+          }
           break;
         }
       }
     };
 
-    const REACH = 210;
-
-    const tick = (now: number) => {
-      rafId = null;
-      if (!isVisible) {
-        return;
-      }
-
-      const dt = Math.min(0.05, Math.max(0.004, (now - lastTime) / 1000));
-      lastTime = now;
-
-      const idleElapsed = now - pointer.lastMoveAt;
-      const showSweep = !pointer.active || idleElapsed > 2600;
-      const cycle = (now * 0.001) % 5.8;
-      const sweepPos =
-        showSweep && cycle < 2.2
-          ? (cycle / 2.2) * (WORDMARK_CHARS.length + 2) - 1
-          : -10;
-
-      for (let i = 0; i < WORDMARK_CHARS.length; i++) {
-        if (WORDMARK_CHARS[i] === ' ') {
-          continue;
-        }
-        const st = states[i];
-        if (!st) {
-          continue;
-        }
-
-        let target = 0;
-        if (pointer.active) {
-          const dist = Math.hypot(pointer.x - st.cx, pointer.y - st.cy);
-          if (dist < REACH) {
-            const norm = 1 - dist / REACH;
-            target = norm * norm * (3 - 2 * norm);
+    rebuildGlyphCache();
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) {
+          rebuildGlyphCache();
+          if (reduced) {
+            drawFrame(performance.now());
           }
         }
+      });
+    }
 
-        if (sweepPos > -5) {
-          const sweepDist = Math.abs(i - sweepPos);
-          if (sweepDist < 1.7) {
-            const sweepStrength = Math.cos((sweepDist / 1.7) * Math.PI * 0.5);
-            target = Math.max(target, sweepStrength * 0.72);
-          }
-        }
-
-        st.current += (target - st.current) * Math.min(1, dt * 11);
-        if (st.current < 0.003) {
-          st.current = 0;
-        }
-
-        const springForce = -220 * st.kickOffset - 18 * st.kickVel;
-        st.kickVel += springForce * dt;
-        st.kickOffset += st.kickVel * dt;
-        if (Math.abs(st.kickOffset) < 0.05 && Math.abs(st.kickVel) < 0.5) {
-          st.kickOffset = 0;
-          st.kickVel = 0;
-        }
-
-        const p = st.current;
-        const solidEl = solidRefs.current[i];
-        const spliceEl = spliceRefs.current[i];
-        const strokeEl = strokeRefs.current[i];
-        const frameEl = frameRefs.current[i];
-        const groupEl = groupRefs.current[i];
-
-        if (solidEl) {
-          solidEl.style.opacity = (1 - p * 0.94).toFixed(3);
-        }
-        if (spliceEl) {
-          // Crossfade out resting splice stroke as full unified hover outline lights up
-          spliceEl.style.opacity = (1 - p * 0.85).toFixed(3);
-        }
-        if (strokeEl) {
-          strokeEl.style.opacity = p.toFixed(3);
-        }
-        if (frameEl) {
-          frameEl.style.opacity = (
-            p > 0.08 ? Math.min(1, p * 1.15) : 0
-          ).toFixed(3);
-        }
-        if (groupEl) {
-          // Translate in SVG user units so solid, outline, splice & frame move locked together
-          const liftY = -p * 4.5 + st.kickOffset * 0.85;
-          groupEl.style.transform =
-            Math.abs(liftY) > 0.04
-              ? `translate3d(0, ${liftY.toFixed(2)}px, 0)`
-              : '';
-        }
-      }
-
-      if (isVisible) {
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-
-    const startLoop = () => {
-      if (rafId === null && isVisible) {
-        measureScreenRects();
-        lastTime = performance.now();
-        rafId = window.requestAnimationFrame(tick);
-      }
-    };
-
-    const stopLoop = () => {
-      if (rafId !== null) {
-        window.cancelAnimationFrame(rafId);
-        rafId = null;
-      }
-    };
-
-    measureScreenRects();
     const ro =
       typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(measureScreenRects)
+        ? new ResizeObserver(() => {
+            rebuildGlyphCache();
+            drawFrame(performance.now());
+          })
         : null;
-    ro?.observe(svg);
+    ro?.observe(wrap);
 
     const io =
       typeof IntersectionObserver !== 'undefined'
@@ -409,7 +790,11 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
               }
               isVisible = entry.isIntersecting;
               if (isVisible) {
-                startLoop();
+                if (reduced) {
+                  drawFrame(performance.now());
+                } else {
+                  startLoop();
+                }
               } else {
                 stopLoop();
               }
@@ -417,270 +802,39 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
             {threshold: 0.01},
           )
         : null;
-    io?.observe(svg);
+    io?.observe(wrap);
 
     window.addEventListener('pointermove', handlePointerMove, {passive: true});
     window.addEventListener('pointerdown', handlePointerDown, {passive: true});
-    window.addEventListener('scroll', measureScreenRects, {passive: true});
-    window.addEventListener('resize', measureScreenRects, {passive: true});
     document.documentElement.addEventListener(
       'pointerleave',
       handlePointerLeave,
       {passive: true},
     );
 
-    startLoop();
+    drawFrame(performance.now());
 
     return () => {
+      cancelled = true;
       stopLoop();
       ro?.disconnect();
       io?.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerdown', handlePointerDown);
-      window.removeEventListener('scroll', measureScreenRects);
-      window.removeEventListener('resize', measureScreenRects);
       document.documentElement.removeEventListener(
         'pointerleave',
         handlePointerLeave,
       );
     };
-  }, [layout, reduced]);
-
-  const {vbWidth, glyphs} = layout;
+  }, [reduced]);
 
   return (
-    <svg
-      ref={svgRef}
-      className={css.techWordmarkSvg}
-      viewBox={`0 0 ${vbWidth.toFixed(1)} ${BASELINE_Y}`}
-      preserveAspectRatio="xMidYMax meet"
-      overflow="visible"
-      data-tech-wordmark="MiYoó Design"
-      aria-hidden="true"
-      xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <clipPath id={insideClipId}>
-          <rect
-            x={-200}
-            y={-140}
-            width={vbWidth + 400}
-            height={BASELINE_Y + 140}
-          />
-        </clipPath>
-        <clipPath id={spliceClipId}>
-          <rect x={-200} y={BASELINE_Y} width={vbWidth + 400} height={180} />
-        </clipPath>
-      </defs>
-
-      {/* Hidden kerning measurement string sharing identical typography */}
-      <text
-        ref={measureTextRef}
-        x={0}
-        y={BASELINE_Y}
-        fontSize={FONT_SIZE}
-        fontWeight={700}
-        letterSpacing="-0.045em"
-        dominantBaseline="alphabetic"
-        visibility="hidden"
-        className={css.techSvgTextBase}>
-        {WORDMARK_TEXT}
-      </text>
-
-      {glyphs.map((g, idx) => {
-        if (g.char === ' ') {
-          return null;
-        }
-        const pad = 3;
-        const fx = g.bboxX - pad;
-        const fy = g.bboxY - pad;
-        const fw = g.bboxW + pad * 2;
-        const fh = g.bboxH + pad * 2;
-        const midX = fx + fw * 0.5;
-        const isSpliceGlyph = g.char === 'g';
-
-        return (
-          <g
-            key={`${g.char}-${idx}`}
-            ref={el => {
-              groupRefs.current[idx] = el;
-            }}>
-            {/* 1. Inside-stage solid architectural glyph (y <= BASELINE_Y) */}
-            <text
-              ref={el => {
-                solidRefs.current[idx] = el;
-              }}
-              x={g.x}
-              y={BASELINE_Y}
-              fontSize={FONT_SIZE}
-              fontWeight={700}
-              dominantBaseline="alphabetic"
-              fill={solidFill}
-              clipPath={`url(#${insideClipId})`}
-              className={css.techSvgTextBase}>
-              {g.char}
-            </text>
-
-            {/* 2. Outside-stage architectural blueprint splice for `g` descender (y > BASELINE_Y) */}
-            {isSpliceGlyph && (
-              <g
-                ref={el => {
-                  spliceRefs.current[idx] = el;
-                }}>
-                <text
-                  x={g.x}
-                  y={BASELINE_Y}
-                  fontSize={FONT_SIZE}
-                  fontWeight={700}
-                  dominantBaseline="alphabetic"
-                  fill={spliceFill}
-                  stroke={spliceStroke}
-                  strokeWidth="1.35"
-                  strokeDasharray="4 2"
-                  vectorEffect="non-scaling-stroke"
-                  clipPath={`url(#${spliceClipId})`}
-                  className={css.techSvgTextBase}>
-                  {g.char}
-                </text>
-                {/* Pair of subtle 3px splice calibration ticks right on the cut seam */}
-                <rect
-                  x={g.bboxX - 2}
-                  y={BASELINE_Y - 2}
-                  width={4}
-                  height={4}
-                  fill={anchorCore}
-                  stroke={spliceStroke}
-                  strokeWidth="1.2"
-                  vectorEffect="non-scaling-stroke"
-                />
-                <rect
-                  x={g.bboxX + g.bboxW - 2}
-                  y={BASELINE_Y - 2}
-                  width={4}
-                  height={4}
-                  fill={anchorCore}
-                  stroke={spliceStroke}
-                  strokeWidth="1.2"
-                  vectorEffect="non-scaling-stroke"
-                />
-              </g>
-            )}
-
-            {/* 3. Full unclipped hover dashed vector outline (exact same coordinates) */}
-            <text
-              ref={el => {
-                strokeRefs.current[idx] = el;
-              }}
-              x={g.x}
-              y={BASELINE_Y}
-              fontSize={FONT_SIZE}
-              fontWeight={700}
-              dominantBaseline="alphabetic"
-              fill="none"
-              stroke={strokeColor}
-              strokeWidth="1.5"
-              strokeDasharray="4 2"
-              vectorEffect="non-scaling-stroke"
-              style={{opacity: 0}}
-              className={css.techSvgTextBase}>
-              {g.char}
-            </text>
-
-            {/* 4. Exact-bbox design-tool blueprint selection frame */}
-            <g
-              ref={el => {
-                frameRefs.current[idx] = el;
-              }}
-              style={{opacity: 0}}>
-              <rect
-                x={fx}
-                y={fy}
-                width={fw}
-                height={fh}
-                fill="none"
-                stroke={frameBorder}
-                strokeWidth="1"
-                strokeDasharray="4 3"
-                vectorEffect="non-scaling-stroke"
-              />
-              {/* 4 corner white-core Iris anchor nodes */}
-              <rect
-                x={fx - 2.5}
-                y={fy - 2.5}
-                width={5}
-                height={5}
-                fill={anchorCore}
-                stroke={strokeColor}
-                strokeWidth="1.25"
-                vectorEffect="non-scaling-stroke"
-              />
-              <rect
-                x={fx + fw - 2.5}
-                y={fy - 2.5}
-                width={5}
-                height={5}
-                fill={anchorCore}
-                stroke={strokeColor}
-                strokeWidth="1.25"
-                vectorEffect="non-scaling-stroke"
-              />
-              <rect
-                x={fx - 2.5}
-                y={fy + fh - 2.5}
-                width={5}
-                height={5}
-                fill={anchorCore}
-                stroke={strokeColor}
-                strokeWidth="1.25"
-                vectorEffect="non-scaling-stroke"
-              />
-              <rect
-                x={fx + fw - 2.5}
-                y={fy + fh - 2.5}
-                width={5}
-                height={5}
-                fill={anchorCore}
-                stroke={strokeColor}
-                strokeWidth="1.25"
-                vectorEffect="non-scaling-stroke"
-              />
-              {/* Top & bottom center hairline ruler ticks */}
-              <line
-                x1={midX}
-                y1={fy - 8}
-                x2={midX}
-                y2={fy}
-                stroke={frameBorder}
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
-              <line
-                x1={midX}
-                y1={fy + fh}
-                x2={midX}
-                y2={fy + fh + 8}
-                stroke={frameBorder}
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
-              {/* Subtle floating vector specks */}
-              <circle
-                cx={fx + fw * 0.84}
-                cy={fy - 10}
-                r={2.2}
-                fill={strokeColor}
-                fillOpacity="0.6"
-              />
-              <circle
-                cx={fx + fw * 0.18}
-                cy={fy + fh + 10}
-                r={2.2}
-                fill={strokeColor}
-                fillOpacity="0.55"
-              />
-            </g>
-          </g>
-        );
-      })}
-    </svg>
+    <div
+      ref={wrapRef}
+      className={css.techWordmarkWrap}
+      data-tech-wordmark={WORDMARK_TEXT}
+      aria-hidden="true">
+      <canvas ref={canvasRef} className={css.techWordmarkCanvas} />
+    </div>
   );
 }

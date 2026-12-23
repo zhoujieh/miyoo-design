@@ -76,17 +76,21 @@
   user-select: none;
 }
 
-/* Unified-SVG Blueprint Vector Wordmark (`MiYoó Design`) */
-.techWordmarkSvg {
-  display: block;
+/* 2D Canvas Marching-Squares Blueprint Wordmark (`MiYoó Design`) */
+.techWordmarkWrap {
+  position: relative;
   width: 100%;
-  height: auto;
-  max-height: clamp(96px, 14.5vw, 238px);
+  height: 1px;
   overflow: visible;
+  pointer-events: none;
 }
 
-.techSvgTextBase {
-  font-family: inherit;
+.techWordmarkCanvas {
+  position: absolute;
+  left: 0;
+  bottom: -48px;
+  display: block;
+  pointer-events: none;
 }
 
 .heroScrollCue {
@@ -2609,10 +2613,6 @@
   .heroInnerLayout {
     padding: 0 20px;
     gap: 16px;
-  }
-
-  .techWordmarkSvg {
-    max-height: clamp(54px, 14vw, 84px);
   }
 
   .heroQuietCopyBtn {
