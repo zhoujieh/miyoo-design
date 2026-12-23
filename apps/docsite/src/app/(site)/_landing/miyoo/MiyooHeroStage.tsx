@@ -327,7 +327,23 @@ export function MiyooHeroContentBody({
         transition={{duration: 0.5, delay: 0.28, ease: [0.22, 1, 0.36, 1]}}>
         <Link href="/docs/getting-started" className={css.softfocusCtaPill}>
           <span className={css.softfocusCtaBadge} aria-hidden="true">
-            <span className={css.softfocusChevrons}>»»</span>
+            <span className={css.softfocusChevrons}>
+              <svg
+                width="18"
+                height="10"
+                viewBox="0 0 20 10"
+                fill="none"
+                aria-hidden="true"
+                xmlns="http://www.w3.org/2000/svg">
+                <path
+                  d="M1.625 1.75L4.875 5L1.625 8.25M6.125 1.75L9.375 5L6.125 8.25M10.625 1.75L13.875 5L10.625 8.25M15.125 1.75L18.375 5L15.125 8.25"
+                  stroke="currentColor"
+                  strokeWidth="1.6"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
           </span>
           <span className={css.softfocusCtaText}>
             {isZh ? '开始使用' : t('Get started')}

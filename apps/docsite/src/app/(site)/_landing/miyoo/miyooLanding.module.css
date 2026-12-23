@@ -294,8 +294,14 @@
 }
 
 .softfocusChevrons {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.softfocusChevrons svg {
+  display: block;
 }
 
 .softfocusCtaPill:hover .softfocusChevrons {
