@@ -822,7 +822,7 @@ function EditorialCollageSection() {
 
       {/* Middle 3-column strictly aligned visual stages + identical text baseline */}
       <div className={css.collageVisualGrid}>
-        {/* Column 1: Brand — Editorial Type Specimen & +7% Optical Lift */}
+        {/* Column 1: Brand — Monolingual Type Specimen + Unified Bottom Meta Strip */}
         <div className={css.collageCol}>
           <div className={`${css.collageStageCard} ${css.collageBrandStage}`}>
             <div className={css.specimenGuideLines} aria-hidden="true">
@@ -830,15 +830,16 @@ function EditorialCollageSection() {
               <span className={css.specimenRuleBase}>baseline</span>
             </div>
             <div className={css.specimenWordmarkRow}>
-              <span className={css.specimenLatin}>MiYoó</span>
-              <span className={css.specimenDivider}>/</span>
-              <span className={css.specimenCjk}>米由</span>
+              <span className={isZh ? css.specimenCjk : css.specimenLatin}>
+                {isZh ? '米由设计' : 'MiYoó'}
+              </span>
             </div>
-            <div className={css.collageBrandPlaque}>
-              <span className={css.plaqueBadge}>C1</span>
-              <strong className={css.plaqueMetric}>+7%</strong>
-              <span className={css.plaqueSub}>
-                {isZh ? '光学字高平衡' : 'Optical lift'}
+            <div className={css.collageMetaFooter}>
+              <span className={css.collageMetaLead}>
+                {isZh ? 'C1 雕版人文体' : 'C1 Humanist'}
+              </span>
+              <span className={css.collageMetaValue}>
+                {isZh ? '+7% 光学字高' : '+7% optical lift'}
               </span>
             </div>
           </div>
@@ -857,7 +858,7 @@ function EditorialCollageSection() {
           </div>
         </div>
 
-        {/* Column 2: Product — Dual-Theme Workbench UI + 8 Exact Primitives */}
+        {/* Column 2: Product — 2x4 Workbench Primitives + Unified Bottom Meta Strip */}
         <div className={css.collageCol}>
           <div className={`${css.collageStageCard} ${css.collageProductStage}`}>
             <div className={css.workbenchCardTop}>
@@ -874,12 +875,15 @@ function EditorialCollageSection() {
                 </span>
               ))}
             </div>
-            <div className={css.collageOliveOverlayCard}>
-              <span className={css.oliveCardDot} />
-              <div>
-                <strong>{isZh ? '微柚相册' : 'MiYoo Album'}</strong>
-                <span>#3E481D · #F0F0E0</span>
-              </div>
+            <div className={css.collageMetaFooter}>
+              <span className={css.collageMetaTokenPair}>
+                <i className={css.metaDot8} style={{background: '#3E481D'}} />
+                miyooTheme
+              </span>
+              <span className={css.collageMetaTokenPair}>
+                <i className={css.metaDot8} style={{background: '#18181B'}} />
+                canvasTheme
+              </span>
             </div>
           </div>
 
@@ -897,7 +901,7 @@ function EditorialCollageSection() {
           </div>
         </div>
 
-        {/* Column 3: Motion — Optical Spring Physics Curve + Brand Swatch Kit */}
+        {/* Column 3: Motion — Optical Spring Physics Curve + Unified Bottom Meta Strip */}
         <div className={css.collageCol}>
           <div className={`${css.collageStageCard} ${css.collageMotionStage}`}>
             <svg
@@ -967,15 +971,14 @@ function EditorialCollageSection() {
               <circle cx="236" cy="92" r="5" fill="#6D4CF6" />
             </svg>
 
-            {/* Signature inset light brand swatch pill card */}
-            <div className={css.collageSwatchPillCard}>
-              <div className={css.swatchDotsRow} aria-hidden="true">
+            <div className={css.collageMetaFooter}>
+              <div className={css.metaSwatchDots} aria-hidden="true">
                 <span style={{background: '#6D4CF6'}} />
                 <span style={{background: '#3E481D'}} />
                 <span style={{background: '#18181B'}} />
                 <span style={{background: '#ECE6DF'}} />
               </div>
-              <span className={css.swatchPillCaption}>
+              <span className={css.collageMetaValue}>
                 {isZh ? '品牌色盘已锁定' : 'Brand kit locked'}
               </span>
             </div>

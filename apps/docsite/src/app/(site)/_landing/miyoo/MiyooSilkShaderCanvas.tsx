@@ -120,28 +120,30 @@ void main() {
 
   vec3 col;
   if (u_dark < 0.5) {
-    // Light Mode: Warm Pearl & Iridescent Silk (ultra-clean, high luminance)
-    vec3 pearlBase = mix(vec3(0.980, 0.969, 0.949), vec3(0.957, 0.937, 0.910), uv.y * 0.7 + uv.x * 0.3);
-    vec3 lavenderMist = vec3(0.663, 0.580, 1.000);   // #A994FF
+    // Light Mode: Warm Plaster Pearl & Iris Mist Silk (sculpted depth, zero pure-white blowout)
+    vec3 pearlBase = mix(vec3(0.922, 0.898, 0.867), vec3(0.878, 0.855, 0.925), uv.y * 0.65 + uv.x * 0.35);
+    vec3 lavenderMist = vec3(0.678, 0.616, 0.965);   // soft iris mist
     vec3 irisHighlight = vec3(0.561, 0.471, 0.973);  // #8F78F8
-    vec3 iceFogBlue = vec3(0.839, 0.878, 1.000);     // #D6E0FF
-    vec3 champagneWarm = vec3(0.922, 0.890, 0.824);  // #EBE3D2
-    vec3 oliveWhisper = vec3(0.855, 0.882, 0.812);   // soft sage-olive tint
+    vec3 iceFogBlue = vec3(0.835, 0.867, 0.953);     // airy ice fog
+    vec3 champagneWarm = vec3(0.898, 0.867, 0.816);  // warm plaster champagne
+    vec3 oliveWhisper = vec3(0.835, 0.863, 0.796);   // muted sage-olive
 
     float foldTone = smoothstep(-0.65, 0.75, h0);
     vec3 silkBody = mix(champagneWarm, iceFogBlue, foldTone);
-    silkBody = mix(silkBody, lavenderMist, smoothstep(0.15, 0.88, diff1) * 0.34);
+    silkBody = mix(silkBody, lavenderMist, smoothstep(0.18, 0.88, diff1) * 0.32);
     if (u_theme < 0.5) {
-      silkBody = mix(silkBody, oliveWhisper, smoothstep(0.25, 0.9, diff2) * 0.24);
+      silkBody = mix(silkBody, oliveWhisper, smoothstep(0.28, 0.9, diff2) * 0.22);
     }
 
-    // Crisp luminous satin ridge specular & soft prismatic rim
-    silkBody += vec3(1.0, 0.996, 0.988) * spec * 0.52;
-    silkBody = mix(silkBody, irisHighlight, fresnel * 0.28);
+    // Restrained satin ridge specular (capped so lower-center never clips to #FFF)
+    silkBody += vec3(0.988, 0.980, 0.969) * spec * 0.20;
+    silkBody = mix(silkBody, irisHighlight, fresnel * 0.22);
 
-    col = mix(pearlBase, silkBody, silkMask * 0.78);
-    // Subtle luminous pearl lift on left headline area
-    col = mix(col, vec3(0.988, 0.980, 0.969), (1.0 - silkMask) * 0.35);
+    col = mix(pearlBase, silkBody, silkMask * 0.76);
+    // Subtle clean warm-paper readability lift behind left headline
+    col = mix(col, vec3(0.949, 0.933, 0.910), (1.0 - silkMask) * 0.38);
+    // Softly cap max luminance so the MiYoó watermark stays crisp across all folds
+    col = min(col, vec3(0.955, 0.942, 0.930));
   } else {
     // Dark Mode: Obsidian Velvet & Luminous Iris Silk
     vec3 obsidianBase = mix(vec3(0.063, 0.051, 0.086), vec3(0.094, 0.071, 0.141), uv.x * 0.6 + uv.y * 0.4);

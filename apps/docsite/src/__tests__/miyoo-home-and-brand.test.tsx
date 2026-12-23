@@ -134,6 +134,7 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     expect(homeEn).toContain('Bring the next');
     expect(homeEn).not.toContain('微柚相册');
     expect(homeEn).not.toContain('微购');
+    expect(homeEn).not.toMatch(/[\u4e00-\u9fff]/);
 
     expect(brandEn).toContain('Brand VI System v1.0 · Finalized');
     expect(brandEn).toContain('MiYoo Album');

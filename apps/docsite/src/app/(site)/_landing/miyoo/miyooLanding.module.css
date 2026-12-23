@@ -70,7 +70,7 @@
   letter-spacing: -0.055em;
   line-height: 0.78;
   white-space: nowrap;
-  color: light-dark(rgba(255, 255, 255, 0.88), rgba(247, 243, 238, 0.12));
+  color: light-dark(rgba(36, 28, 54, 0.095), rgba(247, 243, 238, 0.14));
 }
 
 .heroScrollCue {
@@ -1237,7 +1237,7 @@
 
 @media (min-width: 1024px) {
   .stickyWorkflowTrack {
-    min-height: 220svh;
+    min-height: 240svh;
   }
 }
 
@@ -1251,9 +1251,14 @@
 @media (min-width: 1024px) {
   .stickyWorkflowFrame {
     position: sticky;
-    top: calc(var(--appshell-header-height, 64px) + 32px);
+    top: var(--appshell-header-height, 64px);
+    min-height: calc(100svh - var(--appshell-header-height, 64px));
     grid-template-columns: 5fr 7fr;
     gap: 44px;
+    align-content: center;
+    align-items: center;
+    padding-block: 32px;
+    box-sizing: border-box;
   }
 }
 
@@ -1770,70 +1775,79 @@
 }
 
 .specimenWordmarkRow {
+  flex: 1 1 auto;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: center;
-  gap: 14px;
-  padding: 8px 0;
 }
 
 .specimenLatin {
-  font-size: clamp(40px, 3.6vw, 52px);
+  font-size: clamp(44px, 4vw, 58px);
   font-weight: 700;
   letter-spacing: -0.05em;
   line-height: 1;
 }
 
-.specimenDivider {
-  font-size: 24px;
-  font-weight: 300;
-  color: light-dark(#726a7d, #9e95ab);
-}
-
 .specimenCjk {
-  font-size: clamp(36px, 3.3vw, 48px);
+  font-size: clamp(36px, 3.4vw, 48px);
   font-weight: 600;
   letter-spacing: -0.02em;
   line-height: 1;
-  transform: translateY(-3px);
 }
 
-.collageBrandPlaque {
-  align-self: flex-end;
-  border-radius: 18px;
-  background: light-dark(rgba(255, 255, 255, 0.92), #181320);
+/* Shared quiet bottom metadata strip across all 3 Screen 5 cards */
+.collageMetaFooter {
+  position: relative;
+  z-index: 2;
+  margin-top: auto;
+  padding-top: 12px;
+  border-top: 1px solid
+    light-dark(rgba(24, 19, 32, 0.09), rgba(247, 243, 238, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  color: light-dark(#564e62, rgba(247, 243, 238, 0.74));
+}
+
+.collageMetaLead {
+  font-weight: 600;
   color: light-dark(#181320, #f7f3ee);
-  border: 1px solid
-    light-dark(rgba(24, 19, 32, 0.07), rgba(247, 243, 238, 0.1));
-  padding: 10px 14px;
+}
+
+.collageMetaValue {
+  color: light-dark(#6e667a, rgba(247, 243, 238, 0.72));
+}
+
+.collageMetaTokenPair {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
-  box-shadow: light-dark(
-    0 12px 24px -12px rgba(24, 19, 32, 0.12),
-    0 12px 28px -12px rgba(17, 14, 21, 0.32)
-  );
+  gap: 6px;
+  font-weight: 500;
+  color: light-dark(#3b3347, rgba(244, 244, 245, 0.82));
 }
 
-.plaqueBadge {
-  padding: 3px 8px;
+.metaDot8 {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
   border-radius: 999px;
-  background: light-dark(#efeafd, rgba(169, 148, 255, 0.22));
-  color: light-dark(#6d4cf6, #a994ff);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 11px;
-  font-weight: 700;
+  flex: none;
 }
 
-.plaqueMetric {
-  font-size: 16px;
-  font-weight: 700;
-  letter-spacing: -0.03em;
+.metaSwatchDots {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
 }
 
-.plaqueSub {
-  font-size: 11.5px;
-  color: light-dark(#6e667a, rgba(247, 243, 238, 0.72));
+.metaSwatchDots span {
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(24, 19, 32, 0.12);
 }
 
 /* Column 2: Product Dual-Theme Workbench Card */
@@ -1887,13 +1901,14 @@
 }
 
 .workbenchPrimitiveGrid {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin: auto 0;
 }
 
 .workbenchPrimitiveChip {
-  padding: 5px 9px;
+  padding: 6px 10px;
   border-radius: 999px;
   background: light-dark(rgba(255, 255, 255, 0.88), rgba(244, 244, 245, 0.09));
   color: light-dark(#2c2635, #f4f4f5);
@@ -1901,38 +1916,10 @@
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11px;
   font-weight: 500;
-}
-
-.collageOliveOverlayCard {
-  align-self: flex-start;
-  border-radius: 18px;
-  background: #f0f0e0;
-  color: #222614;
-  padding: 9px 14px;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 10px 22px -12px rgba(24, 19, 32, 0.16);
-}
-
-.oliveCardDot {
-  width: 20px;
-  height: 20px;
-  border-radius: 999px;
-  background: #3e481d;
-  flex: none;
-}
-
-.collageOliveOverlayCard strong {
-  display: block;
-  font-size: 12.5px;
-  line-height: 1.2;
-}
-
-.collageOliveOverlayCard span {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 10.5px;
-  color: #5d6447;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 /* Column 3: Motion Optical Spring Physics Card */
@@ -1950,43 +1937,10 @@
 
 .motionPhysicsSvg {
   position: absolute;
-  inset: 12px 10px 64px;
-  width: calc(100% - 20px);
-  height: calc(100% - 76px);
+  inset: 14px 12px 54px;
+  width: calc(100% - 24px);
+  height: calc(100% - 68px);
   display: block;
-}
-
-.collageSwatchPillCard {
-  position: relative;
-  z-index: 2;
-  margin-top: auto;
-  align-self: flex-start;
-  border-radius: 18px;
-  background: light-dark(#ffffff, #241e2c);
-  padding: 10px 14px;
-  display: inline-flex;
-  flex-direction: column;
-  gap: 6px;
-  box-shadow: 0 14px 30px -12px rgba(17, 14, 21, 0.36);
-}
-
-.swatchDotsRow {
-  display: flex;
-  align-items: center;
-  gap: 7px;
-}
-
-.swatchDotsRow span {
-  width: 18px;
-  height: 18px;
-  border-radius: 999px;
-  border: 1px solid rgba(24, 19, 32, 0.08);
-}
-
-.swatchPillCaption {
-  font-size: 11.5px;
-  font-weight: 600;
-  color: light-dark(#181320, #f7f3ee);
 }
 
 .collageEditorialCopy {

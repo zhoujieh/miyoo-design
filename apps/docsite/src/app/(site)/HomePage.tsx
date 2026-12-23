@@ -130,7 +130,7 @@ const styles = stylex.create({
     borderTopLeftRadius: '36px',
     borderTopRightRadius: '36px',
     backgroundColor: 'var(--color-background-body)',
-    boxShadow: '0 -20px 52px -16px rgba(17, 14, 21, 0.08)',
+    boxShadow: 'light-dark(none, 0 -20px 52px -16px rgba(0, 0, 0, 0.45))',
     paddingBlockStart: 'calc(var(--spacing-12) * 1.4)',
     paddingBlockEnd: spacingVars['--spacing-12'],
     paddingInline: spacingVars['--spacing-5'],
