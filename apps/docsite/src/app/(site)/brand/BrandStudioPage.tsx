@@ -239,8 +239,8 @@ export function BrandStudioPage() {
             </h2>
             <p className={css.sectionDesc}>
               {isZh
-                ? '中英文分别建立独立组合标（严禁中英并排混锁）；定制 C1 雕版骨力人文体字高锁定 0.67H，全部以纯净三次贝塞尔轮廓交付。'
-                : 'Chinese and English lockups stand independently (never locked together); custom C1 humanist letterforms balance at 0.67H in pure cubic-Bezier SVG paths.'}
+                ? '中英文分别建立独立组合标（严禁中英并排混锁）：中文沿用定制 C1 雕版骨力人文体，英文全面定稿为 Plus Jakarta Sans Bold (700) 几何无衬线体（-0.05em 字距），全部以零字体依赖的纯矢量轮廓交付。'
+                : 'Chinese and English lockups stand independently (never locked together): English logotypes are set in Plus Jakarta Sans Bold (700, -0.05em tracking) while Chinese stays custom C1 humanist, all delivered as pure zero-font-dependency SVG paths.'}
             </p>
           </div>
 
@@ -352,8 +352,8 @@ export function BrandStudioPage() {
                 <div
                   style={{fontSize: 12.5, color: 'var(--miyoo-ink-secondary)'}}>
                   {isZh
-                    ? '同构声标呼应“由（yóu）” · M→i 呼吸间距'
-                    : 'Isomorphic tone slash & widened M→i kerning'}
+                    ? 'Plus Jakarta Sans Bold (700) · -0.05em 几何无衬线轮廓'
+                    : 'Plus Jakarta Sans Bold (700) · -0.05em geometric outline'}
                 </div>
               </div>
               <a

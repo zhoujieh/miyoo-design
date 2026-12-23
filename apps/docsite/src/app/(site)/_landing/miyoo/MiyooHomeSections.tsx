@@ -154,9 +154,9 @@ function ManifestoAndCapabilities({
       titleZh: '字标、色盘与 3D 精灵资产',
       titleEn: 'Identity, Palette & 3D Assets',
       descZh:
-        'C1 人文雕版字标、米由鸢尾紫与微柚橄榄色阶、灰阶头像及 24fps 3D 贴纸全套开源。',
+        '中文 C1 雕版字标、英文 Plus Jakarta Sans Bold 轮廓、鸢尾紫与微柚橄榄色阶及 24fps 3D 精灵全套开源。',
       descEn:
-        'C1 wordmarks, Iris & Olive palettes, grayscale avatars, and 24fps 3D buddy stickers.',
+        'Plus Jakarta Sans Bold wordmarks, Iris & Olive palettes, grayscale avatars, and 24fps 3D buddy stickers.',
       variant: 'brand' as const,
     },
   ];
@@ -1229,7 +1229,7 @@ function EditorialCollageSection() {
             </div>
             <div className={css.collageMetaFooter}>
               <span className={css.collageMetaLead}>
-                {isZh ? 'C1 雕版人文体' : 'C1 Humanist'}
+                {isZh ? 'C1 雕版人文体' : 'Plus Jakarta Sans Bold'}
               </span>
               <span className={css.collageMetaValue}>
                 {isZh ? '+7% 光学字高' : '+7% optical lift'}
@@ -1245,8 +1245,8 @@ function EditorialCollageSection() {
             </h3>
             <p>
               {isZh
-                ? 'C1 雕版人文体字标与光学字高基准沉淀于 /brand，兼顾专业工具冷静感与品牌温度。'
-                : 'C1 humanist wordmarks and optical lift baselines live in /brand with calm editorial clarity.'}
+                ? '中文 C1 雕版体与英文 Plus Jakarta Sans Bold 独立成套沉淀于 /brand，兼顾专业冷静感与品牌温度。'
+                : 'Plus Jakarta Sans Bold geometric wordmarks and optical lift baselines live in /brand with calm editorial clarity.'}
             </p>
           </div>
         </div>

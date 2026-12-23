@@ -15,7 +15,7 @@
 
 ## 二、定制中英文品牌字标与全场景组合套件（阶段二 · Issue #2）
 
-遵循「图形略圆润、文字专业利落」与「中英文严格独立成套、不锁死混排」两大核心原则，全套字标采用选定的 **C1 雕版骨力人文体（`1:1.80` 稳健横竖比 · 全笔画微喇收腰 · `8°` 雕版微顿折肩）**，并以 **100% 零内部交叉单轮廓 G1 三次贝塞尔曲线（`M / L / C / Z`）** 轮廓化交付（零外部字体依赖、零位图嵌入、支持 Figma / Illustrator `Cmd+Y` 节点级无损编辑；每款均提供梅墨黑 `plum` `#302833`、纯白反白 `reverse` `#FFFFFF`、纯黑单色 `mono-black` `#000000` 三种标准色 SVG 及 `@4x` 高清透明 PNG）：
+遵循「图形略圆润、文字专业利落」与「中英文严格独立成套、不锁死混排」两大核心原则：中文品牌字标沿用定制 **C1 雕版骨力人文体（`1:1.80` 稳健横竖比 · 全笔画微喇收腰 · `8°` 雕版微顿折肩）**；英文品牌字标全面定稿为开源 **`Plus Jakarta Sans Bold (700)`**（SIL OFL 1.1，`letter-spacing: -0.05em` 收紧，几何平顶 `M`、方形点 `i`、宽张 `Y`、几何圆 `o` 与锐利斜切重音 `ó`）。全套中英文字标均以 **100% 纯矢量 `<path>` 轮廓**交付（零外部字体依赖、零位图嵌入、支持 Figma / Illustrator `Cmd+Y` 节点级无损编辑；每款均提供梅墨黑 `plum` `#302833`、纯白反白 `reverse` `#FFFFFF`、纯黑单色 `mono-black` `#000000` 三种标准色 SVG 及高清透明 PNG）：
 
 ### 1. 品牌字体独立场景（`wordmarks/` · 共 5 类 / 16 个 SVG + 5 张透明 PNG）
 
@@ -23,9 +23,9 @@
 
 - `wordmark-zh-full-{plum,reverse,mono-black}.svg`（+ `-plum.png`）：**中文全称独立字标（`米由设计`）**。`1:1.80` 摩登人文宋黑骨架，微喇收腰梁柱与 `8°` 雕版顿肩，由字带落地双柱脚，全字集经 de Casteljau 解析分割合并为零交叉单轮廓；最小使用高度 `16px`。
 - `wordmark-zh-short-{plum,reverse,mono-black}.svg`（+ `-plum.png`）：**中文简称独立字标（`米由`）**。移动端极窄顶栏、角标印章与紧凑标签；最小使用高度 `14px`。
-- `wordmark-en-studio-{plum,reverse,mono-black}.svg`（+ `-plum.png`）：**英文视觉独立主字标（`MiYoó`）**。最终定稿将二声调短撇置于**词尾第二个 `o` 上方**（字母 `i` 严守圆润宝石点，垂直中心 `cy = 236.5` 与 `i` 点 `cy = 238.0` 共线），倾角 `-44.6°`、长厚比 `3.85:1` 与图形标右上短撇（`-44.67°` / `3.77:1`）精准同构；双 `o` 保留 `-11.5°` 书法应力倾斜内白；最小使用高度 `15px`。
-- `wordmark-en-plain-{plum,reverse,mono-black}.svg`（+ `-plum.png`）：**英文无声标极简独立字标（`MiYoo`）**。小于 `15px` 极小铭牌、技术文档页眉备用款；最小使用高度 `13px`。
-- `wordmark-en-system-{plum,reverse,mono-black}.svg`（+ `-plum.png` 及对照款 `wordmark-en-system-accented-plum.svg`）：**设计系统英文全称独立字标（`MiYoo Design` / `MiYoó Design`）**。配套 `Design` 六字母全原创同源定制，其中 `g` 专门采用 `0°` 直立不对称 D 型内白与连续右立柱（不做斜轴处理）；最小使用高度 `15px`。
+- `wordmark-en-studio-{plum,reverse,mono-black}.svg`（+ `-plum.png`）：**英文视觉独立主字标（`MiYoó`）**。采用 `Plus Jakarta Sans Bold (700)` + `-0.05em` 字距收紧转纯矢量 `<path>`，保留原生锐利斜切重音 `ó` 与几何平顶 `M`；最小使用高度 `15px`。
+- `wordmark-en-plain-{plum,reverse,mono-black}.svg`（+ `-plum.png`）：**英文无声标极简独立字标（`MiYoo`）**。`Plus Jakarta Sans Bold (700)` 纯矢量轮廓，适用于小于 `15px` 极小铭牌与技术文档页眉；最小使用高度 `13px`。
+- `wordmark-en-system-{plum,reverse,mono-black}.svg`（+ `-plum.png` 及对照款 `wordmark-en-system-accented-plum.svg`）：**设计系统英文全称独立字标（`MiYoo Design` / `MiYoó Design`）**。全套采用 `Plus Jakarta Sans Bold (700)` 统一轮廓化交付；最小使用高度 `15px`。
 
 ### 2. 横向图文组合场景（`lockups-horizontal/` · 共 5 款 × 3 色 = 15 个 SVG + 5 张透明 PNG）
 
