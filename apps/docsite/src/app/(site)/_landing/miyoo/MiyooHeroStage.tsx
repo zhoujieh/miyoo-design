@@ -229,13 +229,15 @@ export function MiyooHeroFluidCanvas() {
             ? undefined
             : {scale: stageScale, y: stageY, opacity: stageOpacity}
         }>
-        <MiyooSilkShaderCanvas
-          variant="hero"
-          mode={mode === 'dark' ? 'dark' : 'light'}
-          accentTheme={activeTheme}
-          pointerRef={pointerRef}
-          className={css.fluidCanvas}
-        />
+        <div className={css.heroSilkClipShell}>
+          <MiyooSilkShaderCanvas
+            variant="hero"
+            mode={mode === 'dark' ? 'dark' : 'light'}
+            accentTheme={activeTheme}
+            pointerRef={pointerRef}
+            className={css.fluidCanvas}
+          />
+        </div>
 
         {/* Full-width bottom interactive blueprint Tech Text wordmark */}
         <div className={css.heroWatermarkBand}>

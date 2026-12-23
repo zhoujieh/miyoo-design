@@ -3,26 +3,83 @@
 'use client';
 
 /**
- * 100% Original Interactive Blueprint Vector Wordmark (`MiYoó Design`).
+ * 100% Original Unified-SVG Interactive Blueprint Wordmark (`MiYoó Design`).
  *
- * - Normal state: clean translucent architectural solid fill
- * - Proximity interaction: smoothly crossfades each glyph from solid fill into
- *   a dashed SVG vector outline (`stroke-dasharray: 4 2`) accompanied by a
- *   design-tool blueprint selection frame (4 white-core Iris anchor nodes,
- *   fine hairline ticks, and floating vector specks) + elastic click-kick
- * - Idle state: subtle periodic auto-sweep invites discovery
- * - Performance: direct DOM rAF updates (zero React re-renders) paused
- *   immediately via IntersectionObserver when out of viewport
- * - Accessibility: honors `prefers-reduced-motion: reduce` with static clarity
+ * - Single `<svg>` coordinate space guarantees 0.000px alignment error between
+ *   solid fill, dashed vector outline, blueprint selection frame, and the
+ *   architectural splice of `g`'s descender protruding below `y = BASELINE_Y`.
+ * - ViewBox bottom equals `BASELINE_Y`, anchoring `M / i / Y / D / n` flush
+ *   against the hero stage's bottom edge while `g` crosses into the paper band
+ *   as an Iris blueprint wireframe splice.
+ * - Direct DOM rAF updates paused via IntersectionObserver when offscreen;
+ *   honors `prefers-reduced-motion: reduce`.
  */
 
-import React, {useEffect, useRef} from 'react';
+import React, {useEffect, useId, useRef, useState} from 'react';
 import {useReducedMotion} from '../../../../lib/motionRuntime';
 import css from './miyooLanding.module.css';
 
-const WORDMARK_CHARS = Array.from('MiYoó Design');
+const WORDMARK_TEXT = 'MiYoó Design';
+const WORDMARK_CHARS = Array.from(WORDMARK_TEXT);
+const FONT_SIZE = 200;
+const BASELINE_Y = 178;
 
-interface GlyphState {
+const FALLBACK_ADVANCE: Record<string, number> = {
+  M: 0.88,
+  i: 0.26,
+  Y: 0.64,
+  o: 0.59,
+  ó: 0.59,
+  ' ': 0.26,
+  D: 0.72,
+  e: 0.57,
+  s: 0.51,
+  g: 0.61,
+  n: 0.59,
+};
+
+interface GlyphLayout {
+  char: string;
+  x: number;
+  bboxX: number;
+  bboxY: number;
+  bboxW: number;
+  bboxH: number;
+}
+
+interface WordmarkLayout {
+  vbWidth: number;
+  glyphs: GlyphLayout[];
+}
+
+function buildFallbackLayout(): WordmarkLayout {
+  const advances = WORDMARK_CHARS.map(
+    ch => (FALLBACK_ADVANCE[ch] ?? 0.56) * FONT_SIZE,
+  );
+  const totalWidth = advances.reduce((acc, w) => acc + w, 0);
+  const vbWidth = totalWidth / 0.91;
+  let cursor = (vbWidth - totalWidth) * 0.5;
+  const glyphs: GlyphLayout[] = WORDMARK_CHARS.map((char, i) => {
+    const w = advances[i] ?? 0.56 * FONT_SIZE;
+    const isTall = char === 'M' || char === 'Y' || char === 'D' || char === 'ó';
+    const hasDescender = char === 'g';
+    const top = isTall ? BASELINE_Y - 148 : BASELINE_Y - 112;
+    const height = hasDescender ? 154 : BASELINE_Y - top;
+    const item: GlyphLayout = {
+      char,
+      x: cursor,
+      bboxX: cursor + 2,
+      bboxY: top,
+      bboxW: Math.max(12, w - 4),
+      bboxH: height,
+    };
+    cursor += w;
+    return item;
+  });
+  return {vbWidth, glyphs};
+}
+
+interface GlyphAnimState {
   current: number;
   kickVel: number;
   kickOffset: number;
@@ -36,21 +93,104 @@ interface GlyphState {
 
 export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
   const reduced = useReducedMotion();
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const cellRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const solidRefs = useRef<(HTMLSpanElement | null)[]>([]);
-  const strokeRefs = useRef<(SVGSVGElement | null)[]>([]);
-  const frameRefs = useRef<(HTMLSpanElement | null)[]>([]);
+  const uid = useId().replace(/:/g, '');
+  const insideClipId = `miyoo-wm-in-${uid}`;
+  const spliceClipId = `miyoo-wm-out-${uid}`;
 
-  const strokeColor = mode === 'dark' ? '#A994FF' : '#6D4CF6';
+  const svgRef = useRef<SVGSVGElement | null>(null);
+  const measureTextRef = useRef<SVGTextElement | null>(null);
+  const groupRefs = useRef<(SVGGElement | null)[]>([]);
+  const solidRefs = useRef<(SVGTextElement | null)[]>([]);
+  const spliceRefs = useRef<(SVGGElement | null)[]>([]);
+  const strokeRefs = useRef<(SVGTextElement | null)[]>([]);
+  const frameRefs = useRef<(SVGGElement | null)[]>([]);
 
+  const [layout, setLayout] = useState<WordmarkLayout>(buildFallbackLayout);
+
+  const isDark = mode === 'dark';
+  const solidFill = isDark
+    ? 'rgba(247, 243, 238, 0.16)'
+    : 'rgba(34, 26, 54, 0.145)';
+  const strokeColor = isDark ? '#A994FF' : '#6D4CF6';
+  const spliceFill = isDark
+    ? 'rgba(169, 148, 255, 0.12)'
+    : 'rgba(109, 76, 246, 0.08)';
+  const spliceStroke = isDark
+    ? 'rgba(169, 148, 255, 0.62)'
+    : 'rgba(109, 76, 246, 0.54)';
+  const anchorCore = isDark ? '#14101B' : '#FFFFFF';
+  const frameBorder = isDark
+    ? 'rgba(169, 148, 255, 0.65)'
+    : 'rgba(109, 76, 246, 0.55)';
+
+  // Measure real kerning positions & tight per-glyph bounding boxes in SVG user space
   useEffect(() => {
-    const root = containerRef.current;
-    if (!root || reduced) {
+    const measure = () => {
+      const textEl = measureTextRef.current;
+      if (
+        !textEl ||
+        typeof textEl.getComputedTextLength !== 'function' ||
+        typeof textEl.getStartPositionOfChar !== 'function' ||
+        typeof textEl.getExtentOfChar !== 'function'
+      ) {
+        return;
+      }
+      try {
+        const totalWidth = textEl.getComputedTextLength();
+        if (!Number.isFinite(totalWidth) || totalWidth <= 10) {
+          return;
+        }
+        const vbWidth = totalWidth / 0.91;
+        const startX = (vbWidth - totalWidth) * 0.5;
+        const glyphs: GlyphLayout[] = WORDMARK_CHARS.map((char, i) => {
+          const pos = textEl.getStartPositionOfChar(i);
+          const ext = textEl.getExtentOfChar(i);
+          return {
+            char,
+            x: startX + pos.x,
+            bboxX: startX + ext.x,
+            bboxY: ext.y,
+            bboxW: Math.max(8, ext.width),
+            bboxH: Math.max(12, ext.height),
+          };
+        });
+        setLayout({vbWidth, glyphs});
+      } catch {
+        // Fallback layout stays active in environments without SVG text metrics
+      }
+    };
+
+    measure();
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) {
+          measure();
+        }
+      });
+    }
+    const svg = svgRef.current;
+    const ro =
+      typeof ResizeObserver !== 'undefined' && svg
+        ? new ResizeObserver(measure)
+        : null;
+    if (svg && ro) {
+      ro.observe(svg);
+    }
+    return () => {
+      cancelled = true;
+      ro?.disconnect();
+    };
+  }, []);
+
+  // Direct-DOM rAF proximity, auto-sweep, and elastic click-kick loop
+  useEffect(() => {
+    const svg = svgRef.current;
+    if (!svg || reduced) {
       return;
     }
 
-    const states: GlyphState[] = WORDMARK_CHARS.map(() => ({
+    const states: GlyphAnimState[] = WORDMARK_CHARS.map(() => ({
       current: 0,
       kickVel: 0,
       kickOffset: 0,
@@ -73,17 +213,14 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
     let isVisible = true;
     let lastTime = performance.now();
 
-    const measureGlyphs = () => {
+    const measureScreenRects = () => {
       for (let i = 0; i < WORDMARK_CHARS.length; i++) {
-        const cell = cellRefs.current[i];
-        if (!cell) {
-          continue;
-        }
-        const rect = cell.getBoundingClientRect();
+        const g = groupRefs.current[i];
         const st = states[i];
-        if (!st) {
+        if (!g || !st) {
           continue;
         }
+        const rect = g.getBoundingClientRect();
         st.cx = rect.left + rect.width * 0.5;
         st.cy = rect.top + rect.height * 0.5;
         st.left = rect.left;
@@ -109,7 +246,7 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
       if (target && target.closest('a, button, input, [role="button"]')) {
         return;
       }
-      measureGlyphs();
+      measureScreenRects();
       for (let i = 0; i < WORDMARK_CHARS.length; i++) {
         if (WORDMARK_CHARS[i] === ' ') {
           continue;
@@ -120,15 +257,15 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
           e.clientX >= st.left - 8 &&
           e.clientX <= st.right + 8 &&
           e.clientY >= st.top - 10 &&
-          e.clientY <= st.bottom + 10
+          e.clientY <= st.bottom + 14
         ) {
-          st.kickVel = -260;
+          st.kickVel = -240;
           break;
         }
       }
     };
 
-    const REACH = 200;
+    const REACH = 210;
 
     const tick = (now: number) => {
       rafId = null;
@@ -139,10 +276,9 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
       const dt = Math.min(0.05, Math.max(0.004, (now - lastTime) / 1000));
       lastTime = now;
 
-      // Gentle auto-sweep every ~5.6s when pointer is idle away from wordmark
       const idleElapsed = now - pointer.lastMoveAt;
       const showSweep = !pointer.active || idleElapsed > 2600;
-      const cycle = (now * 0.001) % 5.6;
+      const cycle = (now * 0.001) % 5.8;
       const sweepPos =
         showSweep && cycle < 2.2
           ? (cycle / 2.2) * (WORDMARK_CHARS.length + 2) - 1
@@ -162,7 +298,6 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
           const dist = Math.hypot(pointer.x - st.cx, pointer.y - st.cy);
           if (dist < REACH) {
             const norm = 1 - dist / REACH;
-            // Smooth cubic falloff
             target = norm * norm * (3 - 2 * norm);
           }
         }
@@ -175,13 +310,11 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
           }
         }
 
-        // Smooth damped approach for proximity
         st.current += (target - st.current) * Math.min(1, dt * 11);
         if (st.current < 0.003) {
           st.current = 0;
         }
 
-        // Elastic click-kick spring
         const springForce = -220 * st.kickOffset - 18 * st.kickVel;
         st.kickVel += springForce * dt;
         st.kickOffset += st.kickVel * dt;
@@ -192,12 +325,17 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
 
         const p = st.current;
         const solidEl = solidRefs.current[i];
+        const spliceEl = spliceRefs.current[i];
         const strokeEl = strokeRefs.current[i];
         const frameEl = frameRefs.current[i];
-        const cellEl = cellRefs.current[i];
+        const groupEl = groupRefs.current[i];
 
         if (solidEl) {
           solidEl.style.opacity = (1 - p * 0.94).toFixed(3);
+        }
+        if (spliceEl) {
+          // Crossfade out resting splice stroke as full unified hover outline lights up
+          spliceEl.style.opacity = (1 - p * 0.85).toFixed(3);
         }
         if (strokeEl) {
           strokeEl.style.opacity = p.toFixed(3);
@@ -207,9 +345,10 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
             p > 0.08 ? Math.min(1, p * 1.15) : 0
           ).toFixed(3);
         }
-        if (cellEl) {
-          const liftY = -p * 3.5 + st.kickOffset;
-          cellEl.style.transform =
+        if (groupEl) {
+          // Translate in SVG user units so solid, outline, splice & frame move locked together
+          const liftY = -p * 4.5 + st.kickOffset * 0.85;
+          groupEl.style.transform =
             Math.abs(liftY) > 0.04
               ? `translate3d(0, ${liftY.toFixed(2)}px, 0)`
               : '';
@@ -223,7 +362,7 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
 
     const startLoop = () => {
       if (rafId === null && isVisible) {
-        measureGlyphs();
+        measureScreenRects();
         lastTime = performance.now();
         rafId = window.requestAnimationFrame(tick);
       }
@@ -236,12 +375,12 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
       }
     };
 
-    measureGlyphs();
+    measureScreenRects();
     const ro =
       typeof ResizeObserver !== 'undefined'
-        ? new ResizeObserver(measureGlyphs)
+        ? new ResizeObserver(measureScreenRects)
         : null;
-    ro?.observe(root);
+    ro?.observe(svg);
 
     const io =
       typeof IntersectionObserver !== 'undefined'
@@ -261,12 +400,12 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
             {threshold: 0.01},
           )
         : null;
-    io?.observe(root);
+    io?.observe(svg);
 
     window.addEventListener('pointermove', handlePointerMove, {passive: true});
     window.addEventListener('pointerdown', handlePointerDown, {passive: true});
-    window.addEventListener('scroll', measureGlyphs, {passive: true});
-    window.addEventListener('resize', measureGlyphs, {passive: true});
+    window.addEventListener('scroll', measureScreenRects, {passive: true});
+    window.addEventListener('resize', measureScreenRects, {passive: true});
     document.documentElement.addEventListener(
       'pointerleave',
       handlePointerLeave,
@@ -281,85 +420,250 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
       io?.disconnect();
       window.removeEventListener('pointermove', handlePointerMove);
       window.removeEventListener('pointerdown', handlePointerDown);
-      window.removeEventListener('scroll', measureGlyphs);
-      window.removeEventListener('resize', measureGlyphs);
+      window.removeEventListener('scroll', measureScreenRects);
+      window.removeEventListener('resize', measureScreenRects);
       document.documentElement.removeEventListener(
         'pointerleave',
         handlePointerLeave,
       );
     };
-  }, [reduced]);
+  }, [layout, reduced]);
+
+  const {vbWidth, glyphs} = layout;
 
   return (
-    <div
-      ref={containerRef}
-      className={css.techWordmarkRow}
+    <svg
+      ref={svgRef}
+      className={css.techWordmarkSvg}
+      viewBox={`0 0 ${vbWidth.toFixed(1)} ${BASELINE_Y}`}
+      preserveAspectRatio="xMidYMax meet"
+      overflow="visible"
       data-tech-wordmark="MiYoó Design"
-      aria-hidden="true">
-      {WORDMARK_CHARS.map((char, idx) => {
-        if (char === ' ') {
-          return (
-            <span key={`sp-${idx}`} className={css.techGlyphSpace}>
-              &nbsp;
-            </span>
-          );
+      aria-hidden="true"
+      xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <clipPath id={insideClipId}>
+          <rect
+            x={-200}
+            y={-140}
+            width={vbWidth + 400}
+            height={BASELINE_Y + 140}
+          />
+        </clipPath>
+        <clipPath id={spliceClipId}>
+          <rect x={-200} y={BASELINE_Y} width={vbWidth + 400} height={180} />
+        </clipPath>
+      </defs>
+
+      {/* Hidden kerning measurement string sharing identical typography */}
+      <text
+        ref={measureTextRef}
+        x={0}
+        y={BASELINE_Y}
+        fontSize={FONT_SIZE}
+        fontWeight={700}
+        letterSpacing="-0.045em"
+        dominantBaseline="alphabetic"
+        visibility="hidden"
+        className={css.techSvgTextBase}>
+        {WORDMARK_TEXT}
+      </text>
+
+      {glyphs.map((g, idx) => {
+        if (g.char === ' ') {
+          return null;
         }
+        const pad = 4;
+        const fx = g.bboxX - pad;
+        const fy = g.bboxY - pad;
+        const fw = g.bboxW + pad * 2;
+        const fh = g.bboxH + pad * 2;
+        const midX = fx + fw * 0.5;
+        const isSpliceGlyph = g.char === 'g';
 
         return (
-          <span
-            key={`${char}-${idx}`}
+          <g
+            key={`${g.char}-${idx}`}
             ref={el => {
-              cellRefs.current[idx] = el;
-            }}
-            className={css.techGlyphCell}>
-            {/* Architectural solid fill base */}
-            <span
+              groupRefs.current[idx] = el;
+            }}>
+            {/* 1. Inside-stage solid architectural glyph (y <= BASELINE_Y) */}
+            <text
               ref={el => {
                 solidRefs.current[idx] = el;
               }}
-              className={css.techGlyphSolid}>
-              {char}
-            </span>
+              x={g.x}
+              y={BASELINE_Y}
+              fontSize={FONT_SIZE}
+              fontWeight={700}
+              dominantBaseline="alphabetic"
+              fill={solidFill}
+              clipPath={`url(#${insideClipId})`}
+              className={css.techSvgTextBase}>
+              {g.char}
+            </text>
 
-            {/* Dashed vector outline SVG overlay */}
-            <svg
+            {/* 2. Outside-stage architectural blueprint splice for `g` descender (y > BASELINE_Y) */}
+            {isSpliceGlyph && (
+              <g
+                ref={el => {
+                  spliceRefs.current[idx] = el;
+                }}>
+                <text
+                  x={g.x}
+                  y={BASELINE_Y}
+                  fontSize={FONT_SIZE}
+                  fontWeight={700}
+                  dominantBaseline="alphabetic"
+                  fill={spliceFill}
+                  stroke={spliceStroke}
+                  strokeWidth="1.35"
+                  strokeDasharray="4 2"
+                  vectorEffect="non-scaling-stroke"
+                  clipPath={`url(#${spliceClipId})`}
+                  className={css.techSvgTextBase}>
+                  {g.char}
+                </text>
+                {/* Pair of subtle 3px splice calibration ticks right on the cut seam */}
+                <rect
+                  x={g.bboxX - 2}
+                  y={BASELINE_Y - 2}
+                  width={4}
+                  height={4}
+                  fill={anchorCore}
+                  stroke={spliceStroke}
+                  strokeWidth="1.2"
+                  vectorEffect="non-scaling-stroke"
+                />
+                <rect
+                  x={g.bboxX + g.bboxW - 2}
+                  y={BASELINE_Y - 2}
+                  width={4}
+                  height={4}
+                  fill={anchorCore}
+                  stroke={spliceStroke}
+                  strokeWidth="1.2"
+                  vectorEffect="non-scaling-stroke"
+                />
+              </g>
+            )}
+
+            {/* 3. Full unclipped hover dashed vector outline (exact same coordinates) */}
+            <text
               ref={el => {
                 strokeRefs.current[idx] = el;
               }}
-              className={css.techGlyphVectorSvg}
-              aria-hidden="true">
-              <text
-                x="50%"
-                y="78%"
-                textAnchor="middle"
-                fill="none"
-                stroke={strokeColor}
-                strokeWidth="1.5"
-                strokeDasharray="4 2"
-                vectorEffect="non-scaling-stroke"
-                className={css.techGlyphVectorText}>
-                {char}
-              </text>
-            </svg>
+              x={g.x}
+              y={BASELINE_Y}
+              fontSize={FONT_SIZE}
+              fontWeight={700}
+              dominantBaseline="alphabetic"
+              fill="none"
+              stroke={strokeColor}
+              strokeWidth="1.5"
+              strokeDasharray="4 2"
+              vectorEffect="non-scaling-stroke"
+              style={{opacity: 0}}
+              className={css.techSvgTextBase}>
+              {g.char}
+            </text>
 
-            {/* Design-tool blueprint selection frame + 4 anchor nodes + specs */}
-            <span
+            {/* 4. Exact-bbox design-tool blueprint selection frame */}
+            <g
               ref={el => {
                 frameRefs.current[idx] = el;
               }}
-              className={css.techGlyphFrame}>
-              <i className={`${css.techAnchor} ${css.techAnchorTL}`} />
-              <i className={`${css.techAnchor} ${css.techAnchorTR}`} />
-              <i className={`${css.techAnchor} ${css.techAnchorBL}`} />
-              <i className={`${css.techAnchor} ${css.techAnchorBR}`} />
-              <i className={css.techTickTop} />
-              <i className={css.techTickBottom} />
-              <i className={css.techSpeckA} />
-              <i className={css.techSpeckB} />
-            </span>
-          </span>
+              style={{opacity: 0}}>
+              <rect
+                x={fx}
+                y={fy}
+                width={fw}
+                height={fh}
+                fill="none"
+                stroke={frameBorder}
+                strokeWidth="1"
+                strokeDasharray="4 3"
+                vectorEffect="non-scaling-stroke"
+              />
+              {/* 4 corner white-core Iris anchor nodes */}
+              <rect
+                x={fx - 2.5}
+                y={fy - 2.5}
+                width={5}
+                height={5}
+                fill={anchorCore}
+                stroke={strokeColor}
+                strokeWidth="1.25"
+                vectorEffect="non-scaling-stroke"
+              />
+              <rect
+                x={fx + fw - 2.5}
+                y={fy - 2.5}
+                width={5}
+                height={5}
+                fill={anchorCore}
+                stroke={strokeColor}
+                strokeWidth="1.25"
+                vectorEffect="non-scaling-stroke"
+              />
+              <rect
+                x={fx - 2.5}
+                y={fy + fh - 2.5}
+                width={5}
+                height={5}
+                fill={anchorCore}
+                stroke={strokeColor}
+                strokeWidth="1.25"
+                vectorEffect="non-scaling-stroke"
+              />
+              <rect
+                x={fx + fw - 2.5}
+                y={fy + fh - 2.5}
+                width={5}
+                height={5}
+                fill={anchorCore}
+                stroke={strokeColor}
+                strokeWidth="1.25"
+                vectorEffect="non-scaling-stroke"
+              />
+              {/* Top & bottom center hairline ruler ticks */}
+              <line
+                x1={midX}
+                y1={fy - 8}
+                x2={midX}
+                y2={fy}
+                stroke={frameBorder}
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+              />
+              <line
+                x1={midX}
+                y1={fy + fh}
+                x2={midX}
+                y2={fy + fh + 8}
+                stroke={frameBorder}
+                strokeWidth="1"
+                vectorEffect="non-scaling-stroke"
+              />
+              {/* Subtle floating vector specks */}
+              <circle
+                cx={fx + fw * 0.84}
+                cy={fy - 10}
+                r={2.2}
+                fill={strokeColor}
+                fillOpacity="0.6"
+              />
+              <circle
+                cx={fx + fw * 0.18}
+                cy={fy + fh + 10}
+                r={2.2}
+                fill={strokeColor}
+                fillOpacity="0.55"
+              />
+            </g>
+          </g>
         );
       })}
-    </div>
+    </svg>
   );
 }
