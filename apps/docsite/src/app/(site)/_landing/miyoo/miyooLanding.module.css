@@ -472,7 +472,7 @@
 }
 
 .manifestoHeader {
-  max-width: 1020px;
+  max-width: 1180px;
   margin: 0 auto;
   text-align: center;
   display: flex;
@@ -483,10 +483,11 @@
 
 .manifestoHeadline {
   margin: 0;
-  font-size: clamp(34px, 4.8vw, 66px);
-  line-height: 1.16;
+  font-size: clamp(30px, 4.1vw, 60px);
+  line-height: 1.22;
   letter-spacing: -0.036em;
   font-weight: 500;
+  text-wrap: balance;
 }
 
 .manifestoInk {
@@ -495,6 +496,13 @@
 
 .manifestoMuted {
   color: light-dark(#726a7d, #9e95ab);
+}
+
+@media (min-width: 960px) {
+  .manifestoInk,
+  .manifestoMuted {
+    display: block;
+  }
 }
 
 .inlineVisualPill {
@@ -538,9 +546,10 @@
 
 .manifestoSubcopy {
   margin: 0;
-  max-width: 62ch;
+  max-width: 68ch;
   font-size: 15px;
   line-height: 1.6;
+  text-wrap: balance;
   color: light-dark(#726a7d, #9e95ab);
 }
 
