@@ -19,14 +19,7 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {useLocale} from '../../../../components/LocaleProvider';
 import {useThemeMode} from '../../../providers';
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  type DragInfo,
-} from '../../../../lib/motionRuntime';
+import {useReducedMotion, useScroll} from '../../../../lib/motionRuntime';
 import {MiyooSilkShaderCanvas} from './MiyooSilkShaderCanvas';
 import css from './miyooLanding.module.css';
 
@@ -41,23 +34,19 @@ const ALL_EIGHT_PRIMITIVES = [
   'ToolCapsule',
 ] as const;
 
+type ThemeCardVariant =
+  'miyoo-light' | 'canvas-light' | 'miyoo-dark' | 'canvas-dark';
+
 interface ThemeDeckItem {
-  id: string;
+  id: ThemeCardVariant;
   titleZh: string;
   titleEn: string;
   exportName: string;
   importPath: string;
-  subpathShort: string;
   modeLabel: 'Light' | 'Dark';
+  isDarkCard: boolean;
   body: string;
-  surface: string;
-  accent: string;
-  onAccent: string;
   ink: string;
-  muted: string;
-  highlight: string;
-  chipsZh: readonly [string, string, string];
-  chipsEn: readonly [string, string, string];
 }
 
 const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
@@ -67,35 +56,10 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
     titleEn: 'MiYoo Album · Warm Light',
     exportName: 'miyooTheme',
     importPath: '@zhoujieh/miyoo-design/themes/miyoo',
-    subpathShort: './themes/miyoo',
     modeLabel: 'Light',
-    body: '#f0f0e0',
-    surface: '#ffffff',
-    accent: '#3e481d',
-    onAccent: '#ffffff',
+    isDarkCard: false,
+    body: '#F0F0E0',
     ink: '#222614',
-    muted: '#5d6447',
-    highlight: 'rgba(62, 72, 29, 0.12)',
-    chipsZh: ['春季胶片画册', '36 张原图已同步', '#3e481d 橄榄主色'],
-    chipsEn: ['Spring Film Book', '36 Photos Synced', '#3e481d Olive'],
-  },
-  {
-    id: 'miyoo-dark',
-    titleZh: '微柚相册 · 墨绿深色',
-    titleEn: 'MiYoo Album · Olive Dark',
-    exportName: 'miyooTheme',
-    importPath: '@zhoujieh/miyoo-design/themes/miyoo',
-    subpathShort: './themes/miyoo',
-    modeLabel: 'Dark',
-    body: '#12140e',
-    surface: '#1a1c14',
-    accent: '#c0cba9',
-    onAccent: '#181c10',
-    ink: '#eef0e4',
-    muted: '#9ea68b',
-    highlight: 'rgba(192, 203, 169, 0.15)',
-    chipsZh: ['夜间暗房审片', 'light-dark() 自动翻转', '#c0cba9 亮橄榄'],
-    chipsEn: ['Darkroom Review', 'Auto light-dark()', '#c0cba9 Sage'],
   },
   {
     id: 'canvas-light',
@@ -103,17 +67,21 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
     titleEn: 'UX Canvas · Crisp Light',
     exportName: 'canvasTheme',
     importPath: '@zhoujieh/miyoo-design/themes/canvas',
-    subpathShort: './themes/canvas',
     modeLabel: 'Light',
-    body: '#F2F2F4',
-    surface: '#FFFFFF',
-    accent: '#18181B',
-    onAccent: '#FFFFFF',
+    isDarkCard: false,
+    body: '#F3F4F6',
     ink: '#18181B',
-    muted: '#52525B',
-    highlight: 'rgba(24, 24, 27, 0.08)',
-    chipsZh: ['高密度属性面板', '0 偏色中性锌灰', '#18181B 精准墨'],
-    chipsEn: ['Compact Inspector', 'Zero-Hue Zinc', '#18181B Crisp Ink'],
+  },
+  {
+    id: 'miyoo-dark',
+    titleZh: '微柚相册 · 墨绿深色',
+    titleEn: 'MiYoo Album · Olive Dark',
+    exportName: 'miyooTheme',
+    importPath: '@zhoujieh/miyoo-design/themes/miyoo',
+    modeLabel: 'Dark',
+    isDarkCard: true,
+    body: '#141710',
+    ink: '#EEF0E4',
   },
   {
     id: 'canvas-dark',
@@ -121,17 +89,10 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
     titleEn: 'UX Canvas · Dark Night',
     exportName: 'canvasTheme',
     importPath: '@zhoujieh/miyoo-design/themes/canvas',
-    subpathShort: './themes/canvas',
     modeLabel: 'Dark',
-    body: '#0E0E10',
-    surface: '#18181B',
-    accent: '#F4F4F5',
-    onAccent: '#0E0E10',
+    isDarkCard: true,
+    body: '#111114',
     ink: '#F4F4F5',
-    muted: '#A8A8B3',
-    highlight: 'rgba(61, 176, 255, 0.18)',
-    chipsZh: ['暗夜画布工作台', '8 个高频工作台原语', '#0E0E10 深曜石'],
-    chipsEn: ['Night Canvas Mode', '8 Workbench Primitives', '#0E0E10 Deep'],
   },
 ];
 
@@ -364,6 +325,200 @@ function ManifestoAndCapabilities({
   );
 }
 
+function ThemeCardMiniScene({
+  variant,
+  isZh,
+}: {
+  variant: ThemeCardVariant;
+  isZh: boolean;
+}) {
+  if (variant === 'miyoo-light') {
+    return (
+      <div className={css.themeCardScene}>
+        <div className={css.miniTopBar}>
+          <span className={css.miniTopTitle}>
+            <i className={css.miniDot} style={{background: '#3E481D'}} />
+            {isZh ? '春季胶片选集' : 'Spring Film Roll'}
+          </span>
+          <span
+            className={css.miniActionPill}
+            style={{background: '#3E481D', color: '#FFFFFF'}}>
+            {isZh ? '发布' : 'Publish'}
+          </span>
+        </div>
+
+        <div className={css.albumGrid2x2}>
+          <div
+            className={`${css.albumFrame} ${css.albumFrameWheat} ${css.albumFrameSelected}`}>
+            <span className={css.albumCountPill}>
+              {isZh ? '36 张' : '36 shots'}
+            </span>
+          </div>
+          <div className={`${css.albumFrame} ${css.albumFrameMist}`} />
+          <div className={`${css.albumFrame} ${css.albumFramePaper}`} />
+          <div className={`${css.albumFrame} ${css.albumFrameOlive}`} />
+        </div>
+
+        <div className={css.tokenStripLight}>
+          <span>
+            <i style={{background: '#3E481D'}} />
+            #3E481D
+          </span>
+          <span>
+            <i style={{background: '#F0F0E0'}} />
+            #F0F0E0
+          </span>
+          <span>
+            <i style={{background: '#FFFFFF'}} />
+            #FFFFFF
+          </span>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'canvas-light') {
+    return (
+      <div className={css.themeCardScene}>
+        <div className={css.miniTopBar}>
+          <span className={css.miniSegLight}>
+            <b data-active="true">{isZh ? '画布' : 'Canvas'}</b>
+            <i>{isZh ? '标注' : 'Inspect'}</i>
+          </span>
+          <span className={css.miniZoomTagLight}>100%</span>
+        </div>
+
+        <div className={css.canvasSplitLight}>
+          <div className={css.canvasDotPaneLight}>
+            <div className={css.canvasFlowRow}>
+              <span className={css.canvasNodeLight} />
+              <span className={css.canvasLinkLight} />
+              <span className={css.canvasNodeLightActive} />
+            </div>
+            <div className={css.canvasToolCapsuleLight}>
+              <i />
+              <i />
+              <i />
+            </div>
+          </div>
+          <div className={css.canvasInspectorLight}>
+            <span className={css.inspectorLabelLight}>PanelShell</span>
+            <span className={css.inspectorRowLight}>Radius 18</span>
+            <span className={css.inspectorRowLight}>Zero-hue Zinc</span>
+            <span className={css.inspectorRowLight}>#18181B</span>
+          </div>
+        </div>
+
+        <div className={css.tokenStripLight}>
+          <span>
+            <i style={{background: '#18181B'}} />
+            #18181B
+          </span>
+          <span>
+            <i style={{background: '#F2F2F4'}} />
+            #F2F2F4
+          </span>
+          <span>0-hue</span>
+        </div>
+      </div>
+    );
+  }
+
+  if (variant === 'miyoo-dark') {
+    return (
+      <div className={css.themeCardScene}>
+        <div className={css.miniTopBar}>
+          <span className={css.miniTopTitle} style={{color: '#EEF0E4'}}>
+            <i className={css.miniDot} style={{background: '#C0CBA9'}} />
+            {isZh ? '暗房审片' : 'Darkroom Review'}
+          </span>
+          <span
+            className={css.miniActionPill}
+            style={{background: '#C0CBA9', color: '#141710'}}>
+            #C0CBA9
+          </span>
+        </div>
+
+        <div className={css.darkroomStage}>
+          <div className={css.darkroomMainFrame}>
+            <span className={css.darkroomFrameBadge}>RAW · 16-bit</span>
+          </div>
+          <div className={css.darkroomSideCol}>
+            <div className={css.darkroomThumbA} />
+            <div className={css.darkroomThumbB} />
+          </div>
+        </div>
+
+        <div className={css.darkroomMeterBar}>
+          <span>EV +0.3</span>
+          <div className={css.darkroomTrack}>
+            <i />
+          </div>
+          <span>ISO 200</span>
+        </div>
+
+        <div className={css.tokenStripDark}>
+          <span>
+            <i style={{background: '#C0CBA9'}} />
+            #C0CBA9
+          </span>
+          <span>
+            <i style={{background: '#12140E'}} />
+            #12140E
+          </span>
+          <span>light-dark()</span>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className={css.themeCardScene}>
+      <div className={css.miniTopBar}>
+        <span className={css.miniTopTitle} style={{color: '#F4F4F5'}}>
+          UX Canvas · Dark
+        </span>
+        <span className={css.miniBlueStatus}>
+          <i />
+          #3DB0FF
+        </span>
+      </div>
+
+      <div className={css.canvasSplitDark}>
+        <div className={css.canvasDotPaneDark}>
+          <div className={css.canvasArtboardDark}>
+            <span className={css.canvasArtboardBar} />
+            <span className={css.canvasArtboardAccent} />
+          </div>
+          <div className={css.canvasToolCapsuleDark}>
+            <i />
+            <i />
+            <i />
+          </div>
+        </div>
+        <div className={css.canvasInspectorDark}>
+          <span className={css.inspectorLabelDark}>PanelShell</span>
+          <span className={css.inspectorRowDark}>8 Primitives</span>
+          <span className={css.inspectorRowDark}>#0E0E10</span>
+          <span className={css.inspectorRowDark}>#3DB0FF</span>
+        </div>
+      </div>
+
+      <div className={css.tokenStripDark}>
+        <span>
+          <i style={{background: '#F4F4F5'}} />
+          #F4F4F5
+        </span>
+        <span>
+          <i style={{background: '#0E0E10'}} />
+          #0E0E10
+        </span>
+        <span>{isZh ? '8 原语' : '8 Primitives'}</span>
+      </div>
+    </div>
+  );
+}
+
 /* ============================================================================
  * Screen 3: 150px+ Giant Display Text + Rotated Stacked Theme Deck + Badges
  * ========================================================================== */
@@ -372,8 +527,18 @@ function ThemeShowcaseStage() {
   const isZh = locale === 'zh-CN';
   const reduced = useReducedMotion();
   const [activeIndex, setActiveIndex] = useState(0);
-  const dragX = useMotionValue(0);
-  const smoothDragX = useSpring(dragX, {stiffness: 340, damping: 30});
+
+  const dragRef = useRef({
+    activePointerId: -1,
+    startX: 0,
+    startY: 0,
+    lastX: 0,
+    lastTime: 0,
+    dx: 0,
+    velocityX: 0,
+    lockedHorizontal: false,
+    suppressClickUntil: 0,
+  });
 
   const stepCard = useCallback((delta: number) => {
     setActiveIndex(
@@ -382,20 +547,117 @@ function ThemeShowcaseStage() {
     );
   }, []);
 
-  const handleDragEnd = useCallback(
-    (_event: PointerEvent, info: DragInfo) => {
-      if (info.offset.x < -55 || info.velocity.x < -360) {
-        stepCard(1);
-      } else if (info.offset.x > 55 || info.velocity.x > 360) {
-        stepCard(-1);
+  const total = THEME_DECK_ITEMS.length;
+  const rotations = [-4.5, 4.2, -8, 6.8];
+
+  const handlePointerDown = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      if (e.button !== 0) {
+        return;
       }
-      dragX.set(0);
+      const d = dragRef.current;
+      d.activePointerId = e.pointerId;
+      d.startX = e.clientX;
+      d.startY = e.clientY;
+      d.lastX = e.clientX;
+      d.lastTime = performance.now();
+      d.dx = 0;
+      d.velocityX = 0;
+      d.lockedHorizontal = false;
+      e.currentTarget.setPointerCapture?.(e.pointerId);
     },
-    [dragX, stepCard],
+    [],
   );
 
-  const total = THEME_DECK_ITEMS.length;
-  const rotations = [-5, 4.5, -8.5, 7];
+  const handlePointerMove = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      const d = dragRef.current;
+      if (d.activePointerId !== e.pointerId) {
+        return;
+      }
+      const dx = e.clientX - d.startX;
+      const dy = e.clientY - d.startY;
+      const el = e.currentTarget;
+
+      if (!d.lockedHorizontal) {
+        if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 8) {
+          d.activePointerId = -1;
+          el.releasePointerCapture?.(e.pointerId);
+          return;
+        }
+        if (Math.abs(dx) > 6 && Math.abs(dx) >= Math.abs(dy)) {
+          d.lockedHorizontal = true;
+          el.style.transition = 'none';
+          el.style.cursor = 'grabbing';
+        }
+      }
+
+      if (d.lockedHorizontal) {
+        const now = performance.now();
+        const dt = Math.max(1, now - d.lastTime);
+        const instantVel = ((e.clientX - d.lastX) / dt) * 1000;
+        d.velocityX = d.velocityX * 0.4 + instantVel * 0.6;
+        d.lastX = e.clientX;
+        d.lastTime = now;
+        d.dx = dx;
+
+        const baseRot = reduced ? 0 : (rotations[0] ?? 0);
+        const tilt = reduced ? 0 : baseRot + dx * 0.055;
+        const liftY = reduced ? 0 : Math.min(18, Math.abs(dx) * 0.08);
+        el.style.transform = `translate3d(${dx.toFixed(1)}px, ${liftY.toFixed(1)}px, 0) rotate(${tilt.toFixed(2)}deg) scale(1)`;
+      }
+    },
+    [reduced],
+  );
+
+  const finishPointerDrag = useCallback(
+    (e: React.PointerEvent<HTMLElement>) => {
+      const d = dragRef.current;
+      if (d.activePointerId !== e.pointerId) {
+        return;
+      }
+      const el = e.currentTarget;
+      el.releasePointerCapture?.(e.pointerId);
+      el.style.transition = '';
+      el.style.cursor = '';
+      d.activePointerId = -1;
+
+      if (d.lockedHorizontal) {
+        d.suppressClickUntil = Date.now() + 260;
+        const finalDx = d.dx;
+        const finalVel = d.velocityX;
+        d.lockedHorizontal = false;
+        d.dx = 0;
+        d.velocityX = 0;
+
+        if (finalDx <= -50 || finalVel <= -320) {
+          stepCard(1);
+        } else if (finalDx >= 50 || finalVel >= 320) {
+          stepCard(-1);
+        } else {
+          // Spring back smoothly to resting front transform
+          const restRot = reduced ? 0 : (rotations[0] ?? 0);
+          el.style.transform = `translate3d(0px, 0px, 0) rotate(${restRot}deg) scale(1)`;
+        }
+      } else if (Math.abs(e.clientX - d.startX) > 8) {
+        d.suppressClickUntil = Date.now() + 260;
+      }
+    },
+    [reduced, stepCard],
+  );
+
+  const handleDeckKeyDown = useCallback(
+    (e: React.KeyboardEvent<HTMLDivElement>) => {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepCard(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepCard(1);
+      }
+    },
+    [stepCard],
+  );
 
   return (
     <section className={css.deckStageSection}>
@@ -439,11 +701,18 @@ function ThemeShowcaseStage() {
           </span>
         </div>
 
-        <div className={css.rotatedDeckStack}>
+        <div
+          className={css.rotatedDeckStack}
+          tabIndex={0}
+          role="region"
+          aria-label={
+            isZh ? '可左右拖拽切换的主题卡片堆叠' : 'Draggable theme card stack'
+          }
+          onKeyDown={handleDeckKeyDown}>
           {THEME_DECK_ITEMS.map((item, idx) => {
             const rel = (idx - activeIndex + total) % total;
             const isFront = rel === 0;
-            const rot = rotations[rel] ?? 0;
+            const rot = reduced ? 0 : (rotations[rel] ?? 0);
             const translateX =
               rel === 0 ? 0 : rel === 1 ? 26 : rel === 2 ? -24 : 14;
             const translateY = rel * 8;
@@ -451,82 +720,43 @@ function ThemeShowcaseStage() {
             const zIndex = total - rel;
 
             return (
-              <motion.article
+              <article
                 key={item.id}
-                drag={isFront && !reduced ? 'x' : false}
-                dragConstraints={{left: -130, right: 130}}
-                onDrag={
-                  isFront
-                    ? (_e: PointerEvent, info: DragInfo) =>
-                        dragX.set(info.offset.x)
-                    : undefined
-                }
-                onDragEnd={isFront ? handleDragEnd : undefined}
-                onClick={
-                  isFront ? () => stepCard(1) : () => setActiveIndex(idx)
-                }
+                onPointerDown={isFront ? handlePointerDown : undefined}
+                onPointerMove={isFront ? handlePointerMove : undefined}
+                onPointerUp={isFront ? finishPointerDrag : undefined}
+                onPointerCancel={isFront ? finishPointerDrag : undefined}
+                onClick={() => {
+                  if (Date.now() < dragRef.current.suppressClickUntil) {
+                    return;
+                  }
+                  if (isFront) {
+                    stepCard(1);
+                  } else {
+                    setActiveIndex(idx);
+                  }
+                }}
                 style={{
                   zIndex,
                   backgroundColor: item.body,
                   color: item.ink,
-                  x: isFront && !reduced ? smoothDragX : translateX,
-                  y: translateY,
-                  rotate: reduced ? 0 : rot,
-                  scale,
+                  transform: `translate3d(${translateX}px, ${translateY}px, 0) rotate(${rot}deg) scale(${scale})`,
+                  opacity: rel > 3 ? 0 : 1 - rel * 0.06,
                   cursor: isFront ? 'grab' : 'pointer',
                 }}
-                animate={{
-                  x: translateX,
-                  y: translateY,
-                  rotate: reduced ? 0 : rot,
-                  scale,
-                  opacity: rel > 3 ? 0 : 1 - rel * 0.08,
-                }}
-                transition={{type: 'spring', stiffness: 280, damping: 28}}
-                className={css.rotatedThemeCard}>
-                {/* Authentic miniature themed UI scene */}
-                <div className={css.themeCardScene}>
-                  <div className={css.themeCardSceneTop}>
-                    <span
-                      className={css.themeCardModePill}
-                      style={{
-                        backgroundColor: item.highlight,
-                        color: item.ink,
-                      }}>
-                      {item.exportName} · {item.modeLabel}
-                    </span>
-                    <div className={css.themeCardDots}>
-                      <i style={{background: item.accent}} />
-                      <i style={{background: item.muted}} />
-                    </div>
-                  </div>
+                className={`${css.rotatedThemeCard} ${
+                  item.isDarkCard
+                    ? css.rotatedThemeCardDark
+                    : css.rotatedThemeCardLight
+                }`}>
+                <ThemeCardMiniScene variant={item.id} isZh={isZh} />
 
-                  <div
-                    className={css.themeCardMiniPanel}
-                    style={{backgroundColor: item.surface}}>
-                    {(isZh ? item.chipsZh : item.chipsEn).map((chip, cIdx) => (
-                      <div
-                        key={chip}
-                        className={css.themeCardMiniRow}
-                        style={{
-                          backgroundColor:
-                            cIdx === 0 ? item.highlight : 'transparent',
-                        }}>
-                        <span
-                          className={css.themeCardMiniDot}
-                          style={{
-                            backgroundColor:
-                              cIdx === 0 ? item.accent : item.muted,
-                          }}
-                        />
-                        <span style={{color: item.ink}}>{chip}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Bottom frosted dark caption bar */}
-                <div className={css.themeCardCaptionBar}>
+                <div
+                  className={
+                    item.isDarkCard
+                      ? css.themeCardCaptionDark
+                      : css.themeCardCaptionLight
+                  }>
                   <div className={css.themeCardCaptionLeft}>
                     <strong className={css.themeCardCaptionTitle}>
                       {isZh ? item.titleZh : item.titleEn}
@@ -539,30 +769,35 @@ function ThemeShowcaseStage() {
                     {idx + 1} of {total}
                   </span>
                 </div>
-              </motion.article>
+              </article>
             );
           })}
         </div>
 
-        {/* Left / Right circular deck controls */}
-        <div className={css.deckNavControls}>
-          <button
-            type="button"
-            className={css.circleControlBtn}
-            onClick={() => stepCard(-1)}
-            aria-label={isZh ? '上一套主题' : 'Previous theme'}>
-            ←
-          </button>
-          <span className={css.deckNavIndicator}>
-            {activeIndex + 1} / {total}
+        {/* Left / Right circular deck controls + subtle drag hint */}
+        <div className={css.deckControlsWrap}>
+          <div className={css.deckNavControls}>
+            <button
+              type="button"
+              className={css.circleControlBtn}
+              onClick={() => stepCard(-1)}
+              aria-label={isZh ? '上一套主题' : 'Previous theme'}>
+              ←
+            </button>
+            <span className={css.deckNavIndicator}>
+              {activeIndex + 1} / {total}
+            </span>
+            <button
+              type="button"
+              className={css.circleControlBtn}
+              onClick={() => stepCard(1)}
+              aria-label={isZh ? '下一套主题' : 'Next theme'}>
+              →
+            </button>
+          </div>
+          <span className={css.deckDragHint}>
+            {isZh ? '左右拖拽或点击切换' : 'Drag or click to cycle'}
           </span>
-          <button
-            type="button"
-            className={css.circleControlBtn}
-            onClick={() => stepCard(1)}
-            aria-label={isZh ? '下一套主题' : 'Next theme'}>
-            →
-          </button>
         </div>
       </div>
     </section>
