@@ -264,159 +264,13 @@ export function MiyooHeroFluidCanvas() {
 }
 
 /**
- * Stacked dark floating preview card in the top-right corner of the Hero stage.
- * Switches live between `微柚相册 (miyooTheme)` and `UX Canvas (canvasTheme)`
- * as well as Light / Dark mode.
- */
-function LiveDualThemeCard({layoutScope}: {layoutScope: 'desktop' | 'mobile'}) {
-  const {locale} = useLocale();
-  const isZh = locale === 'zh-CN';
-  const {activeTheme, setActiveTheme, previewDark, setPreviewDark} =
-    useHeroStage();
-
-  const spec = REAL_PRODUCT_THEMES[activeTheme];
-  const palette = previewDark ? spec.dark : spec.light;
-  const themeOrder: readonly RealProductThemeId[] = ['miyoo', 'canvas'];
-
-  return (
-    <div className={css.heroStackWrapper}>
-      {/* Peeking backplate creating physical stacked depth */}
-      <div className={css.heroStackBackplate} aria-hidden="true" />
-      <div
-        className={css.heroDarkCard}
-        aria-label={isZh ? '双主题实时预览卡' : 'Live dual-theme preview card'}>
-        <div className={css.heroDarkCardTop}>
-          <span className={css.heroCardVersionPill}>v0.2.0</span>
-          <button
-            type="button"
-            className={css.heroCardModeBtn}
-            onClick={() => setPreviewDark(prev => !prev)}
-            aria-label={
-              isZh
-                ? previewDark
-                  ? '切换浅色预览'
-                  : '切换深色预览'
-                : previewDark
-                  ? 'Switch to light preview'
-                  : 'Switch to dark preview'
-            }>
-            {previewDark ? (isZh ? '暗夜' : 'Dark') : isZh ? '浅色' : 'Light'}
-          </button>
-        </div>
-
-        {/* Segmented theme switcher */}
-        <div
-          className={css.heroCardSegment}
-          role="tablist"
-          aria-label={isZh ? '切换生产主题' : 'Switch production theme'}>
-          {themeOrder.map(id => {
-            const item = REAL_PRODUCT_THEMES[id];
-            const isSelected = activeTheme === id;
-            return (
-              <button
-                key={id}
-                type="button"
-                role="tab"
-                aria-selected={isSelected}
-                onClick={() => setActiveTheme(id)}
-                className={css.heroCardSegmentBtn}
-                data-active={isSelected ? 'true' : undefined}>
-                {isSelected && (
-                  <motion.span
-                    layoutId={`hero-dock-pill-${layoutScope}`}
-                    className={css.heroCardSegmentBg}
-                    transition={{type: 'spring', stiffness: 420, damping: 32}}
-                  />
-                )}
-                <span className={css.heroCardSegmentLabel}>
-                  {isZh ? item.nameZh : item.nameEn}
-                </span>
-              </button>
-            );
-          })}
-        </div>
-
-        {/* Live miniature themed surface preview */}
-        <div
-          className={css.heroCardViewport}
-          style={{
-            backgroundColor: palette.body,
-            color: palette.ink,
-          }}>
-          <div className={css.heroViewportHeader}>
-            <span
-              className={css.heroViewportDot}
-              style={{backgroundColor: palette.accent}}
-            />
-            <span
-              className={css.heroViewportTitle}
-              style={{color: palette.ink}}>
-              {spec.exportName}
-            </span>
-            <span
-              className={css.heroViewportTag}
-              style={{backgroundColor: palette.badge, color: palette.ink}}>
-              {previewDark ? 'Dark' : 'Light'}
-            </span>
-          </div>
-          <div
-            className={css.heroViewportSurface}
-            style={{backgroundColor: palette.surface}}>
-            <div className={css.heroViewportSwatches}>
-              <span
-                className={css.heroViewportSwatch}
-                style={{backgroundColor: palette.accent}}
-              />
-              <span
-                className={css.heroViewportSwatch}
-                style={{backgroundColor: palette.body}}
-              />
-              <span
-                className={css.heroViewportSwatch}
-                style={{backgroundColor: palette.muted}}
-              />
-            </div>
-            <span
-              className={css.heroViewportCta}
-              style={{
-                backgroundColor: palette.accent,
-                color: palette.onAccent,
-              }}>
-              {isZh ? spec.taglineZh : spec.taglineEn}
-            </span>
-          </div>
-        </div>
-
-        {/* Bottom metadata bar */}
-        <div className={css.heroDarkCardFooter}>
-          <span className={css.heroCardFooterName}>
-            {isZh ? spec.nameZh : spec.nameEn}
-          </span>
-          <code className={css.heroCardFooterPath}>{spec.subpathShort}</code>
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/**
- * Desktop top-right floating dock inside `cardsStickyBox`.
+ * Desktop floating dock slot inside `cardsStickyBox`.
+ * Kept exported as a lightweight no-op so `HomePage.tsx` preserves its
+ * `<HeroReelCards />` overscroll containment invariant while keeping the
+ * Hero stage minimalist and uncluttered.
  */
 export function MiyooHeroFloatingDock() {
-  const reduced = useReducedMotion();
-  const {stageScale, stageY, stageOpacity} = useHeroStage();
-
-  return (
-    <motion.div
-      className={css.floatingDockAnchor}
-      style={
-        reduced
-          ? undefined
-          : {scale: stageScale, y: stageY, opacity: stageOpacity}
-      }>
-      <LiveDualThemeCard layoutScope="desktop" />
-    </motion.div>
-  );
+  return null;
 }
 
 /**
@@ -443,8 +297,8 @@ export function MiyooHeroContentBody({
   const lead = isZh ? '始于柔焦，' : 'Start soft,';
   const emphasis = isZh ? '落于真实产品。' : 'ship in focus.';
   const subtitle = isZh
-    ? '@zhoujieh/miyoo-design v0.2.0 — 为微柚相册与 UX Canvas 提供生产级主题、组件与品牌资产。'
-    : '@zhoujieh/miyoo-design v0.2.0 — Production themes, components, and brand assets for MiYoo Album & UX Canvas.';
+    ? '沉淀自微柚相册与 UX Canvas 的生产级设计系统，一套主题、组件与品牌资产。'
+    : 'A production design system powering MiYoo Album and UX Canvas — unified themes, components, and brand craft.';
 
   return (
     <div className={css.heroInnerLayout}>
@@ -494,11 +348,6 @@ export function MiyooHeroContentBody({
           </span>
         </button>
       </motion.div>
-
-      {/* Tablet & Mobile in-flow Dual-Theme Card (auto-hidden on >=1024px) */}
-      <div className={css.mobileFloatingDock}>
-        <LiveDualThemeCard layoutScope="mobile" />
-      </div>
     </div>
   );
 }

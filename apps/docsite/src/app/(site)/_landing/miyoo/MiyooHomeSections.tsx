@@ -203,39 +203,59 @@ function ManifestoAndCapabilities({
           {isZh ? (
             <>
               <span className={css.manifestoInk}>
-                米由设计专为面向
+                为真实产品而生的
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillOlive}`}
-                  aria-hidden="true"
-                />
-                真实产品的团队而生。
+                  aria-hidden="true">
+                  <img
+                    src="/brand/stickers/logo-buddy-02-idea.webp"
+                    alt=""
+                    className={css.inlinePillSticker}
+                  />
+                </span>
+                设计系统。
               </span>{' '}
               <span className={css.manifestoMuted}>
-                定义主题，在
+                一套主题令牌，直达
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillIris}`}
-                  aria-hidden="true"
-                />
-                生产中聚焦。
+                  aria-hidden="true">
+                  <img
+                    src="/brand/stickers/logo-buddy-04-ship.webp"
+                    alt=""
+                    className={css.inlinePillSticker}
+                  />
+                </span>
+                多端交付。
               </span>
             </>
           ) : (
             <>
               <span className={css.manifestoInk}>
-                MiYoo Design is built for teams who ship
+                Built for teams crafting
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillOlive}`}
-                  aria-hidden="true"
-                />
+                  aria-hidden="true">
+                  <img
+                    src="/brand/stickers/logo-buddy-02-idea.webp"
+                    alt=""
+                    className={css.inlinePillSticker}
+                  />
+                </span>
                 real products.
               </span>{' '}
               <span className={css.manifestoMuted}>
-                Define a theme, steer it in
+                One theme system, from token to
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillIris}`}
-                  aria-hidden="true"
-                />
-                production.
+                  aria-hidden="true">
+                  <img
+                    src="/brand/stickers/logo-buddy-04-ship.webp"
+                    alt=""
+                    className={css.inlinePillSticker}
+                  />
+                </span>
+                shipping UI.
               </span>
             </>
           )}

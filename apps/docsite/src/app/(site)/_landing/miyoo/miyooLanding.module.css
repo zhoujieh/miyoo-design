@@ -102,10 +102,10 @@
 
 .heroDisplayTitle {
   margin: 0;
-  max-width: 440px;
-  font-size: clamp(36px, 4.1vw, 62px);
-  line-height: 1.08;
-  letter-spacing: -0.04em;
+  max-width: 780px;
+  font-size: clamp(48px, 6.2vw, 92px);
+  line-height: 1.03;
+  letter-spacing: -0.042em;
   font-weight: 600;
   color: light-dark(#181320, #f7f3ee);
 }
@@ -126,9 +126,9 @@
 
 .heroSubtitle {
   margin: 0;
-  font-size: 15px;
+  font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.55;
-  max-width: 36ch;
+  max-width: 44ch;
   color: light-dark(#564e62, #b5acc2);
 }
 
@@ -498,33 +498,42 @@
 }
 
 .inlineVisualPill {
-  display: inline-block;
-  height: 0.76em;
-  width: 2.05em;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 0.92em;
+  width: 1.85em;
   border-radius: 999px;
-  vertical-align: -0.1em;
-  margin: 0 0.22em;
+  vertical-align: -0.16em;
+  margin-inline: 0.14em;
   position: relative;
   overflow: hidden;
-  box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.45);
+  box-shadow: light-dark(
+    inset 0 1px 2px rgba(255, 255, 255, 0.7),
+    inset 0 1px 2px rgba(255, 255, 255, 0.18)
+  ),
+    0 6px 16px -8px rgba(24, 19, 32, 0.22);
+}
+
+.inlinePillSticker {
+  width: 86%;
+  height: 86%;
+  object-fit: contain;
+  display: block;
 }
 
 .inlinePillOlive {
-  background: radial-gradient(
-      90% 90% at 25% 30%,
-      #d8e2c4 0%,
-      #3e481d 55%,
-      #1b210d 100%
-    );
+  background: light-dark(
+    radial-gradient(90% 90% at 30% 25%, #f5f6ec 0%, #e4ead5 62%, #d4dec0 100%),
+    radial-gradient(90% 90% at 30% 25%, #343d20 0%, #242b16 68%, #191e10 100%)
+  );
 }
 
 .inlinePillIris {
-  background: radial-gradient(
-      90% 90% at 70% 25%,
-      #dfd4ff 0%,
-      #6d4cf6 52%,
-      #27195c 100%
-    );
+  background: light-dark(
+    radial-gradient(90% 90% at 70% 25%, #f5f2ff 0%, #e4ddfc 62%, #d4c9f8 100%),
+    radial-gradient(90% 90% at 70% 25%, #372968 0%, #241b45 68%, #19132e 100%)
+  );
 }
 
 .manifestoSubcopy {
