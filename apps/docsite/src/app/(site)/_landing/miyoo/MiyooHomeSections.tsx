@@ -19,7 +19,11 @@ import React, {useCallback, useEffect, useRef, useState} from 'react';
 import Link from 'next/link';
 import {useLocale} from '../../../../components/LocaleProvider';
 import {useThemeMode} from '../../../providers';
-import {useReducedMotion, useScroll} from '../../../../lib/motionRuntime';
+import {
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from '../../../../lib/motionRuntime';
 import {MiyooSilkShaderCanvas} from './MiyooSilkShaderCanvas';
 import css from './miyooLanding.module.css';
 
@@ -967,7 +971,6 @@ function StickyFocusWorkflow({
                       : css.workflowStepCardInactive
                   }`}>
                   <div className={css.workflowStepHeader}>
-                    <span className={css.workflowStepNum}>{step.num}</span>
                     <span className={css.workflowStepTitle}>
                       {isZh ? step.titleZh : step.titleEn}
                     </span>
@@ -1146,9 +1149,59 @@ function StickyFocusWorkflow({
 function EditorialCollageSection() {
   const {locale} = useLocale();
   const isZh = locale === 'zh-CN';
+  const reduced = useReducedMotion();
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const colRefs = useRef<(HTMLDivElement | null)[]>([]);
+
+  const {scrollYProgress} = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'center center'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 26,
+    mass: 0.75,
+  });
+
+  useEffect(() => {
+    const applyProgress = (raw: number) => {
+      const p = Math.min(1, Math.max(0, raw));
+      const configs = [
+        {startY: 20, startBlur: 3, startOpacity: 0.55, endAt: 0.72},
+        {startY: 54, startBlur: 5, startOpacity: 0.42, endAt: 0.86},
+        {startY: 88, startBlur: 6, startOpacity: 0.34, endAt: 1.0},
+      ];
+      for (let i = 0; i < configs.length; i++) {
+        const el = colRefs.current[i];
+        const cfg = configs[i];
+        if (!el || !cfg) {
+          continue;
+        }
+        if (reduced) {
+          el.style.transform = '';
+          el.style.opacity = '';
+          el.style.filter = '';
+          continue;
+        }
+        const local = Math.min(1, Math.max(0, p / cfg.endAt));
+        const eased = 1 - (1 - local) * (1 - local) * (1 - local);
+        const y = cfg.startY * (1 - eased);
+        const blur = cfg.startBlur * (1 - eased);
+        const opacity = cfg.startOpacity + (1 - cfg.startOpacity) * eased;
+
+        el.style.transform =
+          y > 0.2 ? `translate3d(0, ${y.toFixed(1)}px, 0)` : '';
+        el.style.opacity = opacity < 0.995 ? opacity.toFixed(3) : '';
+        el.style.filter = blur > 0.15 ? `blur(${blur.toFixed(2)}px)` : '';
+      }
+    };
+
+    applyProgress(smoothProgress.get());
+    return smoothProgress.on('change', applyProgress);
+  }, [smoothProgress, reduced]);
 
   return (
-    <section className={css.collageSection}>
+    <section ref={sectionRef} className={css.collageSection}>
       {/* Top 3-column baseline-aligned display headings */}
       <div className={css.collageHeadingsGrid}>
         <h2 className={css.collageGiantWord}>{isZh ? '品牌.' : 'Brand.'}</h2>
@@ -1156,10 +1209,14 @@ function EditorialCollageSection() {
         <h2 className={css.collageGiantWord}>{isZh ? '动效.' : 'Motion.'}</h2>
       </div>
 
-      {/* Middle 3-column strictly aligned visual stages + identical text baseline */}
+      {/* Middle 3-column strictly aligned visual stages + staggered scroll reveal */}
       <div className={css.collageVisualGrid}>
         {/* Column 1: Brand — Monolingual Type Specimen + Unified Bottom Meta Strip */}
-        <div className={css.collageCol}>
+        <div
+          ref={el => {
+            colRefs.current[0] = el;
+          }}
+          className={css.collageCol}>
           <div className={`${css.collageStageCard} ${css.collageBrandStage}`}>
             <div className={css.specimenGuideLines} aria-hidden="true">
               <span className={css.specimenRuleTop}>+7%</span>
@@ -1195,7 +1252,11 @@ function EditorialCollageSection() {
         </div>
 
         {/* Column 2: Product — 2x4 Workbench Primitives + Unified Bottom Meta Strip */}
-        <div className={css.collageCol}>
+        <div
+          ref={el => {
+            colRefs.current[1] = el;
+          }}
+          className={css.collageCol}>
           <div className={`${css.collageStageCard} ${css.collageProductStage}`}>
             <div className={css.workbenchCardTop}>
               <span>UX Canvas · Workbench</span>
@@ -1217,7 +1278,7 @@ function EditorialCollageSection() {
                 miyooTheme
               </span>
               <span className={css.collageMetaTokenPair}>
-                <i className={css.metaDot8} style={{background: '#18181B'}} />
+                <i className={`${css.metaDot8} ${css.metaDotCanvas}`} />
                 canvasTheme
               </span>
             </div>
@@ -1238,7 +1299,11 @@ function EditorialCollageSection() {
         </div>
 
         {/* Column 3: Motion — Optical Spring Physics Curve + Unified Bottom Meta Strip */}
-        <div className={css.collageCol}>
+        <div
+          ref={el => {
+            colRefs.current[2] = el;
+          }}
+          className={css.collageCol}>
           <div className={`${css.collageStageCard} ${css.collageMotionStage}`}>
             <svg
               className={css.motionPhysicsSvg}

@@ -36,6 +36,7 @@ import {
   type MotionValue,
 } from '../../../../lib/motionRuntime';
 import {MiyooSilkShaderCanvas} from './MiyooSilkShaderCanvas';
+import {MiyooTechWordmark} from './MiyooTechWordmark';
 import css from './miyooLanding.module.css';
 
 export type RealProductThemeId = 'miyoo' | 'canvas';
@@ -236,9 +237,9 @@ export function MiyooHeroFluidCanvas() {
           className={css.fluidCanvas}
         />
 
-        {/* Full-width bottom translucent brand wordmark watermark */}
-        <div className={css.heroWatermarkBand} aria-hidden="true">
-          <span className={css.heroWatermarkText}>MiYoó</span>
+        {/* Full-width bottom interactive blueprint Tech Text wordmark */}
+        <div className={css.heroWatermarkBand}>
+          <MiyooTechWordmark mode={mode === 'dark' ? 'dark' : 'light'} />
         </div>
       </motion.div>
 

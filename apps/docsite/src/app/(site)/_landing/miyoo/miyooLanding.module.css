@@ -56,7 +56,9 @@
   position: absolute;
   left: 0;
   right: 0;
-  bottom: -0.06em;
+  bottom: clamp(14px, 2.4vh, 30px);
+  padding: 0 clamp(16px, 3vw, 48px);
+  box-sizing: border-box;
   display: flex;
   justify-content: center;
   pointer-events: none;
@@ -64,13 +66,125 @@
   user-select: none;
 }
 
-.heroWatermarkText {
-  font-size: clamp(110px, 18.5vw, 260px);
-  font-weight: 700;
-  letter-spacing: -0.055em;
-  line-height: 0.78;
+/* Interactive Blueprint Vector Tech Wordmark (`MiYoó Design`) */
+.techWordmarkRow {
+  display: inline-flex;
+  align-items: baseline;
+  justify-content: center;
   white-space: nowrap;
-  color: light-dark(rgba(36, 28, 54, 0.095), rgba(247, 243, 238, 0.14));
+  max-width: 100%;
+  font-size: clamp(46px, 9.8vw, 172px);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  line-height: 0.92;
+}
+
+.techGlyphSpace {
+  display: inline-block;
+  width: 0.28em;
+}
+
+.techGlyphCell {
+  position: relative;
+  display: inline-block;
+  padding: 0.04em 0.01em;
+}
+
+.techGlyphSolid {
+  display: block;
+  color: light-dark(rgba(34, 26, 54, 0.145), rgba(247, 243, 238, 0.16));
+}
+
+.techGlyphVectorSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.techGlyphVectorText {
+  font-size: inherit;
+  font-weight: inherit;
+  font-family: inherit;
+  letter-spacing: inherit;
+}
+
+.techGlyphFrame {
+  position: absolute;
+  inset: 0.06em -0.02em 0.04em;
+  border: 1px dashed
+    light-dark(rgba(109, 76, 246, 0.55), rgba(169, 148, 255, 0.65));
+  opacity: 0;
+  pointer-events: none;
+}
+
+.techAnchor {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: light-dark(#ffffff, #14101b);
+  border: 1.25px solid light-dark(#6d4cf6, #a994ff);
+  box-sizing: border-box;
+}
+
+.techAnchorTL {
+  top: -2.5px;
+  left: -2.5px;
+}
+
+.techAnchorTR {
+  top: -2.5px;
+  right: -2.5px;
+}
+
+.techAnchorBL {
+  bottom: -2.5px;
+  left: -2.5px;
+}
+
+.techAnchorBR {
+  bottom: -2.5px;
+  right: -2.5px;
+}
+
+.techTickTop,
+.techTickBottom {
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 6px;
+  background: light-dark(rgba(109, 76, 246, 0.45), rgba(169, 148, 255, 0.5));
+}
+
+.techTickTop {
+  top: -7px;
+}
+
+.techTickBottom {
+  bottom: -7px;
+}
+
+.techSpeckA,
+.techSpeckB {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  border-radius: 999px;
+  background: light-dark(#6d4cf6, #a994ff);
+  opacity: 0.6;
+}
+
+.techSpeckA {
+  top: -9px;
+  right: 14%;
+}
+
+.techSpeckB {
+  bottom: -8px;
+  left: 18%;
 }
 
 .heroScrollCue {
@@ -83,19 +197,19 @@
   opacity: 0.72;
 }
 
-/* Hero inner left-aligned editorial layout */
+/* Hero inner left-aligned editorial layout anchored to top-left golden zone */
 .heroInnerLayout {
   position: relative;
   z-index: 3;
   width: 100%;
-  max-width: 1320px;
+  max-width: min(1560px, 100%);
   margin: 0 auto;
-  padding: 0 clamp(24px, 4vw, 56px);
+  padding: 0 clamp(36px, 5vw, 84px);
   box-sizing: border-box;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  justify-content: center;
+  justify-content: flex-start;
   gap: 20px;
   pointer-events: none;
 }
@@ -1742,7 +1856,7 @@
   text-align: left;
   cursor: pointer;
   border-radius: 26px;
-  padding: 18px 22px 18px 26px;
+  padding: 18px 22px;
   display: flex;
   flex-direction: column;
   gap: 0;
@@ -1753,29 +1867,11 @@
     filter 320ms ease;
 }
 
-.workflowStepCard::before {
-  content: '';
-  position: absolute;
-  left: 10px;
-  top: 18px;
-  bottom: 18px;
-  width: 3px;
-  border-radius: 999px;
-  background: light-dark(#6d4cf6, #a994ff);
-  transform: scaleY(0);
-  transform-origin: center;
-  transition: transform 380ms cubic-bezier(0.22, 1, 0.36, 1);
-}
-
 .workflowStepCardActive {
   background: light-dark(#ece6df, #1c1722);
   color: light-dark(#181320, #f7f3ee);
   opacity: 1;
   filter: blur(0px);
-}
-
-.workflowStepCardActive::before {
-  transform: scaleY(1);
 }
 
 .workflowStepCardInactive {
@@ -1793,14 +1889,6 @@
 .workflowStepHeader {
   display: flex;
   align-items: center;
-  gap: 12px;
-}
-
-.workflowStepNum {
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 12px;
-  font-weight: 700;
-  color: light-dark(#6d4cf6, #a994ff);
 }
 
 .workflowStepTitle {
@@ -2232,7 +2320,7 @@
   font-size: clamp(38px, 5vw, 72px);
   line-height: 1.04;
   letter-spacing: -0.04em;
-  font-weight: 500;
+  font-weight: 700;
   background: light-dark(
     linear-gradient(180deg, #181320 0%, rgba(114, 106, 125, 0.62) 100%),
     linear-gradient(180deg, #f7f3ee 0%, rgba(158, 149, 171, 0.5) 100%)
@@ -2368,6 +2456,10 @@
   height: 8px;
   border-radius: 999px;
   flex: none;
+}
+
+.metaDotCanvas {
+  background: light-dark(#18181b, #f4f4f5);
 }
 
 .metaSwatchDots {
@@ -2611,6 +2703,10 @@
     gap: 16px;
   }
 
+  .techWordmarkRow {
+    font-size: clamp(30px, 10.2vw, 52px);
+  }
+
   .heroQuietCopyBtn {
     width: 100%;
     justify-content: space-between;
@@ -2649,7 +2745,6 @@
   .rotatedThemeCard,
   .circleControlBtn,
   .workflowStepCard,
-  .workflowStepCard::before,
   .workflowStepDescCollapse,
   .workflowSceneLayer,
   .workflowStageGlow,

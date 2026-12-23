@@ -97,15 +97,12 @@ const styles = stylex.create({
       default: 'auto',
       '@media (min-width: 1024px)': `calc(${HERO_BAND_HEIGHT}px - var(--appshell-header-height, 0px))`,
     },
-    justifyContent: {
-      default: 'flex-start',
-      '@media (min-width: 1024px)': 'center',
-    },
+    justifyContent: 'flex-start',
     paddingBlockStart: {
       default: 'calc(var(--spacing-12) + var(--spacing-10))',
       '@media (min-width: 768px)':
         'calc(var(--spacing-12) + var(--spacing-12))',
-      '@media (min-width: 1024px)': 0,
+      '@media (min-width: 1024px)': 'clamp(56px, 7.5vh, 96px)',
     },
     paddingBlockEnd: spacingVars['--spacing-10'],
     width: '100%',
