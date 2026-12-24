@@ -21,6 +21,10 @@
       "path": "apps/docsite/public/icon-192.png",
       "sha256": "1ba836cde647395b977dfc4c886de5e841b73ebc48698ffbadf30f4281a7c7cd"
     },
+    "icon-512.png": {
+      "path": "apps/docsite/public/icon-512.png",
+      "sha256": "941efe7c28de585591cedc6ece1aac145afe8299b68b2a2a24fc60d0c3f140ed"
+    },
     "brand-icon.svg": {
       "path": "apps/docsite/public/brand-icon.svg",
       "sha256": "fdd855195ee36aa874f05e4b0c202e1caf37f26d55317660831e5c99e6190627"
