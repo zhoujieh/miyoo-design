@@ -416,6 +416,28 @@ describe('verifyExports — package selection over a real tree', () => {
     expect(verifyExports(root).results).toEqual([]);
   });
 
+  it('verifies public @zhoujieh/miyoo-design instead of silently skipping it', () => {
+    const root = fixtureRoot({
+      miyoo: {
+        manifest: {
+          name: '@zhoujieh/miyoo-design',
+          private: false,
+          type: 'module',
+          exports: {'.': {types: './dist/index.d.ts', import: './dist/index.js'}},
+        },
+        files: {
+          'dist/index.js': LOADABLE,
+          'dist/index.d.ts': 'export declare const value: number;\n',
+        },
+      },
+    });
+    const {results, targets} = verifyExports(root);
+    expect(names(results)).toEqual(['@zhoujieh/miyoo-design']);
+    expect(results[0].errors).toEqual([]);
+    expect(labels(targets)).toEqual(['exports["."].import']);
+    expect(probeLoadTargets(targets)).toEqual([]);
+  });
+
   it('keeps import, require and source handling', () => {
     const root = fixtureRoot({
       vega: {

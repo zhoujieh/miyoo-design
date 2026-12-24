@@ -237,6 +237,11 @@ export function checkPackageExports(pkgDir, pkgName, exportsMap) {
   return {errors, targets};
 }
 
+/** Public MiYoo extension packages verified alongside `@astryxdesign/*`. */
+export function isMiYooPackage(manifest) {
+  return manifest.name === '@zhoujieh/miyoo-design' && !manifest.private;
+}
+
 /**
  * Run the existence pass over every published package under `root`/packages.
  * Returns one result per checked package and the load targets collected from
@@ -250,8 +255,8 @@ export function verifyExports(root) {
     const pkgDir = dirname(pkgJsonPath);
     const pkg = JSON.parse(readFileSync(pkgJsonPath, 'utf-8'));
 
-    // The packages npm receives, the list the canary loops publish.
-    if (!isPublished(pkg)) continue;
+    // Cover packages npm receives (canary loops) plus public @zhoujieh/miyoo-design.
+    if (!isPublished(pkg) && !isMiYooPackage(pkg)) continue;
 
     const errors = [];
 

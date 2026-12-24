@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-24",
+  "owner": "Mori UED",
+  "repository": "zhoujieh/miyoo-design",
+  "distribution": "@zhoujieh/miyoo-design (.tgz export; no manual copies across repos)",
+  "brandAssets": {
+    "favicon.ico": "apps/docsite/public/favicon.ico",
+    "favicon.svg": "apps/docsite/public/favicon.svg",
+    "apple-touch-icon.png": "apps/docsite/public/apple-touch-icon.png",
+    "icon-192.png": "apps/docsite/public/icon-192.png",
+    "brand-icon.svg": "apps/docsite/public/brand-icon.svg",
+    "miyoo-mark.svg": "apps/docsite/public/miyoo-mark.svg",
+    "miyoo-lockup-en.svg": "apps/docsite/public/miyoo-lockup-en.svg",
+    "miyoo-lockup-zh.svg": "apps/docsite/public/miyoo-lockup-zh.svg",
+    "miyoo-social.png": "apps/docsite/public/miyoo-social.png",
+    "wordmark-en-plain-plum.svg": "brand/logos/wordmarks/wordmark-en-plain-plum.svg",
+    "wordmark-zh-short-plum.svg": "brand/logos/wordmarks/wordmark-zh-short-plum.svg",
+    "wordmark-zh-full-plum.svg": "brand/logos/wordmarks/wordmark-zh-full-plum.svg"
+  },
+  "defaultThemes": {
+    "miyoo-design-pkg-miyoo": "miyooTheme",
+    "miyoo-design-pkg-canvas": "canvasTheme",
+    "miyoo-design-docsite": "apps/docsite/src/themes/astryxTheme.ts",
+    "miyoo-canvas": "canvasTheme",
+    "miyoo-demo": "@astryxdesign/theme-stone",
+    "miyoox-home": "@astryxdesign/theme-neutral"
+  },
+  "bannedAssetPatterns": [
+    "*.v0.svg",
+    "*.v0.ico",
+    "*.v0.png",
+    "*.v0.webp"
+  ]
+}
