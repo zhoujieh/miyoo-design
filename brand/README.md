@@ -48,7 +48,11 @@ brand/
 
 - **标识母版分层与封闭容器 `+7%` 光学上提规范（已验收定稿）**：[brand/logos/previews/container-optical-calibration.html](logos/previews/container-optical-calibration.html)（配套高清长图：[container-optical-calibration-sheet.png](logos/previews/container-optical-calibration-sheet.png)）
 - **定制中英文品牌字标与 12 类全场景组合规范（已验收定稿）**：[brand/logos/previews/logotypes-and-lockups-spec.html](logos/previews/logotypes-and-lockups-spec.html)（配套高清总览图：[logotypes-and-lockups-sheet.png](logos/previews/logotypes-and-lockups-sheet.png)）
-- **母品牌基础视觉规范与超级图形（阶段三待验收）**：[brand/foundations/previews/foundations-spec.html](foundations/previews/foundations-spec.html)（配套高清色卡长图：[foundations-spec-sheet.png](foundations/previews/foundations-spec-sheet.png)）
+- **母品牌基础视觉规范与超级图形（已验收定稿 · Iris Balanced）**：[brand/foundations/previews/foundations-spec.html](foundations/previews/foundations-spec.html)（配套高清色卡长图：[foundations-spec-sheet.png](foundations/previews/foundations-spec-sheet.png)）
+- **对内产品 AI 形象与空状态微动效规范（已验收定稿 · Motion 弹簧版）**：[brand/product-illustrations/previews/product-illustrations-spec.html](product-illustrations/previews/product-illustrations-spec.html)（配套高清总览图：[product-illustrations-spec-sheet.png](product-illustrations/previews/product-illustrations-spec-sheet.png)）
+- **对外立体 IP 与真 3D 24fps 动态表情包规范（已验收定稿 · 系列 B 真 3D + 系列 A 保留）**：[brand/ip-and-stickers/previews/ip-and-stickers-spec.html](ip-and-stickers/previews/ip-and-stickers-spec.html)
+- **对外传播海报、OpenGraph 与双主题社媒套卡规范（已验收定稿 · Milestone 1 收官）**：[brand/posters-and-social/previews/posters-and-social-spec.html](posters-and-social/previews/posters-and-social-spec.html)
+- **官网视觉重构原型与 `/brand` 资源中心蓝图（已确认方向 · 对标 Softfocus 柔焦切口与前沿动效）**：[brand/website-visual/previews/website-visual-prototype.html](website-visual/previews/website-visual-prototype.html)（含首页精简实验稿：[homepage-redesign-demo.html](website-visual/previews/homepage-redesign-demo.html)）
 - **品牌定制字体三套风格方向选型对比（已锁定方案 C 摩登宋黑）**：[brand/logos/previews/font-styles-comparison.html](logos/previews/font-styles-comparison.html)（配套高清对比图：[font-styles-comparison-sheet.png](logos/previews/font-styles-comparison-sheet.png)）
 - **方案 C（摩登人文宋黑）两版细节深化拍板对比（C1 雕版骨力 vs C2 柔弧流韵）**：[brand/logos/previews/c1-vs-c2-refinement.html](logos/previews/c1-vs-c2-refinement.html)（配套高清对比图：[c1-vs-c2-refinement-sheet.png](logos/previews/c1-vs-c2-refinement-sheet.png)）
 
@@ -88,15 +92,15 @@ brand/
 
 以下清单记录了 `brand/` 各场景资产与 `apps/docsite/public/` 运行时文件的同步状态：
 
-| 应用场景 | `brand/` 统一归档路径 | `apps/docsite/public/` 线上对应路径 | 当前状态与后续动作 |
-| --- | --- | --- | --- |
-| 图形 Logo 母版 | `brand/logos/source/miyoo-mark.svg`、`brand/logos/masters/miyoo-mark-{layered,plum,reverse,mono-black}.svg` | `miyoo-mark.svg`、`brand-icon.svg`、`favicon.svg` | **已验收定稿并同步线上**（3 层语义拆分，轮廓像素偏差 `0/255`，`favicon.svg` 支持明暗自适应） |
-| 中文横排组合标 | `brand/logos/lockups-horizontal/lockup-zh-horizontal-*.svg`（旧版存档于 `baseline/`） | `miyoo-lockup-zh.svg` | **已验收定稿并同步线上**（C1 雕版骨力人文体、零交叉单轮廓、`0.67H` + `cy=132.5` 上提） |
-| 英文横排组合标 | `brand/logos/lockups-horizontal/lockup-en-horizontal-accented-*.svg`（旧版存档于 `baseline/`） | `miyoo-lockup-en.svg` | **已验收定稿并同步线上**（`图形 + MiYoó`，尾 `o` `-44.6°` 声标与图形同构、`M→i` 加宽、`cy=132.5` 上提） |
-| 容器图标套件 | `brand/logos/containers/{app-icon,avatar,favicon}/*`（旧版存档于 `brand/logos/baseline/`） | `icon-512.png`、`icon-192.png`、`apple-touch-icon.png`、`favicon.ico`、`manifest.webmanifest` | **已验收定稿并同步线上**（统一采用 `+7%` 整体光学上提，消除视觉下坠） |
-| 社交分享图 | `brand/posters-and-social/baseline/miyoo-social.v0.png` | `miyoo-social.png` | **v0 待升级基线**（`1200×630` OpenGraph 卡片，待新字标与版式定稿后升级） |
-| 官方渠道二维码 | `brand/posters-and-social/assets/miyoo-wechat-qr.jpg` | `images/miyoo-wechat-qr.jpg` | **正式渠道素材**（供页脚弹窗与传播海报复用，`site-footer.spec.ts` 校验依赖） |
-| 对外胶囊 IP 参考 | `brand/ip-and-stickers/references/capsule-mascot-concept-ref.jpg` | 暂无（后续新增至 `/brand` 资源页） | **已确认方向参考**（供对外立体胶囊人偶设定与动态表情包深化使用） |
+| 应用场景         | `brand/` 统一归档路径                                                                                       | `apps/docsite/public/` 线上对应路径                                                           | 当前状态与后续动作                                                                                      |
+| ---------------- | ----------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------- |
+| 图形 Logo 母版   | `brand/logos/source/miyoo-mark.svg`、`brand/logos/masters/miyoo-mark-{layered,plum,reverse,mono-black}.svg` | `miyoo-mark.svg`、`brand-icon.svg`、`favicon.svg`                                             | **已验收定稿并同步线上**（3 层语义拆分，轮廓像素偏差 `0/255`，`favicon.svg` 支持明暗自适应）            |
+| 中文横排组合标   | `brand/logos/lockups-horizontal/lockup-zh-horizontal-*.svg`（旧版存档于 `baseline/`）                       | `miyoo-lockup-zh.svg`                                                                         | **已验收定稿并同步线上**（C1 雕版骨力人文体、零交叉单轮廓、`0.67H` + `cy=132.5` 上提）                  |
+| 英文横排组合标   | `brand/logos/lockups-horizontal/lockup-en-horizontal-accented-*.svg`（旧版存档于 `baseline/`）              | `miyoo-lockup-en.svg`                                                                         | **已验收定稿并同步线上**（`图形 + MiYoó`，尾 `o` `-44.6°` 声标与图形同构、`M→i` 加宽、`cy=132.5` 上提） |
+| 容器图标套件     | `brand/logos/containers/{app-icon,avatar,favicon}/*`（旧版存档于 `brand/logos/baseline/`）                  | `icon-512.png`、`icon-192.png`、`apple-touch-icon.png`、`favicon.ico`、`manifest.webmanifest` | **已验收定稿并同步线上**（统一采用 `+7%` 整体光学上提，消除视觉下坠）                                   |
+| 社交分享图       | `brand/posters-and-social/opengraph/miyoo-social-{zh,en}.png`（旧版存档于 `baseline/`）                     | `miyoo-social.png`                                                                            | **已验收定稿并同步线上**（`1200×630` 新版 C1 字标 + Iris Balanced + 真 3D 角色）                        |
+| 官方渠道二维码   | `brand/posters-and-social/assets/miyoo-wechat-qr.jpg`                                                       | `images/miyoo-wechat-qr.jpg`                                                                  | **正式渠道素材**（供页脚弹窗与传播海报复用，`site-footer.spec.ts` 校验依赖）                            |
+| 对外胶囊 IP 参考 | `brand/ip-and-stickers/references/capsule-mascot-concept-ref.jpg`                                           | 暂无（后续新增至 `/brand` 资源页）                                                            | **已确认方向参考**（供对外立体胶囊人偶设定与动态表情包深化使用）                                        |
 
 ## 五、验收准则与维护边界
 

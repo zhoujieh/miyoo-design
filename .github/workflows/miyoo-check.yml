@@ -35,6 +35,8 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm miyoo:build
       - run: pnpm miyoo:check
+        env:
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
       - name: Generate workspace documentation before its tests
         run: pnpm --filter @astryxdesign/docsite generate
       - name: Check translation audit behavior
