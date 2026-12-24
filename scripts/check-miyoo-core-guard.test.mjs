@@ -72,6 +72,37 @@ describe('checkCoreGuard', () => {
     expect(result.violations[0]).toContain('fix: tweak core directly');
   });
 
+  it('blocks commits touching packages/core on main via GITHUB_EVENT_BEFORE', () => {
+    const dir = initRepo();
+    const beforeSha = git(dir, ['rev-parse', 'HEAD']);
+    fs.writeFileSync(path.join(dir, 'packages/core/src/index.ts'), 'export const a = 42;\n');
+    git(dir, ['add', '.']);
+    git(dir, ['commit', '-m', 'fix: pushed straight to main']);
+
+    const result = checkCoreGuard({
+      cwd: dir,
+      env: {GITHUB_ACTIONS: 'true', GITHUB_EVENT_BEFORE: beforeSha},
+    });
+    expect(result.ok).toBe(false);
+    expect(result.baseRef).toBe(beforeSha);
+    expect(result.violations[0]).toContain('fix: pushed straight to main');
+  });
+
+  it('falls back to HEAD^ when GITHUB_ACTIONS=true and GITHUB_EVENT_BEFORE is missing or zero', () => {
+    const dir = initRepo();
+    fs.writeFileSync(path.join(dir, 'packages/core/src/index.ts'), 'export const a = 77;\n');
+    git(dir, ['add', '.']);
+    git(dir, ['commit', '-m', 'fix: missing before sha on main']);
+
+    const result = checkCoreGuard({
+      cwd: dir,
+      env: {GITHUB_ACTIONS: 'true', GITHUB_EVENT_BEFORE: '0'.repeat(40)},
+    });
+    expect(result.ok).toBe(false);
+    expect(result.baseRef).toBe('HEAD^');
+    expect(result.violations[0]).toContain('fix: missing before sha on main');
+  });
+
   it('allows upstream sync commits and MiYoo-Allow-Core-Edit trailer commits', () => {
     const dir = initRepo();
     git(dir, ['checkout', '-b', 'upstream/astryx-v0.7.29']);

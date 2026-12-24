@@ -1,5 +1,6 @@
 // Copyright (c) MiYoo.
 
+import {execFileSync} from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -12,6 +13,7 @@ import {
   findRawSourceExports,
   readWorkspaceVersions,
   validateDesignTruth,
+  verifyTarball,
 } from './verify-miyoo-package.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -137,8 +139,11 @@ describe('validateDesignTruth', () => {
     ).toContain('not valid JSON');
   });
 
-  it('rejects missing files/exports wiring and local absolute paths', () => {
+  it('rejects missing files/exports wiring, local absolute paths, and sha256 mismatches', () => {
     const dir = makeTempDir();
+    const repoDir = makeTempDir('miyoo-repo-');
+    fs.mkdirSync(path.join(repoDir, 'apps/docsite/public'), {recursive: true});
+    fs.writeFileSync(path.join(repoDir, 'apps/docsite/public/favicon.ico'), 'real');
     fs.writeFileSync(
       path.join(dir, 'design-truth.json'),
       JSON.stringify({
@@ -146,7 +151,12 @@ describe('validateDesignTruth', () => {
         owner: 'Mori UED',
         repository: '/Users/someone/miyoo-design',
         distribution: '@zhoujieh/miyoo-design',
-        brandAssets: {'favicon.ico': 'apps/docsite/public/favicon.ico'},
+        brandAssets: {
+          'favicon.ico': {
+            path: 'apps/docsite/public/favicon.ico',
+            sha256: '0'.repeat(64),
+          },
+        },
         defaultThemes: {},
         bannedAssetPatterns: ['*.v0.svg'],
       }),
@@ -154,18 +164,19 @@ describe('validateDesignTruth', () => {
     const errors = validateDesignTruth(
       dir,
       {files: [], exports: {}},
-      {checkRepoAssets: false},
+      {repoRoot: repoDir, checkRepoAssets: true},
     );
     expect(errors).toEqual(
       expect.arrayContaining([
         'package.json "files" must include "design-truth.json"',
         'package.json "exports" must explicitly export "./design-truth.json" → "./design-truth.json"',
         'design-truth.json must not contain local absolute paths',
+        expect.stringContaining('brandAssets["favicon.ico"].sha256 mismatch'),
       ]),
     );
   });
 
-  it('validates the real repository design-truth.json and manifest', () => {
+  it('validates the real repository design-truth.json (including all 12 sha256 digests) and manifest', () => {
     const pkgDir = path.join(ROOT, 'packages', 'miyoo-design');
     const manifest = JSON.parse(
       fs.readFileSync(path.join(pkgDir, 'package.json'), 'utf8'),
@@ -181,5 +192,34 @@ describe('validateDesignTruth', () => {
         checkRepoAssets: true,
       }),
     ).toEqual([]);
+  });
+});
+
+describe('verifyTarball cleanup on failure', () => {
+  it('cleans up its temporary unpack directory even when verification fails', () => {
+    const stageDir = makeTempDir('miyoo-tar-stage-');
+    const pkgDir = path.join(stageDir, 'package');
+    fs.mkdirSync(pkgDir, {recursive: true});
+    fs.writeFileSync(
+      path.join(pkgDir, 'package.json'),
+      JSON.stringify({
+        name: '@zhoujieh/miyoo-design',
+        exports: {'./bad': './src/bad.tsx'},
+      }),
+    );
+    const tgzPath = path.join(stageDir, 'broken.tgz');
+    execFileSync('tar', ['-czf', tgzPath, '-C', stageDir, 'package']);
+
+    const tempParent = makeTempDir('miyoo-verify-parent-');
+    const result = verifyTarball({
+      tgzPath,
+      repoRoot: ROOT,
+      tempParent,
+      checkRepoAssets: false,
+    });
+
+    expect(result.ok).toBe(false);
+    expect(result.errors.some(e => e.includes('.tsx'))).toBe(true);
+    expect(fs.readdirSync(tempParent)).toEqual([]);
   });
 });

@@ -12,10 +12,12 @@
  *   (exact match for required peers; exact or `>=<version>` for optional CLI).
  * - Verifies `design-truth.json` is listed in `files` and `exports`, exists in
  *   the tarball, parses as valid JSON, contains required metadata & all 12
- *   brand asset paths, avoids local absolute paths, and matches real files.
+ *   brand asset entries (`path` + `sha256`), avoids local absolute paths, and
+ *   matches real file SHA-256 digests in the repository.
  */
 
 import {spawnSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
 import {
   existsSync,
   lstatSync,
@@ -38,7 +40,6 @@ import {
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = resolve(__dirname, '..');
 const PKG_NAME = '@zhoujieh/miyoo-design';
-const PKG_DIR = join(ROOT, 'packages', 'miyoo-design');
 const ARTIFACTS_DIR = join(ROOT, 'artifacts');
 
 const WORKSPACE_PACKAGE_DIRS = [
@@ -64,6 +65,7 @@ const REQUIRED_BRAND_ASSETS = [
 
 const RAW_SOURCE_EXT = /\.(?:tsx|mts|cts|ts)$/;
 const LOCAL_ABS_PATH_PATTERN = /(?:^|["'\s])(?:\/Users\/|\/home\/|[A-Za-z]:\\)/;
+const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
 
 function readJson(filePath) {
   return JSON.parse(readFileSync(filePath, 'utf8'));
@@ -194,7 +196,7 @@ export function checkPeerAlignment(manifest, workspaceVersions) {
   return errors;
 }
 
-/** Validate `design-truth.json` manifest wiring, schema, privacy, and assets. */
+/** Validate `design-truth.json` manifest wiring, schema, privacy, paths, and sha256. */
 export function validateDesignTruth(
   unpackedPkgDir,
   manifest,
@@ -259,32 +261,77 @@ export function validateDesignTruth(
   ).map(globSuffixToRegExp);
 
   for (const key of REQUIRED_BRAND_ASSETS) {
-    if (typeof assets[key] !== 'string' || !assets[key]) {
-      errors.push(`design-truth.json brandAssets is missing "${key}"`);
+    const entry = assets[key];
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      errors.push(
+        `design-truth.json brandAssets is missing object entry "${key}"`,
+      );
+      continue;
+    }
+    if (typeof entry.path !== 'string' || !entry.path) {
+      errors.push(`design-truth.json brandAssets["${key}"].path is missing`);
+    }
+    if (typeof entry.sha256 !== 'string' || !SHA256_HEX_RE.test(entry.sha256)) {
+      errors.push(
+        `design-truth.json brandAssets["${key}"].sha256 is invalid or missing`,
+      );
     }
   }
 
-  for (const [key, relPath] of Object.entries(assets)) {
+  for (const [key, entry] of Object.entries(assets)) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) {
+      if (!REQUIRED_BRAND_ASSETS.includes(key)) {
+        errors.push(
+          `design-truth.json brandAssets["${key}"] must be an object with "path" and "sha256"`,
+        );
+      }
+      continue;
+    }
+    const {path: relPath, sha256} = entry;
     if (typeof relPath !== 'string' || !relPath) {
-      errors.push(`design-truth.json brandAssets["${key}"] must be a string`);
+      if (!REQUIRED_BRAND_ASSETS.includes(key)) {
+        errors.push(
+          `design-truth.json brandAssets["${key}"].path must be a string`,
+        );
+      }
       continue;
     }
     if (relPath.startsWith('/') || relPath.includes('..')) {
       errors.push(
-        `design-truth.json brandAssets["${key}"] must be a repo-relative path (${relPath})`,
+        `design-truth.json brandAssets["${key}"].path must be a repo-relative path (${relPath})`,
       );
       continue;
     }
     const baseName = relPath.split('/').pop() ?? relPath;
     if (bannedMatchers.some(re => re.test(baseName))) {
       errors.push(
-        `design-truth.json brandAssets["${key}"] matches bannedAssetPatterns (${relPath})`,
+        `design-truth.json brandAssets["${key}"].path matches bannedAssetPatterns (${relPath})`,
       );
     }
-    if (checkRepoAssets && !existsSync(join(repoRoot, relPath))) {
-      errors.push(
-        `design-truth.json brandAssets["${key}"] does not exist in repo (${relPath})`,
-      );
+    if (typeof sha256 !== 'string' || !SHA256_HEX_RE.test(sha256)) {
+      if (!REQUIRED_BRAND_ASSETS.includes(key)) {
+        errors.push(
+          `design-truth.json brandAssets["${key}"].sha256 must be a 64-char lowercase hex digest`,
+        );
+      }
+      continue;
+    }
+    if (checkRepoAssets) {
+      const absPath = join(repoRoot, relPath);
+      if (!existsSync(absPath)) {
+        errors.push(
+          `design-truth.json brandAssets["${key}"] does not exist in repo (${relPath})`,
+        );
+        continue;
+      }
+      const actualSha = createHash('sha256')
+        .update(readFileSync(absPath))
+        .digest('hex');
+      if (actualSha !== sha256) {
+        errors.push(
+          `design-truth.json brandAssets["${key}"].sha256 mismatch (expected ${sha256}, actual ${actualSha})`,
+        );
+      }
     }
   }
 
@@ -352,11 +399,20 @@ function parseArgs(argv) {
   return {tgzPath};
 }
 
-function main() {
-  const {tgzPath: explicitTgz} = parseArgs(process.argv.slice(2));
-  const tgzPath = explicitTgz ?? packTarball(ROOT);
-  const tempRoot = mkdtempSync(join(tmpdir(), 'miyoo-pkg-verify-'));
+/**
+ * Unpack and verify `tgzPath` in an isolated temp directory under `tempParent`,
+ * always cleaning up the temp directory in `finally` even when verification fails.
+ */
+export function verifyTarball({
+  tgzPath,
+  repoRoot = ROOT,
+  tempParent = tmpdir(),
+  checkRepoAssets = true,
+}) {
+  const tempRoot = mkdtempSync(join(tempParent, 'miyoo-pkg-verify-'));
   const errors = [];
+  let exportCount = 0;
+  let targetCount = 0;
 
   try {
     const extract = spawnSync('tar', ['-xzf', tgzPath, '-C', tempRoot], {
@@ -373,6 +429,7 @@ function main() {
       throw new Error('Unpacked tarball is missing package/package.json');
     }
     const manifest = readJson(manifestPath);
+    exportCount = Object.keys(manifest.exports ?? {}).length;
 
     if (manifest.name !== PKG_NAME) {
       errors.push(`Expected package name "${PKG_NAME}", got "${manifest.name}"`);
@@ -395,10 +452,11 @@ function main() {
       manifest.name,
       manifest.exports ?? {},
     );
+    targetCount = targets.length;
     errors.push(...exportErrors.map(line => line.trim()));
 
     // 4. Verify ESM runtime targets load cleanly from the unpacked tarball.
-    linkConsumerNodeModules(tempRoot, ROOT);
+    linkConsumerNodeModules(tempRoot, repoRoot);
     const loadFailures = probeLoadTargets(targets);
     for (const failure of loadFailures) {
       errors.push(
@@ -407,32 +465,41 @@ function main() {
     }
 
     // 5. Verify @astryxdesign/* peerDependencies match workspace versions.
-    const workspaceVersions = readWorkspaceVersions(ROOT);
+    const workspaceVersions = readWorkspaceVersions(repoRoot);
     errors.push(...checkPeerAlignment(manifest, workspaceVersions));
 
-    // 6. Verify design-truth.json exists, is valid JSON, and matches repo assets.
+    // 6. Verify design-truth.json exists, is valid JSON, and matches repo assets & sha256.
     errors.push(
       ...validateDesignTruth(unpackedPkgDir, manifest, {
-        repoRoot: ROOT,
-        checkRepoAssets: true,
+        repoRoot,
+        checkRepoAssets,
       }),
     );
 
-    if (errors.length > 0) {
-      console.error(`❌ ${PKG_NAME} tarball verification failed (${tgzPath}):\n`);
-      for (const err of errors) {
-        console.error(`  ✗ ${err}`);
-      }
-      process.exit(1);
-    }
-
-    console.log(
-      `✓ ${PKG_NAME} tarball OK: ${Object.keys(manifest.exports ?? {}).length} exports, ` +
-        `${targets.length} ESM load target(s), peer versions aligned, design-truth.json valid.`,
-    );
+    return {ok: errors.length === 0, errors, exportCount, targetCount};
   } finally {
     rmSync(tempRoot, {recursive: true, force: true});
   }
+}
+
+function main() {
+  const {tgzPath: explicitTgz} = parseArgs(process.argv.slice(2));
+  const tgzPath = explicitTgz ?? packTarball(ROOT);
+  const result = verifyTarball({tgzPath, repoRoot: ROOT});
+
+  if (!result.ok) {
+    console.error(`❌ ${PKG_NAME} tarball verification failed (${tgzPath}):\n`);
+    for (const err of result.errors) {
+      console.error(`  ✗ ${err}`);
+    }
+    process.exitCode = 1;
+    return;
+  }
+
+  console.log(
+    `✓ ${PKG_NAME} tarball OK: ${result.exportCount} exports, ` +
+      `${result.targetCount} ESM load target(s), peer versions aligned, design-truth.json valid.`,
+  );
 }
 
 if (

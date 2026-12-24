@@ -46,6 +46,13 @@ function resolveBaseRef(cwd, env) {
   if (env.GITHUB_EVENT_BEFORE && refExists(cwd, env.GITHUB_EVENT_BEFORE)) {
     return env.GITHUB_EVENT_BEFORE;
   }
+  if (
+    env.GITHUB_ACTIONS === 'true' &&
+    !env.GITHUB_BASE_REF &&
+    refExists(cwd, 'HEAD^')
+  ) {
+    return 'HEAD^';
+  }
   for (const candidate of ['origin/main', 'main']) {
     if (!refExists(cwd, candidate)) continue;
     const mb = runGit(cwd, ['merge-base', 'HEAD', candidate]);
