@@ -1,5 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+'use client';
+
 /**
  * @file HeaderHeightSeed.tsx
  * @input The AppShell header that contains it, banner included
@@ -7,6 +9,8 @@
  *   parses, before the first paint
  * @position Docsite shells; render it in AppShell's topNav slot, after the nav
  */
+
+import {useSyncExternalStore} from 'react';
 
 // The browser can scroll before hydration: to a restored position, or to the
 // fragment of an opened link. Each offset that reads the variable must then
@@ -28,7 +32,24 @@ const seedScript = `(() => {
   document.fonts.ready.then(publish);
 })();`;
 
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
+
 export function HeaderHeightSeed() {
+  // Only emit the inline <script> during SSR and matching hydration. Client-only
+  // mounts (client navigation, breakpoint remounts, mobile drawer copies) are
+  // already covered by useAppShellHeaderHeight and would otherwise trigger
+  // React 19's dev-mode console.error for <script> tags.
+  const isClient = useSyncExternalStore(
+    subscribe,
+    getClientSnapshot,
+    getServerSnapshot,
+  );
+  if (isClient) {
+    return null;
+  }
+
   return (
     <>
       {/* Parser-blocking measurement precedes the page content, including

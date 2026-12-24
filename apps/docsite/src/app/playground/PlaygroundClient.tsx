@@ -33,7 +33,7 @@
 
 'use client';
 
-import {BrandLockup, BrandMark} from '../../components/BrandMark';
+import {BrandMark} from '../../components/BrandMark';
 
 import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useSearchParams} from 'next/navigation';
@@ -874,7 +874,7 @@ export function PlaygroundClient() {
       label={t('Playground navigation')}
       heading={
         <TopNavHeading
-          logo={<BrandLockup locale={locale} />}
+          logo={<BrandMark height={24} />}
           logoLabel={brandName}
           headingHref="/"
         />

@@ -1,0 +1,493 @@
+{
+  "name": "miyoo-brand-assets",
+  "version": "1.0.0",
+  "displayName": "MiYoo｜米由设计 Brand Assets",
+  "license": "Apache-2.0",
+  "updatedAt": "2026-12-24",
+  "positioning": {
+    "zh": "独立设计品牌与设计系统载体，涵盖视觉识别、数字产品体验与可复用资产。整体气质「专业而有趣」。",
+    "en": "Independent design brand and design-system studio spanning visual identity, digital product experience, and reusable assets."
+  },
+  "naming": {
+    "zh": "米由设计",
+    "enBrand": "MiYoo",
+    "enSystem": "MiYoo Design",
+    "enVisualWordmark": "MiYoó",
+    "accentRule": "Visual accent belongs only on the first 'o' (MiYóo) or trailing 'ó' (MiYoó); never on 'i'. Technical identifiers stay plain MiYoo."
+  },
+  "rules": [
+    "Chinese and English lockups stand independently; never stack or pair ZH + EN into a single locked mark.",
+    "Inside enclosed containers (App Icon, Avatar, Favicon), lift the graphic mark +7% of container height instead of bounding-box centering (94.15% ink mass sits in lower 70%).",
+    "Curvature hierarchy: mark slightly rounded, wordmarks crisp and editorial, 3D buddy fuller and approachable.",
+    "Decouple mother brand Iris Balanced (#764FD1) from product UI themes miyooTheme (#3E481D / #F0F0E0) and canvasTheme (#18181B / #F2F2F4).",
+    "Supergraphics (oó): one focal motif per plate, zero drop shadows, zero dashed clutter.",
+    "In-product UI illustrations use limbless 5-step grayscale (G1–G5) non-looping micro-motion; external social uses Blender Cycles 24fps 3D buddy."
+  ],
+  "tokens": {
+    "css": "/brand/brand-tokens.css",
+    "json": "/brand/brand-tokens.json"
+  },
+  "assets": [
+    {
+      "id": "mark-primary",
+      "category": "mark",
+      "locale": "neutral",
+      "scenes": ["top-nav", "collapsed-sidebar", "watermark"],
+      "titleZh": "图形母版（三层语义）",
+      "titleEn": "Graphic Mark Master",
+      "minHeightPx": 16,
+      "aspectRatio": "227 / 223",
+      "files": {
+        "layered": "/brand/kit/logos/miyoo-mark-layered.svg",
+        "plum": "/brand/kit/logos/miyoo-mark-plum.svg",
+        "reverse": "/brand/kit/logos/miyoo-mark-reverse.svg",
+        "mono": "/brand/kit/logos/miyoo-mark-mono-black.svg",
+        "mask": "/miyoo-mark.svg"
+      }
+    },
+    {
+      "id": "lockup-zh-horizontal",
+      "category": "lockup-horizontal",
+      "locale": "zh-CN",
+      "scenes": ["header", "docs-cover", "presentation"],
+      "titleZh": "中文标准横排",
+      "titleEn": "Chinese Horizontal Primary",
+      "minHeightPx": 24,
+      "aspectRatio": "934.572 / 226.387",
+      "files": {
+        "plum": "/brand/kit/logos/lockup-zh-horizontal-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-zh-horizontal-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-zh-horizontal-mono-black.svg",
+        "mask": "/miyoo-lockup-zh.svg"
+      }
+    },
+    {
+      "id": "lockup-zh-compact",
+      "category": "lockup-horizontal",
+      "locale": "zh-CN",
+      "scenes": ["mobile-header", "compact-bar"],
+      "titleZh": "中文紧凑简称",
+      "titleEn": "Chinese Compact Lockup",
+      "minHeightPx": 20,
+      "files": {
+        "plum": "/brand/kit/logos/lockup-zh-compact-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-zh-compact-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-zh-compact-mono-black.svg"
+      }
+    },
+    {
+      "id": "lockup-en-horizontal-accented",
+      "category": "lockup-horizontal",
+      "locale": "en",
+      "scenes": ["header", "docs-cover", "presentation"],
+      "titleZh": "英文标准横排（带声标）",
+      "titleEn": "English Primary Horizontal",
+      "minHeightPx": 22,
+      "aspectRatio": "830.053 / 226.387",
+      "files": {
+        "plum": "/brand/kit/logos/lockup-en-horizontal-accented-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-en-horizontal-accented-mono-black.svg",
+        "mask": "/miyoo-lockup-en.svg"
+      }
+    },
+    {
+      "id": "lockup-en-horizontal",
+      "category": "lockup-horizontal",
+      "locale": "en",
+      "scenes": ["small-header", "restrained"],
+      "titleZh": "英文无声标横排",
+      "titleEn": "English Plain Horizontal",
+      "minHeightPx": 20,
+      "files": {
+        "plum": "/brand/kit/logos/lockup-en-horizontal-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-en-horizontal-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-en-horizontal-mono-black.svg"
+      }
+    },
+    {
+      "id": "lockup-en-system",
+      "category": "lockup-horizontal",
+      "locale": "en",
+      "scenes": ["hero", "github-social", "docs-cover"],
+      "titleZh": "设计系统英文全称",
+      "titleEn": "Design System Full Lockup",
+      "minHeightPx": 22,
+      "files": {
+        "plum": "/brand/kit/logos/lockup-en-system-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-en-system-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-en-system-mono-black.svg"
+      }
+    },
+    {
+      "id": "lockup-zh-vertical",
+      "category": "lockup-vertical",
+      "locale": "zh-CN",
+      "scenes": ["poster", "square-display"],
+      "titleZh": "中文中轴竖排",
+      "titleEn": "Chinese Vertical Lockup",
+      "minHeightPx": 44,
+      "files": {
+        "plum": "/brand/kit/logos/lockup-zh-vertical-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-zh-vertical-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-zh-vertical-mono-black.svg"
+      }
+    },
+    {
+      "id": "lockup-en-vertical-accented",
+      "category": "lockup-vertical",
+      "locale": "en",
+      "scenes": ["poster", "square-display"],
+      "titleZh": "英文带声标竖排",
+      "titleEn": "English Accented Vertical",
+      "minHeightPx": 44,
+      "files": {
+        "plum": "/brand/kit/logos/lockup-en-vertical-accented-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-en-vertical-accented-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-en-vertical-accented-mono-black.svg"
+      }
+    },
+    {
+      "id": "lockup-en-vertical",
+      "category": "lockup-vertical",
+      "locale": "en",
+      "scenes": ["compact-square"],
+      "titleZh": "英文极简竖排",
+      "titleEn": "English Plain Vertical",
+      "minHeightPx": 44,
+      "files": {
+        "plum": "/brand/kit/logos/lockup-en-vertical-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-en-vertical-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-en-vertical-mono-black.svg"
+      }
+    },
+    {
+      "id": "wordmark-zh-full",
+      "category": "wordmark",
+      "locale": "zh-CN",
+      "scenes": ["footer", "credits", "text-only"],
+      "titleZh": "中文全称独立字标",
+      "titleEn": "Chinese Full Wordmark",
+      "minHeightPx": 16,
+      "aspectRatio": "3899.398 / 911.093",
+      "files": {
+        "plum": "/brand/kit/logos/wordmark-zh-full-plum.svg",
+        "reverse": "/brand/kit/logos/wordmark-zh-full-reverse.svg",
+        "mono": "/brand/kit/logos/wordmark-zh-full-mono-black.svg",
+        "mask": "/miyoo-wordmark-zh.svg"
+      }
+    },
+    {
+      "id": "wordmark-zh-short",
+      "category": "wordmark",
+      "locale": "zh-CN",
+      "scenes": ["mobile-header", "badge"],
+      "titleZh": "中文简称独立字标",
+      "titleEn": "Chinese Short Wordmark",
+      "minHeightPx": 14,
+      "files": {
+        "plum": "/brand/kit/logos/wordmark-zh-short-plum.svg",
+        "reverse": "/brand/kit/logos/wordmark-zh-short-reverse.svg",
+        "mono": "/brand/kit/logos/wordmark-zh-short-mono-black.svg"
+      }
+    },
+    {
+      "id": "wordmark-en-studio",
+      "category": "wordmark",
+      "locale": "en",
+      "scenes": ["footer", "credits", "editorial"],
+      "titleZh": "英文视觉主字标",
+      "titleEn": "English Studio Wordmark",
+      "minHeightPx": 15,
+      "aspectRatio": "2715 / 833",
+      "files": {
+        "plum": "/brand/kit/logos/wordmark-en-studio-plum.svg",
+        "reverse": "/brand/kit/logos/wordmark-en-studio-reverse.svg",
+        "mono": "/brand/kit/logos/wordmark-en-studio-mono-black.svg",
+        "mask": "/miyoo-wordmark-en.svg"
+      }
+    },
+    {
+      "id": "wordmark-en-plain",
+      "category": "wordmark",
+      "locale": "en",
+      "scenes": ["small-label", "tech-doc"],
+      "titleZh": "英文无声标字标",
+      "titleEn": "English Plain Wordmark",
+      "minHeightPx": 13,
+      "files": {
+        "plum": "/brand/kit/logos/wordmark-en-plain-plum.svg",
+        "reverse": "/brand/kit/logos/wordmark-en-plain-reverse.svg",
+        "mono": "/brand/kit/logos/wordmark-en-plain-mono-black.svg"
+      }
+    },
+    {
+      "id": "wordmark-en-system",
+      "category": "wordmark",
+      "locale": "en",
+      "scenes": ["docs-cover", "release-title"],
+      "titleZh": "设计系统英文独立字标",
+      "titleEn": "System Full Wordmark",
+      "minHeightPx": 15,
+      "files": {
+        "plum": "/brand/kit/logos/wordmark-en-system-plum.svg",
+        "reverse": "/brand/kit/logos/wordmark-en-system-reverse.svg",
+        "mono": "/brand/kit/logos/wordmark-en-system-mono-black.svg"
+      }
+    },
+    {
+      "id": "endorsement-zh-studio",
+      "category": "endorsement",
+      "locale": "zh-CN",
+      "scenes": ["product-footer", "attribution"],
+      "titleZh": "中文官方出品背书",
+      "titleEn": "Chinese Studio Endorsement",
+      "minHeightPx": 22,
+      "files": {
+        "plum": "/brand/kit/logos/endorsement-zh-studio-plum.svg",
+        "reverse": "/brand/kit/logos/endorsement-zh-studio-reverse.svg",
+        "mono": "/brand/kit/logos/endorsement-zh-studio-mono-black.svg"
+      }
+    },
+    {
+      "id": "endorsement-en-powered",
+      "category": "endorsement",
+      "locale": "en",
+      "scenes": ["product-footer", "open-source-badge"],
+      "titleZh": "英文设计系统驱动背书",
+      "titleEn": "Powered by MiYoo Design",
+      "minHeightPx": 22,
+      "files": {
+        "plum": "/brand/kit/logos/endorsement-en-powered-plum.svg",
+        "reverse": "/brand/kit/logos/endorsement-en-powered-reverse.svg",
+        "mono": "/brand/kit/logos/endorsement-en-powered-mono-black.svg"
+      }
+    },
+    {
+      "id": "cobranding-guide",
+      "category": "endorsement",
+      "locale": "neutral",
+      "scenes": ["cobranding", "spec"],
+      "titleZh": "外部联名并置比例标尺",
+      "titleEn": "Co-branding Spacing Guide",
+      "files": {
+        "plum": "/brand/kit/logos/cobranding-lockup-guide.svg"
+      }
+    },
+    {
+      "id": "app-icon-dark-plum",
+      "category": "container",
+      "locale": "neutral",
+      "scenes": ["app-icon", "pwa"],
+      "titleZh": "App Icon · 暗梅",
+      "titleEn": "App Icon · Dark Plum",
+      "opticalLift": "+7%",
+      "files": {
+        "svg": "/brand/kit/containers/app-icon-dark-plum.svg",
+        "png512": "/brand/kit/containers/app-icon-dark-plum-512.png"
+      }
+    },
+    {
+      "id": "app-icon-lavender",
+      "category": "container",
+      "locale": "neutral",
+      "scenes": ["app-icon", "pwa"],
+      "titleZh": "App Icon · 柔雾鸢尾",
+      "titleEn": "App Icon · Lavender",
+      "opticalLift": "+7%",
+      "files": {
+        "svg": "/brand/kit/containers/app-icon-lavender.svg",
+        "png512": "/brand/kit/containers/app-icon-lavender-512.png"
+      }
+    },
+    {
+      "id": "app-icon-warm-paper",
+      "category": "container",
+      "locale": "neutral",
+      "scenes": ["app-icon", "light-surface"],
+      "titleZh": "App Icon · 暖宣纸",
+      "titleEn": "App Icon · Warm Paper",
+      "opticalLift": "+7%",
+      "files": {
+        "svg": "/brand/kit/containers/app-icon-warm-paper.svg",
+        "png512": "/brand/kit/containers/app-icon-warm-paper-512.png"
+      }
+    },
+    {
+      "id": "avatar-dark-plum",
+      "category": "container",
+      "locale": "neutral",
+      "scenes": ["social-avatar"],
+      "titleZh": "社交头像 · 暗梅",
+      "titleEn": "Avatar · Dark Plum",
+      "opticalLift": "+7%",
+      "files": {
+        "svg": "/brand/kit/containers/avatar-dark-plum.svg",
+        "png512": "/brand/kit/containers/avatar-dark-plum-512.png"
+      }
+    },
+    {
+      "id": "avatar-lavender",
+      "category": "container",
+      "locale": "neutral",
+      "scenes": ["social-avatar"],
+      "titleZh": "社交头像 · 柔雾鸢尾",
+      "titleEn": "Avatar · Lavender",
+      "opticalLift": "+7%",
+      "files": {
+        "svg": "/brand/kit/containers/avatar-lavender.svg",
+        "png512": "/brand/kit/containers/avatar-lavender-512.png"
+      }
+    },
+    {
+      "id": "avatar-warm-paper",
+      "category": "container",
+      "locale": "neutral",
+      "scenes": ["social-avatar"],
+      "titleZh": "社交头像 · 暖宣纸",
+      "titleEn": "Avatar · Warm Paper",
+      "opticalLift": "+7%",
+      "files": {
+        "svg": "/brand/kit/containers/avatar-warm-paper.svg",
+        "png512": "/brand/kit/containers/avatar-warm-paper-512.png"
+      }
+    },
+    {
+      "id": "favicon-suite",
+      "category": "favicon",
+      "locale": "neutral",
+      "scenes": ["favicon", "browser-tab"],
+      "titleZh": "站点 Favicon 套件",
+      "titleEn": "Favicon Suite",
+      "opticalLift": "+7%",
+      "files": {
+        "adaptive": "/brand/kit/containers/favicon-adaptive-mark.svg",
+        "badge": "/brand/kit/containers/favicon-badge-lavender.svg",
+        "ico": "/brand/kit/containers/favicon.ico",
+        "png64": "/brand/kit/containers/favicon-64.png",
+        "png32": "/brand/kit/containers/favicon-32.png"
+      }
+    },
+    {
+      "id": "illus-01-empty-state",
+      "category": "illustration",
+      "locale": "neutral",
+      "scenes": ["empty-state", "product-ui"],
+      "titleZh": "空状态微插画",
+      "titleEn": "Empty State Illustration",
+      "files": {
+        "light": "/brand/avatars/illus-01-empty-state-light.svg",
+        "dark": "/brand/avatars/illus-01-empty-state-dark.svg"
+      }
+    },
+    {
+      "id": "illus-02-thinking-loading",
+      "category": "illustration",
+      "locale": "neutral",
+      "scenes": ["loading", "thinking", "product-ui"],
+      "titleZh": "思考加载微插画",
+      "titleEn": "Thinking / Loading Illustration",
+      "files": {
+        "light": "/brand/avatars/illus-02-thinking-loading-light.svg",
+        "dark": "/brand/avatars/illus-02-thinking-loading-dark.svg"
+      }
+    },
+    {
+      "id": "illus-03-verified-passed",
+      "category": "illustration",
+      "locale": "neutral",
+      "scenes": ["success", "verified", "product-ui"],
+      "titleZh": "校验通过微插画",
+      "titleEn": "Verified / Passed Illustration",
+      "files": {
+        "light": "/brand/avatars/illus-03-verified-passed-light.svg",
+        "dark": "/brand/avatars/illus-03-verified-passed-dark.svg"
+      }
+    },
+    {
+      "id": "illus-04-gentle-warning",
+      "category": "illustration",
+      "locale": "neutral",
+      "scenes": ["warning", "product-ui"],
+      "titleZh": "轻度提示微插画",
+      "titleEn": "Gentle Warning Illustration",
+      "files": {
+        "light": "/brand/avatars/illus-04-gentle-warning-light.svg",
+        "dark": "/brand/avatars/illus-04-gentle-warning-dark.svg"
+      }
+    },
+    {
+      "id": "illus-05-release-tag",
+      "category": "illustration",
+      "locale": "neutral",
+      "scenes": ["release", "changelog", "product-ui"],
+      "titleZh": "版本发布微插画",
+      "titleEn": "Release Tag Illustration",
+      "files": {
+        "light": "/brand/avatars/illus-05-release-tag-light.svg",
+        "dark": "/brand/avatars/illus-05-release-tag-dark.svg"
+      }
+    },
+    {
+      "id": "sg-01-bleed",
+      "category": "supergraphic",
+      "locale": "neutral",
+      "scenes": ["poster", "deck-cover"],
+      "titleZh": "SG-01 巨幅出血",
+      "titleEn": "SG-01 Oversized Bleed",
+      "files": {
+        "svg": "/brand/supergraphics/supergraphic-01-cropped-mark-bleed.svg"
+      }
+    },
+    {
+      "id": "sg-02-anchor",
+      "category": "supergraphic",
+      "locale": "neutral",
+      "scenes": ["chapter-divider", "card-corner"],
+      "titleZh": "SG-02 单枚声标",
+      "titleEn": "SG-02 Single Acute Anchor",
+      "files": {
+        "svg": "/brand/supergraphics/supergraphic-02-slash-anchors.svg"
+      }
+    },
+    {
+      "id": "sg-03-window",
+      "category": "supergraphic",
+      "locale": "neutral",
+      "scenes": ["social-cover", "photo-mask"],
+      "titleZh": "SG-03 纯净双视窗",
+      "titleEn": "SG-03 Twin Window Mask",
+      "files": {
+        "svg": "/brand/supergraphics/supergraphic-03-viewport-mask.svg"
+      }
+    },
+    {
+      "id": "buddy-3d-source",
+      "category": "3d",
+      "locale": "neutral",
+      "scenes": ["3d", "social", "motion"],
+      "titleZh": "Logo Buddy 3D 源模型",
+      "titleEn": "Logo Buddy 3D Source Model",
+      "files": {
+        "glb": "/brand/3d/miyoo-logo-buddy.glb"
+      }
+    },
+    {
+      "id": "collateral-posters",
+      "category": "collateral",
+      "locale": "neutral",
+      "scenes": ["poster", "social", "opengraph"],
+      "titleZh": "传播海报、社媒套卡与 OpenGraph",
+      "titleEn": "Posters, Social Cards & OpenGraph",
+      "files": {
+        "ogZh": "/brand/kit/posters/miyoo-social-zh.png",
+        "ogEn": "/brand/miyoo-social-en.png",
+        "posterAnatomy": "/brand/kit/posters/poster-release-anatomy-v1.png",
+        "posterDarkEng": "/brand/kit/posters/poster-dark-engineering.png",
+        "card01": "/brand/kit/posters/card-01-cover.png",
+        "card02": "/brand/kit/posters/card-02-theme-decoupling.png",
+        "card03": "/brand/kit/posters/card-03-ecosystem-cta.png"
+      }
+    }
+  ]
+}

@@ -71,8 +71,52 @@ interface GlyphCache {
 
 interface GlyphAnim {
   reveal: number;
-  kickVel: number;
-  kickOffset: number;
+  oy: number;
+  vy: number;
+}
+
+interface PendingKick {
+  idx: number;
+  fireAt: number;
+  vel: number;
+}
+
+const SPRING = 320;
+const BOUNCE = 0.44;
+const SPRING_DAMPING = 2 * Math.sqrt(SPRING) * (1 - BOUNCE * 0.96);
+const KICK_DECAY = 0.62;
+const KICK_STAGGER_MS = 55;
+
+function easeOutCubic(t: number): number {
+  const c = Math.max(0, Math.min(1, t));
+  const inv = 1 - c;
+  return 1 - inv * inv * inv;
+}
+
+/** Map normalized perimeter progress u in [0, 1) to a point on rect (x, y, w, h). */
+function pointOnRectPerimeter(
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  u: number,
+): [number, number] {
+  const wrapped = ((u % 1) + 1) % 1;
+  const perim = 2 * (w + h);
+  let d = wrapped * perim;
+  if (d <= w) {
+    return [x + d, y];
+  }
+  d -= w;
+  if (d <= h) {
+    return [x + w, y + d];
+  }
+  d -= h;
+  if (d <= w) {
+    return [x + w - d, y + h];
+  }
+  d -= w;
+  return [x, y + h - d];
 }
 
 /**
@@ -284,9 +328,21 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
     let glyphs: GlyphCache[] = [];
     const anims: GlyphAnim[] = WORDMARK_CHARS.map(() => ({
       reveal: 0,
-      kickVel: 0,
-      kickOffset: 0,
+      oy: 0,
+      vy: 0,
     }));
+    const pendingKicks: PendingKick[] = [];
+    const frameSpecks = createSpecks(0);
+
+    // Single shared selection frame that smoothly glides & morphs between glyphs
+    const selFrame = {
+      x: 0,
+      y: 0,
+      w: 0,
+      h: 0,
+      opacity: 0,
+      labelIdx: -1,
+    };
 
     const pointer = {
       x: -9999,
@@ -298,6 +354,8 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
     let rafId: number | null = null;
     let isVisible = true;
     let lastTime = performance.now();
+    let sweepClock = 0;
+    let orbitClock = 0;
 
     const rebuildGlyphCache = () => {
       const rect = wrap.getBoundingClientRect();
@@ -340,7 +398,7 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
       fontSize = Math.max(36, Math.min(fitFontSize, maxCapH / 0.75));
       fontCss = `700 ${fontSize.toFixed(2)}px ${fontFamily}`;
 
-      const topPad = Math.ceil(fontSize * 0.24) + 28;
+      const topPad = Math.ceil(fontSize * 0.28) + 36;
       baselineY = Math.round(topPad + fontSize * 0.76);
       bottomPad = Math.ceil(fontSize * 0.34) + 24;
       cssW = Math.ceil(stageW);
@@ -435,8 +493,9 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
             const inv = 1 / sampleScale;
             const originX = cursorX - padPx;
             const originY = baselineY - offBaselineY;
-            inkX = originX + minX * inv;
-            inkY = originY + minY * inv;
+            // Align exact ink bbox with the Marching Squares half-grid contour edges
+            inkX = originX + (minX - 0.5) * inv;
+            inkY = originY + (minY - 0.5) * inv;
             inkW = (maxX - minX + 1) * inv;
             inkH = (maxY - minY + 1) * inv;
             contourPath = buildMarchingSquaresPath(
@@ -500,19 +559,86 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
       const localPx = pointer.x - canvasRect.left;
       const localPy = pointer.y - canvasRect.top;
 
-      // Idle gentle single-letter sweep every ~5.8s
+      // Determine strictly ONE hovered glyph under the pointer (zero neighbor bleed)
+      let hoveredIdx = -1;
+      if (!reduced && pointer.active) {
+        let bestDist = Infinity;
+        for (let i = 0; i < glyphs.length; i++) {
+          const g = glyphs[i];
+          if (!g) {
+            continue;
+          }
+          if (
+            localPx >= g.inkX - 4 &&
+            localPx <= g.inkX + g.inkW + 4 &&
+            localPy >= g.inkY - 6 &&
+            localPy <= g.inkY + g.inkH + 6
+          ) {
+            const dx = Math.abs(localPx - g.cx);
+            if (dx < bestDist) {
+              bestDist = dx;
+              hoveredIdx = i;
+            }
+          }
+        }
+      }
+
+      // Fire any scheduled symmetrical click-wave impulses
+      for (let k = pendingKicks.length - 1; k >= 0; k--) {
+        const item = pendingKicks[k];
+        if (item && now >= item.fireAt) {
+          const targetAnim = anims[item.idx];
+          if (targetAnim) {
+            targetAnim.vy += item.vel;
+          }
+          pendingKicks.splice(k, 1);
+        }
+      }
+
+      // Idle smooth cosine sweep across the full wordmark when pointer is outside/idle
       const idleElapsed = now - pointer.lastMoveAt;
-      const showSweep = !reduced && (!pointer.active || idleElapsed > 2600);
-      const cycle = (now * 0.001) % 5.8;
-      const sweepIdx =
-        showSweep && cycle < 2.2
-          ? (cycle / 2.2) * (glyphs.length + 1.5) - 0.75
-          : -10;
+      const isIdleSweep =
+        !reduced &&
+        hoveredIdx === -1 &&
+        (!pointer.active || idleElapsed > 2000) &&
+        glyphs.length > 0;
+
+      let activeIdx = hoveredIdx;
+      if (isIdleSweep) {
+        sweepClock += dt;
+        const first = glyphs[0];
+        const last = glyphs[glyphs.length - 1];
+        if (first && last) {
+          const wordLeft = first.inkX;
+          const wordRight = last.inkX + last.inkW;
+          const u = 0.5 - 0.5 * Math.cos(sweepClock * 0.45);
+          const sweepX = wordLeft + u * (wordRight - wordLeft);
+          let bestDist = Infinity;
+          for (let i = 0; i < glyphs.length; i++) {
+            const g = glyphs[i];
+            if (!g) {
+              continue;
+            }
+            const d = Math.abs(sweepX - g.cx);
+            if (d < bestDist) {
+              bestDist = d;
+              activeIdx = i;
+            }
+          }
+        }
+      }
+
+      if (!reduced) {
+        orbitClock += dt;
+      }
 
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       ctx.clearRect(0, 0, cssW, cssH);
       ctx.font = fontCss;
       ctx.textBaseline = 'alphabetic';
+
+      const framePad = Math.max(6, Math.round(fontSize * 0.035));
+      const revealStep = 1 - Math.exp(-dt / 0.09);
 
       for (let i = 0; i < glyphs.length; i++) {
         const g = glyphs[i];
@@ -521,56 +647,56 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
           continue;
         }
 
-        let target = 0;
         if (!reduced) {
-          if (pointer.active) {
-            const reach = Math.max(g.inkW * 1.05, 76);
-            const dist = Math.hypot(localPx - g.cx, localPy - g.cy);
-            if (dist < reach) {
-              const norm = 1 - dist / reach;
-              target = norm * norm * (3 - 2 * norm);
-            }
-          }
-          if (sweepIdx > -5) {
-            const sDist = Math.abs(i - sweepIdx);
-            if (sDist < 1.25) {
-              const sVal = Math.cos((sDist / 1.25) * Math.PI * 0.5);
-              target = Math.max(target, sVal * 0.85);
-            }
-          }
-
-          st.reveal += (target - st.reveal) * Math.min(1, dt * 13);
-          if (st.reveal < 0.003) {
+          const targetReveal = i === activeIdx ? 1 : 0;
+          st.reveal += (targetReveal - st.reveal) * revealStep;
+          if (st.reveal < 0.004 && targetReveal === 0) {
             st.reveal = 0;
+          } else if (st.reveal > 0.996 && targetReveal === 1) {
+            st.reveal = 1;
           }
 
-          const force = -220 * st.kickOffset - 18 * st.kickVel;
-          st.kickVel += force * dt;
-          st.kickOffset += st.kickVel * dt;
-          if (Math.abs(st.kickOffset) < 0.05 && Math.abs(st.kickVel) < 0.5) {
-            st.kickOffset = 0;
-            st.kickVel = 0;
+          // Damped harmonic spring for click-wave bounce (hover never modifies oy)
+          const force = -SPRING * st.oy - SPRING_DAMPING * st.vy;
+          st.vy += force * dt;
+          st.oy += st.vy * dt;
+          if (Math.abs(st.oy) < 0.05 && Math.abs(st.vy) < 0.5) {
+            st.oy = 0;
+            st.vy = 0;
           }
         } else {
           st.reveal = 0;
-          st.kickOffset = 0;
+          st.oy = 0;
+          st.vy = 0;
         }
 
         const p = st.reveal;
-        const liftY = reduced ? 0 : -p * 3.5 + st.kickOffset;
+        const easedP = easeOutCubic(p);
+        const oy = reduced ? 0 : st.oy;
         const isSplice = g.char === 'g';
 
-        ctx.save();
-        if (Math.abs(liftY) > 0.04) {
-          ctx.translate(0, liftY);
+        // Subtle resting-position dashed ghost while displaced by click wave
+        if (Math.abs(oy) > 1 && g.contourPath) {
+          ctx.save();
+          ctx.globalAlpha = Math.min(1, Math.abs(oy) / 24) * 0.45;
+          ctx.strokeStyle = irisStroke;
+          ctx.lineWidth = 1.2;
+          ctx.setLineDash([4, 3]);
+          ctx.stroke(g.contourPath);
+          ctx.restore();
         }
 
-        // 1. Inside-stage solid fill (clipped strictly to y <= BASELINE_Y)
-        const solidAlpha = Math.max(0, 1 - p);
+        ctx.save();
+        if (Math.abs(oy) > 0.04) {
+          ctx.translate(0, oy);
+        }
+
+        // 1. Inside-stage solid fill (fast drop-off so active glyph reveals pure hollow cleanly)
+        const solidAlpha = Math.pow(Math.max(0, 1 - p), 2.2);
         if (solidAlpha > 0.01) {
           ctx.save();
           ctx.beginPath();
-          ctx.rect(0, 0, cssW, baselineY - liftY);
+          ctx.rect(0, 0, cssW, baselineY - oy);
           ctx.clip();
           ctx.globalAlpha = solidAlpha;
           ctx.fillStyle = solidFill;
@@ -582,7 +708,7 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
         if (isSplice && g.contourPath && solidAlpha > 0.02) {
           ctx.save();
           ctx.beginPath();
-          ctx.rect(0, baselineY - liftY, cssW, bottomPad + 40);
+          ctx.rect(0, baselineY - oy, cssW, bottomPad + 40);
           ctx.clip();
           ctx.globalAlpha = solidAlpha;
           ctx.fillStyle = spliceFill;
@@ -600,7 +726,7 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
           ctx.fillStyle = anchorCore;
           ctx.strokeStyle = spliceStroke;
           ctx.lineWidth = 1.1;
-          const seamY = baselineY - liftY;
+          const seamY = baselineY - oy;
           for (const ax of [g.inkX, g.inkX + g.inkW]) {
             ctx.fillRect(ax - 1.75, seamY - 1.75, 3.5, 3.5);
             ctx.strokeRect(ax - 1.75, seamY - 1.75, 3.5, 3.5);
@@ -611,90 +737,148 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
         // 3. Activated Marching-Ants pure contour (zero interior crossing lines)
         if (p > 0.01 && g.contourPath) {
           ctx.save();
-          ctx.globalAlpha = p;
+          ctx.globalAlpha = easedP;
           ctx.strokeStyle = irisStroke;
           ctx.lineWidth = 1.5;
           ctx.lineJoin = 'round';
           ctx.lineCap = 'round';
           ctx.setLineDash([4, 2]);
-          ctx.lineDashOffset = -(now * 0.016);
+          ctx.lineDashOffset = -(now * 0.018);
           ctx.stroke(g.contourPath);
           ctx.restore();
         }
 
-        // 4. Exact 1px ink selection frame + 4 solid 5x5 handles + ruler + 14 specks
-        if (p > 0.04) {
-          const uiAlpha = Math.min(1, p * 1.18);
-          const fx = Math.round(g.inkX - 3) + 0.5;
-          const fy = Math.round(g.inkY - 3) + 0.5;
-          const fw = Math.round(g.inkW + 6);
-          const fh = Math.round(g.inkH + 6);
+        ctx.restore();
+      }
 
-          ctx.save();
-          ctx.globalAlpha = uiAlpha;
+      // 4. Single shared gliding selection frame (morphs smoothly between active glyphs)
+      if (!reduced) {
+        const opacityTarget = activeIdx !== -1 ? 1 : 0;
+        const opacityStep = 1 - Math.exp(-dt / 0.1);
+        if (activeIdx !== -1) {
+          const ag = glyphs[activeIdx];
+          const ast = anims[activeIdx];
+          if (ag) {
+            const tx = ag.inkX - framePad;
+            const ty = ag.inkY + (ast?.oy ?? 0) - framePad;
+            const tw = ag.inkW + framePad * 2;
+            const th = ag.inkH + framePad * 2;
 
-          // 1px crisp solid bounding box
-          ctx.strokeStyle = frameColor;
-          ctx.lineWidth = 1;
-          ctx.setLineDash([]);
-          ctx.strokeRect(fx, fy, fw, fh);
+            if (selFrame.opacity < 0.02 || selFrame.labelIdx === -1) {
+              selFrame.x = tx;
+              selFrame.y = ty;
+              selFrame.w = tw;
+              selFrame.h = th;
+            } else {
+              const glideStep = 1 - Math.exp(-dt / 0.08);
+              selFrame.x += (tx - selFrame.x) * glideStep;
+              selFrame.y += (ty - selFrame.y) * glideStep;
+              selFrame.w += (tw - selFrame.w) * glideStep;
+              selFrame.h += (th - selFrame.h) * glideStep;
+            }
+            selFrame.labelIdx = activeIdx;
+          }
+        }
+        selFrame.opacity += (opacityTarget - selFrame.opacity) * opacityStep;
+        if (selFrame.opacity < 0.004 && opacityTarget === 0) {
+          selFrame.opacity = 0;
+        }
+      } else {
+        selFrame.opacity = 0;
+      }
 
-          // 4 solid 5x5 corner handles
-          ctx.fillStyle = handleColor;
-          const hs = 5;
-          const half = hs * 0.5;
-          ctx.fillRect(fx - half, fy - half, hs, hs);
-          ctx.fillRect(fx + fw - half, fy - half, hs, hs);
-          ctx.fillRect(fx - half, fy + fh - half, hs, hs);
-          ctx.fillRect(fx + fw - half, fy + fh - half, hs, hs);
+      if (selFrame.opacity > 0.01 && selFrame.w > 2 && selFrame.h > 2) {
+        const uiAlpha = selFrame.opacity;
+        const fx = Math.floor(selFrame.x) + 0.5;
+        const fy = Math.floor(selFrame.y) + 0.5;
+        const fRight = Math.ceil(selFrame.x + selFrame.w) - 0.5;
+        const fBottom = Math.ceil(selFrame.y + selFrame.h) - 0.5;
+        const fw = fRight - fx;
+        const fh = fBottom - fy;
 
-          // Monospace dimension ruler 8px above top-left corner
+        ctx.save();
+        ctx.globalAlpha = uiAlpha;
+
+        // 1px crisp solid gliding bounding box
+        ctx.strokeStyle = frameColor;
+        ctx.lineWidth = 1;
+        ctx.setLineDash([]);
+        ctx.strokeRect(fx, fy, fw, fh);
+
+        // 4 solid 5x5 corner handles
+        ctx.fillStyle = handleColor;
+        const hs = 5;
+        const half = hs * 0.5;
+        ctx.fillRect(fx - half, fy - half, hs, hs);
+        ctx.fillRect(fx + fw - half, fy - half, hs, hs);
+        ctx.fillRect(fx - half, fy + fh - half, hs, hs);
+        ctx.fillRect(fx + fw - half, fy + fh - half, hs, hs);
+
+        // Monospace dimension ruler above top-left corner
+        const labelGlyph = glyphs[selFrame.labelIdx];
+        if (labelGlyph) {
           ctx.font =
             '600 10.5px "JetBrains Mono", ui-monospace, SFMono-Regular, monospace';
           ctx.fillStyle = rulerColor;
           ctx.textBaseline = 'bottom';
           ctx.fillText(
-            `${g.char}  ${Math.round(g.inkW)} × ${Math.round(g.inkH)}`,
+            `${labelGlyph.char}  ${Math.round(labelGlyph.inkW)} × ${Math.round(labelGlyph.inkH)}`,
             fx,
             fy - 8,
           );
+        }
 
-          // 14 drifting micro-specks around the selection perimeter
-          const tSec = now * 0.0022;
-          for (const sp of g.specks) {
-            const driftX = Math.sin(tSec + sp.phase) * sp.amp;
-            const driftY = Math.cos(tSec * 0.85 + sp.phase) * sp.amp;
-            let sx: number;
-            let sy: number;
-            if (sp.side === 0) {
-              sx = fx + sp.t * fw + driftX;
-              sy = fy - sp.offset + driftY;
-            } else if (sp.side === 1) {
-              sx = fx + fw + sp.offset + driftX;
-              sy = fy + sp.t * fh + driftY;
-            } else if (sp.side === 2) {
-              sx = fx + sp.t * fw + driftX;
-              sy = fy + fh + sp.offset + driftY;
-            } else {
-              sx = fx - sp.offset + driftX;
-              sy = fy + sp.t * fh + driftY;
-            }
-            ctx.globalAlpha =
-              uiAlpha * (0.45 + 0.35 * Math.sin(tSec + sp.phase));
-            if (sp.hollow) {
-              ctx.strokeStyle = irisStroke;
-              ctx.lineWidth = 1;
-              ctx.strokeRect(sx, sy, sp.size, sp.size);
-            } else {
-              ctx.fillStyle = irisStroke;
-              ctx.fillRect(sx, sy, sp.size, sp.size);
-            }
+        // Two orbiting trailing dots gliding along the selection border
+        const trailOpacities = [0.95, 0.55, 0.32, 0.16];
+        const trailSizes = [3.2, 2.5, 2.0, 1.5];
+        const baseOrbit = (orbitClock * 0.42) % 1;
+        for (const phaseOffset of [0, 0.5]) {
+          for (let tIdx = 0; tIdx < trailOpacities.length; tIdx++) {
+            const dotU = baseOrbit + phaseOffset - tIdx * 0.016;
+            const [ox, oyPos] = pointOnRectPerimeter(fx, fy, fw, fh, dotU);
+            const dotSz = trailSizes[tIdx] ?? 2;
+            ctx.globalAlpha = uiAlpha * (trailOpacities[tIdx] ?? 0.2);
+            ctx.fillStyle = irisStroke;
+            ctx.fillRect(ox - dotSz * 0.5, oyPos - dotSz * 0.5, dotSz, dotSz);
           }
+        }
 
-          ctx.restore();
-          // Restore main wordmark font for subsequent glyphs
-          ctx.font = fontCss;
-          ctx.textBaseline = 'alphabetic';
+        // Drifting perimeter micro-specks cycling smoothly around the gliding frame
+        const tSec = now * 0.0022;
+        for (const sp of frameSpecks) {
+          const cyclePeriod = 0.75 + (sp.phase / (Math.PI * 2)) * 0.95;
+          const localPhase =
+            ((orbitClock + sp.phase) % cyclePeriod) / cyclePeriod;
+          if (localPhase > 0.72) {
+            continue;
+          }
+          const driftX = Math.sin(tSec + sp.phase) * sp.amp;
+          const driftY = Math.cos(tSec * 0.85 + sp.phase) * sp.amp;
+          let sx: number;
+          let sy: number;
+          if (sp.side === 0) {
+            sx = fx + sp.t * fw + driftX;
+            sy = fy - sp.offset + driftY;
+          } else if (sp.side === 1) {
+            sx = fx + fw + sp.offset + driftX;
+            sy = fy + sp.t * fh + driftY;
+          } else if (sp.side === 2) {
+            sx = fx + sp.t * fw + driftX;
+            sy = fy + fh + sp.offset + driftY;
+          } else {
+            sx = fx - sp.offset + driftX;
+            sy = fy + sp.t * fh + driftY;
+          }
+          const blinkEnv = Math.sin((localPhase / 0.72) * Math.PI);
+          ctx.globalAlpha = uiAlpha * (0.25 + 0.6 * blinkEnv);
+          if (sp.hollow) {
+            ctx.strokeStyle = irisStroke;
+            ctx.lineWidth = 1;
+            ctx.strokeRect(sx, sy, sp.size, sp.size);
+          } else {
+            ctx.fillStyle = irisStroke;
+            ctx.fillRect(sx, sy, sp.size, sp.size);
+          }
         }
 
         ctx.restore();
@@ -731,6 +915,9 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
     };
 
     const handlePointerDown = (e: PointerEvent) => {
+      if (reduced || e.button !== 0) {
+        return;
+      }
       const target = e.target as HTMLElement | null;
       if (target && target.closest('a, button, input, [role="button"]')) {
         return;
@@ -738,6 +925,8 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
       const rect = canvas.getBoundingClientRect();
       const lx = e.clientX - rect.left;
       const ly = e.clientY - rect.top;
+      let clickedIdx = -1;
+      let bestDist = Infinity;
       for (let i = 0; i < glyphs.length; i++) {
         const g = glyphs[i];
         if (!g) {
@@ -749,12 +938,35 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
           ly >= g.inkY - 6 &&
           ly <= g.inkY + g.inkH + 8
         ) {
-          const st = anims[i];
-          if (st) {
-            st.kickVel = -240;
+          const dx = Math.abs(lx - g.cx);
+          if (dx < bestDist) {
+            bestDist = dx;
+            clickedIdx = i;
           }
-          break;
         }
+      }
+      if (clickedIdx !== -1) {
+        const now = performance.now();
+        const baseStrength = fontSize * 6.2;
+        const centerAnim = anims[clickedIdx];
+        if (centerAnim) {
+          centerAnim.vy -= baseStrength;
+        }
+        // Symmetrical propagating elastic ripple to neighboring letters
+        for (let d = 1; d < glyphs.length; d++) {
+          const mag = baseStrength * Math.pow(KICK_DECAY, d);
+          if (mag < 30) {
+            break;
+          }
+          const fireAt = now + d * KICK_STAGGER_MS;
+          if (clickedIdx - d >= 0) {
+            pendingKicks.push({idx: clickedIdx - d, fireAt, vel: -mag});
+          }
+          if (clickedIdx + d < glyphs.length) {
+            pendingKicks.push({idx: clickedIdx + d, fireAt, vel: -mag});
+          }
+        }
+        pointer.lastMoveAt = now;
       }
     };
 

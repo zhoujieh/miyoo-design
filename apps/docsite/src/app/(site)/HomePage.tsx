@@ -237,7 +237,9 @@ export function HomePage({
       if (!el) {
         return;
       }
-      const nextSurface = el.getBoundingClientRect().top <= cachedNavHeight;
+      const nextSurface =
+        window.scrollY > 12 ||
+        el.getBoundingClientRect().top <= cachedNavHeight;
       if (nextSurface === isSurface) {
         return;
       }

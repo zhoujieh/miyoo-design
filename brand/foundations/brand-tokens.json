@@ -223,20 +223,20 @@
     {
       "id": "SG-01",
       "file": "supergraphics/supergraphic-01-cropped-mark-bleed.svg",
-      "name": "定稿图形巨幅出血剪影",
-      "usage": "官网首页 Hero、提案 PPT 章节过渡页、名片背面与包装封套"
+      "name": "oó 极简巨幅出血",
+      "usage": "品牌海报、PPT 封面/封底与展板（纯色底 + 单枚出血 oó，零杂线）"
     },
     {
       "id": "SG-02",
       "file": "supergraphics/supergraphic-02-slash-anchors.svg",
-      "name": "-44.6° 声调短撇语义标点",
-      "usage": "标题引题、重点编号旁强调、卡片压角与页眉定位符"
+      "name": "40° 极简声标锚点",
+      "usage": "PPT 章节页、名片压角与大留白焦点（单枚斜撇，零叠色零装饰）"
     },
     {
       "id": "SG-03",
       "file": "supergraphics/supergraphic-03-viewport-mask.svg",
-      "name": "倾斜双视窗案例蒙版",
-      "usage": "社媒海报、案例研究封面与公众号头图（真实截图/作品装窗）"
+      "name": "oó 纯净双视窗蒙版",
+      "usage": "社媒封面与双主题案例装窗（纯净双圆 <clipPath>，零外圈零假 UI）"
     }
   ],
   "lockupConstants": {

@@ -2,7 +2,7 @@
 
 'use client';
 
-import {BrandLockup} from './BrandMark';
+import {BrandMark} from './BrandMark';
 
 import {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {usePathname} from 'next/navigation';
@@ -224,7 +224,7 @@ export function SharedTopNav() {
         label={t('MiYoo Design navigation')}
         heading={
           <TopNavHeading
-            logo={<BrandLockup locale={locale} />}
+            logo={<BrandMark height={28} />}
             logoLabel={brandName}
             headingHref="/"
           />
@@ -355,7 +355,7 @@ export function SharedTopNav() {
           label={t('MiYoo Design navigation')}
           header={
             <Text weight="bold">
-              <BrandLockup locale={locale} />
+              <BrandMark height={28} />
             </Text>
           }>
           <TopNavRenderContext value="drawer">

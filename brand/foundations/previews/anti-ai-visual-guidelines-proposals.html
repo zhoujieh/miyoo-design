@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MiYoo 去 AI 味儿 · 物料与插画绘制规范方案看板</title>
+<style>
+  :root {
+    --paper: #F7F3EE;
+    --surface: #FFFFFF;
+    --tonal: #ECE6DF;
+    --ink: #181320;
+    --plum: #302833;
+    --muted: #6C6378;
+    --line: rgba(48, 40, 51, 0.12);
+    --iris: #764FD1;
+    --iris-soft: #B091E2;
+    --obsidian: #110E15;
+    --night: #1C1722;
+    --danger: #D9485F;
+    --ok: #138A63;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 40px 28px 72px;
+  }
+  .page {
+    max-width: 1460px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 44px;
+  }
+  .eyebrow {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--iris);
+  }
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 20px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    margin: 8px 0 8px;
+    font-size: 32px;
+    letter-spacing: -0.03em;
+    line-height: 1.15;
+  }
+  .lead {
+    margin: 0;
+    font-size: 14.5px;
+    color: var(--muted);
+    max-width: 72ch;
+    line-height: 1.6;
+  }
+  .ratio-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 310px;
+  }
+  .ratio-track {
+    height: 10px;
+    border-radius: 999px;
+    overflow: hidden;
+    display: flex;
+    border: 1px solid var(--line);
+  }
+  .ratio-legend {
+    display: flex;
+    justify-content: space-between;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .sec-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .sec-head h2 {
+    margin: 0;
+    font-size: 21px;
+    letter-spacing: -0.025em;
+  }
+  .sec-head span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  /* Part 1: Anti-AI Do / Don't Comparison */
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+  .rule-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+  .ab-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .ab-box {
+    height: 148px;
+    border-radius: 14px;
+    position: relative;
+    overflow: hidden;
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .ab-tag {
+    position: absolute;
+    top: 8px;
+    left: 8px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 9.5px;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .ab-tag.bad { background: rgba(217, 72, 95, 0.16); color: #FF7B90; }
+  .ab-tag.bad-light { background: rgba(217, 72, 95, 0.12); color: #C7334B; }
+  .ab-tag.good { background: rgba(19, 138, 99, 0.14); color: #0E7A56; }
+  .rule-title {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .rule-desc {
+    margin: 0;
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+
+  /* AI-slop anti-examples */
+  .ai-slop-nested {
+    background: radial-gradient(circle at 20% 20%, #301A5C, #0D0B18 75%);
+  }
+  .ai-nest-1 {
+    width: 100%;
+    padding: 8px;
+    border-radius: 12px;
+    border: 1px solid rgba(168, 85, 247, 0.65);
+    background: rgba(124, 58, 237, 0.18);
+    box-shadow: 0 0 18px rgba(139, 92, 246, 0.45);
+    margin-top: 14px;
+  }
+  .ai-nest-2 {
+    padding: 7px;
+    border-radius: 8px;
+    border: 1px solid rgba(56, 189, 248, 0.6);
+    background: rgba(15, 23, 42, 0.72);
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+  }
+  .ai-pill-spam {
+    display: flex;
+    gap: 4px;
+  }
+  .ai-pill-spam span {
+    font-size: 8px;
+    padding: 2px 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #9333EA, #06B6D4);
+    color: #fff;
+  }
+
+  /* Clean MiYoo good examples */
+  .miyoo-clean-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    align-items: flex-start;
+    justify-content: flex-end;
+    padding: 14px;
+  }
+
+  /* Part 2: 3 Visual System Proposals */
+  .proposals-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .prop-card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .prop-badge {
+    display: inline-flex;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    background: rgba(118, 79, 209, 0.1);
+    color: var(--iris);
+    width: fit-content;
+  }
+  .prop-title {
+    margin: 8px 0 4px;
+    font-size: 20px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .prop-sub {
+    margin: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--muted);
+  }
+  .specimen-label {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+  .specimen-frame {
+    border-radius: 18px;
+    overflow: hidden;
+    position: relative;
+  }
+  .spec-table {
+    display: grid;
+    grid-template-columns: 76px 1fr;
+    gap: 8px 12px;
+    font-size: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--paper);
+    line-height: 1.45;
+  }
+  .spec-k {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .spec-v {
+    color: var(--plum);
+    font-weight: 500;
+  }
+  .tag-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--tonal);
+    color: var(--plum);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="header">
+    <div>
+      <div class="eyebrow">MiYoo Art Direction · Anti-AI-Slop Collateral &amp; Illustration System</div>
+      <h1>物料与插画「去 AI 味儿」绘制规范方案</h1>
+      <p class="lead">
+        AI 味儿的根源不是工具，而是<strong>失控的容器套娃、霓虹发光线框、塑料渐变与满屏堆料</strong>。以下先确立 3 条不可逾越的去 AI 味儿红线，再给出 <strong>3 套可直接落地的 MiYoo 物料与插画美学方案</strong>（均严格兼容 <code>oó</code> 超级符号与暖纸/深梅色板）。
+      </p>
+    </div>
+    <div class="ratio-bar">
+      <div style="font-size:12px;font-weight:600;color:var(--plum);">强制色彩纪律：90 / 8 / 2 法则</div>
+      <div class="ratio-track">
+        <div style="width:88%;background:#F7F3EE;"></div>
+        <div style="width:9%;background:#302833;"></div>
+        <div style="width:3%;background:#764FD1;"></div>
+      </div>
+      <div class="ratio-legend">
+        <span>88% 纸底/暗底</span>
+        <span>9% 梅墨灰阶</span>
+        <span style="color:var(--iris);font-weight:700;">3% 鸢尾紫焦点</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- PART 1: ANTI-AI RED LINES -->
+  <section>
+    <div class="sec-head">
+      <h2>一、先立三条「去 AI 味儿」铁律（反例 vs MiYoo 规范）</h2>
+      <span>解决容器套娃、线框泛滥、插画塑料感三大顽疾</span>
+    </div>
+    <div class="compare-grid">
+      <!-- Rule 1: Container nesting -->
+      <article class="rule-card">
+        <div class="ab-split">
+          <div class="ab-box ai-slop-nested">
+            <span class="ab-tag bad">✕ AI 套娃</span>
+            <div class="ai-nest-1">
+              <div class="ai-nest-2">
+                <div class="ai-pill-spam"><span>✨ AI</span><span>Pro</span></div>
+                <div style="height:6px;width:72%;border-radius:3px;background:rgba(255,255,255,0.5);"></div>
+                <div style="height:5px;width:48%;border-radius:3px;background:rgba(255,255,255,0.22);"></div>
+              </div>
+            </div>
+          </div>
+          <div class="ab-box miyoo-clean-box">
+            <span class="ab-tag good">✓ ≤1 层</span>
+            <div style="width:100%;border-top:1px solid rgba(48,40,51,0.16);padding-top:10px;">
+              <div style="font-family:ui-monospace,monospace;font-size:9px;color:#764FD1;font-weight:700;">01 / SYSTEM</div>
+              <div style="font-size:13px;font-weight:700;color:#302833;margin-top:3px;">开放排布</div>
+              <div style="font-size:9.5px;color:#6C6378;margin-top:2px;">用留白与细线代替盒子</div>
+            </div>
+          </div>
+        </div>
+        <h3 class="rule-title">1. 容器层级红线：嵌套深度 ≤ 1 层</h3>
+        <p class="rule-desc">禁止「底板 → 玻璃卡 → 描边子卡 → 渐变药丸」多层包裹。优先直接落纸面，用网格对齐、字号反差与 <code>35%+</code> 留白建立分组，确实需要容器时只包 1 层。</p>
+      </article>
+
+      <!-- Rule 2: Wireframe & Stroke hierarchy -->
+      <article class="rule-card">
+        <div class="ab-split">
+          <div class="ab-box" style="background:#0F0C1B;">
+            <span class="ab-tag bad">✕ 霓虹线框</span>
+            <svg width="100%" height="94" viewBox="0 0 150 94" style="margin-top:14px;">
+              <rect x="12" y="12" width="126" height="70" rx="14" fill="rgba(139,92,246,0.12)" stroke="#A855F7" stroke-width="2" />
+              <rect x="26" y="26" width="98" height="42" rx="8" fill="none" stroke="#38BDF8" stroke-width="1.5" stroke-dasharray="4 3"/>
+              <circle cx="75" cy="47" r="14" fill="none" stroke="#EC4899" stroke-width="2"/>
+            </svg>
+          </div>
+          <div class="ab-box" style="background:#F7F3EE;border:1px solid var(--line);">
+            <span class="ab-tag good">✓ 中性墨线</span>
+            <svg width="100%" height="94" viewBox="0 0 150 94" style="margin-top:14px;">
+              <line x1="12" y1="18" x2="138" y2="18" stroke="#302833" stroke-opacity="0.14" stroke-width="1"/>
+              <line x1="12" y1="80" x2="138" y2="80" stroke="#302833" stroke-opacity="0.14" stroke-width="1"/>
+              <g transform="translate(39, 17) scale(0.3)">
+                <circle cx="60.7" cy="134" r="52" fill="none" stroke="#302833" stroke-opacity="0.72" stroke-width="5"/>
+                <circle cx="179.5" cy="134" r="52" fill="none" stroke="#302833" stroke-opacity="0.72" stroke-width="5"/>
+                <path fill="#764FD1" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <h3 class="rule-title">2. 线框颜色红线：结构中性，紫线唯一</h3>
+        <p class="rule-desc">禁用彩色发光描边（<code>glow + purple/cyan stroke</code>）。结构线固定为中性梅墨低透（<code>12%–16%</code>），插画主线用墨色 <code>1.5px</code>，品牌紫仅落在唯一激活焦点。</p>
+      </article>
+
+      <!-- Rule 3: Illustration discipline -->
+      <article class="rule-card">
+        <div class="ab-split">
+          <div class="ab-box" style="background:linear-gradient(135deg,#1E1B4B,#4C1D95,#0F172A);">
+            <span class="ab-tag bad">✕ 塑料光斑</span>
+            <svg width="110" height="94" viewBox="0 0 110 94" style="margin-top:12px;">
+              <defs>
+                <radialGradient id="aiOrb" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#38BDF8"/>
+                  <stop offset="50%" stop-color="#A855F7"/>
+                  <stop offset="100%" stop-color="#EC4899"/>
+                </radialGradient>
+              </defs>
+              <circle cx="55" cy="50" r="30" fill="url(#aiOrb)" opacity="0.9"/>
+              <circle cx="34" cy="36" r="14" fill="#38BDF8" opacity="0.35"/>
+              <circle cx="78" cy="64" r="16" fill="#EC4899" opacity="0.35"/>
+            </svg>
+          </div>
+          <div class="ab-box" style="background:#F7F3EE;border:1px solid var(--line);">
+            <span class="ab-tag good">✓ 纯粹构成</span>
+            <svg width="118" height="94" viewBox="0 0 120 94" style="margin-top:12px;">
+              <rect x="16" y="26" width="48" height="48" rx="4" fill="#ECE6DF"/>
+              <g transform="translate(2, 6) scale(0.4)">
+                <path fill="#302833" fill-rule="nonzero" d="M179.5 190Q163.7 190 150.8 182.7Q137.8 175.4 130.3 162.8Q122.7 150.2 122.7 134Q122.7 117.8 130.3 105.2Q137.8 92.6 150.7 85.3Q163.5 78 179.5 78Q195 78 207.8 85.3Q220.7 92.6 228.4 105.2Q236 117.8 236 134Q236 150.2 228.4 162.9Q220.7 175.6 207.8 182.8Q195 190 179.5 190M179.5 166.3Q187.9 166.3 194.6 162.2Q201.3 158.1 205.2 150.8Q209 143.5 209 134Q209 124.7 205.2 117.4Q201.3 110.1 194.6 105.9Q187.9 101.7 179.5 101.7Q170.6 101.7 163.9 105.9Q157.2 110.1 153.3 117.4Q149.5 124.7 149.5 134Q149.5 143.5 153.3 150.8Q157.2 158.1 163.9 162.2Q170.6 166.3 179.5 166.3Z"/>
+                <path fill="#764FD1" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <h3 class="rule-title">3. 插画质感红线：一图一语言，禁混拼</h3>
+        <p class="rule-desc">禁止把发光球体、毛玻璃气泡、彩虹渐变、杂乱 icon 混拼。插画必须有明确的实体材质隐喻（印刷版画 / 哑光卡纸 / 精密墨线），拒绝无根源光晕。</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- PART 2: 3 SYSTEM PROPOSALS -->
+  <section>
+    <div class="sec-head">
+      <h2>二、三套 MiYoo 物料与插画规范提案（请选定主方向）</h2>
+      <span>每套均含「插画范例 + 物料版式 + 线框/容器/色彩硬规范」</span>
+    </div>
+
+    <div class="proposals-grid">
+      <!-- PROPOSAL 1: Editorial Swiss Print -->
+      <article class="prop-card">
+        <div>
+          <span class="prop-badge">方案 01 · SWISS EDITORIAL PRINT</span>
+          <h3 class="prop-title">瑞士印刷编辑风</h3>
+          <p class="prop-sub">极度克制的建筑版画语言：彻底去掉多余圆角盒子，用锐利网格线、实心几何色块与唯一鸢尾紫焦点构图，高级、冷峻、零 AI 味儿。</p>
+        </div>
+
+        <div>
+          <div class="specimen-label">插画范例（双色实心版画 · 无渐变）</div>
+          <div class="specimen-frame" style="background:#F7F3EE;border:1px solid var(--line);height:192px;">
+            <svg width="100%" height="100%" viewBox="0 0 400 192" fill="none">
+              <!-- Swiss hairline grid -->
+              <line x1="24" y1="26" x2="376" y2="26" stroke="#302833" stroke-opacity="0.14"/>
+              <line x1="24" y1="166" x2="376" y2="166" stroke="#302833" stroke-opacity="0.14"/>
+              <line x1="146" y1="26" x2="146" y2="166" stroke="#302833" stroke-opacity="0.1"/>
+              <!-- Architectural flat composition: modular cards -->
+              <rect x="36" y="46" width="90" height="100" fill="#ECE6DF"/>
+              <rect x="50" y="62" width="44" height="8" fill="#302833"/>
+              <rect x="50" y="78" width="62" height="4" fill="#302833" fill-opacity="0.28"/>
+              <rect x="50" y="88" width="52" height="4" fill="#302833" fill-opacity="0.28"/>
+              <rect x="50" y="114" width="62" height="20" fill="#302833"/>
+              <!-- Twin oó editorial sculpture (authentic Plus Jakarta Sans Bold thick-wall o + poised acute) -->
+              <g transform="translate(187, 27) scale(0.62)">
+                <path fill="#302833" fill-rule="nonzero" d="M60.7 190Q45 190 32.1 182.7Q19.1 175.4 11.5 162.8Q4 150.2 4 134Q4 117.8 11.5 105.2Q19.1 92.6 32 85.3Q44.8 78 60.7 78Q76.3 78 89.1 85.3Q102 92.6 109.6 105.2Q117.3 117.8 117.3 134Q117.3 150.2 109.6 162.9Q102 175.6 89.1 182.8Q76.3 190 60.7 190M60.7 166.3Q69.2 166.3 75.9 162.2Q82.6 158.1 86.5 150.8Q90.3 143.5 90.3 134Q90.3 124.7 86.5 117.4Q82.6 110.1 75.9 105.9Q69.2 101.7 60.7 101.7Q51.9 101.7 45.2 105.9Q38.5 110.1 34.6 117.4Q30.8 124.7 30.8 134Q30.8 143.5 34.6 150.8Q38.5 158.1 45.2 162.2Q51.9 166.3 60.7 166.3Z"/>
+                <path fill="#302833" fill-opacity="0.16" fill-rule="nonzero" d="M179.5 190Q163.7 190 150.8 182.7Q137.8 175.4 130.3 162.8Q122.7 150.2 122.7 134Q122.7 117.8 130.3 105.2Q137.8 92.6 150.7 85.3Q163.5 78 179.5 78Q195 78 207.8 85.3Q220.7 92.6 228.4 105.2Q236 117.8 236 134Q236 150.2 228.4 162.9Q220.7 175.6 207.8 182.8Q195 190 179.5 190M179.5 166.3Q187.9 166.3 194.6 162.2Q201.3 158.1 205.2 150.8Q209 143.5 209 134Q209 124.7 205.2 117.4Q201.3 110.1 194.6 105.9Q187.9 101.7 179.5 101.7Q170.6 101.7 163.9 105.9Q157.2 110.1 153.3 117.4Q149.5 124.7 149.5 134Q149.5 143.5 153.3 150.8Q157.2 158.1 163.9 162.2Q170.6 166.3 179.5 166.3Z"/>
+                <path fill="#764FD1" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+              </g>
+              <text x="24" y="19" fill="#302833" fill-opacity="0.5" font-family="ui-monospace,monospace" font-size="9" font-weight="600">FIG.01 · MODULAR ARCHITECTURE</text>
+              <text x="336" y="182" fill="#302833" fill-opacity="0.45" font-family="ui-monospace,monospace" font-size="9">01 / 04</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="spec-table">
+          <span class="spec-k">容器规则</span><span class="spec-v">0–1 层；优先 0px/4px 锐角与 1px 贯穿细线分栏</span>
+          <span class="spec-k">线框层级</span><span class="spec-v">辅助网格 10% 墨线 / 分割线 16% 墨线 / 禁彩色描边</span>
+          <span class="spec-k">投影纪律</span><span class="spec-v">0 阴影（纯平面印刷逻辑，严禁投影堆叠）</span>
+          <span class="spec-k">品牌紫位</span><span class="spec-v">每张画仅 1 处（如 oó 平行斜撇或单枚指示块）</span>
+        </div>
+
+        <div class="tag-row">
+          <span class="tag">零容器套娃</span>
+          <span class="tag">零阴影印刷感</span>
+          <span class="tag">最耐看抗过时</span>
+        </div>
+      </article>
+
+      <!-- PROPOSAL 2: Softfocus Tactile Paper -->
+      <article class="prop-card" style="border-color: rgba(118, 79, 209, 0.34);">
+        <div>
+          <span class="prop-badge" style="background:#764FD1;color:#FFFFFF;">方案 02 · SOFTFOCUS PAPER (RECOMMENDED)</span>
+          <h3 class="prop-title">柔焦纸艺与无边框色阶</h3>
+          <p class="prop-sub">去掉生硬边框线与多余阴影，纯靠暖纸→灰梅→纯白的哑光纸面明度色阶自然分层，搭配「背景柔焦 + 主体锐利」景深构成，最契合 MiYoo 官网与 3D 小生物气质。</p>
+        </div>
+
+        <div>
+          <div class="specimen-label">插画范例（零阴影 · 纯色阶层叠卡纸）</div>
+          <div class="specimen-frame" style="background:#EAE3DA;height:192px;">
+            <svg width="100%" height="100%" viewBox="0 0 400 192" fill="none">
+              <defs>
+                <filter id="softBlur" x="-20%" y="-20%" width="140%" height="140%">
+                  <feGaussianBlur stdDeviation="5"/>
+                </filter>
+              </defs>
+              <!-- Softfocus distant layer (zero shadow, zero hard border) -->
+              <g filter="url(#softBlur)" opacity="0.6">
+                <circle cx="110" cy="112" r="46" fill="#D5CBE8"/>
+                <circle cx="290" cy="78" r="38" fill="#DED6CB"/>
+              </g>
+              <!-- Mid tonal matte card (borderless, zero shadow) -->
+              <rect x="44" y="42" width="148" height="108" rx="22" fill="#F7F3EE"/>
+              <rect x="64" y="64" width="66" height="10" rx="5" fill="#302833" fill-opacity="0.82"/>
+              <rect x="64" y="84" width="104" height="7" rx="3.5" fill="#302833" fill-opacity="0.18"/>
+              <rect x="64" y="98" width="82" height="7" rx="3.5" fill="#302833" fill-opacity="0.14"/>
+              <rect x="64" y="118" width="46" height="16" rx="8" fill="#ECE6DF"/>
+              <!-- Foreground sharp focal oó paper-cut emblem (authentic Plus Jakarta Sans Bold o + poised acute) -->
+              <rect x="206" y="34" width="150" height="124" rx="24" fill="#FFFFFF"/>
+              <g transform="translate(223.4, 42) scale(0.48)">
+                <path fill="#302833" fill-rule="nonzero" d="M60.7 190Q45 190 32.1 182.7Q19.1 175.4 11.5 162.8Q4 150.2 4 134Q4 117.8 11.5 105.2Q19.1 92.6 32 85.3Q44.8 78 60.7 78Q76.3 78 89.1 85.3Q102 92.6 109.6 105.2Q117.3 117.8 117.3 134Q117.3 150.2 109.6 162.9Q102 175.6 89.1 182.8Q76.3 190 60.7 190M60.7 166.3Q69.2 166.3 75.9 162.2Q82.6 158.1 86.5 150.8Q90.3 143.5 90.3 134Q90.3 124.7 86.5 117.4Q82.6 110.1 75.9 105.9Q69.2 101.7 60.7 101.7Q51.9 101.7 45.2 105.9Q38.5 110.1 34.6 117.4Q30.8 124.7 30.8 134Q30.8 143.5 34.6 150.8Q38.5 158.1 45.2 162.2Q51.9 166.3 60.7 166.3Z"/>
+                <path fill="#302833" fill-rule="nonzero" d="M179.5 190Q163.7 190 150.8 182.7Q137.8 175.4 130.3 162.8Q122.7 150.2 122.7 134Q122.7 117.8 130.3 105.2Q137.8 92.6 150.7 85.3Q163.5 78 179.5 78Q195 78 207.8 85.3Q220.7 92.6 228.4 105.2Q236 117.8 236 134Q236 150.2 228.4 162.9Q220.7 175.6 207.8 182.8Q195 190 179.5 190M179.5 166.3Q187.9 166.3 194.6 162.2Q201.3 158.1 205.2 150.8Q209 143.5 209 134Q209 124.7 205.2 117.4Q201.3 110.1 194.6 105.9Q187.9 101.7 179.5 101.7Q170.6 101.7 163.9 105.9Q157.2 110.1 153.3 117.4Q149.5 124.7 149.5 134Q149.5 143.5 153.3 150.8Q157.2 158.1 163.9 162.2Q170.6 166.3 179.5 166.3Z"/>
+                <path fill="#764FD1" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+
+        <div class="spec-table">
+          <span class="spec-k">容器规则</span><span class="spec-v">无边框纯色阶分层（暖纸 / 灰梅 / 纯白），同心圆角 24/16/8px</span>
+          <span class="spec-k">线框层级</span><span class="spec-v">默认 0px 无描边；靠明度差清晰拉开前后景</span>
+          <span class="spec-k">投影纪律</span><span class="spec-v">尽量不用阴影（0 shadow，杜绝脏灰阴影）</span>
+          <span class="spec-k">品牌紫位</span><span class="spec-v">仅用于前景聚焦点（斜撇 / 主操作），背景只用极淡灰紫</span>
+        </div>
+
+        <div class="tag-row">
+          <span class="tag">零边框零阴影</span>
+          <span class="tag">与首页丝绸/3D 统一</span>
+          <span class="tag">温润呼吸感</span>
+        </div>
+      </article>
+
+      <!-- PROPOSAL 3: Technical Ink Drafting -->
+      <article class="prop-card">
+        <div>
+          <span class="prop-badge">方案 03 · TECHNICAL INK DRAFTING</span>
+          <h3 class="prop-title">精密墨线与工程蓝图风</h3>
+          <p class="prop-sub">承袭首页 <code>MiYoó Design</code> 蓝图字标的工程手稿基因：开放式画布 + 角落 L 型裁切标 + 单重等粗 <code>1.5px</code> 墨线解剖，理性、极客、专业组件库气质。</p>
+        </div>
+
+        <div>
+          <div class="specimen-label">插画范例（等粗单色墨线 + 零阴影锚点）</div>
+          <div class="specimen-frame" style="background:#181320;height:192px;">
+            <svg width="100%" height="100%" viewBox="0 0 400 192" fill="none">
+              <!-- Open canvas L-crop marks instead of closed boxes -->
+              <path d="M22 36 L22 20 L38 20 M378 36 L378 20 L362 20 M22 156 L22 172 L38 172 M378 156 L378 172 L362 172" stroke="#F7F3EE" stroke-opacity="0.3" stroke-width="1.2"/>
+              <!-- Monoline 1.5px UI blueprint anatomy -->
+              <rect x="46" y="48" width="122" height="96" rx="12" stroke="#F7F3EE" stroke-opacity="0.72" stroke-width="1.5"/>
+              <line x1="46" y1="74" x2="168" y2="74" stroke="#F7F3EE" stroke-opacity="0.24" stroke-width="1"/>
+              <circle cx="62" cy="61" r="3" fill="#F7F3EE" fill-opacity="0.5"/>
+              <circle cx="74" cy="61" r="3" fill="#B091E2"/>
+              <rect x="60" y="88" width="54" height="14" rx="7" stroke="#F7F3EE" stroke-opacity="0.45" stroke-width="1.2"/>
+              <rect x="60" y="112" width="92" height="18" rx="6" fill="#F7F3EE" fill-opacity="0.08" stroke="#B091E2" stroke-width="1.2" stroke-dasharray="4 2"/>
+              <!-- Connector dimension line -->
+              <line x1="168" y1="96" x2="218" y2="96" stroke="#B091E2" stroke-opacity="0.55" stroke-width="1" stroke-dasharray="3 3"/>
+              <rect x="216" y="93.5" width="5" height="5" fill="#B091E2"/>
+              <!-- oó monoline drafting diagram (upright inner ovals + poised acute) -->
+              <g transform="translate(229, 36) scale(0.54)">
+                <circle cx="60.7" cy="134" r="56" stroke="#F7F3EE" stroke-opacity="0.82" stroke-width="2.8"/>
+                <ellipse cx="60.7" cy="134" rx="29.8" ry="32.3" stroke="#F7F3EE" stroke-opacity="0.32" stroke-width="2.2" stroke-dasharray="5.5 5.5"/>
+                <circle cx="179.5" cy="134" r="56" stroke="#B091E2" stroke-width="2.8" stroke-dasharray="9 5.5"/>
+                <ellipse cx="179.5" cy="134" rx="29.8" ry="32.3" stroke="#B091E2" stroke-opacity="0.5" stroke-width="2.2"/>
+                <path fill="#B091E2" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+              </g>
+              <text x="46" y="38" fill="#F7F3EE" fill-opacity="0.48" font-family="ui-monospace,monospace" font-size="9">SPEC // 1.5PX MONOLINE</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="spec-table">
+          <span class="spec-k">容器规则</span><span class="spec-v">开放画布 + 四角 L 型裁切标，淘汰封闭圆角大盒</span>
+          <span class="spec-k">线框层级</span><span class="spec-v">严格三档：辅助虚线 1px / 主墨线 1.5px / 实心锚点 5×5</span>
+          <span class="spec-k">投影纪律</span><span class="spec-v">0 阴影、0 发光（绝对禁止霓虹光晕）</span>
+          <span class="spec-k">品牌紫位</span><span class="spec-v">仅标示「选中态 / 虚线轮廓 / 尺寸节点」，其余全单色</span>
+        </div>
+
+        <div class="tag-row">
+          <span class="tag">工程精密感</span>
+          <span class="tag">与首页蓝图字标呼应</span>
+          <span class="tag">极适文档/技术图</span>
+        </div>
+      </article>
+    </div>
+  </section>
+</div>
+</body>
+</html>

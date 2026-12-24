@@ -3,8 +3,11 @@
 // @vitest-environment jsdom
 
 import {useRef} from 'react';
+import {hydrateRoot} from 'react-dom/client';
+import {renderToString} from 'react-dom/server';
 import {act, render} from '@testing-library/react';
 import {afterEach, beforeEach, describe, expect, it, vi} from 'vitest';
+import {HeaderHeightSeed} from '../components/HeaderHeightSeed';
 import {useAppShellHeaderHeight} from '../lib/useAppShellHeaderHeight';
 
 const HEADER_HEIGHT_VAR = '--appshell-header-height';
@@ -93,5 +96,44 @@ describe('useAppShellHeaderHeight', () => {
     render(<Nav />);
     expect(readHeaderHeightVar()).toBe('');
     expect(notifyResize).toBeNull();
+  });
+});
+
+describe('HeaderHeightSeed', () => {
+  it('emits the inline style and script during SSR', () => {
+    const html = renderToString(<HeaderHeightSeed />);
+    expect(html).toContain('<style></style>');
+    expect(html).toContain('<script>');
+    expect(html).toContain(HEADER_HEIGHT_VAR);
+  });
+
+  it('skips rendering the script on client-only mounts without console errors', () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const {container} = render(<HeaderHeightSeed />);
+    expect(container.querySelector('script')).toBeNull();
+    expect(container.querySelector('style')).toBeNull();
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it('hydrates SSR markup without errors and clears the seed afterward', () => {
+    const errorSpy = vi.spyOn(console, 'error').mockImplementation(() => {});
+    const container = document.createElement('div');
+    container.innerHTML = renderToString(<HeaderHeightSeed />);
+    document.body.appendChild(container);
+
+    let root: ReturnType<typeof hydrateRoot> | undefined;
+    try {
+      act(() => {
+        root = hydrateRoot(container, <HeaderHeightSeed />);
+      });
+      expect(errorSpy).not.toHaveBeenCalled();
+      expect(container.querySelector('script')).toBeNull();
+      expect(container.querySelector('style')).toBeNull();
+    } finally {
+      act(() => {
+        root?.unmount();
+      });
+      container.remove();
+    }
   });
 });

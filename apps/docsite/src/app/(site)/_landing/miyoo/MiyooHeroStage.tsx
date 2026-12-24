@@ -18,6 +18,7 @@ import React, {
   use,
   useCallback,
   useEffect,
+  useLayoutEffect,
   useRef,
   useState,
   type ReactNode,
@@ -29,6 +30,7 @@ import {useThemeMode} from '../../../providers';
 import {
   BlurRevealText,
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
@@ -286,7 +288,72 @@ export function MiyooHeroContentBody({
 }) {
   const {locale, t} = useLocale();
   const isZh = locale === 'zh-CN';
+  const reduced = useReducedMotion();
   const [copied, setCopied] = useState(false);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  const chipRef = useRef<HTMLSpanElement | null>(null);
+  const idleLayerRef = useRef<HTMLSpanElement | null>(null);
+  const copiedLayerRef = useRef<HTMLSpanElement | null>(null);
+  const chipTargetW = useMotionValue(0);
+  const chipSpringW = useSpring(chipTargetW, {
+    stiffness: 420,
+    damping: 32,
+    mass: 0.72,
+  });
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
+  useEffect(() => {
+    const unsubscribe = chipSpringW.on('change', width => {
+      const el = chipRef.current;
+      if (el && width > 1) {
+        el.style.width = `${width.toFixed(2)}px`;
+      }
+    });
+    return unsubscribe;
+  }, [chipSpringW]);
+
+  useLayoutEffect(() => {
+    const measureAndSync = (instant: boolean) => {
+      const activeEl = copied ? copiedLayerRef.current : idleLayerRef.current;
+      const chipEl = chipRef.current;
+      if (!activeEl || !chipEl) {
+        return;
+      }
+      const nextW = Math.ceil(activeEl.offsetWidth);
+      if (nextW <= 0) {
+        return;
+      }
+      if (instant || reduced || chipTargetW.get() <= 0) {
+        chipTargetW.set(nextW);
+        chipSpringW.set(nextW);
+        chipEl.style.width = `${nextW}px`;
+      } else {
+        chipTargetW.set(nextW);
+      }
+    };
+
+    measureAndSync(false);
+
+    let cancelled = false;
+    if (typeof document !== 'undefined' && document.fonts?.ready) {
+      document.fonts.ready.then(() => {
+        if (!cancelled) {
+          measureAndSync(true);
+        }
+      });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [copied, isZh, reduced, chipTargetW, chipSpringW]);
 
   const copyCommand = useCallback(() => {
     const cmd = 'pnpm add @zhoujieh/miyoo-design';
@@ -294,14 +361,20 @@ export function MiyooHeroContentBody({
       navigator.clipboard.writeText(cmd).catch(() => {});
     }
     setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    if (copyTimerRef.current) {
+      clearTimeout(copyTimerRef.current);
+    }
+    copyTimerRef.current = setTimeout(() => {
+      setCopied(false);
+      copyTimerRef.current = null;
+    }, 1800);
   }, []);
 
-  const lead = isZh ? '始于柔焦，' : 'Start soft,';
-  const emphasis = isZh ? '落于真实产品。' : 'ship in focus.';
+  const lead = isZh ? '面向真实产品' : 'One design base';
+  const emphasis = isZh ? '让设计持续复用' : 'built for real products';
   const subtitle = isZh
-    ? '沉淀自微柚相册与 UX Canvas 的生产级设计系统，一套主题、组件与品牌资产。'
-    : 'A production design system powering MiYoo Album and UX Canvas — unified themes, components, and brand craft.';
+    ? '基于 Astryx 0.7.28 与 React 19 的开源设计系统，统一维护微柚相册与 UX Canvas 的主题、组件与品牌资产。'
+    : 'Open-source themes, components, and workbench primitives built on Astryx 0.7.28 and React 19 — shared by MiYoo Album and UX Canvas.';
 
   return (
     <div className={css.heroInnerLayout}>
@@ -352,20 +425,102 @@ export function MiyooHeroContentBody({
           </span>
         </Link>
 
-        <button
+        <motion.button
           type="button"
           onClick={copyCommand}
+          whileTap={reduced ? undefined : {scale: 0.985}}
+          transition={{type: 'spring', stiffness: 520, damping: 30}}
           className={css.heroQuietCopyBtn}
+          data-copied={copied ? 'true' : 'false'}
           aria-label={
             isZh
               ? '复制安装命令 pnpm add @zhoujieh/miyoo-design'
               : 'Copy install command pnpm add @zhoujieh/miyoo-design'
           }>
-          <code>pnpm add @zhoujieh/miyoo-design</code>
-          <span className={css.heroQuietCopyState}>
-            {copied ? (isZh ? '已复制' : 'Copied') : isZh ? '复制' : 'Copy'}
+          <span className={css.heroQuietCopyPrompt} aria-hidden="true">
+            $
           </span>
-        </button>
+          <code>pnpm add @zhoujieh/miyoo-design</code>
+          <span
+            ref={chipRef}
+            className={css.heroQuietCopyState}
+            data-copied={copied ? 'true' : 'false'}>
+            <motion.span
+              className={css.heroQuietCopyLayer}
+              initial={false}
+              animate={
+                reduced
+                  ? {opacity: copied ? 0 : 1}
+                  : {
+                      opacity: copied ? 0 : 1,
+                      y: copied ? -7 : 0,
+                      scale: copied ? 0.9 : 1,
+                      filter: copied ? 'blur(3px)' : 'blur(0px)',
+                    }
+              }
+              transition={{type: 'spring', stiffness: 460, damping: 32}}
+              aria-hidden={copied}>
+              <span ref={idleLayerRef} className={css.heroQuietCopyInner}>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true">
+                  <rect
+                    x="5.5"
+                    y="5.5"
+                    width="8"
+                    height="8"
+                    rx="1.8"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                  />
+                  <path
+                    d="M10.5 5.5V3.8C10.5 2.80589 9.69411 2 8.7 2H3.8C2.80589 2 2 2.80589 2 3.8V8.7C2 9.69411 2.80589 10.5 3.8 10.5H5.5"
+                    stroke="currentColor"
+                    strokeWidth="1.5"
+                    strokeLinecap="round"
+                  />
+                </svg>
+                <span>{isZh ? '复制' : 'Copy'}</span>
+              </span>
+            </motion.span>
+            <motion.span
+              className={css.heroQuietCopyLayer}
+              initial={false}
+              animate={
+                reduced
+                  ? {opacity: copied ? 1 : 0}
+                  : {
+                      opacity: copied ? 1 : 0,
+                      y: copied ? 0 : 7,
+                      scale: copied ? 1 : 0.9,
+                      filter: copied ? 'blur(0px)' : 'blur(3px)',
+                    }
+              }
+              transition={{type: 'spring', stiffness: 460, damping: 32}}
+              aria-hidden={!copied}>
+              <span ref={copiedLayerRef} className={css.heroQuietCopyInner}>
+                <svg
+                  width="12"
+                  height="12"
+                  viewBox="0 0 16 16"
+                  fill="none"
+                  aria-hidden="true">
+                  <path
+                    d="M3.2 8.4L6.5 11.7L12.8 4.6"
+                    stroke="currentColor"
+                    strokeWidth="1.8"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  />
+                </svg>
+                <span>{isZh ? '已复制' : 'Copied'}</span>
+              </span>
+            </motion.span>
+          </span>
+        </motion.button>
       </motion.div>
     </div>
   );

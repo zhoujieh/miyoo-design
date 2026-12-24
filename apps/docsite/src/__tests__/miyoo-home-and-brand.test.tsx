@@ -104,9 +104,9 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     expect(html).toContain('data-silk-shader="hero"');
     expect(html).toContain('data-silk-shader="closing"');
     expect(html).toContain('miyoo-spring-stroke');
-    expect(html).toContain('多端风格，');
-    expect(html).toContain('从主题令牌');
-    expect(html).toContain('品牌色盘已锁定');
+    expect(html).toContain('两种气质');
+    expect(html).toContain('从单一主题源');
+    expect(html).toContain('品牌与主题色盘');
     for (const primitive of ALL_EIGHT_PRIMITIVES) {
       expect(html).toContain(primitive);
     }
@@ -127,11 +127,14 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     );
 
     expect(homeEn).toContain('MiYoo Album');
-    expect(homeEn).toContain('soft,');
-    expect(homeEn).toContain('Every surface,');
-    expect(homeEn).toContain('From theme token');
-    expect(homeEn).toContain('Brand kit locked');
-    expect(homeEn).toContain('Bring the next');
+    expect(homeEn).toContain('base');
+    expect(homeEn).toContain('Two products');
+    expect(homeEn).toContain('Single theme source');
+    expect(homeEn).toContain('Brand &amp; theme ramp');
+    expect(homeEn).toContain('Start your next release');
+    expect(homeEn).not.toContain('Start soft');
+    expect(homeEn).not.toContain('ship in focus');
+    expect(homeEn).not.toContain('into focus');
     expect(homeEn).not.toContain('微柚相册');
     expect(homeEn).not.toContain('微购');
     expect(homeEn).not.toMatch(/[\u4e00-\u9fff]/);

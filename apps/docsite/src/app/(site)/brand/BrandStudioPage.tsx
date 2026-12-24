@@ -3,12 +3,10 @@
 'use client';
 
 /**
- * Standalone `/brand` column — MiYoo Brand Visual Identity & Asset Studio.
- *
- * Isolates full brand foundations, C1 custom logotypes, +7% container optical
- * calibration, Iris Balanced WCAG tokens, in-product grayscale spring
- * `MiyooAvatar`, and external Blender Cycles 24fps 3D `Logo Buddy` stickers
- * out of the product homepage while keeping everything interactive & downloadable.
+ * `/brand` — MiYoo Brand Monograph & Open Asset Library.
+ * Open Swiss editorial layout with zero card-in-card nesting, zero local
+ * light/dark switches (everything follows the global site theme automatically),
+ * and full programmatic access via `/brand/manifest.json` and `/mcp/brand`.
  */
 
 import React, {useCallback, useState} from 'react';
@@ -19,127 +17,23 @@ import {
   MIYOO_EXPRESSIONS,
   type MiyooExpression,
 } from '../../../components/miyooAvatarPresets';
-import {BlurRevealText, motion} from '../../../lib/motionRuntime';
+import {
+  AnimatePresence,
+  BlurRevealText,
+  motion,
+} from '../../../lib/motionRuntime';
+import {
+  BRAND_SWATCHES,
+  COLLATERAL_ASSETS,
+  CONTAINER_ASSETS,
+  DOWNLOAD_INDEX_GROUPS,
+  LOGO_LIBRARY,
+  PRODUCT_ILLUSTRATIONS,
+  STICKER_ITEMS,
+  SUPERGRAPHIC_ITEMS,
+  type LogoCategory,
+} from './brandAssets';
 import css from './brandStudio.module.css';
-
-interface BrandSwatch {
-  nameZh: string;
-  nameEn: string;
-  token: string;
-  hex: string;
-  textHex: string;
-  contrastLabel: string;
-}
-
-const BRAND_SWATCHES: readonly BrandSwatch[] = [
-  {
-    nameZh: '灵动鸢尾紫 · 主色',
-    nameEn: 'Iris Primary',
-    token: '--miyoo-iris-primary',
-    hex: '#764FD1',
-    textHex: '#FFFFFF',
-    contrastLabel: 'AA 5.56:1 on White',
-  },
-  {
-    nameZh: '柔雾鸢尾 · 浅调',
-    nameEn: 'Iris Soft',
-    token: '--miyoo-iris-soft',
-    hex: '#B091E2',
-    textHex: '#221C26',
-    contrastLabel: 'AAA 7.42:1 on Dark Plum',
-  },
-  {
-    nameZh: '深邃鸢尾 · 正文强调',
-    nameEn: 'Iris Deep Text',
-    token: '--miyoo-iris-deep',
-    hex: '#522E9E',
-    textHex: '#FFFFFF',
-    contrastLabel: 'AAA 8.91:1 on Paper',
-  },
-  {
-    nameZh: '暖宣纸白 · 浅色基底',
-    nameEn: 'Warm Paper',
-    token: '--miyoo-bg-paper',
-    hex: '#F7F3EE',
-    textHex: '#302833',
-    contrastLabel: 'AAA 12.6:1 with Plum Ink',
-  },
-  {
-    nameZh: '柔焦灰梅 · 色阶容器',
-    nameEn: 'Tonal Muted',
-    token: '--miyoo-surface-tonal',
-    hex: '#ECE6DF',
-    textHex: '#302833',
-    contrastLabel: 'AAA 11.2:1 with Plum Ink',
-  },
-  {
-    nameZh: '深梅墨黑 · 主文字色',
-    nameEn: 'Plum Ink',
-    token: '--miyoo-ink-primary',
-    hex: '#302833',
-    textHex: '#F7F3EE',
-    contrastLabel: 'AAA 12.6:1 Primary Ink',
-  },
-  {
-    nameZh: '曜石暗梅 · 深色基底',
-    nameEn: 'Obsidian Plum',
-    token: '--miyoo-bg-obsidian',
-    hex: '#110E15',
-    textHex: '#F7F3EE',
-    contrastLabel: 'AAA 16.4:1 Dark Base',
-  },
-  {
-    nameZh: '夜梅容器 · 深色层叠',
-    nameEn: 'Night Plum Surface',
-    token: '--miyoo-surface-night',
-    hex: '#1C1722',
-    textHex: '#F7F3EE',
-    contrastLabel: 'AAA 14.3:1 Dark Surface',
-  },
-];
-
-const STICKER_ITEMS = [
-  {
-    file: '/brand/stickers/logo-buddy-01-ok.webp',
-    zh: '01 · 收到 OK',
-    en: '01 · OK',
-  },
-  {
-    file: '/brand/stickers/logo-buddy-02-idea.webp',
-    zh: '02 · 灵感闪现',
-    en: '02 · Idea',
-  },
-  {
-    file: '/brand/stickers/logo-buddy-03-focus.webp',
-    zh: '03 · 专注打磨',
-    en: '03 · Focus',
-  },
-  {
-    file: '/brand/stickers/logo-buddy-04-ship.webp',
-    zh: '04 · 顺利发版',
-    en: '04 · Ship',
-  },
-  {
-    file: '/brand/stickers/logo-buddy-05-thanks.webp',
-    zh: '05 · 感谢支持',
-    en: '05 · Thanks',
-  },
-  {
-    file: '/brand/stickers/logo-buddy-06-thinking.webp',
-    zh: '06 · 深度思考',
-    en: '06 · Thinking',
-  },
-  {
-    file: '/brand/stickers/logo-buddy-07-dizzy.webp',
-    zh: '07 · 头晕过载',
-    en: '07 · Dizzy',
-  },
-  {
-    file: '/brand/stickers/logo-buddy-08-recharge.webp',
-    zh: '08 · 满电续航',
-    en: '08 · Recharge',
-  },
-] as const;
 
 const EXPRESSION_LIST: readonly MiyooExpression[] = [
   'idle',
@@ -152,483 +46,733 @@ const EXPRESSION_LIST: readonly MiyooExpression[] = [
   'sleep',
 ];
 
+const LOGO_TABS: ReadonlyArray<{
+  id: LogoCategory;
+  zh: string;
+  en: string;
+}> = [
+  {id: 'horizontal', zh: '横排组合', en: 'Horizontal'},
+  {id: 'vertical', zh: '竖排组合', en: 'Vertical'},
+  {id: 'wordmark', zh: '独立字标', en: 'Wordmarks'},
+  {id: 'endorsement', zh: '背书与联名', en: 'Endorsements'},
+];
+
+const MCP_SNIPPET = `POST /mcp/brand
+{
+  "jsonrpc": "2.0",
+  "id": 1,
+  "method": "tools/call",
+  "params": {
+    "name": "brand_get",
+    "arguments": {
+      "id": "mark-primary",
+      "variant": "plum",
+      "inlineSvg": true
+    }
+  }
+}`;
+
+function basename(path: string): string {
+  const parts = path.split('/');
+  return parts[parts.length - 1] ?? path;
+}
+
 export function BrandStudioPage() {
   const {locale} = useLocale();
   const {mode} = useThemeMode();
   const isZh = locale === 'zh-CN';
+  const isDark = mode === 'dark';
 
-  const [logoSurfaceDark, setLogoSurfaceDark] = useState(false);
+  const [logoTab, setLogoTab] = useState<LogoCategory>('horizontal');
   const [opticalLifted, setOpticalLifted] = useState(true);
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
+  const [copiedMcp, setCopiedMcp] = useState(false);
   const [avatarExpr, setAvatarExpr] = useState<MiyooExpression>('idle');
-  const [avatarDark, setAvatarDark] = useState(mode === 'dark');
 
-  const copySwatch = useCallback((hex: string) => {
+  const copyText = useCallback((value: string, onDone: () => void) => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
-      navigator.clipboard.writeText(hex).catch(() => {});
+      navigator.clipboard.writeText(value).catch(() => {});
     }
-    setCopiedHex(hex);
-    setTimeout(() => {
-      setCopiedHex(curr => (curr === hex ? null : curr));
-    }, 1600);
+    onDone();
   }, []);
 
-  const logoBg = logoSurfaceDark ? '#191420' : '#FFFFFF';
-  const logoInk = logoSurfaceDark ? '#F7F3EE' : '#302833';
+  const copySwatch = useCallback(
+    (hex: string) => {
+      copyText(hex, () => {
+        setCopiedHex(hex);
+        setTimeout(() => {
+          setCopiedHex(curr => (curr === hex ? null : curr));
+        }, 1500);
+      });
+    },
+    [copyText],
+  );
+
+  const visibleLogos = LOGO_LIBRARY.filter(item => item.category === logoTab);
+  const flatDownloads = DOWNLOAD_INDEX_GROUPS.flatMap(group =>
+    group.items.map(item => ({
+      ...item,
+      category: isZh ? group.titleZh : group.titleEn,
+    })),
+  );
 
   return (
     <div className={css.pageWrap}>
-      {/* Hero Header */}
-      <header className={css.heroBanner}>
-        <div className={css.topRightNotchBadge}>
-          <span className={css.irisDot} aria-hidden="true" />
-          <span>
-            {isZh
-              ? '品牌视觉规范 v1.0 · 定稿'
-              : 'Brand VI System v1.0 · Finalized'}
-          </span>
+      {/* Open Editorial Masthead */}
+      <header className={css.masthead}>
+        <div className={css.mastheadTop}>
+          <h1 className={css.heroTitle}>
+            <span className={css.heroLine}>
+              <BlurRevealText
+                lead={isZh ? '专业而克制的识别' : 'Rational in marks'}
+              />
+            </span>
+            <span className={`${css.heroLine} ${css.heroMuted}`}>
+              <BlurRevealText
+                lead={isZh ? '温润而灵动的表达' : 'warm in character'}
+              />
+            </span>
+          </h1>
+
+          <div className={css.mastheadMeta}>
+            <div className={css.metaRow}>
+              <span>{isZh ? '规范版本' : 'Edition'}</span>
+              <strong>
+                {isZh
+                  ? '品牌视觉规范 v1.0 · 定稿'
+                  : 'Brand VI System v1.0 · Finalized'}
+              </strong>
+            </div>
+            <div className={css.metaRow}>
+              <span>{isZh ? '资产清单' : 'Manifest'}</span>
+              <strong>/brand/manifest.json</strong>
+            </div>
+            <div className={css.metaRow}>
+              <span>{isZh ? '调用端点' : 'MCP Endpoint'}</span>
+              <strong>/mcp/brand</strong>
+            </div>
+          </div>
         </div>
 
-        <span className={css.eyebrowPill}>
-          <span className={css.irisDot} aria-hidden="true" />
-          {isZh
-            ? '米由设计 · 独立品牌视觉体系'
-            : 'MiYoo · Brand Visual Identity'}
-        </span>
+        <div className={css.hairline} />
 
-        <h1 className={css.heroTitle}>
-          <BlurRevealText
-            lead={isZh ? '专业而克制的识别，' : 'Rational precision in marks,'}
-            emphasis={isZh ? '温润而灵动的表达。' : 'warm character in motion.'}
-            emphasisClassName={css.heroEmphasis}
-          />
-        </h1>
+        <div className={css.mastheadSub}>
+          <p className={css.heroLead}>
+            {isZh
+              ? '米由设计（MiYoo）是独立设计品牌与设计系统载体，涵盖视觉识别、数字产品体验与可复用资产。母品牌主色与旗下微柚相册（miyooTheme）、MiYoo UX Canvas（canvasTheme）的界面主题保持解耦，全部定稿资源已开放下载与 MCP 调用。'
+              : 'MiYoo is an independent design brand and design-system studio spanning visual identity, product experience, and reusable assets. Mother-brand color stays decoupled from MiYoo Album (miyooTheme) and MiYoo UX Canvas (canvasTheme), with every asset open for download and MCP access.'}
+          </p>
 
-        <p className={css.heroLead}>
-          {isZh
-            ? '米由设计（MiYoo）是独立设计品牌与设计系统资产载体。母品牌主色（灵动鸢尾紫）与旗下微柚相册（miyooTheme）、MiYoo UX Canvas（canvasTheme）的业务界面主题相互独立，不强行合并或替换各自产品语义。'
-            : 'MiYoo is an independent design brand and design-system studio. Mother-brand identity (Iris Balanced) stays cleanly decoupled from product UI themes like MiYoo Album (miyooTheme) and MiYoo UX Canvas (canvasTheme).'}
-        </p>
-
-        <nav
-          className={css.quickAnchorBar}
-          aria-label={isZh ? '品牌栏目快速跳转' : 'Brand studio sections'}>
-          <a href="#assets" className={css.anchorPill}>
-            {isZh ? '01 标识与字标' : '01 Marks & Logotypes'}
-          </a>
-          <a href="#colors" className={css.anchorPill}>
-            {isZh ? '02 母品牌色盘' : '02 Color Tokens'}
-          </a>
-          <a href="#dual-track" className={css.anchorPill}>
-            {isZh ? '03 内外双轨形象' : '03 Dual-Track IP & Avatar'}
-          </a>
-          <a href="#guardrails" className={css.anchorPill}>
-            {isZh ? '04 视觉红线' : '04 Guardrails'}
-          </a>
-        </nav>
+          <nav
+            className={css.indexNav}
+            aria-label={isZh ? '品牌章节目录' : 'Brand sections'}>
+            <a href="#story" className={css.indexLink}>
+              {isZh ? '背景故事' : 'Story'}
+            </a>
+            <a href="#marks" className={css.indexLink}>
+              {isZh ? '标识与字标' : 'Marks'}
+            </a>
+            <a href="#colors" className={css.indexLink}>
+              {isZh ? '色彩系统' : 'Color'}
+            </a>
+            <a href="#applications" className={css.indexLink}>
+              {isZh ? '应用延展' : 'Applications'}
+            </a>
+            <a href="#avatar-ip" className={css.indexLink}>
+              {isZh ? '形象与 3D' : 'Character'}
+            </a>
+            <a href="#supergraphics" className={css.indexLink}>
+              {isZh ? '辅助图形' : 'Supergraphics'}
+            </a>
+            <a href="#access" className={css.indexLink}>
+              {isZh ? 'MCP 与下载' : 'MCP & Files'}
+            </a>
+          </nav>
+        </div>
       </header>
 
-      {/* 01. Graphic Mark, C1 Logotypes & +7% Optical Lift */}
-      <section id="assets" className={css.sectionBlock}>
-        <div className={css.sectionTopBar}>
-          <div>
-            <h2 className={css.sectionTitle}>
-              {isZh
-                ? '01 · 图形母版、定制字标与光学重心校准'
-                : '01 · Graphic Mark, C1 Logotypes & Optical Lift'}
-            </h2>
-            <p className={css.sectionDesc}>
-              {isZh
-                ? '中英文分别建立独立组合标（严禁中英并排混锁）：中文沿用定制 C1 雕版骨力人文体，英文全面定稿为 Plus Jakarta Sans Bold (700) 几何无衬线体（-0.05em 字距），全部以零字体依赖的纯矢量轮廓交付。'
-                : 'Chinese and English lockups stand independently (never locked together): English logotypes are set in Plus Jakarta Sans Bold (700, -0.05em tracking) while Chinese stays custom C1 humanist, all delivered as pure zero-font-dependency SVG paths.'}
-            </p>
-          </div>
-
-          <div className={css.segmentedBar}>
-            {[
-              {dark: false, label: isZh ? '浅色衬底' : 'Paper Light'},
-              {dark: true, label: isZh ? '深色反白' : 'Obsidian Dark'},
-            ].map(opt => (
-              <button
-                key={String(opt.dark)}
-                type="button"
-                onClick={() => setLogoSurfaceDark(opt.dark)}
-                className={`${css.segBtn} ${logoSurfaceDark === opt.dark ? css.segBtnActive : ''}`}>
-                {logoSurfaceDark === opt.dark ? (
-                  <motion.span
-                    layoutId="brand-logo-bg-pill"
-                    className={css.segPillBg}
-                  />
-                ) : null}
-                {opt.label}
-              </button>
-            ))}
-          </div>
+      {/* Brand Origin & Story */}
+      <section id="story" className={css.editorialSection}>
+        <div className={`${css.sectionRail} ${css.sectionRailSticky}`}>
+          <h2 className={css.sectionTitle}>
+            {isZh ? '品牌背景与故事' : 'Origin & Positioning'}
+          </h2>
+          <p className={css.sectionLead}>
+            {isZh
+              ? '正式名称为「米由设计」，英文品牌名为 MiYoo，设计系统与官网展示名为 MiYoo Design。'
+              : 'MiYoo names the independent brand; MiYoo Design names the open-source design system and site.'}
+          </p>
         </div>
 
-        <div className={css.logoThreeGrid}>
-          {/* Graphic Mark */}
-          <article className={css.tonalCard}>
-            <div
-              className={css.logoCanvas}
-              style={{backgroundColor: logoBg, color: logoInk}}>
-              <span
-                aria-label={isZh ? '米由图形母版' : 'MiYoo Graphic Mark'}
-                className="miyoo-brand-mark"
-                style={{width: 68, height: 68}}
-              />
+        <div className={css.sectionBody}>
+          <div className={css.etymologyList}>
+            <div className={css.etymologyRow}>
+              <span className={css.etymologyGlyph}>yoo</span>
+              <p className={css.etymologyText}>
+                {isZh
+                  ? '指向连续、循环与连接，呼应胶囊图形的曲线张力与字母之间的节奏感。'
+                  : 'Echoes continuity, loops, and connection across the curved mark geometry and typographic rhythm.'}
+              </p>
             </div>
-            <div className={css.cardMetaRow}>
-              <div>
-                <div style={{fontWeight: 600, fontSize: 15}}>
-                  {isZh ? '图形母版 · 3 层语义' : 'Graphic Mark Master'}
-                </div>
-                <div
-                  style={{fontSize: 12.5, color: 'var(--miyoo-ink-secondary)'}}>
-                  {isZh
-                    ? '倾斜双孔胶囊 + 右上 -44.6° 二声调短撇'
-                    : 'Dual-viewport capsule + -44.6° tone slash'}
-                </div>
-              </div>
-              <a
-                href="/miyoo-mark.svg"
-                download="miyoo-mark.svg"
-                className={css.downloadLink}>
-                SVG ↓
-              </a>
+            <div className={css.etymologyRow}>
+              <span className={css.etymologyGlyph}>
+                {isZh ? '由' : 'origin'}
+              </span>
+              <p className={css.etymologyText}>
+                {isZh
+                  ? '关联来源、结构、秩序与生长，记录体验方案如何从具体产品中沉淀为可复用的系统。'
+                  : 'Stands for origin, structure, order, and growth — turning validated product patterns into reusable systems.'}
+              </p>
             </div>
-          </article>
-
-          {/* ZH Lockup */}
-          <article className={css.tonalCard}>
-            <div
-              className={css.logoCanvas}
-              style={{backgroundColor: logoBg, color: logoInk}}>
-              <span
-                aria-label="米由设计 中文组合标"
-                className="miyoo-brand-lockup miyoo-brand-lockup-zh"
-                style={{width: 210, height: 44}}
-              />
-            </div>
-            <div className={css.cardMetaRow}>
-              <div>
-                <div style={{fontWeight: 600, fontSize: 15}}>
-                  {isZh
-                    ? '中文横排组合 · 米由设计'
-                    : 'Chinese Horizontal Lockup'}
-                </div>
-                <div
-                  style={{fontSize: 12.5, color: 'var(--miyoo-ink-secondary)'}}>
-                  {isZh
-                    ? 'C1 雕版骨力人文体 · 0.67H 均衡中宫'
-                    : 'Custom C1 humanist CJK · 0.67H ratio'}
-                </div>
-              </div>
-              <a
-                href="/miyoo-lockup-zh.svg"
-                download="miyoo-lockup-zh.svg"
-                className={css.downloadLink}>
-                SVG ↓
-              </a>
-            </div>
-          </article>
-
-          {/* EN Lockup */}
-          <article className={css.tonalCard}>
-            <div
-              className={css.logoCanvas}
-              style={{backgroundColor: logoBg, color: logoInk}}>
-              <span
-                aria-label="MiYoó English Lockup"
-                className="miyoo-brand-lockup miyoo-brand-lockup-en"
-                style={{width: 200, height: 44}}
-              />
-            </div>
-            <div className={css.cardMetaRow}>
-              <div>
-                <div style={{fontWeight: 600, fontSize: 15}}>
-                  {isZh ? '英文横排组合 · MiYoó' : 'English Horizontal Lockup'}
-                </div>
-                <div
-                  style={{fontSize: 12.5, color: 'var(--miyoo-ink-secondary)'}}>
-                  {isZh
-                    ? 'Plus Jakarta Sans Bold (700) · -0.05em 几何无衬线轮廓'
-                    : 'Plus Jakarta Sans Bold (700) · -0.05em geometric outline'}
-                </div>
-              </div>
-              <a
-                href="/miyoo-lockup-en.svg"
-                download="miyoo-lockup-en.svg"
-                className={css.downloadLink}>
-                SVG ↓
-              </a>
-            </div>
-          </article>
-        </div>
-
-        {/* +7% Container Optical Lift Interactive Comparator */}
-        <div className={css.opticalCompareCard}>
-          <div className={css.opticalCopyPad}>
-            <span className={css.eyebrowPill} style={{marginBottom: 10}}>
-              {isZh
-                ? '封闭容器光学准则 · +7% 上提'
-                : 'Enclosed Container Rule · +7% Lift'}
-            </span>
-            <h3 style={{margin: '0 0 8px', fontSize: 19, fontWeight: 600}}>
-              {isZh
-                ? '消除右上悬浮声标带来的几何居中下坠感'
-                : 'Compensating for the floating tone slash in enclosed icons'}
-            </h3>
-            <p
-              style={{
-                margin: '0 0 16px',
-                fontSize: 14,
-                lineHeight: 1.6,
-                color: 'var(--miyoo-ink-secondary)',
-              }}>
-              {isZh
-                ? '图形标 94.15% 的墨色质量集中在下方 70% 的胶囊主体。进入 App Icon、圆形头像或 Favicon 底板时，必须整体上提容器高度的 +7%，严禁按外框机械居中。'
-                : '94.15% of ink mass sits in the lower 70% capsule body. Inside App Icons, avatars, or favicons, lift the whole mark by +7% of container height instead of bounding-box centering.'}
-            </p>
-            <div
-              className={css.segmentedBar}
-              style={{background: 'var(--miyoo-surface-elevated)'}}>
-              {[
-                {
-                  lifted: true,
-                  label: isZh
-                    ? '定稿 +7% 光学上提'
-                    : '+7% Optical Lift (Approved)',
-                },
-                {
-                  lifted: false,
-                  label: isZh
-                    ? '0% 机械居中（禁止）'
-                    : '0% Geometric Center (Avoid)',
-                },
-              ].map(item => (
-                <button
-                  key={String(item.lifted)}
-                  type="button"
-                  onClick={() => setOpticalLifted(item.lifted)}
-                  className={`${css.segBtn} ${opticalLifted === item.lifted ? css.segBtnActive : ''}`}>
-                  {opticalLifted === item.lifted ? (
-                    <motion.span
-                      layoutId="optical-lift-pill"
-                      className={css.segPillBg}
-                      style={{background: 'var(--miyoo-surface-tonal)'}}
-                    />
-                  ) : null}
-                  {item.label}
-                </button>
-              ))}
+            <div className={css.etymologyRow}>
+              <span className={css.etymologyGlyph}>yóo</span>
+              <p className={css.etymologyText}>
+                {isZh
+                  ? '呼应中文第二声读音的情感细节；视觉字标可用 MiYoó / MiYóo 承载韵律，而仓库、包名与域名统一保持 MiYoo。'
+                  : 'A rising-tone nod to approachable craft. Visual wordmarks carry the accent (MiYoó), while repo, package, and domain stay plain MiYoo.'}
+              </p>
             </div>
           </div>
 
-          <div className={css.containerIconsStage}>
-            <div className={css.appIconBox}>
-              <motion.span
-                animate={{y: opticalLifted ? -6.2 : 0}}
-                transition={{type: 'spring', stiffness: 260, damping: 24}}
-                className="miyoo-brand-mark"
-                style={{width: 50, height: 50, display: 'block'}}
-              />
+          <div className={css.stanceGrid}>
+            <div>
+              <h3 className={css.stanceTitle}>
+                {isZh ? '独立设计品牌' : 'Independent practice'}
+              </h3>
+              <p className={css.stanceDesc}>
+                {isZh
+                  ? '并非单一组件库或吉祥物项目，而是覆盖视觉识别、数字产品体验与设计系统的长期载体。'
+                  : 'More than a component library or mascot — an ongoing practice spanning identity, UI craft, and systems.'}
+              </p>
             </div>
-            <div className={css.avatarCircleBox}>
-              <motion.span
-                animate={{
-                  y: opticalLifted ? -6.2 : 0,
-                  x: opticalLifted ? -0.7 : 0,
-                }}
-                transition={{type: 'spring', stiffness: 260, damping: 24}}
-                className="miyoo-brand-mark"
-                style={{width: 48, height: 48, display: 'block'}}
-              />
+            <div>
+              <h3 className={css.stanceTitle}>
+                {isZh ? '专业而有趣' : 'Disciplined yet warm'}
+              </h3>
+              <p className={css.stanceDesc}>
+                {isZh
+                  ? '图形标与字标承担理性、稳定的正式识别；灰阶微插画与 3D 精灵承担亲和、情绪与状态表达。'
+                  : 'Marks and wordmarks stay crisp and dependable; UI illustrations and 3D buddies carry warmth and feedback.'}
+              </p>
+            </div>
+            <div>
+              <h3 className={css.stanceTitle}>
+                {isZh ? '与业务主题解耦' : 'Decoupled from products'}
+              </h3>
+              <p className={css.stanceDesc}>
+                {isZh
+                  ? '微柚相册（miyoo-album）与 UX Canvas 保留各自产品定位与界面语义色，不因共用系统而强行同色。'
+                  : 'MiYoo Album and UX Canvas keep their own product identities and semantic palettes while sharing one core.'}
+              </p>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 02. Iris Balanced & Neutral Plum Color Palette */}
-      <section id="colors" className={css.sectionBlock}>
-        <div className={css.sectionTopBar}>
-          <div>
-            <h2 className={css.sectionTitle}>
-              {isZh
-                ? '02 · 灵动鸢尾紫与暖纸暗梅色阶（点击复制）'
-                : '02 · Iris Balanced & Neutral Plum Ramp (Click to Copy)'}
-            </h2>
-            <p className={css.sectionDesc}>
-              {isZh
-                ? '点击任一色卡即可复制 HEX 色值；全系通过 WCAG AA/AAA 正文对比度校验。'
-                : 'Click any swatch to copy its HEX code; every pair passes WCAG AA/AAA contrast verification.'}
-            </p>
+      {/* Marks, Wordmarks & Optical Lift */}
+      <section id="marks" className={css.editorialSection}>
+        <div className={`${css.sectionRail} ${css.sectionRailSticky}`}>
+          <h2 className={css.sectionTitle}>
+            {isZh ? '标识与字标' : 'Marks & Wordmarks'}
+          </h2>
+          <p className={css.sectionLead}>
+            {isZh
+              ? '所有预览自动随站点顶栏深浅模式切换。中英文严格独立成套，全部以纯矢量路径交付。'
+              : 'Every specimen follows the global site theme automatically. ZH and EN lockups stay strictly independent as outlined SVGs.'}
+          </p>
+        </div>
+
+        <div className={css.sectionBody}>
+          {/* Core 3 Primary Specimens */}
+          <div className={css.primaryMarksStrip}>
+            <figure className={css.specimenTile} style={{margin: 0}}>
+              <div className={css.specimenStage}>
+                <span
+                  aria-label={isZh ? '米由图形母版' : 'MiYoo Graphic Mark'}
+                  className="miyoo-brand-mark"
+                  style={{height: 68}}
+                />
+              </div>
+              <figcaption className={css.specimenCaption}>
+                <div>
+                  <div className={css.specimenTitle}>
+                    {isZh ? '图形母版' : 'Graphic Mark'}
+                  </div>
+                  <div className={css.specimenNote}>
+                    {isZh ? '三层语义 · 最小 16px' : '3 layers · min 16px'}
+                  </div>
+                </div>
+                <a
+                  href="/miyoo-mark.svg"
+                  download="miyoo-mark.svg"
+                  className={css.textLink}>
+                  SVG ↓
+                </a>
+              </figcaption>
+            </figure>
+
+            <figure className={css.specimenTile} style={{margin: 0}}>
+              <div className={css.specimenStage}>
+                <span
+                  aria-label={
+                    isZh ? '米由设计 中文组合标' : 'MiYoo Chinese Lockup'
+                  }
+                  className="miyoo-brand-lockup miyoo-brand-lockup-zh"
+                  style={{height: 44}}
+                />
+              </div>
+              <figcaption className={css.specimenCaption}>
+                <div>
+                  <div className={css.specimenTitle}>
+                    {isZh ? '中文横排组合' : 'Chinese Lockup'}
+                  </div>
+                  <div className={css.specimenNote}>
+                    {isZh ? 'C1 雕版人文体 · 0.67H' : 'Custom C1 CJK · 0.67H'}
+                  </div>
+                </div>
+                <a
+                  href="/miyoo-lockup-zh.svg"
+                  download="miyoo-lockup-zh.svg"
+                  className={css.textLink}>
+                  SVG ↓
+                </a>
+              </figcaption>
+            </figure>
+
+            <figure className={css.specimenTile} style={{margin: 0}}>
+              <div className={css.specimenStage}>
+                <span
+                  aria-label="MiYoó English Lockup"
+                  className="miyoo-brand-lockup miyoo-brand-lockup-en"
+                  style={{height: 44}}
+                />
+              </div>
+              <figcaption className={css.specimenCaption}>
+                <div>
+                  <div className={css.specimenTitle}>
+                    {isZh ? '英文横排组合' : 'English Lockup'}
+                  </div>
+                  <div className={css.specimenNote}>
+                    Plus Jakarta Sans Bold · -0.05em
+                  </div>
+                </div>
+                <a
+                  href="/miyoo-lockup-en.svg"
+                  download="miyoo-lockup-en.svg"
+                  className={css.textLink}>
+                  SVG ↓
+                </a>
+              </figcaption>
+            </figure>
           </div>
 
-          <div style={{display: 'flex', gap: 8}}>
+          {/* Complete Variant Ledger */}
+          <div>
+            <div className={css.underlineTabs} role="tablist">
+              {LOGO_TABS.map(tab => {
+                const active = logoTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={active}
+                    onClick={() => setLogoTab(tab.id)}
+                    className={`${css.tabBtn} ${active ? css.tabBtnActive : ''}`}>
+                    {isZh ? tab.zh : tab.en}
+                    {active ? (
+                      <motion.span
+                        layoutId="brand-ledger-underline"
+                        className={css.tabUnderline}
+                        transition={{
+                          type: 'spring',
+                          stiffness: 460,
+                          damping: 34,
+                        }}
+                      />
+                    ) : null}
+                  </button>
+                );
+              })}
+            </div>
+
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={logoTab}
+                initial={{opacity: 0, y: 6}}
+                animate={{opacity: 1, y: 0}}
+                exit={{opacity: 0, y: -4}}
+                transition={{duration: 0.2, ease: [0.22, 1, 0.36, 1]}}
+                className={css.variantLedger}>
+                {visibleLogos.map(item => {
+                  const previewSrc =
+                    isDark && item.reverse ? item.reverse : item.plum;
+                  return (
+                    <div key={item.id} className={css.variantRow}>
+                      <div className={css.variantPreview}>
+                        <img
+                          src={previewSrc}
+                          alt={isZh ? item.titleZh : item.titleEn}
+                          className={css.variantPreviewImg}
+                        />
+                      </div>
+                      <div>
+                        <div className={css.specimenTitle}>
+                          {isZh ? item.titleZh : item.titleEn}
+                        </div>
+                        <div className={css.specimenNote}>
+                          {isZh ? item.descZh : item.descEn}
+                        </div>
+                      </div>
+                      <div className={css.variantLinks}>
+                        <a
+                          href={item.plum}
+                          download={basename(item.plum)}
+                          className={css.textLink}>
+                          {item.reverse
+                            ? isZh
+                              ? '梅墨 ↓'
+                              : 'Plum ↓'
+                            : 'SVG ↓'}
+                        </a>
+                        {item.reverse ? (
+                          <a
+                            href={item.reverse}
+                            download={basename(item.reverse)}
+                            className={`${css.textLink} ${css.textLinkMuted}`}>
+                            {isZh ? '反白 ↓' : 'White ↓'}
+                          </a>
+                        ) : null}
+                        {item.mono ? (
+                          <a
+                            href={item.mono}
+                            download={basename(item.mono)}
+                            className={`${css.textLink} ${css.textLinkMuted}`}>
+                            {isZh ? '单黑 ↓' : 'Mono ↓'}
+                          </a>
+                        ) : null}
+                      </div>
+                    </div>
+                  );
+                })}
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
+          {/* +7% Optical Lift Diagram */}
+          <div className={css.opticalRow}>
+            <div>
+              <h3 className={css.stanceTitle} style={{fontSize: 17}}>
+                {isZh
+                  ? '封闭容器光学准则 · +7% 上提'
+                  : 'Enclosed Container Rule · +7% Lift'}
+              </h3>
+              <p className={css.stanceDesc} style={{maxWidth: '52ch'}}>
+                {isZh
+                  ? '图形标 94.15% 的墨色质量集中在下方 70% 的胶囊主体。进入 App Icon、圆形头像或 Favicon 时，必须整体上提容器高度的 +7%，以消除右上悬浮声标带来的下坠感。'
+                  : '94.15% of ink mass sits in the lower 70% capsule body. Inside App Icons, avatars, or favicons, lift the entire mark by +7% of container height instead of bounding-box centering.'}
+              </p>
+              <div className={css.opticalToggleRow}>
+                {[
+                  {
+                    lifted: true,
+                    label: isZh ? '+7% 光学上提' : '+7% Optical Lift',
+                  },
+                  {
+                    lifted: false,
+                    label: isZh ? '0% 机械居中' : '0% Geometric Center',
+                  },
+                ].map(opt => (
+                  <button
+                    key={String(opt.lifted)}
+                    type="button"
+                    onClick={() => setOpticalLifted(opt.lifted)}
+                    className={`${css.exprBtn} ${opticalLifted === opt.lifted ? css.exprBtnActive : ''}`}>
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className={css.opticalStage}>
+              <div className={css.opticalCell}>
+                <div className={css.appIconBox}>
+                  <span className={css.opticalCrosshair} aria-hidden="true" />
+                  <motion.span
+                    animate={{y: opticalLifted ? -6.7 : 0}}
+                    transition={{type: 'spring', stiffness: 260, damping: 24}}
+                    className="miyoo-brand-mark"
+                    style={{height: 52, display: 'block'}}
+                  />
+                </div>
+                <span className={css.opticalTag}>App Icon</span>
+              </div>
+
+              <div className={css.opticalCell}>
+                <div className={css.avatarCircleBox}>
+                  <span className={css.opticalCrosshair} aria-hidden="true" />
+                  <motion.span
+                    animate={{
+                      y: opticalLifted ? -6.7 : 0,
+                      x: opticalLifted ? -0.7 : 0,
+                    }}
+                    transition={{type: 'spring', stiffness: 260, damping: 24}}
+                    className="miyoo-brand-mark"
+                    style={{height: 50, display: 'block'}}
+                  />
+                </div>
+                <span className={css.opticalTag}>Avatar</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Color System */}
+      <section id="colors" className={css.editorialSection}>
+        <div className={`${css.sectionRail} ${css.sectionRailSticky}`}>
+          <h2 className={css.sectionTitle}>
+            {isZh ? '色彩系统' : 'Color System'}
+          </h2>
+          <p className={css.sectionLead}>
+            {isZh
+              ? 'Iris Balanced 与暖纸暗梅色阶专供母品牌官网与传播物料。点击任意色块复制 HEX，全部组合通过 WCAG AA/AAA 校验。'
+              : 'Iris Balanced and Neutral Plum serve brand touchpoints and collateral. Click any band to copy its HEX value.'}
+          </p>
+          <div className={css.railActions}>
             <a
               href="/brand/brand-tokens.css"
               download="brand-tokens.css"
-              className={css.downloadLink}>
-              brand-tokens.css ↓
+              className={css.textLink}>
+              tokens.css ↓
             </a>
             <a
               href="/brand/brand-tokens.json"
               download="brand-tokens.json"
-              className={css.downloadLink}>
-              brand-tokens.json ↓
+              className={css.textLink}>
+              tokens.json ↓
             </a>
           </div>
         </div>
 
-        <div className={css.swatchesGrid}>
-          {BRAND_SWATCHES.map(sw => {
-            const isCopied = copiedHex === sw.hex;
-            return (
-              <button
-                key={sw.token}
-                type="button"
-                onClick={() => copySwatch(sw.hex)}
-                className={css.swatchCardBtn}
-                style={{
-                  backgroundColor: sw.hex,
-                  color: sw.textHex,
-                  boxShadow: 'inset 0 0 0 1px rgba(128, 120, 140, 0.14)',
-                }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    justifyContent: 'space-between',
-                    width: '100%',
-                    fontSize: 13.5,
-                    fontWeight: 600,
-                  }}>
-                  <span>{isZh ? sw.nameZh : sw.nameEn}</span>
-                  <span
-                    style={{
-                      fontFamily: '"JetBrains Mono", monospace',
-                      fontSize: 12,
-                    }}>
-                    {isCopied ? (isZh ? '已复制 ✓' : 'Copied ✓') : sw.hex}
-                  </span>
-                </div>
-
-                <div style={{width: '100%'}}>
-                  <div
-                    style={{
-                      fontFamily: '"JetBrains Mono", monospace',
-                      fontSize: 11.5,
-                      opacity: 0.84,
-                    }}>
-                    {sw.token}
+        <div className={css.sectionBody}>
+          <div className={css.colorRampBand}>
+            {BRAND_SWATCHES.map(sw => {
+              const isCopied = copiedHex === sw.hex;
+              return (
+                <button
+                  key={sw.token}
+                  type="button"
+                  onClick={() => copySwatch(sw.hex)}
+                  className={css.colorBlock}
+                  style={{backgroundColor: sw.hex, color: sw.textHex}}>
+                  <div className={css.colorBlockTop}>
+                    <span>{isZh ? sw.nameZh : sw.nameEn}</span>
+                    <span className={css.colorBlockHex}>
+                      {isCopied ? (isZh ? '已复制' : 'Copied') : sw.hex}
+                    </span>
                   </div>
-                  <div style={{fontSize: 11, opacity: 0.72, marginTop: 2}}>
-                    {sw.contrastLabel}
+                  <div>
+                    <div className={css.colorBlockToken}>{sw.token}</div>
+                    <div className={css.colorBlockRatio}>
+                      {sw.contrastLabel}
+                    </div>
                   </div>
-                </div>
-              </button>
-            );
-          })}
+                </button>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* 03. Dual-Track Illustration & 3D IP Lab */}
-      <section id="dual-track" className={css.sectionBlock}>
-        <div>
+      {/* Applications & Collateral */}
+      <section id="applications" className={css.editorialSection}>
+        <div className={`${css.sectionRail} ${css.sectionRailSticky}`}>
           <h2 className={css.sectionTitle}>
-            {isZh
-              ? '03 · 对内平面灰阶头像 vs. 对外真 3D 胶囊精灵'
-              : '03 · In-Product Grayscale Avatar vs. External 24fps 3D IP'}
+            {isZh ? '应用延展' : 'Applications'}
           </h2>
-          <p className={css.sectionDesc}>
+          <p className={css.sectionLead}>
             {isZh
-              ? '对内工具界面采用无四肢、五阶灰梅（G1–G5）、默认非循环的弹簧微插画，零色彩噪音；对外社媒传播采用 Blender Cycles 24fps 真 3D 软胶角色。'
-              : 'In-product UI uses limbless 5-step grayscale spring micro-illustrations (non-looping by default, zero color noise); external social media uses Blender Cycles 24fps 3D soft-vinyl characters.'}
+              ? '已定稿的容器图标、社交头像、OpenGraph 预览图、竖版海报与三联社媒套卡，点击即可获取高清原件。'
+              : 'Finalized container icons, social avatars, OpenGraph previews, posters, and 3-card social templates.'}
           </p>
         </div>
 
-        <div className={css.dualTrackGrid}>
-          {/* Left: In-Product Grayscale Spring Avatar Playground */}
-          <div className={css.tonalCard}>
-            <div className={css.cardMetaRow}>
-              <div>
-                <span className={css.eyebrowPill}>
-                  {isZh
-                    ? '对内产品 UI 轨道 · MiyooAvatar'
-                    : 'In-Product UI · MiyooAvatar'}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={() => setAvatarDark(d => !d)}
-                className={css.exprChip}>
-                {avatarDark
-                  ? isZh
-                    ? '暗梅 G1–G5 ☀'
-                    : 'Dark G1–G5 ☀'
-                  : isZh
-                    ? '暖灰 G1–G5 ☾'
-                    : 'Light G1–G5 ☾'}
-              </button>
-            </div>
-
-            <div
-              className={css.avatarLabStage}
-              style={{
-                backgroundColor: avatarDark ? '#221C26' : '#FAF8F5',
-                color: avatarDark ? '#EAE4DC' : '#3D3342',
-              }}>
-              <MiyooAvatar
-                expression={avatarExpr}
-                theme={avatarDark ? 'dark' : 'light'}
-                size={180}
-              />
-              <div style={{fontSize: 13.5, fontWeight: 600}}>
-                {isZh
-                  ? MIYOO_EXPRESSIONS[avatarExpr].labelZh
-                  : MIYOO_EXPRESSIONS[avatarExpr].labelEn}
-              </div>
-              <div style={{fontSize: 12, opacity: 0.72}}>
-                {isZh
-                  ? MIYOO_EXPRESSIONS[avatarExpr].sceneZh
-                  : MIYOO_EXPRESSIONS[avatarExpr].sceneEn}
-              </div>
-            </div>
-
-            <div className={css.exprChipGrid}>
-              {EXPRESSION_LIST.map(key => (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setAvatarExpr(key)}
-                  className={`${css.exprChip} ${avatarExpr === key ? css.exprChipActive : ''}`}>
-                  {isZh
-                    ? MIYOO_EXPRESSIONS[key].labelZh
-                    : MIYOO_EXPRESSIONS[key].labelEn}
-                </button>
+        <div className={css.sectionBody}>
+          <div className={css.subGroup}>
+            <h3 className={css.subLabel}>
+              {isZh
+                ? 'App Icon 与社交头像（+7% 光学上提）'
+                : 'App Icons & Social Avatars (+7% optical lift)'}
+            </h3>
+            <div className={css.containerRow}>
+              {CONTAINER_ASSETS.map(asset => (
+                <figure key={asset.id} className={css.containerFigure}>
+                  <img
+                    src={asset.svg}
+                    alt={isZh ? asset.titleZh : asset.titleEn}
+                    className={`${css.containerImg} ${
+                      asset.shape === 'circle'
+                        ? css.containerCircle
+                        : css.containerSquare
+                    }`}
+                  />
+                  <figcaption>
+                    <div className={css.specimenTitle} style={{fontSize: 12.5}}>
+                      {isZh ? asset.titleZh : asset.titleEn}
+                    </div>
+                    <div
+                      className={css.variantLinks}
+                      style={{gap: 10, marginTop: 4}}>
+                      <a
+                        href={asset.svg}
+                        download={basename(asset.svg)}
+                        className={css.textLink}>
+                        SVG
+                      </a>
+                      <a
+                        href={asset.png}
+                        download={basename(asset.png)}
+                        className={`${css.textLink} ${css.textLinkMuted}`}>
+                        512
+                      </a>
+                    </div>
+                  </figcaption>
+                </figure>
               ))}
             </div>
           </div>
 
-          {/* Right: External Blender Cycles 24fps 3D Stickers */}
-          <div className={css.tonalCard}>
-            <div className={css.cardMetaRow}>
-              <span className={css.eyebrowPill}>
-                {isZh
-                  ? '对外品牌传播轨道 · Blender 24fps 真 3D 表情包'
-                  : 'External Social · Blender Cycles 24fps 3D Stickers'}
-              </span>
-              <a
-                href="/brand/3d/miyoo-logo-buddy.glb"
-                download="miyoo-logo-buddy.glb"
-                className={css.downloadLink}>
-                3D .GLB ↓
-              </a>
+          <div className={css.subGroup}>
+            <h3 className={css.subLabel}>
+              {isZh ? 'OpenGraph 社交分享预览' : 'OpenGraph Previews'}
+            </h3>
+            <div className={css.ogSpread}>
+              {COLLATERAL_ASSETS.slice(0, 2).map(item => (
+                <figure key={item.id} className={css.plateFigure}>
+                  <div
+                    className={css.plateImgWrap}
+                    style={{aspectRatio: item.aspect}}>
+                    <img
+                      src={item.src}
+                      alt={isZh ? item.titleZh : item.titleEn}
+                      loading="lazy"
+                      className={css.plateImg}
+                    />
+                  </div>
+                  <figcaption className={css.plateCaption}>
+                    <div>
+                      <div className={css.specimenTitle}>
+                        {isZh ? item.titleZh : item.titleEn}
+                      </div>
+                      <div className={css.specimenNote}>{item.meta}</div>
+                    </div>
+                    <a
+                      href={item.src}
+                      download={item.filename}
+                      className={css.textLink}>
+                      PNG ↓
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+
+          <div className={css.subGroup}>
+            <h3 className={css.subLabel}>
+              {isZh ? '竖版海报与三联社媒套卡' : 'Posters & Social Cards'}
+            </h3>
+            <div className={css.posterSpread}>
+              {COLLATERAL_ASSETS.slice(2).map(item => (
+                <figure key={item.id} className={css.plateFigure}>
+                  <div
+                    className={css.plateImgWrap}
+                    style={{aspectRatio: item.aspect}}>
+                    <img
+                      src={item.src}
+                      alt={isZh ? item.titleZh : item.titleEn}
+                      loading="lazy"
+                      className={css.plateImg}
+                    />
+                  </div>
+                  <figcaption className={css.plateCaption}>
+                    <div className={css.specimenTitle} style={{fontSize: 12.5}}>
+                      {isZh ? item.titleZh : item.titleEn}
+                    </div>
+                    <a
+                      href={item.src}
+                      download={item.filename}
+                      className={css.textLink}>
+                      ↓
+                    </a>
+                  </figcaption>
+                </figure>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Character System (follows global mode automatically) */}
+      <section id="avatar-ip" className={css.editorialSection}>
+        <div className={`${css.sectionRail} ${css.sectionRailSticky}`}>
+          <h2 className={css.sectionTitle}>
+            {isZh ? '形象与 3D 精灵' : 'Avatar & 3D Buddy'}
+          </h2>
+          <p className={css.sectionLead}>
+            {isZh
+              ? '对内产品界面采用五阶灰梅（G1–G5）无四肢微插画，自动响应当前明暗模式；对外传播采用 Blender Cycles 24fps 真 3D 角色。'
+              : 'In-product UI uses limbless 5-step grayscale micro-illustrations following the global theme; social media uses 24fps 3D soft-vinyl stickers.'}
+          </p>
+          <div className={css.railActions}>
+            <a
+              href="/brand/3d/miyoo-logo-buddy.glb"
+              download="miyoo-logo-buddy.glb"
+              className={css.textLink}>
+              miyoo-logo-buddy.glb ↓
+            </a>
+          </div>
+        </div>
+
+        <div className={css.sectionBody}>
+          <div className={css.characterSplit}>
+            <div>
+              <div className={css.avatarStage}>
+                <MiyooAvatar
+                  expression={avatarExpr}
+                  theme={isDark ? 'dark' : 'light'}
+                  size={172}
+                />
+                <div className={css.specimenTitle}>
+                  {isZh
+                    ? MIYOO_EXPRESSIONS[avatarExpr].labelZh
+                    : MIYOO_EXPRESSIONS[avatarExpr].labelEn}
+                </div>
+                <div className={css.specimenNote}>
+                  {isZh
+                    ? MIYOO_EXPRESSIONS[avatarExpr].sceneZh
+                    : MIYOO_EXPRESSIONS[avatarExpr].sceneEn}
+                </div>
+              </div>
+              <div className={css.exprLinks}>
+                {EXPRESSION_LIST.map(key => (
+                  <button
+                    key={key}
+                    type="button"
+                    onClick={() => setAvatarExpr(key)}
+                    className={`${css.exprBtn} ${avatarExpr === key ? css.exprBtnActive : ''}`}>
+                    {isZh
+                      ? MIYOO_EXPRESSIONS[key].labelZh
+                      : MIYOO_EXPRESSIONS[key].labelEn}
+                  </button>
+                ))}
+              </div>
             </div>
 
-            <div className={css.stickersGrid}>
+            <div className={css.stickersRow}>
               {STICKER_ITEMS.map(st => (
-                <div key={st.file} className={css.stickerCell}>
+                <div key={st.file} className={css.stickerItem}>
                   <img
                     src={st.file}
                     alt={isZh ? st.zh : st.en}
@@ -637,82 +781,213 @@ export function BrandStudioPage() {
                     loading="lazy"
                     className={css.stickerImg}
                   />
-                  <span
-                    style={{
-                      fontSize: 12,
-                      fontWeight: 600,
-                      color: 'var(--miyoo-ink-secondary)',
-                    }}>
+                  <span className={css.specimenTitle} style={{fontSize: 12.5}}>
                     {isZh ? st.zh : st.en}
                   </span>
+                  <a
+                    href={st.file}
+                    download={st.name}
+                    className={`${css.textLink} ${css.textLinkMuted}`}>
+                    WebP ↓
+                  </a>
                 </div>
               ))}
             </div>
           </div>
+
+          <div className={css.illusStrip}>
+            {PRODUCT_ILLUSTRATIONS.map(item => (
+              <figure key={item.id} className={css.plateFigure}>
+                <div className={css.illusStage}>
+                  <img
+                    src={isDark ? item.dark : item.light}
+                    alt={isZh ? item.titleZh : item.titleEn}
+                    loading="lazy"
+                    className={css.illusImg}
+                  />
+                </div>
+                <figcaption className={css.plateCaption}>
+                  <span className={css.specimenTitle} style={{fontSize: 12.5}}>
+                    {isZh ? item.titleZh : item.titleEn}
+                  </span>
+                  <span className={css.variantLinks} style={{gap: 8}}>
+                    <a
+                      href={item.light}
+                      download={basename(item.light)}
+                      className={css.textLink}>
+                      L
+                    </a>
+                    <a
+                      href={item.dark}
+                      download={basename(item.dark)}
+                      className={`${css.textLink} ${css.textLinkMuted}`}>
+                      D
+                    </a>
+                  </span>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* 04. Concise Brand Guardrails */}
-      <section id="guardrails" className={css.sectionBlock}>
-        <h2 className={css.sectionTitle}>
-          {isZh ? '04 · 核心视觉红线速查' : '04 · Core Identity Guardrails'}
-        </h2>
-        <div className={css.guardrailGrid}>
-          <div className={css.guardrailCard}>
-            <div style={{fontWeight: 600, fontSize: 15.5}}>
-              {isZh
-                ? '1. 中英字标独立成套，不混锁'
-                : '1. Separate ZH & EN Lockups'}
+      {/* Supergraphics */}
+      <section id="supergraphics" className={css.editorialSection}>
+        <div className={`${css.sectionRail} ${css.sectionRailSticky}`}>
+          <h2 className={css.sectionTitle}>
+            {isZh ? 'oó 辅助图形' : 'oó Supergraphics'}
+          </h2>
+          <p className={css.sectionLead}>
+            {isZh
+              ? '主 Logo 保持独立不变；面向海报、演示文稿与社媒封面，提取双圆环与 40° 声标，严守单图一元素、零阴影。'
+              : 'Core marks stay untouched. Distilled twin rings and 40° acute accents for covers and collateral — one motif per plate, zero shadows.'}
+          </p>
+        </div>
+
+        <div className={css.sectionBody}>
+          <div className={css.sgGrid}>
+            {SUPERGRAPHIC_ITEMS.map(sg => (
+              <figure key={sg.id} className={css.plateFigure}>
+                <div
+                  className={css.plateImgWrap}
+                  style={{aspectRatio: '16 / 9'}}>
+                  <img
+                    src={sg.file}
+                    alt={isZh ? sg.titleZh : sg.titleEn}
+                    loading="lazy"
+                    className={css.plateImg}
+                  />
+                </div>
+                <figcaption className={css.plateCaption}>
+                  <div>
+                    <div className={css.specimenTitle}>
+                      {isZh ? sg.titleZh : sg.titleEn}
+                    </div>
+                    <div className={css.specimenNote}>
+                      {isZh ? sg.descZh : sg.descEn}
+                    </div>
+                  </div>
+                  <a
+                    href={sg.file}
+                    download={sg.download}
+                    className={css.textLink}>
+                    SVG ↓
+                  </a>
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* MCP Access, Guidelines & Source Downloads */}
+      <section id="access" className={css.editorialSection}>
+        <div className={`${css.sectionRail} ${css.sectionRailSticky}`}>
+          <h2 className={css.sectionTitle}>
+            {isZh ? 'MCP 调用与资源索引' : 'MCP & Downloads'}
+          </h2>
+          <p className={css.sectionLead}>
+            {isZh
+              ? '与组件和主题一样，品牌规范已接入 miyoo-design 文档索引（brand.doc.mjs），资产清单与只读 MCP 端点实时可查。'
+              : 'Brand guidelines are indexed via brand.doc.mjs, alongside a live JSON manifest and read-only MCP endpoint.'}
+          </p>
+          <div className={css.railActions}>
+            <a
+              href="/brand/manifest.json"
+              download="miyoo-brand-manifest.json"
+              className={css.textLink}>
+              manifest.json ↓
+            </a>
+          </div>
+        </div>
+
+        <div className={css.sectionBody}>
+          <div
+            className={css.stanceGrid}
+            style={{borderTop: 'none', paddingTop: 0}}>
+            <div>
+              <h3 className={css.stanceTitle}>
+                {isZh ? '中英独立成套' : 'Independent lockups'}
+              </h3>
+              <p className={css.stanceDesc}>
+                {isZh
+                  ? '中文界面使用「图形 + 米由设计」，英文界面使用「图形 + MiYoó」，严禁混锁或把声标错标在 i 上。'
+                  : 'Use ZH and EN lockups separately by locale; never stack both together or accent the letter "i".'}
+              </p>
             </div>
-            <p
-              style={{
-                margin: 0,
-                fontSize: 13.5,
-                lineHeight: 1.6,
-                color: 'var(--miyoo-ink-secondary)',
-              }}>
-              {isZh
-                ? '中文界面使用「图形 + 米由设计」，英文界面使用「图形 + MiYoó」，不做中英并排叠排标准标；严禁把声调错标在字母 i 上。'
-                : 'Use Chinese and English lockups independently by locale—never stack ZH + EN into one composite mark or place the tone mark on "i".'}
-            </p>
+            <div>
+              <h3 className={css.stanceTitle}>
+                {isZh ? '曲率分层' : 'Curvature hierarchy'}
+              </h3>
+              <p className={css.stanceDesc}>
+                {isZh
+                  ? '图形略圆润、字标利落专业、3D 精灵饱满亲和，三者不机械套用同一圆角。'
+                  : 'Slightly rounded mark, crisp editorial wordmarks, fuller 3D buddy — no forced uniform radius.'}
+              </p>
+            </div>
+            <div>
+              <h3 className={css.stanceTitle}>
+                {isZh ? '零阴影优先' : 'Zero-shadow discipline'}
+              </h3>
+              <p className={css.stanceDesc}>
+                {isZh
+                  ? '用纸面色阶、细线与留白建立秩序，克制使用单一品牌紫强调当前焦点。'
+                  : 'Build hierarchy through tonal paper steps, hairlines, and whitespace with one restrained Iris accent.'}
+              </p>
+            </div>
           </div>
 
-          <div className={css.guardrailCard}>
-            <div style={{fontWeight: 600, fontSize: 15.5}}>
-              {isZh
-                ? '2. 曲率分层，拒绝幼态泡泡字'
-                : '2. Layered Curvature Hierarchy'}
+          <div className={css.subGroup}>
+            <div className={css.plateCaption}>
+              <h3 className={css.subLabel}>
+                {isZh
+                  ? '只读品牌 MCP（brand_list / brand_get）'
+                  : 'Read-only Brand MCP (brand_list / brand_get)'}
+              </h3>
+              <button
+                type="button"
+                onClick={() =>
+                  copyText(MCP_SNIPPET, () => {
+                    setCopiedMcp(true);
+                    setTimeout(() => setCopiedMcp(false), 1500);
+                  })
+                }
+                className={css.exprBtn}>
+                {copiedMcp
+                  ? isZh
+                    ? '已复制'
+                    : 'Copied'
+                  : isZh
+                    ? '复制示例'
+                    : 'Copy'}
+              </button>
             </div>
-            <p
-              style={{
-                margin: 0,
-                fontSize: 13.5,
-                lineHeight: 1.6,
-                color: 'var(--miyoo-ink-secondary)',
-              }}>
-              {isZh
-                ? '图形可略圆润，字标必须保持利落骨力与工作室专业度，对外 3D 角色可更饱满亲和，三者不机械套用同一圆角。'
-                : 'Graphic mark stays gently rounded, typography stays crisp and editorial, and 3D mascot carries soft volume without forcing one radius.'}
-            </p>
+            <pre className={css.codeBlock}>
+              <code>{MCP_SNIPPET}</code>
+            </pre>
           </div>
 
-          <div className={css.guardrailCard}>
-            <div style={{fontWeight: 600, fontSize: 15.5}}>
+          <div className={css.subGroup}>
+            <h3 className={css.subLabel}>
               {isZh
-                ? '3. 母品牌与业务主题色彩解耦'
-                : '3. Decoupled Product Themes'}
+                ? '母版、Favicon 与源文件清单'
+                : 'Masters, Favicons & Source Files'}
+            </h3>
+            <div className={css.dlTable}>
+              {flatDownloads.map(file => (
+                <div key={file.href} className={css.dlRow}>
+                  <span className={css.dlCat}>{file.category}</span>
+                  <span className={css.dlFile}>{file.label}</span>
+                  <span className={css.dlMeta}>{file.meta}</span>
+                  <a
+                    href={file.href}
+                    download={basename(file.href)}
+                    className={css.textLink}>
+                    ↓
+                  </a>
+                </div>
+              ))}
             </div>
-            <p
-              style={{
-                margin: 0,
-                fontSize: 13.5,
-                lineHeight: 1.6,
-                color: 'var(--miyoo-ink-secondary)',
-              }}>
-              {isZh
-                ? '灵动鸢尾紫（#764FD1）仅服务于米由母品牌官网与传播物料；微柚相册与 UX Canvas 保持各自独立的产品界面语义色。'
-                : 'Iris Balanced (#764FD1) serves MiYoo brand touchpoints while MiYoo Album and UX Canvas preserve their own product theme tokens.'}
-            </p>
           </div>
         </div>
       </section>

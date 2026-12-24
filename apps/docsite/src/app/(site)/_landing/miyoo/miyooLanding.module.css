@@ -161,39 +161,66 @@
   margin-top: 4px;
 }
 
-/* Signature white capsule CTA with nested >>> sub-pill */
+/* Primary solid pill CTA with concentric nested >>> badge */
 .softfocusCtaPill {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  height: 48px;
   padding: 6px 22px 6px 6px;
+  box-sizing: border-box;
   border-radius: 999px;
-  background: light-dark(#ffffff, #f7f3ee);
-  color: #181320;
+  border: 1px solid light-dark(rgba(24, 19, 32, 0.92), rgba(247, 243, 238, 0.92));
+  background: light-dark(#181320, #f7f3ee);
+  color: light-dark(#faf7f2, #181320);
   text-decoration: none;
   font-size: 14.5px;
   font-weight: 600;
   letter-spacing: -0.01em;
-  box-shadow: 0 10px 28px -10px rgba(24, 19, 32, 0.24);
+  box-shadow: light-dark(
+    inset 0 1px 0 rgba(255, 255, 255, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65)
+  ),
+    light-dark(
+      0 1px 2px rgba(24, 19, 32, 0.14),
+      0 1px 2px rgba(0, 0, 0, 0.24)
+    ),
+    light-dark(
+      0 4px 10px -6px rgba(24, 19, 32, 0.26),
+      0 4px 12px -6px rgba(0, 0, 0, 0.36)
+    );
   transition:
-    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 220ms ease;
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    box-shadow 200ms ease;
 }
 
 .softfocusCtaPill:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 16px 34px -12px rgba(24, 19, 32, 0.32);
+  transform: translateY(-1px);
+  background: light-dark(#241d30, #ffffff);
+  box-shadow: light-dark(
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85)
+  ),
+    light-dark(
+      0 2px 4px rgba(24, 19, 32, 0.16),
+      0 2px 4px rgba(0, 0, 0, 0.28)
+    ),
+    light-dark(
+      0 8px 16px -8px rgba(24, 19, 32, 0.32),
+      0 8px 18px -8px rgba(0, 0, 0, 0.44)
+    );
 }
 
 .softfocusCtaBadge {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 44px;
-  height: 36px;
+  width: 42px;
+  height: 34px;
   border-radius: 999px;
-  background: #ece6df;
-  color: #181320;
+  background: light-dark(rgba(255, 255, 255, 0.14), rgba(24, 19, 32, 0.09));
+  color: inherit;
   font-size: 15px;
   font-weight: 700;
   letter-spacing: -0.08em;
@@ -218,25 +245,63 @@
   padding-right: 4px;
 }
 
+/* Secondary CLI command pill — matched 48px height & grounded elevation plane */
 .heroQuietCopyBtn {
   display: inline-flex;
   align-items: center;
   gap: 10px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: none;
+  height: 48px;
+  padding: 6px 6px 6px 16px;
+  box-sizing: border-box;
+  border: 1px solid light-dark(rgba(24, 19, 32, 0.13), rgba(247, 243, 238, 0.15));
   border-radius: 999px;
-  background: light-dark(rgba(255, 255, 255, 0.72), rgba(28, 23, 34, 0.84));
-  backdrop-filter: blur(6px);
-  color: light-dark(#181320, #f7f3ee);
+  background: light-dark(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.06));
+  backdrop-filter: blur(8px);
+  color: light-dark(#2b2436, #e8e2f0);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12.5px;
   cursor: pointer;
-  transition: background-color 180ms ease;
+  box-shadow: light-dark(
+    inset 0 1px 0 rgba(255, 255, 255, 0.78),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08)
+  ),
+    light-dark(
+      0 1px 2px rgba(24, 19, 32, 0.06),
+      0 1px 2px rgba(0, 0, 0, 0.22)
+    ),
+    light-dark(
+      0 4px 10px -6px rgba(24, 19, 32, 0.14),
+      0 4px 12px -6px rgba(0, 0, 0, 0.32)
+    );
+  transition:
+    transform 200ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease,
+    border-color 180ms ease,
+    box-shadow 200ms ease;
 }
 
 .heroQuietCopyBtn:hover {
-  background: light-dark(rgba(255, 255, 255, 0.86), rgba(38, 31, 48, 0.88));
+  transform: translateY(-1px);
+  background: light-dark(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.1));
+  border-color: light-dark(rgba(24, 19, 32, 0.22), rgba(247, 243, 238, 0.26));
+  box-shadow: light-dark(
+    inset 0 1px 0 rgba(255, 255, 255, 0.9),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12)
+  ),
+    light-dark(
+      0 2px 4px rgba(24, 19, 32, 0.08),
+      0 2px 4px rgba(0, 0, 0, 0.26)
+    ),
+    light-dark(
+      0 8px 16px -8px rgba(24, 19, 32, 0.18),
+      0 8px 18px -8px rgba(0, 0, 0, 0.4)
+    );
+}
+
+.heroQuietCopyPrompt {
+  color: light-dark(rgba(24, 19, 32, 0.36), rgba(247, 243, 238, 0.38));
+  user-select: none;
+  flex-shrink: 0;
 }
 
 .heroQuietCopyBtn code {
@@ -247,12 +312,55 @@
 }
 
 .heroQuietCopyState {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  min-width: 68px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: light-dark(rgba(109, 76, 246, 0.09), rgba(169, 148, 255, 0.14));
   font-family: inherit;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 600;
-  color: light-dark(#6d4cf6, #a994ff);
+  color: light-dark(#5c3ce6, #c4b5ff);
   white-space: nowrap;
   flex-shrink: 0;
+  transition:
+    background-color 240ms ease,
+    color 240ms ease;
+}
+
+.heroQuietCopyState[data-copied='true'] {
+  background: light-dark(rgba(16, 185, 129, 0.14), rgba(52, 211, 153, 0.18));
+  color: light-dark(#0c8c62, #5eead4);
+}
+
+.heroQuietCopyBtn:hover .heroQuietCopyState {
+  background: light-dark(rgba(109, 76, 246, 0.15), rgba(169, 148, 255, 0.22));
+}
+
+.heroQuietCopyBtn:hover .heroQuietCopyState[data-copied='true'] {
+  background: light-dark(rgba(16, 185, 129, 0.2), rgba(52, 211, 153, 0.24));
+}
+
+.heroQuietCopyLayer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.heroQuietCopyInner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 0 12px;
+  white-space: nowrap;
 }
 
 /* Top-Right Floating Dark Stacked Card */
@@ -547,9 +655,12 @@
   flex: none;
   box-shadow: light-dark(
     inset 0 1px 2px rgba(255, 255, 255, 0.72),
-    inset 0 1px 2px rgba(255, 255, 255, 0.18)
+    inset 0 1px 2px rgba(255, 255, 255, 0.55)
   ),
-    0 6px 16px -8px rgba(24, 19, 32, 0.22);
+    light-dark(
+      0 6px 16px -8px rgba(24, 19, 32, 0.22),
+      0 8px 22px -8px rgba(0, 0, 0, 0.6)
+    );
 }
 
 .inlinePillSticker {
@@ -563,14 +674,14 @@
 .inlinePillOlive {
   background: light-dark(
     radial-gradient(90% 90% at 30% 25%, #f5f6ec 0%, #e4ead5 62%, #d4dec0 100%),
-    radial-gradient(90% 90% at 30% 25%, #343d20 0%, #242b16 68%, #191e10 100%)
+    radial-gradient(92% 92% at 32% 24%, #eef2e2 0%, #d6e0c2 62%, #bccba2 100%)
   );
 }
 
 .inlinePillIris {
   background: light-dark(
     radial-gradient(90% 90% at 70% 25%, #f5f2ff 0%, #e4ddfc 62%, #d4c9f8 100%),
-    radial-gradient(90% 90% at 70% 25%, #372968 0%, #241b45 68%, #19132e 100%)
+    radial-gradient(92% 92% at 68% 24%, #f0ebff 0%, #d8cdfa 62%, #bfb0f2 100%)
   );
 }
 
@@ -599,67 +710,32 @@
 .capabilityCard {
   position: relative;
   border-radius: 28px;
-  min-height: 360px;
+  min-height: 368px;
   padding: 26px;
   box-sizing: border-box;
   text-decoration: none;
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#302833, #f7f3ee);
+  background: light-dark(#efeae2, #1a1620);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
   overflow: hidden;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 220ms ease;
 }
 
 .capabilityCard:hover {
   transform: translateY(-3px);
+  background: light-dark(#ebe5dc, #1e1a25);
 }
 
-.capabilityCard_themes {
-  background: light-dark(
-    linear-gradient(145deg, #ecefe4 0%, #e4e8d8 100%),
-    radial-gradient(
-      circle at 72% 38%,
-      rgba(192, 203, 169, 0.24) 0%,
-      rgba(62, 72, 29, 0.16) 40%,
-      #141219 76%
-    )
-  );
-}
-
-.capabilityCard_components {
-  background: light-dark(
-    linear-gradient(145deg, #eeebf8 0%, #e5e0f5 100%),
-    linear-gradient(
-      135deg,
-      rgba(109, 76, 246, 0.34) 0%,
-      rgba(24, 19, 32, 0.94) 58%,
-      #130f1d 100%
-    )
-  );
-}
-
-.capabilityCard_templates {
-  background: light-dark(
-    linear-gradient(145deg, #eceae6 0%, #e3e0da 100%),
-    radial-gradient(
-      circle at 22% 82%,
-      rgba(61, 176, 255, 0.18) 0%,
-      #151519 60%
-    )
-  );
-}
-
+/* Unified calm neutral surface family — color lives strictly inside each illustration */
+.capabilityCard_themes,
+.capabilityCard_components,
+.capabilityCard_templates,
 .capabilityCard_brand {
-  background: light-dark(
-    linear-gradient(145deg, #f2ece4 0%, #eae1d8 100%),
-    radial-gradient(
-      circle at 60% 35%,
-      rgba(169, 148, 255, 0.3) 0%,
-      rgba(109, 76, 246, 0.14) 46%,
-      #1a1524 100%
-    )
-  );
+  background: light-dark(#efeae2, #1a1620);
 }
 
 /* Top-right inverted-fillet concave notch matching page background */
@@ -715,15 +791,20 @@
   width: 48px;
   height: 48px;
   border-radius: 999px;
-  background: light-dark(#241f2d, #f7f3ee);
-  color: light-dark(#f7f3ee, #181320);
+  background: light-dark(#e3dcd2, #25202e);
+  color: light-dark(#302833, #d4cde0);
   font-size: 18px;
   font-weight: 600;
-  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease,
+    color 200ms ease;
 }
 
 .capabilityCard:hover .capabilityCircleBtn {
-  transform: scale(1.06) translate(1px, -1px);
+  background: light-dark(#302833, #f7f3ee);
+  color: light-dark(#f7f3ee, #181320);
+  transform: scale(1.04) translate(1px, -1px);
 }
 
 .capabilityTopRow {
@@ -735,10 +816,11 @@
   display: inline-flex;
   padding: 5px 12px;
   border-radius: 999px;
-  background: light-dark(rgba(255, 255, 255, 0.72), rgba(247, 243, 238, 0.12));
-  color: light-dark(#3b3347, rgba(247, 243, 238, 0.9));
+  background: light-dark(rgba(48, 40, 51, 0.06), rgba(247, 243, 238, 0.07));
+  color: light-dark(#55495c, rgba(247, 243, 238, 0.72));
   font-size: 12px;
   font-weight: 600;
+  letter-spacing: -0.005em;
 }
 
 .capabilityVisual {
@@ -746,186 +828,649 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 20px 0;
+  padding: 22px 0;
+  min-height: 168px;
 }
 
+/* --- Card 1: Dual Production Themes --- */
 .capVisualThemes {
-  position: relative;
   width: 100%;
-  display: flex;
-  justify-content: center;
-}
-
-.capOrbitGlow {
-  position: absolute;
-  width: 240px;
-  height: 120px;
-  border-radius: 999px;
-  background: radial-gradient(
-    ellipse at center,
-    rgba(192, 203, 169, 0.28) 0%,
-    rgba(192, 203, 169, 0.08) 48%,
-    transparent 74%
-  );
-}
-
-.capThemeChipRow {
-  position: relative;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 10px;
-}
-
-.capSwatchChip {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 8px 13px;
-  border-radius: 999px;
-  background: light-dark(rgba(255, 255, 255, 0.84), rgba(255, 255, 255, 0.1));
-  color: light-dark(#222614, #f7f3ee);
-  font-family: 'JetBrains Mono', ui-monospace, monospace;
-  font-size: 12px;
-}
-
-.capSwatchChip i {
-  display: inline-block;
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-}
-
-.capVisualComponents {
-  position: relative;
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 14px;
-}
-
-.capLightRail {
-  width: 78%;
-  height: 5px;
-  border-radius: 999px;
-  background: linear-gradient(90deg, transparent, #a994ff, #6d4cf6, transparent);
-}
-
-.capMiniControlRow {
-  display: flex;
-  gap: 10px;
-}
-
-.capMiniPillPrimary {
-  padding: 8px 18px;
-  border-radius: 999px;
-  background: light-dark(#ffffff, #f7f3ee);
-  color: #181320;
-  box-shadow: light-dark(0 4px 12px rgba(24, 19, 32, 0.08), none);
-  font-size: 12.5px;
-  font-weight: 600;
-}
-
-.capMiniPillGhost {
-  padding: 8px 16px;
-  border-radius: 999px;
-  background: light-dark(rgba(255, 255, 255, 0.56), rgba(247, 243, 238, 0.12));
-  color: light-dark(#3b3347, #f7f3ee);
-  font-size: 12.5px;
-  font-weight: 500;
-}
-
-.capVisualWorkbench {
-  width: min(290px, 88%);
-  border-radius: 18px;
-  background: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.06));
-  border: 1px solid
-    light-dark(rgba(24, 19, 32, 0.08), rgba(255, 255, 255, 0.1));
-  padding: 12px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.capWbBar {
-  display: flex;
-  gap: 6px;
-}
-
-.capWbBar span {
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: light-dark(rgba(24, 19, 32, 0.18), rgba(247, 243, 238, 0.28));
-}
-
-.capWbBody {
-  display: grid;
-  grid-template-columns: 64px 1fr;
-  gap: 10px;
-  height: 82px;
-}
-
-.capWbSidebar {
-  border-radius: 10px;
-  background: light-dark(rgba(24, 19, 32, 0.06), rgba(255, 255, 255, 0.08));
-}
-
-.capWbCanvas {
-  border-radius: 10px;
-  background: light-dark(rgba(24, 19, 32, 0.04), rgba(0, 0, 0, 0.28));
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-  padding: 10px;
-}
-
-.capWbCapsule {
-  width: 72%;
-  height: 18px;
-  border-radius: 999px;
-  background: light-dark(rgba(109, 76, 246, 0.24), rgba(169, 148, 255, 0.45));
-}
-
-.capVisualBrand {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.capBrandSpecimen {
-  border-radius: 18px;
-  padding: 18px 26px;
-  background: light-dark(rgba(255, 255, 255, 0.72), rgba(255, 255, 255, 0.06));
-  border: 1px solid
-    light-dark(rgba(24, 19, 32, 0.07), rgba(255, 255, 255, 0.1));
+  max-width: 392px;
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 12px;
 }
 
-.capBrandMark {
-  font-size: 32px;
-  font-weight: 700;
-  letter-spacing: -0.05em;
-  line-height: 1;
-  color: light-dark(#181320, #f7f3ee);
+.capThemePair {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
 }
 
-.capBrandPaletteDots {
+.capThemeMiniCard {
+  border-radius: 16px;
+  padding: 13px;
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+  box-sizing: border-box;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capabilityCard:hover .capThemeMiniOlive {
+  transform: translateY(-2px);
+}
+
+.capabilityCard:hover .capThemeMiniCanvas {
+  transform: translateY(2px);
+}
+
+.capThemeMiniOlive {
+  background: light-dark(#f6f6ec, #20251a);
+  color: light-dark(#222614, #edf0e4);
+}
+
+.capThemeMiniCanvas {
+  background: light-dark(#ffffff, #131317);
+  color: light-dark(#18181b, #f4f4f5);
+}
+
+.capThemeMiniTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.capThemeMiniName {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.capThemeMiniDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: none;
+}
+
+.capThemeCanvasDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  flex: none;
+  background: light-dark(#18181b, #f4f4f5);
+}
+
+.capThemeMiniMode {
+  font-size: 10px;
+  font-weight: 500;
+  opacity: 0.58;
+}
+
+.capThemeMiniBar {
+  height: 6px;
+  width: 68%;
+  border-radius: 999px;
+  background: currentColor;
+  opacity: 0.14;
+}
+
+.capThemeMiniFoot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.capThemeMiniSwatches {
+  display: inline-flex;
+  align-items: center;
+}
+
+.capThemeMiniSwatches i {
+  width: 13px;
+  height: 13px;
+  border-radius: 999px;
+  margin-left: -3px;
+}
+
+.capThemeMiniSwatches i:first-child {
+  margin-left: 0;
+}
+
+.capThemeMiniBtnOlive {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: light-dark(#3e481d, #c0cba9);
+  color: light-dark(#ffffff, #141710);
+}
+
+.capThemeMiniBtnCanvas {
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 10.5px;
+  font-weight: 600;
+  background: light-dark(#18181b, #f4f4f5);
+  color: light-dark(#ffffff, #111114);
+}
+
+.capThemeTokenPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: light-dark(#e5dfd6, #241f2d);
+  color: light-dark(#55495c, rgba(247, 243, 238, 0.72));
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+}
+
+/* --- Card 2: Themeable Component System (borderless tonal elevation, zero shadow) --- */
+.capVisualComponents {
+  width: 100%;
+  max-width: 344px;
+  display: flex;
+  justify-content: center;
+}
+
+.capCompPanel {
+  width: 100%;
+  border-radius: 18px;
+  padding: 14px;
+  background: light-dark(#f8f5f0, #221d2b);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-sizing: border-box;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capabilityCard:hover .capCompPanel {
+  transform: translateY(-2px);
+}
+
+.capCompSearch {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: light-dark(#ffffff, #16121d);
+  color: light-dark(#6e6275, rgba(247, 243, 238, 0.56));
+  font-size: 11.5px;
+}
+
+.capCompSearch span {
+  flex: 1 1 auto;
+}
+
+.capCompSearch kbd {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: light-dark(#f2ede6, rgba(255, 255, 255, 0.08));
+  color: light-dark(#55495c, rgba(247, 243, 238, 0.72));
+}
+
+.capCompSegmented {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 3px;
+  padding: 3px;
+  border-radius: 10px;
+  background: light-dark(#eee9e1, rgba(255, 255, 255, 0.06));
+}
+
+.capCompSegmented span {
+  text-align: center;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: light-dark(#6e6275, rgba(247, 243, 238, 0.6));
+}
+
+.capCompSegmented span[data-active='true'] {
+  background: light-dark(#ffffff, #312a3d);
+  color: light-dark(#302833, #f7f3ee);
+  font-weight: 600;
+}
+
+.capCompControls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.capCompButtons {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.capCompBtnPrimary {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 600;
+  background: light-dark(#764fd1, #b091e2);
+  color: light-dark(#ffffff, #1d1629);
+}
+
+.capCompBtnGhost {
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  background: light-dark(#eae4dc, rgba(247, 243, 238, 0.08));
+  color: light-dark(#302833, rgba(247, 243, 238, 0.84));
+}
+
+.capCompToggles {
+  display: inline-flex;
   align-items: center;
   gap: 8px;
 }
 
-.capBrandPaletteDots i {
-  display: inline-block;
+.capCompCheck {
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: light-dark(#302833, #f7f3ee);
+  color: light-dark(#f7f3ee, #181320);
+}
+
+.capCompSwitch {
+  position: relative;
+  width: 32px;
+  height: 18px;
+  border-radius: 999px;
+  background: light-dark(#764fd1, #b091e2);
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  box-sizing: border-box;
+  justify-content: flex-end;
+}
+
+.capCompSwitch i {
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  border: 1px solid rgba(24, 19, 32, 0.1);
+  background: light-dark(#ffffff, #1d1629);
+}
+
+/* --- Card 3: Workbench UI Primitives --- */
+.capVisualWorkbench {
+  width: 100%;
+  max-width: 364px;
+  display: flex;
+  justify-content: center;
+}
+
+.capWbShell {
+  width: 100%;
+  border-radius: 18px;
+  background: light-dark(#f8f5f0, #221d2b);
+  overflow: hidden;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capabilityCard:hover .capWbShell {
+  transform: translateY(-2px);
+}
+
+.capWbTopbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 9px 12px;
+  background: light-dark(#f2ede6, #1c1824);
+}
+
+.capWbDots {
+  display: inline-flex;
+  gap: 5px;
+}
+
+.capWbDots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: light-dark(rgba(48, 40, 51, 0.2), rgba(247, 243, 238, 0.22));
+}
+
+.capWbTitle {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  color: light-dark(#55495c, rgba(247, 243, 238, 0.72));
+}
+
+.capWbSeg {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 6px;
+  background: light-dark(#eee9e1, rgba(255, 255, 255, 0.07));
+  font-size: 9.5px;
+}
+
+.capWbSeg b,
+.capWbSeg i {
+  font-style: normal;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 4px;
+  color: light-dark(#6e6275, rgba(247, 243, 238, 0.56));
+}
+
+.capWbSeg b[data-active='true'] {
+  background: light-dark(#ffffff, #332c3d);
+  color: light-dark(#302833, #f7f3ee);
+}
+
+.capWbBody {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  height: 112px;
+}
+
+.capWbSidebar {
+  padding: 10px 9px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: light-dark(#f4f0ea, #1c1824);
+}
+
+.capWbSectionLabel {
+  font-size: 9.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: light-dark(#8b8091, rgba(247, 243, 238, 0.42));
+  margin-bottom: 2px;
+}
+
+.capWbListRow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 6px;
+  border-radius: 6px;
+}
+
+.capWbListRow[data-active='true'] {
+  background: light-dark(rgba(118, 79, 209, 0.1), rgba(176, 145, 226, 0.14));
+}
+
+.capWbListRow i {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: light-dark(rgba(48, 40, 51, 0.2), rgba(247, 243, 238, 0.22));
+  flex: none;
+}
+
+.capWbListRow[data-active='true'] i {
+  background: light-dark(#764fd1, #b091e2);
+}
+
+.capWbListRow b {
+  height: 5px;
+  flex: 1 1 auto;
+  border-radius: 999px;
+  background: light-dark(rgba(48, 40, 51, 0.14), rgba(247, 243, 238, 0.18));
+}
+
+.capWbListRow[data-active='true'] b {
+  background: light-dark(#302833, #f7f3ee);
+  opacity: 0.65;
+}
+
+.capWbCanvas {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 12px;
+  background-color: light-dark(#ffffff, #14101a);
+}
+
+.capWbArtboard {
+  width: 112px;
+  height: 44px;
+  border-radius: 10px;
+  background: light-dark(#f4f0ea, #231d2d);
+  padding: 9px 11px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  box-sizing: border-box;
+}
+
+.capWbArtboardBar {
+  width: 64%;
+  height: 5px;
+  border-radius: 999px;
+  background: light-dark(#302833, #f7f3ee);
+  opacity: 0.72;
+}
+
+.capWbArtboardSub {
+  width: 42%;
+  height: 4px;
+  border-radius: 999px;
+  background: light-dark(rgba(48, 40, 51, 0.2), rgba(247, 243, 238, 0.24));
+}
+
+.capWbCapsule {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 999px;
+  background: light-dark(#f2ede6, #241e2e);
+}
+
+.capWbCapsule span {
+  width: 24px;
+  height: 20px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: light-dark(#6e6275, rgba(247, 243, 238, 0.6));
+}
+
+.capWbCapsule span[data-active='true'] {
+  background: light-dark(#764fd1, #b091e2);
+  color: light-dark(#ffffff, #1d1629);
+}
+
+/* --- Card 4: Brand Studio (Wordmark + Palette + 3D Buddy) --- */
+.capVisualBrand {
+  width: 100%;
+  max-width: 392px;
+  display: grid;
+  grid-template-columns: 1fr 122px;
+  gap: 12px;
+  align-items: stretch;
+}
+
+.capBrandSpecimen {
+  border-radius: 18px;
+  padding: 16px 18px;
+  background: light-dark(#f8f5f0, #221d2b);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capabilityCard:hover .capBrandSpecimen {
+  transform: translateY(-2px);
+}
+
+.capBrandWordmarkSlot {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: light-dark(#302833, #f7f3ee);
+  padding: 8px 0;
+}
+
+.capBrandWordmarkMask {
+  height: 28px;
+}
+
+.capBrandDivider {
+  display: none;
+}
+
+.capBrandPaletteRow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.capBrandChip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.capBrandChip i {
+  width: 100%;
+  height: 14px;
+  border-radius: 5px;
+  box-sizing: border-box;
+}
+
+.capBrandChip em {
+  font-style: normal;
+  font-size: 9.5px;
+  font-weight: 500;
+  color: light-dark(#6e6275, rgba(247, 243, 238, 0.56));
+}
+
+.capBrandBuddyTile {
+  position: relative;
+  border-radius: 18px;
+  background: light-dark(#e6dfd5, #251f30);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 8px 22px;
+  box-sizing: border-box;
+  overflow: hidden;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.capBrandBuddyTile::before {
+  content: '';
+  position: absolute;
+  width: 78px;
+  height: 78px;
+  border-radius: 999px;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -56%);
+  background: light-dark(rgba(255, 255, 255, 0.52), #d7d1e4);
+  pointer-events: none;
+}
+
+.capabilityCard:hover .capBrandBuddyTile {
+  transform: translateY(-2px) rotate(1.5deg);
+}
+
+.capBrandBuddyImg {
+  position: relative;
+  z-index: 1;
+  width: 90px;
+  height: 90px;
+  object-fit: contain;
+  display: block;
+}
+
+.capBrandBuddyMeta {
+  position: absolute;
+  bottom: 7px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 600;
+  color: light-dark(#55495c, rgba(247, 243, 238, 0.58));
+}
+
+@media (max-width: 480px) {
+  .capThemePair {
+    grid-template-columns: 1fr;
+  }
+  .capVisualBrand {
+    grid-template-columns: 1fr;
+  }
+  .capBrandBuddyTile {
+    flex-direction: row;
+    justify-content: center;
+    gap: 12px;
+    padding: 10px 14px;
+  }
+  .capBrandBuddyImg {
+    width: 64px;
+    height: 64px;
+  }
+  .capBrandBuddyMeta {
+    position: static;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .capabilityCard,
+  .capabilityCircleBtn,
+  .capThemeMiniCard,
+  .capCompPanel,
+  .capWbShell,
+  .capBrandSpecimen,
+  .capBrandBuddyTile {
+    transition: none;
+  }
+  .capabilityCard:hover .capThemeMiniOlive,
+  .capabilityCard:hover .capThemeMiniCanvas,
+  .capabilityCard:hover .capCompPanel,
+  .capabilityCard:hover .capWbShell,
+  .capabilityCard:hover .capBrandSpecimen,
+  .capabilityCard:hover .capBrandBuddyTile {
+    transform: none;
+  }
 }
 
 .capabilityFooter {
@@ -1083,7 +1628,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-size: clamp(42px, 6.8vw, 108px);
+  font-size: clamp(48px, 8.2vw, 132px);
   font-weight: 500;
   letter-spacing: -0.045em;
   line-height: 1.02;
@@ -1092,14 +1637,14 @@
   z-index: 1;
 }
 
-@media (min-width: 960px) {
+@media (min-width: 1024px) {
   .giantBackdropText {
     position: absolute;
     inset: 0;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    padding: 0 8px;
+    padding: 0 4px;
     box-sizing: border-box;
     text-align: left;
   }
@@ -2617,8 +3162,12 @@
 
   .heroQuietCopyBtn {
     width: 100%;
-    justify-content: space-between;
     font-size: 11.5px;
+  }
+
+  .heroQuietCopyBtn code {
+    flex: 1 1 auto;
+    text-align: left;
   }
 
   .providerMountPreview {
@@ -2674,6 +3223,7 @@
 
   .softfocusCtaPill:hover,
   .softfocusCtaPill:hover .softfocusChevrons,
+  .heroQuietCopyBtn:hover,
   .capabilityCard:hover,
   .capabilityCard:hover .capabilityCircleBtn,
   .circleControlBtn:hover {

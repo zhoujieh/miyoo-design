@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>MiYoo oó 辅助图形体系（极简克制版 v2.1）</title>
+<style>
+  :root {
+    --paper: #F7F3EE;
+    --surface: #FFFFFF;
+    --tonal: #ECE6DF;
+    --ink: #181320;
+    --plum: #302833;
+    --muted: #6C6378;
+    --line: rgba(48, 40, 51, 0.12);
+    --iris: #764FD1;
+    --iris-soft: #B091E2;
+    --obsidian: #110E15;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Plus Jakarta Sans", "PingFang SC", "Helvetica Neue", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 52px 40px 80px;
+  }
+  .page {
+    max-width: 1380px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 56px;
+  }
+  .kicker {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--iris);
+    text-transform: uppercase;
+  }
+  .top {
+    display: grid;
+    grid-template-columns: 1.15fr 1fr;
+    gap: 48px;
+    align-items: center;
+    padding-bottom: 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  h1 {
+    margin: 10px 0 14px;
+    font-size: 36px;
+    letter-spacing: -0.03em;
+    line-height: 1.14;
+  }
+  .desc {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--muted);
+    max-width: 52ch;
+  }
+  .rule-note {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: 13px;
+    color: var(--plum);
+    display: flex;
+    gap: 24px;
+  }
+  .master-stage {
+    height: 220px;
+    background: var(--surface);
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .sec-title {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-bottom: 20px;
+  }
+  .sec-title h2 {
+    margin: 0;
+    font-size: 20px;
+    letter-spacing: -0.02em;
+  }
+  .sec-title span {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .grid-3 {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  .plate {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .plate-media {
+    aspect-ratio: 16 / 9;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .plate-media img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .plate h3 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  .plate p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+  .grid-4 {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .app-card {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+  .app-stage {
+    height: 260px;
+    border-radius: 16px;
+    background: var(--tonal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    position: relative;
+  }
+  .app-card h3 {
+    margin: 0;
+    font-size: 14.5px;
+    font-weight: 700;
+  }
+  .app-card p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header class="top">
+    <div>
+      <div class="kicker">MiYoo Supergraphics · v2.1 Minimalist Discipline</div>
+      <h1>只留一个纯粹的 oó</h1>
+      <p class="desc">
+        彻底砍掉虚线环、角标线、叠色双撇、花哨满印和假 UI。整套辅助图形回归最克制的瑞士构成：<strong>一块干净纯色底 + 一枚精确的 oó（40° 顺势声标）+ 大面积呼吸留白</strong>。
+      </p>
+      <div class="rule-note">
+        <span><strong>01</strong> 主 Logo 保持不变</span>
+        <span><strong>02</strong> 零阴影 · 零虚线杂物</span>
+        <span><strong>03</strong> 一图只用一种构成</span>
+      </div>
+    </div>
+    <div class="master-stage">
+      <svg width="208" height="174" viewBox="0 0 240 200" fill="none">
+        <path fill="#302833" fill-rule="nonzero" d="M60.7 190Q45 190 32.1 182.7Q19.1 175.4 11.5 162.8Q4 150.2 4 134Q4 117.8 11.5 105.2Q19.1 92.6 32 85.3Q44.8 78 60.7 78Q76.3 78 89.1 85.3Q102 92.6 109.6 105.2Q117.3 117.8 117.3 134Q117.3 150.2 109.6 162.9Q102 175.6 89.1 182.8Q76.3 190 60.7 190M60.7 166.3Q69.2 166.3 75.9 162.2Q82.6 158.1 86.5 150.8Q90.3 143.5 90.3 134Q90.3 124.7 86.5 117.4Q82.6 110.1 75.9 105.9Q69.2 101.7 60.7 101.7Q51.9 101.7 45.2 105.9Q38.5 110.1 34.6 117.4Q30.8 124.7 30.8 134Q30.8 143.5 34.6 150.8Q38.5 158.1 45.2 162.2Q51.9 166.3 60.7 166.3ZM179.5 190Q163.7 190 150.8 182.7Q137.8 175.4 130.3 162.8Q122.7 150.2 122.7 134Q122.7 117.8 130.3 105.2Q137.8 92.6 150.7 85.3Q163.5 78 179.5 78Q195 78 207.8 85.3Q220.7 92.6 228.4 105.2Q236 117.8 236 134Q236 150.2 228.4 162.9Q220.7 175.6 207.8 182.8Q195 190 179.5 190M179.5 166.3Q187.9 166.3 194.6 162.2Q201.3 158.1 205.2 150.8Q209 143.5 209 134Q209 124.7 205.2 117.4Q201.3 110.1 194.6 105.9Q187.9 101.7 179.5 101.7Q170.6 101.7 163.9 105.9Q157.2 110.1 153.3 117.4Q149.5 124.7 149.5 134Q149.5 143.5 153.3 150.8Q157.2 158.1 163.9 162.2Q170.6 166.3 179.5 166.3Z"/>
+        <path fill="#764FD1" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+      </svg>
+    </div>
+  </header>
+
+  <section>
+    <div class="sec-title">
+      <h2>一、仅保留 3 种纯净用法（SG-01 ~ SG-03）</h2>
+      <span>绝不叠加装饰线、虚线框、角标或文字水印</span>
+    </div>
+    <div class="grid-3">
+      <div class="plate">
+        <div class="plate-media"><img src="../supergraphics/supergraphic-01-cropped-mark-bleed.svg" alt="SG-01" /></div>
+        <h3>01 · 巨幅出血（Bleed）</h3>
+        <p>纯色底面 + 单枚低透 oó 贴边裁切出血，海报与 PPT 封面的唯一底纹。</p>
+      </div>
+      <div class="plate">
+        <div class="plate-media"><img src="../supergraphics/supergraphic-02-slash-anchors.svg" alt="SG-02" /></div>
+        <h3>02 · 单枚声标（Anchor）</h3>
+        <p>大面积负空间里只落一枚 40° 声标，用于章节过渡页、名片与扉页焦点。</p>
+      </div>
+      <div class="plate">
+        <div class="plate-media"><img src="../supergraphics/supergraphic-03-viewport-mask.svg" alt="SG-03" /></div>
+        <h3>03 · 双圆装窗（Window）</h3>
+        <p>直接用两个干净圆形视窗装入摄影或明暗界面，不加多余外圈和假装饰。</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-title">
+      <h2>二、四大克制物料应用</h2>
+      <span>零阴影 · 纯色阶 · 大留白</span>
+    </div>
+    <div class="grid-4">
+      <!-- 1. Poster -->
+      <div class="app-card">
+        <div class="app-stage">
+          <div style="width:166px;height:220px;border-radius:8px;background:#110E15;color:#F7F3EE;position:relative;overflow:hidden;padding:18px;display:flex;flex-direction:column;justify-content:space-between;">
+            <span style="font-size:10px;opacity:0.6;font-weight:600;">MiYoó</span>
+            <div style="font-size:18px;font-weight:700;line-height:1.12;letter-spacing:-0.03em;z-index:2;">Start soft,<br/>ship in focus.</div>
+            <svg style="position:absolute;right:-36px;bottom:-26px;" width="160" height="134" viewBox="0 0 240 200">
+              <path fill="#F7F3EE" fill-opacity="0.1" fill-rule="nonzero" d="M60.7 190Q45 190 32.1 182.7Q19.1 175.4 11.5 162.8Q4 150.2 4 134Q4 117.8 11.5 105.2Q19.1 92.6 32 85.3Q44.8 78 60.7 78Q76.3 78 89.1 85.3Q102 92.6 109.6 105.2Q117.3 117.8 117.3 134Q117.3 150.2 109.6 162.9Q102 175.6 89.1 182.8Q76.3 190 60.7 190M60.7 166.3Q69.2 166.3 75.9 162.2Q82.6 158.1 86.5 150.8Q90.3 143.5 90.3 134Q90.3 124.7 86.5 117.4Q82.6 110.1 75.9 105.9Q69.2 101.7 60.7 101.7Q51.9 101.7 45.2 105.9Q38.5 110.1 34.6 117.4Q30.8 124.7 30.8 134Q30.8 143.5 34.6 150.8Q38.5 158.1 45.2 162.2Q51.9 166.3 60.7 166.3ZM179.5 190Q163.7 190 150.8 182.7Q137.8 175.4 130.3 162.8Q122.7 150.2 122.7 134Q122.7 117.8 130.3 105.2Q137.8 92.6 150.7 85.3Q163.5 78 179.5 78Q195 78 207.8 85.3Q220.7 92.6 228.4 105.2Q236 117.8 236 134Q236 150.2 228.4 162.9Q220.7 175.6 207.8 182.8Q195 190 179.5 190M179.5 166.3Q187.9 166.3 194.6 162.2Q201.3 158.1 205.2 150.8Q209 143.5 209 134Q209 124.7 205.2 117.4Q201.3 110.1 194.6 105.9Q187.9 101.7 179.5 101.7Q170.6 101.7 163.9 105.9Q157.2 110.1 153.3 117.4Q149.5 124.7 149.5 134Q149.5 143.5 153.3 150.8Q157.2 158.1 163.9 162.2Q170.6 166.3 179.5 166.3Z"/>
+              <path fill="#764FD1" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+            </svg>
+          </div>
+        </div>
+        <h3>竖版海报</h3>
+        <p>暗梅纯底 + 右下巨幅出血，整张画只有文字与 oó。</p>
+      </div>
+
+      <!-- 2. PPT -->
+      <div class="app-card">
+        <div class="app-stage" style="flex-direction:column;gap:12px;padding:20px;">
+          <div style="width:100%;height:102px;border-radius:8px;background:#F7F3EE;padding:14px 16px;position:relative;overflow:hidden;display:flex;align-items:flex-end;">
+            <span style="font-size:13px;font-weight:700;color:#302833;z-index:2;">MiYoo 设计系统</span>
+            <svg style="position:absolute;right:-16px;bottom:-20px;" width="112" height="94" viewBox="0 0 240 200">
+              <path fill="#302833" fill-opacity="0.08" fill-rule="nonzero" d="M60.7 190Q45 190 32.1 182.7Q19.1 175.4 11.5 162.8Q4 150.2 4 134Q4 117.8 11.5 105.2Q19.1 92.6 32 85.3Q44.8 78 60.7 78Q76.3 78 89.1 85.3Q102 92.6 109.6 105.2Q117.3 117.8 117.3 134Q117.3 150.2 109.6 162.9Q102 175.6 89.1 182.8Q76.3 190 60.7 190M60.7 166.3Q69.2 166.3 75.9 162.2Q82.6 158.1 86.5 150.8Q90.3 143.5 90.3 134Q90.3 124.7 86.5 117.4Q82.6 110.1 75.9 105.9Q69.2 101.7 60.7 101.7Q51.9 101.7 45.2 105.9Q38.5 110.1 34.6 117.4Q30.8 124.7 30.8 134Q30.8 143.5 34.6 150.8Q38.5 158.1 45.2 162.2Q51.9 166.3 60.7 166.3ZM179.5 190Q163.7 190 150.8 182.7Q137.8 175.4 130.3 162.8Q122.7 150.2 122.7 134Q122.7 117.8 130.3 105.2Q137.8 92.6 150.7 85.3Q163.5 78 179.5 78Q195 78 207.8 85.3Q220.7 92.6 228.4 105.2Q236 117.8 236 134Q236 150.2 228.4 162.9Q220.7 175.6 207.8 182.8Q195 190 179.5 190M179.5 166.3Q187.9 166.3 194.6 162.2Q201.3 158.1 205.2 150.8Q209 143.5 209 134Q209 124.7 205.2 117.4Q201.3 110.1 194.6 105.9Q187.9 101.7 179.5 101.7Q170.6 101.7 163.9 105.9Q157.2 110.1 153.3 117.4Q149.5 124.7 149.5 134Q149.5 143.5 153.3 150.8Q157.2 158.1 163.9 162.2Q170.6 166.3 179.5 166.3Z"/>
+              <path fill="#764FD1" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+            </svg>
+          </div>
+          <div style="width:100%;height:102px;border-radius:8px;background:#110E15;padding:14px 16px;position:relative;display:flex;align-items:flex-end;justify-content:space-between;">
+            <span style="font-size:13px;font-weight:700;color:#F7F3EE;">02 · 双主题体系</span>
+            <svg width="26" height="22" viewBox="0 0 80 68"><path fill="#B091E2" d="M36 48 L12 48 L44 21 L68 21 Z"/></svg>
+          </div>
+        </div>
+        <h3>提案 PPT</h3>
+        <p>封面出血 + 章节单斜撇，冷静克制不抢正文。</p>
+      </div>
+
+      <!-- 3. Business Card -->
+      <div class="app-card">
+        <div class="app-stage" style="flex-direction:column;gap:14px;padding:20px;">
+          <div style="width:210px;height:96px;border-radius:8px;background:#F7F3EE;padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;">
+            <span style="font-size:12px;font-weight:800;color:#302833;letter-spacing:-0.03em;">MiYoó</span>
+            <span style="font-size:9px;color:#6C6378;font-family:ui-monospace,monospace;">miyoo.design</span>
+          </div>
+          <div style="width:210px;height:96px;border-radius:8px;background:#110E15;position:relative;overflow:hidden;">
+            <svg style="position:absolute;right:-14px;bottom:-18px;" width="116" height="96" viewBox="0 0 240 200">
+              <path fill="#F7F3EE" fill-opacity="0.14" fill-rule="nonzero" d="M60.7 190Q45 190 32.1 182.7Q19.1 175.4 11.5 162.8Q4 150.2 4 134Q4 117.8 11.5 105.2Q19.1 92.6 32 85.3Q44.8 78 60.7 78Q76.3 78 89.1 85.3Q102 92.6 109.6 105.2Q117.3 117.8 117.3 134Q117.3 150.2 109.6 162.9Q102 175.6 89.1 182.8Q76.3 190 60.7 190M60.7 166.3Q69.2 166.3 75.9 162.2Q82.6 158.1 86.5 150.8Q90.3 143.5 90.3 134Q90.3 124.7 86.5 117.4Q82.6 110.1 75.9 105.9Q69.2 101.7 60.7 101.7Q51.9 101.7 45.2 105.9Q38.5 110.1 34.6 117.4Q30.8 124.7 30.8 134Q30.8 143.5 34.6 150.8Q38.5 158.1 45.2 162.2Q51.9 166.3 60.7 166.3ZM179.5 190Q163.7 190 150.8 182.7Q137.8 175.4 130.3 162.8Q122.7 150.2 122.7 134Q122.7 117.8 130.3 105.2Q137.8 92.6 150.7 85.3Q163.5 78 179.5 78Q195 78 207.8 85.3Q220.7 92.6 228.4 105.2Q236 117.8 236 134Q236 150.2 228.4 162.9Q220.7 175.6 207.8 182.8Q195 190 179.5 190M179.5 166.3Q187.9 166.3 194.6 162.2Q201.3 158.1 205.2 150.8Q209 143.5 209 134Q209 124.7 205.2 117.4Q201.3 110.1 194.6 105.9Q187.9 101.7 179.5 101.7Q170.6 101.7 163.9 105.9Q157.2 110.1 153.3 117.4Q149.5 124.7 149.5 134Q149.5 143.5 153.3 150.8Q157.2 158.1 163.9 162.2Q170.6 166.3 179.5 166.3Z"/>
+              <path fill="#B091E2" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+            </svg>
+          </div>
+        </div>
+        <h3>品牌名片</h3>
+        <p>正面极简文字，背面仅放单枚局部出血 oó。</p>
+      </div>
+
+      <!-- 4. Tote / Notebook -->
+      <div class="app-card">
+        <div class="app-stage">
+          <div style="width:168px;height:212px;border-radius:10px;background:#F7F3EE;display:flex;align-items:center;justify-content:center;">
+            <svg width="96" height="80" viewBox="0 0 240 200">
+              <path fill="#302833" fill-rule="nonzero" d="M60.7 190Q45 190 32.1 182.7Q19.1 175.4 11.5 162.8Q4 150.2 4 134Q4 117.8 11.5 105.2Q19.1 92.6 32 85.3Q44.8 78 60.7 78Q76.3 78 89.1 85.3Q102 92.6 109.6 105.2Q117.3 117.8 117.3 134Q117.3 150.2 109.6 162.9Q102 175.6 89.1 182.8Q76.3 190 60.7 190M60.7 166.3Q69.2 166.3 75.9 162.2Q82.6 158.1 86.5 150.8Q90.3 143.5 90.3 134Q90.3 124.7 86.5 117.4Q82.6 110.1 75.9 105.9Q69.2 101.7 60.7 101.7Q51.9 101.7 45.2 105.9Q38.5 110.1 34.6 117.4Q30.8 124.7 30.8 134Q30.8 143.5 34.6 150.8Q38.5 158.1 45.2 162.2Q51.9 166.3 60.7 166.3ZM179.5 190Q163.7 190 150.8 182.7Q137.8 175.4 130.3 162.8Q122.7 150.2 122.7 134Q122.7 117.8 130.3 105.2Q137.8 92.6 150.7 85.3Q163.5 78 179.5 78Q195 78 207.8 85.3Q220.7 92.6 228.4 105.2Q236 117.8 236 134Q236 150.2 228.4 162.9Q220.7 175.6 207.8 182.8Q195 190 179.5 190M179.5 166.3Q187.9 166.3 194.6 162.2Q201.3 158.1 205.2 150.8Q209 143.5 209 134Q209 124.7 205.2 117.4Q201.3 110.1 194.6 105.9Q187.9 101.7 179.5 101.7Q170.6 101.7 163.9 105.9Q157.2 110.1 153.3 117.4Q149.5 124.7 149.5 134Q149.5 143.5 153.3 150.8Q157.2 158.1 163.9 162.2Q170.6 166.3 179.5 166.3Z"/>
+              <path fill="#764FD1" d="M190 65 L166 65 L198 38 L222 38 Z"/>
+            </svg>
+          </div>
+        </div>
+        <h3>帆布袋 / 笔记本</h3>
+        <p>大面积素色布面中央只印一枚干净的 oó。</p>
+      </div>
+    </div>
+  </section>
+</div>
+</body>
+</html>

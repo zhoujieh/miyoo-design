@@ -8,22 +8,24 @@
 - `brand-tokens.css`：**开箱即用的 CSS 自定义属性文件**，内含 `:root`（浅色暖米宣纸默认模式）与 `[data-theme="dark"]` / `prefers-color-scheme: dark`（深梅暗底模式）双套语义令牌。
 - **主题解耦边界**：本目录令牌仅服务母品牌识别、官网、传播物料与设计系统文档；`packages/miyoo-design/themes/miyoo/miyooTheme.ts`（微柚相册主题）与 `canvasTheme.ts`（画布工作台双主题）各自服务对应产品语义，互不覆盖。
 
-## 二、精修高辨识度超级图形矢量母版（`supergraphics/`）
+## 二、`oó` 极简辅助图形母版（`supergraphics/` · v2.1 极简克制版）
 
-全部直接提取自已定稿图形标识本体（纯矢量 SVG，零位图嵌入，0.3 秒可辨识）：
+**职责边界**：主 Logo（`brand/logos/`）保持原样不变；辅助图形严格遵循**「一图一元素、零阴影、零虚线杂物、零装饰角标」**原则，仅保留 3 套纯粹用法：
 
-- `supergraphic-01-cropped-mark-bleed.svg`：**SG-01 定稿图形巨幅出血剪影** — 保留清晰胶囊弧、双孔韵律与紫短撇，适配官网 Hero、16:9 PPT 封底与 3:4 海报边缘出血。
-- `supergraphic-02-slash-anchors.svg`：**SG-02 `-44.6°` 声调短撇语义锚点** — 双撇叠色焦点 + 引题横线组合 + 角标定位线，克制且秩序感强，适配章节过渡页、标签引题与文档角标。
-- `supergraphic-03-viewport-mask.svg`：**SG-03 倾斜双视窗案例蒙版** — 18% 胶囊外环连结真实双孔 `<clipPath>` 蒙版，可直接装入真实产品界面或案例截图。
+- `supergraphic-01-cropped-mark-bleed.svg`：**SG-01 `oó` 极简巨幅出血** — 纯暖纸底 + 单枚低透 `oó` 大尺度裁切出血 + 单枚 `40°` 鸢尾紫声标，适配海报、PPT 封面与展板。
+- `supergraphic-02-slash-anchors.svg`：**SG-02 `40°` 极简声标锚点** — 纯暗梅底 + 单枚柔和鸢尾紫斜撇 + 大面积负空间，适配 PPT 章节页、名片压角与扉页留白焦点。
+- `supergraphic-03-viewport-mask.svg`：**SG-03 `oó` 纯净双视窗蒙版** — 纯灰梅底 + 两个干净的 `<clipPath>` 圆形视窗 + 右上 `40°` 声标，直接装入真实摄影图或明暗界面，无多余外环与装饰线。
 
-## 三、实际使用场景落地
+## 三、实际物料场景落地
 
-1. **官网首页 Hero**：浅色暖米宣纸底 + `SG-01` 低透出血 + `SG-02` 引题短撇 + `#764FD1` 鸢尾主紫主按钮。
-2. **提案 PPT / 文档封面**：深梅暗底 `#221C26` + `SG-01` 幽灵剪影 + `SG-02` 双撇叠色章节号。
-3. **社媒海报 / 案例封面**：灵动鸢尾紫 `#B091E2` 底板 + `SG-03` 双视窗 `<clipPath>` 真实装图。
-4. **名片 / 周边贴纸 / 包装封套**：正面暖米白底与短撇压角，背面深梅暗底巨幅剪影出血。
+1. **品牌海报（3:4）**：纯暗梅底 `#110E15` + 右下 `SG-01` 巨幅出血 + 左上极简字排，无多余装饰。
+2. **提案 PPT（16:9）**：封面用暖纸 + `SG-01` 出血，章节页用暗梅底 + `SG-02` 单枚声标。
+3. **品牌名片**：正面暖纸极简信息，背面暗梅底只放单枚出血 `oó`。
+4. **帆布袋 / 周边**：大面积素色材质中央仅落一枚干净的 `oó` 超级符号，不做满屏花哨平铺。
 
-## 四、永久沉淀可视化验收与规范看板（`previews/`）
+## 四、正式绘制规范与可视化验收看板（`previews/`）
 
-- `previews/foundations-spec.html`：离线自包含母品牌基础视觉规范页（零外部依赖，双击随时查阅）。
-- `previews/foundations-spec-sheet.png`：一图流高清色卡、实测对比度、3 套精修超级图形与 4 大真实场景落地总览图。
+- `COLLATERAL-AND-ILLUSTRATION-GUIDELINES.md`：**MiYoo 物料、辅助图形与插画绘制规范（v2.1 · 去 AI 味儿定稿版）**，明确主 Logo 与 `oó` 边界、3 种纯净用法及 4 条去 AI 味儿硬红线（零阴影、容器 ≤ 1 层、90/8/2 色彩纪律、一图一语言）。
+- `previews/oo-supergraphics-spec.html`（及 `oo-supergraphics-spec-sheet.png`）：**v2.1 `oó` 极简辅助图形与 4 大物料场景规范看板**。
+- `previews/anti-ai-visual-guidelines-proposals.html`（及 `anti-ai-visual-guidelines-sheet.png`）：去 AI 味儿红线反例对照与三风格方案图。
+- `previews/foundations-spec.html`（及 `foundations-spec-sheet.png`）：母品牌基础色彩/对比度/字阶综合规范页。

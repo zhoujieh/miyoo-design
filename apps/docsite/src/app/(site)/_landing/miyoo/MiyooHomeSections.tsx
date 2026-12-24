@@ -117,22 +117,23 @@ function ManifestoAndCapabilities({
       tagZh: '生产主题',
       tagEn: 'Production Themes',
       titleZh: '双业务主题与语义令牌',
-      titleEn: 'Dual Production Themes',
+      titleEn: 'Two Product Themes, One Token API',
       descZh:
-        '微柚相册（miyooTheme）与 UX Canvas（canvasTheme），一套 light-dark() 令牌贯通明暗。',
+        '微柚相册（miyooTheme）与 UX Canvas（canvasTheme）各维护单一 TS 源，编译输出 light-dark() CSS。',
       descEn:
-        'MiYoo Album (miyooTheme) & UX Canvas (canvasTheme) unified with light-dark() tokens.',
+        'Single-source miyooTheme (MiYoo Album) and canvasTheme (UX Canvas), compiled to zero-runtime light-dark() CSS.',
       variant: 'themes' as const,
     },
     {
       href: '/components',
       tagZh: `${coreComponentCount}+ 组件`,
       tagEn: `${coreComponentCount}+ Components`,
-      titleZh: '可换肤生产组件体系',
-      titleEn: 'Themeable Component System',
-      descZh: `基于 @astryxdesign/core 0.7.28 与 React 19，覆盖完整交互态与无障碍键盘导航。`,
+      titleZh: '保留上游完整组件库',
+      titleEn: 'Full Upstream Component Core',
+      descZh:
+        '基于 @astryxdesign/core 0.7.28 与 React 19，保留完整交互状态、键盘导航与无障碍语义。',
       descEn:
-        'Built on @astryxdesign/core 0.7.28 & React 19 with full keyboard and ARIA support.',
+        'Built on @astryxdesign/core 0.7.28 & React 19 with complete states, keyboard navigation, and ARIA semantics.',
       variant: 'components' as const,
     },
     {
@@ -140,23 +141,23 @@ function ManifestoAndCapabilities({
       tagZh: '8 个原语',
       tagEn: '8 Primitives',
       titleZh: '高密度工作台装配原语',
-      titleEn: 'Workbench UI Primitives',
+      titleEn: 'Workbench Primitives',
       descZh:
-        '沉淀 PanelShell、ToolCapsule、Segmented 等 8 个高频面板原语，开箱即装。',
+        '沉淀 PanelShell、ToolCapsule、Segmented 等 8 个面板原语，直接用于画布与工具界面。',
       descEn:
-        'PanelShell, ToolCapsule, Segmented and 5 more workbench primitives ready to compose.',
+        'PanelShell, ToolCapsule, Segmented, and 5 more compact panel primitives built for canvas and tool UIs.',
       variant: 'templates' as const,
     },
     {
       href: '/brand',
-      tagZh: '品牌中心',
-      tagEn: 'Brand Studio',
-      titleZh: '字标、色盘与 3D 精灵资产',
-      titleEn: 'Identity, Palette & 3D Assets',
+      tagZh: '品牌规范',
+      tagEn: 'Brand System',
+      titleZh: '字标、色盘与品牌资产',
+      titleEn: 'Wordmarks, Palette & Assets',
       descZh:
-        '中文 C1 雕版字标、英文 Plus Jakarta Sans Bold 轮廓、鸢尾紫与微柚橄榄色阶及 24fps 3D 精灵全套开源。',
+        '中英文独立字标轮廓、Iris Balanced 色阶、产品微插画与 3D 精灵全套归档于 /brand。',
       descEn:
-        'Plus Jakarta Sans Bold wordmarks, Iris & Olive palettes, grayscale avatars, and 24fps 3D buddy stickers.',
+        'Independent CJK & Latin wordmarks, Iris Balanced tokens, product illustrations, and 3D buddy assets in /brand.',
       variant: 'brand' as const,
     },
   ];
@@ -168,7 +169,7 @@ function ManifestoAndCapabilities({
           {isZh ? (
             <>
               <span className={`${css.manifestoLine} ${css.manifestoInk}`}>
-                <span>为真实产品而生的</span>
+                <span>把验证过的体验</span>
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillOlive}`}
                   aria-hidden="true">
@@ -178,10 +179,10 @@ function ManifestoAndCapabilities({
                     className={css.inlinePillSticker}
                   />
                 </span>
-                <span>设计系统。</span>
+                <span>沉淀为资产</span>
               </span>
               <span className={`${css.manifestoLine} ${css.manifestoMuted}`}>
-                <span>一套主题令牌，直达</span>
+                <span>统一源码维护 直达</span>
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillIris}`}
                   aria-hidden="true">
@@ -191,13 +192,13 @@ function ManifestoAndCapabilities({
                     className={css.inlinePillSticker}
                   />
                 </span>
-                <span>多端交付。</span>
+                <span>产品迭代</span>
               </span>
             </>
           ) : (
             <>
               <span className={`${css.manifestoLine} ${css.manifestoInk}`}>
-                <span>Built for teams crafting</span>
+                <span>Patterns proven in products</span>
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillOlive}`}
                   aria-hidden="true">
@@ -207,10 +208,10 @@ function ManifestoAndCapabilities({
                     className={css.inlinePillSticker}
                   />
                 </span>
-                <span>real products.</span>
+                <span>built to last</span>
               </span>
               <span className={`${css.manifestoLine} ${css.manifestoMuted}`}>
-                <span>One theme system, from token to</span>
+                <span>Single-source tokens ready for</span>
                 <span
                   className={`${css.inlineVisualPill} ${css.inlinePillIris}`}
                   aria-hidden="true">
@@ -220,7 +221,7 @@ function ManifestoAndCapabilities({
                     className={css.inlinePillSticker}
                   />
                 </span>
-                <span>shipping UI.</span>
+                <span>every release</span>
               </span>
             </>
           )}
@@ -228,8 +229,8 @@ function ManifestoAndCapabilities({
 
         <p className={css.manifestoSubcopy}>
           {isZh
-            ? `面向 React 19 与 @astryxdesign/core 0.7.28 打造 · ${coreComponentCount}+ 可换肤组件 · 8 个工作台原语 · Apache-2.0 开源。`
-            : `Engineered for React 19 & @astryxdesign/core 0.7.28 · ${coreComponentCount}+ themeable components · 8 workbench primitives · Apache-2.0.`}
+            ? `基于 @astryxdesign/core 0.7.28 与 React 19 · ${coreComponentCount}+ 可换肤组件 · 8 个工作台原语 · Apache-2.0 开源。`
+            : `Powered by @astryxdesign/core 0.7.28 & React 19 · ${coreComponentCount}+ themeable components · 8 workbench primitives · Apache-2.0.`}
         </p>
       </div>
 
@@ -250,50 +251,259 @@ function ManifestoAndCapabilities({
               </span>
             </div>
 
-            {/* Atmospheric visual centerpiece per capability */}
+            {/* Clean, context-specific visual centerpiece per capability */}
             <div className={css.capabilityVisual} aria-hidden="true">
               {card.variant === 'themes' && (
                 <div className={css.capVisualThemes}>
-                  <div className={css.capOrbitGlow} />
-                  <div className={css.capThemeChipRow}>
-                    <span className={css.capSwatchChip}>
-                      <i style={{background: '#3e481d'}} />
-                      #3E481D
-                    </span>
-                    <span className={css.capSwatchChip}>
-                      <i style={{background: '#6D4CF6'}} />
-                      #6D4CF6
-                    </span>
-                    <span className={css.capSwatchChip}>
-                      <i style={{background: '#c0cba9'}} />
-                      #C0CBA9
-                    </span>
+                  <div className={css.capThemePair}>
+                    <div
+                      className={`${css.capThemeMiniCard} ${css.capThemeMiniOlive}`}>
+                      <div className={css.capThemeMiniTop}>
+                        <span className={css.capThemeMiniName}>
+                          <i
+                            className={css.capThemeMiniDot}
+                            style={{background: '#3E481D'}}
+                          />
+                          miyooTheme
+                        </span>
+                        <span className={css.capThemeMiniMode}>
+                          {isZh ? '暖宣' : 'Warm'}
+                        </span>
+                      </div>
+                      <div className={css.capThemeMiniBar} />
+                      <div className={css.capThemeMiniFoot}>
+                        <div className={css.capThemeMiniSwatches}>
+                          <i style={{background: '#3E481D'}} />
+                          <i style={{background: '#C0CBA9'}} />
+                          <i style={{background: '#F0F0E0'}} />
+                        </div>
+                        <span className={css.capThemeMiniBtnOlive}>
+                          {isZh ? '应用' : 'Apply'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div
+                      className={`${css.capThemeMiniCard} ${css.capThemeMiniCanvas}`}>
+                      <div className={css.capThemeMiniTop}>
+                        <span className={css.capThemeMiniName}>
+                          <i className={css.capThemeCanvasDot} />
+                          canvasTheme
+                        </span>
+                        <span className={css.capThemeMiniMode}>
+                          {isZh ? '中性' : 'Zinc'}
+                        </span>
+                      </div>
+                      <div className={css.capThemeMiniBar} />
+                      <div className={css.capThemeMiniFoot}>
+                        <div className={css.capThemeMiniSwatches}>
+                          <i style={{background: '#18181B'}} />
+                          <i style={{background: '#71717A'}} />
+                          <i style={{background: '#F4F4F5'}} />
+                        </div>
+                        <span className={css.capThemeMiniBtnCanvas}>
+                          {isZh ? '导出' : 'Export'}
+                        </span>
+                      </div>
+                    </div>
+                  </div>
+                  <div className={css.capThemeTokenPill}>
+                    <svg
+                      width="11"
+                      height="11"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <circle
+                        cx="8"
+                        cy="8"
+                        r="3.2"
+                        stroke="currentColor"
+                        strokeWidth="1.4"
+                      />
+                      <path
+                        d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6"
+                        stroke="currentColor"
+                        strokeWidth="1.3"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    <span>light-dark()</span>
+                    <svg
+                      width="10"
+                      height="10"
+                      viewBox="0 0 16 16"
+                      fill="none"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"
+                        fill="currentColor"
+                      />
+                    </svg>
                   </div>
                 </div>
               )}
 
               {card.variant === 'components' && (
                 <div className={css.capVisualComponents}>
-                  <div className={css.capLightRail} />
-                  <div className={css.capMiniControlRow}>
-                    <span className={css.capMiniPillPrimary}>Button</span>
-                    <span className={css.capMiniPillGhost}>Dialog</span>
-                    <span className={css.capMiniPillGhost}>Tabs</span>
+                  <div className={css.capCompPanel}>
+                    <div className={css.capCompSearch}>
+                      <svg
+                        width="13"
+                        height="13"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <circle
+                          cx="7"
+                          cy="7"
+                          r="4.75"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                        />
+                        <path
+                          d="M10.5 10.5L13.5 13.5"
+                          stroke="currentColor"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                        />
+                      </svg>
+                      <span>
+                        {isZh ? '搜索组件...' : 'Search components...'}
+                      </span>
+                      <kbd>⌘K</kbd>
+                    </div>
+
+                    <div className={css.capCompSegmented}>
+                      <span data-active="true">Button</span>
+                      <span>Dialog</span>
+                      <span>Tabs</span>
+                    </div>
+
+                    <div className={css.capCompControls}>
+                      <div className={css.capCompButtons}>
+                        <span className={css.capCompBtnPrimary}>
+                          {isZh ? '确认' : 'Confirm'}
+                        </span>
+                        <span className={css.capCompBtnGhost}>
+                          {isZh ? '取消' : 'Cancel'}
+                        </span>
+                      </div>
+                      <div className={css.capCompToggles}>
+                        <span className={css.capCompCheck}>
+                          <svg
+                            width="10"
+                            height="10"
+                            viewBox="0 0 12 12"
+                            fill="none"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                              d="M2.5 6.2L5 8.7L9.5 3.6"
+                              stroke="currentColor"
+                              strokeWidth="1.8"
+                              strokeLinecap="round"
+                              strokeLinejoin="round"
+                            />
+                          </svg>
+                        </span>
+                        <span className={css.capCompSwitch}>
+                          <i />
+                        </span>
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
 
               {card.variant === 'templates' && (
                 <div className={css.capVisualWorkbench}>
-                  <div className={css.capWbBar}>
-                    <span />
-                    <span />
-                    <span />
-                  </div>
-                  <div className={css.capWbBody}>
-                    <div className={css.capWbSidebar} />
-                    <div className={css.capWbCanvas}>
-                      <div className={css.capWbCapsule} />
+                  <div className={css.capWbShell}>
+                    <div className={css.capWbTopbar}>
+                      <div className={css.capWbDots}>
+                        <span />
+                        <span />
+                        <span />
+                      </div>
+                      <span className={css.capWbTitle}>PanelShell</span>
+                      <span className={css.capWbSeg}>
+                        <b data-active="true">{isZh ? '设计' : 'Design'}</b>
+                        <i>{isZh ? '代码' : 'Code'}</i>
+                      </span>
+                    </div>
+
+                    <div className={css.capWbBody}>
+                      <div className={css.capWbSidebar}>
+                        <span className={css.capWbSectionLabel}>
+                          {isZh ? '图层' : 'Layers'}
+                        </span>
+                        <span className={css.capWbListRow} data-active="true">
+                          <i />
+                          <b />
+                        </span>
+                        <span className={css.capWbListRow}>
+                          <i />
+                          <b />
+                        </span>
+                        <span className={css.capWbListRow}>
+                          <i />
+                          <b />
+                        </span>
+                      </div>
+
+                      <div className={css.capWbCanvas}>
+                        <div className={css.capWbArtboard}>
+                          <span className={css.capWbArtboardBar} />
+                          <span className={css.capWbArtboardSub} />
+                        </div>
+                        <div className={css.capWbCapsule}>
+                          <span data-active="true">
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                d="M4 2.5L12.5 8L8.4 9.1L6.6 13.2L4 2.5Z"
+                                fill="currentColor"
+                              />
+                            </svg>
+                          </span>
+                          <span>
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <rect
+                                x="3"
+                                y="3"
+                                width="10"
+                                height="10"
+                                rx="2"
+                                stroke="currentColor"
+                                strokeWidth="1.5"
+                              />
+                            </svg>
+                          </span>
+                          <span>
+                            <svg
+                              width="11"
+                              height="11"
+                              viewBox="0 0 16 16"
+                              fill="none"
+                              xmlns="http://www.w3.org/2000/svg">
+                              <path
+                                d="M3.5 4H12.5M8 4V12.5"
+                                stroke="currentColor"
+                                strokeWidth="1.6"
+                                strokeLinecap="round"
+                              />
+                            </svg>
+                          </span>
+                        </div>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -302,13 +512,43 @@ function ManifestoAndCapabilities({
               {card.variant === 'brand' && (
                 <div className={css.capVisualBrand}>
                   <div className={css.capBrandSpecimen}>
-                    <span className={css.capBrandMark}>MiYoó</span>
-                    <div className={css.capBrandPaletteDots}>
-                      <i style={{background: '#6D4CF6'}} />
-                      <i style={{background: '#3E481D'}} />
-                      <i style={{background: '#18181B'}} />
-                      <i style={{background: '#D9D1C7'}} />
+                    <div className={css.capBrandWordmarkSlot}>
+                      <span
+                        className={`miyoo-brand-wordmark ${
+                          isZh
+                            ? 'miyoo-brand-wordmark-zh'
+                            : 'miyoo-brand-wordmark-en'
+                        } ${css.capBrandWordmarkMask}`}
+                      />
                     </div>
+                    <div className={css.capBrandDivider} />
+                    <div className={css.capBrandPaletteRow}>
+                      <span className={css.capBrandChip}>
+                        <i style={{background: '#764FD1'}} />
+                        <em>Iris</em>
+                      </span>
+                      <span className={css.capBrandChip}>
+                        <i style={{background: '#3E481D'}} />
+                        <em>Olive</em>
+                      </span>
+                      <span className={css.capBrandChip}>
+                        <i style={{background: '#302833'}} />
+                        <em>Plum</em>
+                      </span>
+                      <span className={css.capBrandChip}>
+                        <i style={{background: '#F7F3EE'}} />
+                        <em>Paper</em>
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className={css.capBrandBuddyTile}>
+                    <img
+                      src="/brand/stickers/logo-buddy-06-thinking.webp"
+                      alt=""
+                      className={css.capBrandBuddyImg}
+                    />
+                    <span className={css.capBrandBuddyMeta}>3D · 24fps</span>
                   </div>
                 </div>
               )}
@@ -755,10 +995,10 @@ function ThemeShowcaseStage() {
       <div className={css.deckArena}>
         <div className={css.giantBackdropText} aria-hidden="true">
           <span className={css.giantTextMuted}>
-            {isZh ? '多端风格，' : 'Every surface,'}
+            {isZh ? '两种气质' : 'Two products'}
           </span>
           <span className={css.giantTextInk}>
-            {isZh ? '一套体系。' : 'one system.'}
+            {isZh ? '同源构建' : 'same core'}
           </span>
         </div>
 
@@ -909,20 +1149,20 @@ function StickyFocusWorkflow({
   const steps = [
     {
       num: '01',
-      titleZh: '定义与编译主题',
-      titleEn: 'Define & build theme',
+      titleZh: '编写与构建主题',
+      titleEn: 'Author & build theme',
       descZh:
-        '在单一源码 authoring 主题令牌，通过 CLI 一键编译出零运行时开销的 light-dark() CSS 与类型声明。',
+        '在唯一 TypeScript 源码维护主题令牌，通过 CLI 编译为 light-dark() CSS 与类型声明。',
       descEn:
-        'Author tokens in a single TypeScript source and compile zero-runtime light-dark() CSS with full types.',
+        'Maintain tokens in one TypeScript source and compile light-dark() CSS with full types via CLI.',
       cmd: 'astryx theme build src/themes/miyooTheme.ts',
     },
     {
       num: '02',
       titleZh: '挂载 MiYooProvider',
-      titleEn: 'Mount MiYooProvider',
+      titleEn: 'Wrap with MiYooProvider',
       descZh: `在应用根节点接入 miyooTheme 或 canvasTheme，${coreComponentCount}+ 组件自动响应明暗与主题切换。`,
-      descEn: `Wrap your root with miyooTheme or canvasTheme and all ${coreComponentCount}+ components adapt seamlessly.`,
+      descEn: `Pass miyooTheme or canvasTheme at the root so all ${coreComponentCount}+ components follow mode and theme.`,
       cmd: '<MiYooProvider theme={miyooTheme}>',
     },
     {
@@ -930,9 +1170,9 @@ function StickyFocusWorkflow({
       titleZh: '装配 8 个工作台原语',
       titleEn: 'Compose 8 workbench primitives',
       descZh:
-        '直接复用 PanelShell、ToolCapsule、Segmented 等 8 个真实导出的高频工作台组件，统一产品体验。',
+        '按需引入 PanelShell、ToolCapsule、Segmented 等 8 个导出原语，直接拼装工作台界面。',
       descEn:
-        'Compose PanelShell, ToolCapsule, Segmented and all 8 exported workbench primitives straight into shipping UI.',
+        'Import PanelShell, ToolCapsule, Segmented, and 5 more exported primitives straight into product panels.',
       cmd: "import { PanelShell, ToolCapsule, Segmented } from '@zhoujieh/miyoo-design'",
     },
   ];
@@ -943,15 +1183,15 @@ function StickyFocusWorkflow({
   return (
     <section ref={trackRef} className={css.stickyWorkflowTrack}>
       <div className={css.stickyWorkflowFrame}>
-        {/* Left column: Giant two-tone heading + 3 soft-to-sharp steps */}
+        {/* Left column: Giant two-tone heading + 3-step adoption flow */}
         <div className={css.workflowLeftCol}>
           <h2 className={css.workflowHeading}>
             <span className={css.workflowHeadingInk}>
-              {isZh ? '从主题令牌' : 'From theme token'}
+              {isZh ? '从单一主题源' : 'Single theme source'}
             </span>
             <br />
             <span className={css.workflowHeadingMuted}>
-              {isZh ? '三步定焦交付' : 'to sharp UI in three moves'}
+              {isZh ? '三步接入产品' : 'three steps to adopt'}
             </span>
           </h2>
 
@@ -1204,9 +1444,9 @@ function EditorialCollageSection() {
     <section ref={sectionRef} className={css.collageSection}>
       {/* Top 3-column baseline-aligned display headings */}
       <div className={css.collageHeadingsGrid}>
-        <h2 className={css.collageGiantWord}>{isZh ? '品牌.' : 'Brand.'}</h2>
-        <h2 className={css.collageGiantWord}>{isZh ? '产品.' : 'Product.'}</h2>
-        <h2 className={css.collageGiantWord}>{isZh ? '动效.' : 'Motion.'}</h2>
+        <h2 className={css.collageGiantWord}>{isZh ? '品牌' : 'Brand'}</h2>
+        <h2 className={css.collageGiantWord}>{isZh ? '产品' : 'Product'}</h2>
+        <h2 className={css.collageGiantWord}>{isZh ? '动效' : 'Motion'}</h2>
       </div>
 
       {/* Middle 3-column strictly aligned visual stages + staggered scroll reveal */}
@@ -1239,14 +1479,12 @@ function EditorialCollageSection() {
 
           <div className={css.collageEditorialCopy}>
             <h3>
-              {isZh
-                ? '克制而鲜明的品牌识别'
-                : 'Restrained, unmistakable identity'}
+              {isZh ? '克制而清晰的识别系统' : 'Clear, restrained identity'}
             </h3>
             <p>
               {isZh
-                ? '中文 C1 雕版体与英文 Plus Jakarta Sans Bold 独立成套沉淀于 /brand，兼顾专业冷静感与品牌温度。'
-                : 'Plus Jakarta Sans Bold geometric wordmarks and optical lift baselines live in /brand with calm editorial clarity.'}
+                ? '中英文独立字标、+7% 光学上提规则与 Iris Balanced 色盘统一归档在 /brand，与业务 UI 主题严格解耦。'
+                : 'Independent CJK & Latin wordmarks, +7% optical lift rules, and Iris Balanced tokens live in /brand — separate from product UI themes.'}
             </p>
           </div>
         </div>
@@ -1287,13 +1525,13 @@ function EditorialCollageSection() {
           <div className={css.collageEditorialCopy}>
             <h3>
               {isZh
-                ? '直达真实业务的工作台原语'
-                : 'Workbench primitives built for shipping'}
+                ? '服务真实业务的工作台原语'
+                : 'Built for real product flows'}
             </h3>
             <p>
               {isZh
-                ? '从微柚相册到 UX Canvas，8 个高频面板原语与双生产主题同源构建、零割裂切换。'
-                : 'Shared across MiYoo Album and UX Canvas with 8 compact workbench primitives and dual themes.'}
+                ? '同时支撑微柚相册与 UX Canvas，8 个高频面板原语与双业务主题同源打包、按版本交付。'
+                : 'Shared across MiYoo Album and UX Canvas with 8 compact primitives and dual themes shipped as versioned packages.'}
             </p>
           </div>
         </div>
@@ -1380,7 +1618,7 @@ function EditorialCollageSection() {
                 <span style={{background: '#ECE6DF'}} />
               </div>
               <span className={css.collageMetaValue}>
-                {isZh ? '品牌色盘已锁定' : 'Brand kit locked'}
+                {isZh ? '品牌与主题色盘' : 'Brand & theme ramp'}
               </span>
             </div>
           </div>
@@ -1389,12 +1627,12 @@ function EditorialCollageSection() {
             <h3>
               {isZh
                 ? '物理阻尼与无障碍降级'
-                : 'Spring physics with reduced-motion respect'}
+                : 'Spring physics with reduced motion'}
             </h3>
             <p>
               {isZh
-                ? '单循环 rAF 弹簧曲线与光学柔焦景深协同驱动，减弱动态偏好下瞬时静默定焦。'
-                : 'Single-loop rAF spring curves paired with optical depth, instantly static under reduced motion.'}
+                ? '统一使用弹簧阻尼与平滑状态过渡，在减弱动态偏好下自动切换为静态呈现。'
+                : 'Spring damping and smooth state transitions throughout, automatically respecting reduced-motion preferences.'}
             </p>
           </div>
         </div>
@@ -1404,7 +1642,7 @@ function EditorialCollageSection() {
 }
 
 /* ============================================================================
- * Screen 6: Full-Bleed Softfocus Closing Stage (Echoing Screen 1)
+ * Screen 6: Closing Stage
  * ========================================================================== */
 function ClosingFocusStage() {
   const {locale, t} = useLocale();
@@ -1422,17 +1660,17 @@ function ClosingFocusStage() {
       <div className={css.closingContentCol}>
         <h2 className={css.closingHeadline}>
           <span className={css.closingHeadlineInk}>
-            {isZh ? '让下一次产品迭代' : 'Bring the next'}
+            {isZh ? '用同一套系统' : 'Start your next release'}
           </span>
           <span className={css.closingHeadlineMuted}>
-            {isZh ? '清晰聚焦。' : 'product into focus.'}
+            {isZh ? '开启下一次迭代' : 'with MiYoo Design'}
           </span>
         </h2>
 
         <p className={css.closingSubcopy}>
           {isZh
-            ? '从 @zhoujieh/miyoo-design v0.2.0 出发，直接接入真实可用的主题、组件与品牌资产。'
-            : 'Start with @zhoujieh/miyoo-design v0.2.0 and ship with production themes, components, and brand assets.'}
+            ? '通过 @zhoujieh/miyoo-design v0.2.0 接入经过验证的主题、组件与品牌资产。'
+            : 'Install @zhoujieh/miyoo-design v0.2.0 for production themes, components, and shared brand assets.'}
         </p>
 
         <div className={css.closingActions}>
@@ -1462,7 +1700,7 @@ function ClosingFocusStage() {
           </Link>
 
           <Link href="/brand" className={css.closingBrandLink}>
-            {isZh ? '探索品牌视觉中心 /brand' : 'Explore Brand Studio /brand'} →
+            {isZh ? '查看品牌规范 /brand' : 'Browse Brand Studio /brand'} →
           </Link>
         </div>
       </div>
