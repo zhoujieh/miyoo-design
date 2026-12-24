@@ -1,0 +1,63 @@
+/* Brand silhouette uses current text color on both light and dark surfaces. */
+.miyoo-brand-mark {
+  display: inline-block;
+  flex: none;
+  height: 24px;
+  aspect-ratio: 227 / 223;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask: url('/miyoo-mark.svg') center / contain no-repeat;
+  -webkit-mask: url('/miyoo-mark.svg') center / contain no-repeat;
+}
+
+.miyoo-brand-lockup {
+  display: inline-block;
+  flex: none;
+  height: 28px;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.miyoo-brand-lockup-zh {
+  aspect-ratio: 934.572 / 226.387;
+  mask-image: url('/miyoo-lockup-zh.svg');
+  -webkit-mask-image: url('/miyoo-lockup-zh.svg');
+}
+
+.miyoo-brand-lockup-en {
+  aspect-ratio: 830.053 / 226.387;
+  mask-image: url('/miyoo-lockup-en.svg');
+  -webkit-mask-image: url('/miyoo-lockup-en.svg');
+}
+
+.miyoo-brand-wordmark {
+  display: inline-block;
+  flex: none;
+  height: 18px;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.miyoo-brand-wordmark-zh {
+  aspect-ratio: 3899.398 / 911.093;
+  mask-image: url('/miyoo-wordmark-zh.svg');
+  -webkit-mask-image: url('/miyoo-wordmark-zh.svg');
+}
+
+.miyoo-brand-wordmark-en {
+  aspect-ratio: 2715 / 833;
+  mask-image: url('/miyoo-wordmark-en.svg');
+  -webkit-mask-image: url('/miyoo-wordmark-en.svg');
+}
