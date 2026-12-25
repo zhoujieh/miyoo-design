@@ -156,14 +156,10 @@ const styles = stylex.create({
     padding: 'var(--spacing-4)',
     // Hardcoded radius rather than var(--radius-container) so each
     // card matches the others regardless of the represented theme's
-    // own container radius. (Matcha uses a smaller container
-    // radius than Neutral, which would otherwise visibly differ
-    // when its card lives in the picker beside the others.) The
-    // outer SelectableCard's selected-state inset shadow uses
-    // the same radius implicitly via its own borderRadius, so this
-    // value should stay in sync with the docsite's container
-    // radius (12px in Astryx).
-    borderRadius: 12,
+    // own container radius. Stay in sync with the docsite's container
+    // radius (16px in astryxTheme.ts) so the outer SelectableCard's
+    // border and selection ring align cleanly with zero corner clipping.
+    borderRadius: 16,
     display: 'flex',
     flexDirection: 'row' as const,
     alignItems: 'center',
@@ -194,6 +190,20 @@ const styles = stylex.create({
   // art-directed for the small 120px-tall picker card.
   // background-size:cover so each image always fills the card
   // regardless of the source's intrinsic dimensions.
+  surfaceCanvas: {
+    backgroundColor: 'transparent',
+    backgroundImage: `url(/images/theme-canvas-picker.png)`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  },
+  surfaceMiyoo: {
+    backgroundColor: 'transparent',
+    backgroundImage: `url(/images/theme-miyoo-picker.png)`,
+    backgroundSize: 'cover',
+    backgroundPosition: 'center',
+    backgroundRepeat: 'no-repeat',
+  },
   surfaceButter: {
     backgroundColor: 'transparent',
     backgroundImage: `url(/images/theme-butter-picker.png)`,
@@ -310,6 +320,14 @@ const PICKER_OVERRIDES: Record<
   string,
   {surface: StyleXStyles; label?: StyleXStyles}
 > = {
+  '@zhoujieh/miyoo-design': {
+    surface: styles.surfaceCanvas,
+    label: styles.labelAccent,
+  },
+  '@zhoujieh/miyoo-design/miyoo': {
+    surface: styles.surfaceMiyoo,
+    label: styles.labelAccent,
+  },
   '@astryxdesign/theme-butter': {
     surface: styles.surfaceButter,
     label: styles.labelAccent,
