@@ -92,11 +92,15 @@ describe('docs nav model', () => {
 describe('theme explorer model', () => {
   const themePackages = getThemeExplorerPackages();
 
-  it('keeps every theme package with only the fields the explorer reads', () => {
+  it('keeps MiYoo production themes first plus every upstream theme package', () => {
     const registryThemes = packages.filter(p =>
       p.name.startsWith('@astryxdesign/theme-'),
     );
-    expect(themePackages).toHaveLength(registryThemes.length);
+    expect(themePackages).toHaveLength(registryThemes.length + 2);
+    expect(themePackages.slice(0, 2)).toEqual([
+      {name: '@zhoujieh/miyoo-design', displayName: 'MiYoo Canvas'},
+      {name: '@zhoujieh/miyoo-design/miyoo', displayName: 'MiYoo Album'},
+    ]);
     expect(themePackages).toEqual(
       expect.arrayContaining(
         registryThemes.map(({name, displayName}) => ({name, displayName})),
@@ -106,6 +110,8 @@ describe('theme explorer model', () => {
 
   it('lists themes in gallery order, then the rest alphabetically', () => {
     const galleryOrder = [
+      '@zhoujieh/miyoo-design',
+      '@zhoujieh/miyoo-design/miyoo',
       '@astryxdesign/theme-neutral',
       '@astryxdesign/theme-stone',
       '@astryxdesign/theme-gothic',

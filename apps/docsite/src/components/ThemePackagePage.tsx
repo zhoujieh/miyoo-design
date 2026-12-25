@@ -55,16 +55,15 @@ import {
 // is present — if these drift, the picker will round-trip the URL
 // (selecting the "default" theme would write a query that the
 // server then strips on reload, etc.).
-const DEFAULT_THEME_PACKAGE = '@astryxdesign/theme-neutral';
+const DEFAULT_THEME_PACKAGE = '@zhoujieh/miyoo-design';
 
-// The commands that wire a theme into the consumer's app: install the theme
-// package, then `astryx theme add` records its built theme in the app's
-// generated themes module. `theme add` needs the package installed and writes
-// no editable source; `theme eject` forks the source. We invoke the scoped
-// package (`@astryxdesign/cli`) rather than the bare `astryx` bin so the
-// copy-paste command works even when the CLI isn't installed yet — bare
-// `npx astryx` would resolve to an unrelated package on the npm registry.
 function themeUseCommand(pkgName: string, slug: string): string {
+  if (pkgName === '@zhoujieh/miyoo-design') {
+    return `pnpm add @zhoujieh/miyoo-design\n// import {canvasTheme} from '@zhoujieh/miyoo-design/themes/canvas';`;
+  }
+  if (pkgName === '@zhoujieh/miyoo-design/miyoo') {
+    return `pnpm add @zhoujieh/miyoo-design\n// import {miyooTheme} from '@zhoujieh/miyoo-design/themes/miyoo';`;
+  }
   return `npm install ${pkgName}\nnpx @astryxdesign/cli theme add ${slug}`;
 }
 
@@ -72,20 +71,17 @@ function themeEjectCommand(slug: string): string {
   return `npx @astryxdesign/cli theme eject ${slug}`;
 }
 
-// Strip "Theme: " prefix and " Theme" suffix from the registered
-// displayName so the switcher labels read as the brand wordmark
-// ("Neutral", "Butter") rather than the redundant decorations.
-// Mirrors the same helper used on the /themes overview page.
 function themeLabel(displayName: string): string {
   return displayName.replace(/^Theme:\s*/, '').replace(/\s*Theme$/, '');
 }
 
-// Strip the `@astryxdesign/theme-` prefix so the slug matches the URL form
-// used by both the dynamic redirect route (`/themes/<slug>`) and
-// the explorer's `?theme=<slug>` query param. Mirrored from the
-// helper on the server-side page.tsx so the encode/decode stays in
-// sync at a single import boundary.
 function packageNameToSlug(packageName: string): string {
+  if (packageName === '@zhoujieh/miyoo-design') {
+    return 'canvas';
+  }
+  if (packageName === '@zhoujieh/miyoo-design/miyoo') {
+    return 'miyoo';
+  }
   return packageName.replace(/^@astryxdesign\/theme-/, '');
 }
 

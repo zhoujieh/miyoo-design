@@ -69,14 +69,28 @@ function enrichItem(
   );
   return {
     ...item,
+    displayName:
+      item.label === 'MiYoo Design' ? 'MiYoo Design' : item.displayName,
     packageName,
     isReady: entries.every(entry => entry.isReady),
     entries,
   };
 }
 
+function isMiyooWorkbenchItem(item: ComponentSidebarItem): boolean {
+  return (
+    item.packageName === '@zhoujieh/miyoo-design' ||
+    (item.type === 'group' && item.label === 'MiYoo Design')
+  );
+}
+
 function sortItems(items: ComponentSidebarItem[]) {
   items.sort((a, b) => {
+    const aPin = isMiyooWorkbenchItem(a) ? 0 : 1;
+    const bPin = isMiyooWorkbenchItem(b) ? 0 : 1;
+    if (aPin !== bPin) {
+      return aPin - bPin;
+    }
     const aKey = a.type === 'entry' ? a.name : a.label;
     const bKey = b.type === 'entry' ? b.name : b.label;
     return aKey.localeCompare(bKey);

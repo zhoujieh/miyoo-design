@@ -54,6 +54,9 @@
       "types": "./themes/canvas/canvas.css.d.ts",
       "default": "./themes/canvas/canvas.css"
     },
+    "./workbench.css": {
+      "default": "./themes/workbench.css"
+    },
     "./theme.css": {
       "types": "./themes/miyoo/miyoo.css.d.ts",
       "default": "./themes/miyoo/miyoo.css"

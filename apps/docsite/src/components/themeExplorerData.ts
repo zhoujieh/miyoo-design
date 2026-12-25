@@ -3,7 +3,8 @@
 /**
  * @file themeExplorerData.ts
  * @input Generated package and template registries
- * @output The theme picker list and the theme showcase source
+ * @output The theme picker list (leading with MiYoo Canvas & MiYoo Album) and
+ *   the theme showcase source
  * @position Server-side projection that the /themes page passes to
  *   ThemePackagePage
  *
@@ -15,9 +16,22 @@ import {templates} from '../generated/templateRegistry';
 
 export type ThemeExplorerPackage = Pick<PackageMeta, 'name' | 'displayName'>;
 
-// Gallery order, from most restrained to most expressive. A theme that is
-// not in this list goes to the end, in alphabetical order.
+export const MIYOO_THEME_PACKAGES: ReadonlyArray<ThemeExplorerPackage> = [
+  {
+    name: '@zhoujieh/miyoo-design',
+    displayName: 'MiYoo Canvas',
+  },
+  {
+    name: '@zhoujieh/miyoo-design/miyoo',
+    displayName: 'MiYoo Album',
+  },
+];
+
+// Gallery order: MiYoo production themes first, then upstream themes from most
+// restrained to most expressive.
 const THEME_ORDER: ReadonlyArray<string> = [
+  '@zhoujieh/miyoo-design',
+  '@zhoujieh/miyoo-design/miyoo',
   '@astryxdesign/theme-neutral',
   '@astryxdesign/theme-stone',
   '@astryxdesign/theme-gothic',
@@ -47,10 +61,11 @@ function compareThemeOrder(a: ThemeExplorerPackage, b: ThemeExplorerPackage) {
  * are megabytes, so the theme explorer gets only the fields it reads.
  */
 export function getThemeExplorerPackages(): ThemeExplorerPackage[] {
-  return packages
+  const upstreamThemes = packages
     .filter(p => p.name.startsWith('@astryxdesign/theme-'))
-    .map(({name, displayName}) => ({name, displayName}))
-    .sort(compareThemeOrder);
+    .map(({name, displayName}) => ({name, displayName}));
+
+  return [...MIYOO_THEME_PACKAGES, ...upstreamThemes].sort(compareThemeOrder);
 }
 
 /** The theme-showcase template source that seeds Open in Playground. */

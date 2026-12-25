@@ -24,9 +24,14 @@ import {Divider} from '@astryxdesign/core';
 import {typeScaleVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {CodeExampleBlock} from '../CodeExampleBlock';
 import {TabList, Tab} from '@astryxdesign/core/TabList';
+import {MIYOO_WORKBENCH_SHOWCASES} from '../MiyooWorkbenchShowcases';
 import {ShowcasePreview} from './ShowcasePreview';
 import {ExampleAnchor} from './ExampleAnchor';
-import {ComponentPreviewTheme} from './ComponentPreviewTheme';
+import {
+  ComponentPreviewTheme,
+  ComponentPreviewThemeBar,
+  ComponentPreviewThemeProvider,
+} from './ComponentPreviewTheme';
 import {Anatomy} from './Anatomy';
 import {BestPractices} from './BestPractices';
 import {Theming} from './Theming';
@@ -216,7 +221,9 @@ function OverviewContent({
               <LocalizedText>{'Use with shadcn'}</LocalizedText>
             </Heading>
             <MarkdownText type="body">
-              {t('Already using the shadcn registry workflow? Install the real Astryx package and a local public re-export. Component implementation source stays in Astryx.')}
+              {t(
+                'Already using the shadcn registry workflow? Install the real Astryx package and a local public re-export. Component implementation source stays in Astryx.',
+              )}
             </MarkdownText>
             {shadcnRegistryIsPreview && (
               <Text type="supporting" color="secondary">
@@ -409,7 +416,8 @@ export function ComponentDetailClient({
   showcase,
 }: ComponentDetailClientProps) {
   const {t} = useLocale();
-  const hasShowcase = comp.name in showcaseRegistry;
+  const hasShowcase =
+    comp.name in showcaseRegistry || comp.name in MIYOO_WORKBENCH_SHOWCASES;
   const hasPlayground = hasInteractivePlayground(comp);
   const hasThemingTab =
     CURRENT_TARGET === 'canary' && hasThemingContent(comp.theming);
@@ -424,68 +432,74 @@ export function ComponentDetailClient({
     comp.stability != null ? STABILITY_BADGES[comp.stability] : null;
 
   return (
-    <Section
-      maxWidth={960}
-      padding={6}
-      variant="transparent"
-      xstyle={styles.section}>
-      <VStack gap={4}>
-        {/* This heading is independent of the URL and belongs in the static
-            shell. Only the tab row and panel below need request state. */}
-        <VStack gap={2}>
-          <Text type="display-1">{t(comp.displayName)}</Text>
-          <Text type="supporting" color="secondary">
-            {!comp.isReady ? t('Canary ·') + ' ' : ''}
-            {pkg}
-            {pkgVersion ? ` v${pkgVersion}` : ''} · {comp.moduleName}
-            {stabilityBadge && (
-              <>
-                {' '}
-                <Badge
-                  label={t(stabilityBadge.label)}
-                  variant={stabilityBadge.variant}
-                />
-              </>
-            )}
-            {comp.deprecated && (
-              <>
-                {' '}
-                <DeprecatedBadge />
-              </>
-            )}
-            {!comp.isReady && pkg ? ` · npm install ${pkg}@canary` : ''}
-          </Text>
+    <ComponentPreviewThemeProvider>
+      <Section
+        maxWidth={960}
+        padding={6}
+        variant="transparent"
+        xstyle={styles.section}>
+        <VStack gap={4}>
+          {/* This heading is independent of the URL and belongs in the static
+              shell. Only the tab row and panel below need request state. */}
+          <VStack gap={2}>
+            <Text type="display-1">{t(comp.displayName)}</Text>
+            <Text type="supporting" color="secondary">
+              {!comp.isReady ? t('Canary ·') + ' ' : ''}
+              {pkg}
+              {pkgVersion ? ` v${pkgVersion}` : ''} · {comp.moduleName}
+              {stabilityBadge && (
+                <>
+                  {' '}
+                  <Badge
+                    label={t(stabilityBadge.label)}
+                    variant={stabilityBadge.variant}
+                  />
+                </>
+              )}
+              {comp.deprecated && (
+                <>
+                  {' '}
+                  <DeprecatedBadge />
+                </>
+              )}
+              {!comp.isReady && pkg ? ` · npm install ${pkg}@canary` : ''}
+            </Text>
+          </VStack>
+
+          <ComponentPreviewThemeBar />
+
+          {comp.deprecated && (
+            <DeprecationNotice deprecation={comp.deprecated} />
+          )}
+
+          {hasTabs ? (
+            <Suspense
+              fallback={<ComponentDetailFallback hasShowcase={hasShowcase} />}>
+              <ComponentDetailTabs
+                comp={comp}
+                pkg={pkg}
+                pkgVersion={pkgVersion}
+                showcase={showcase}
+                hasPlayground={hasPlayground}
+                hasThemingTab={hasThemingTab}
+                hasAccessibilityTab={hasAccessibilityTab}
+                hasShowcase={hasShowcase}
+              />
+            </Suspense>
+          ) : (
+            <>
+              <Divider />
+              <OverviewContent
+                comp={comp}
+                pkg={pkg}
+                pkgVersion={pkgVersion}
+                showcase={showcase}
+                hasShowcase={hasShowcase}
+              />
+            </>
+          )}
         </VStack>
-
-        {comp.deprecated && <DeprecationNotice deprecation={comp.deprecated} />}
-
-        {hasTabs ? (
-          <Suspense
-            fallback={<ComponentDetailFallback hasShowcase={hasShowcase} />}>
-            <ComponentDetailTabs
-              comp={comp}
-              pkg={pkg}
-              pkgVersion={pkgVersion}
-              showcase={showcase}
-              hasPlayground={hasPlayground}
-              hasThemingTab={hasThemingTab}
-              hasAccessibilityTab={hasAccessibilityTab}
-              hasShowcase={hasShowcase}
-            />
-          </Suspense>
-        ) : (
-          <>
-            <Divider />
-            <OverviewContent
-              comp={comp}
-              pkg={pkg}
-              pkgVersion={pkgVersion}
-              showcase={showcase}
-              hasShowcase={hasShowcase}
-            />
-          </>
-        )}
-      </VStack>
-    </Section>
+      </Section>
+    </ComponentPreviewThemeProvider>
   );
 }

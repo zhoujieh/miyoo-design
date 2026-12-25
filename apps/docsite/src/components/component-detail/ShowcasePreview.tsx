@@ -3,6 +3,7 @@
 'use client';
 
 import {LocalizedText, useLocale} from '../LocaleProvider';
+import {MIYOO_WORKBENCH_SHOWCASES} from '../MiyooWorkbenchShowcases';
 import {ButtonGroupShowcaseZhCN} from './ButtonGroupShowcaseZhCN';
 import {useEffect, useState, type ComponentType} from 'react';
 import * as stylex from '@stylexjs/stylex';
@@ -16,11 +17,6 @@ import {preventPreviewNavigation} from './previewNavigation';
 import {useLocalizedPreview} from '../LocalizedPreview';
 import {useZeroSizeRecovery} from './zeroSizeRecovery';
 
-// The hero card has no padding, so each inline edge of the stage holds a
-// gutter. A showcase that can shrink stops at the gutters. A showcase that
-// cannot shrink takes the gutters' space first. It stays centered, and the
-// stage scrolls only when the showcase is wider than the card. The gutters'
-// shrink factors add up to 1, so together they can give up all their space.
 const styles = stylex.create({
   stage: {
     '::before': {
@@ -45,6 +41,7 @@ interface ShowcasePreviewProps {
 }
 
 export function ShowcasePreview({name}: ShowcasePreviewProps) {
+  const MiyooComponent = MIYOO_WORKBENCH_SHOWCASES[name] ?? null;
   const [loaded, setLoaded] = useState<{
     name: string;
     Component: ComponentType;
@@ -53,20 +50,27 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
   const {locale} = useLocale();
   const localizePreview = useLocalizedPreview(undefined, name);
   const isSmall = useMediaQuery('(max-width: 768px)');
-  const Component = loaded?.Component ?? null;
-  // A showcase with height but no width gets the space between the gutters.
-  // Only a result loaded for the current name can recover.
+  const Component = MiyooComponent ?? loaded?.Component ?? null;
   const {frameRef, recovered} = useZeroSizeRecovery(
-    loaded?.name === name ? loaded : null,
+    MiyooComponent != null
+      ? {name, Component: MiyooComponent}
+      : loaded?.name === name
+        ? loaded
+        : null,
     isSmall,
   );
 
   useEffect(() => {
+    if (MIYOO_WORKBENCH_SHOWCASES[name] != null) {
+      setError(false);
+      return;
+    }
     const loader = showcaseRegistry[name];
     if (!loader) {
       setError(true);
       return;
     }
+    setError(false);
     loader()
       .then(mod => setLoaded({name, Component: mod.default}))
       .catch(() => setError(true));
@@ -79,15 +83,13 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
     ? {minHeight: 160, width: '100%'}
     : {aspectRatio: '16 / 9', width: '100%'};
 
-  // Keep the published CLI example unmodified and copyable. Only the site
-  // preview uses a localized equivalent when the visitor selects Chinese.
   const LocalizedComponent =
     locale === 'zh-CN' && name === 'ButtonGroup'
       ? ButtonGroupShowcaseZhCN
       : null;
   const DisplayedComponent = LocalizedComponent ?? Component;
 
-  if (error && !LocalizedComponent) {
+  if (error && !DisplayedComponent) {
     return (
       <Center style={placeholderStyle}>
         <Text type="supporting" color="secondary">
@@ -119,21 +121,14 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
           minHeight: 160,
           display: 'flex',
           alignItems: 'center',
-          // `safe center` centers the preview when it fits but falls back to
-          // start alignment when it overflows the frame, so a showcase wider
-          // than the viewport isn't pushed into the unscrollable negative
-          // gutter and clipped at its leading edge.
           justifyContent: 'safe center',
         }}
         {...previewNavigationProps}>
         <div
           style={{
-            // `fit-content` would size the wrapper to the whole stage and
-            // leave the gutters no space. The high shrink factor makes the
-            // wrapper shrink before the gutters do.
             minWidth: 'min-content',
             flexShrink: 1000,
-            width: recovered ? '100%' : undefined,
+            width: MiyooComponent != null || recovered ? '100%' : undefined,
           }}>
           <DisplayedComponent />
         </div>
@@ -154,21 +149,14 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
         overflow: 'auto',
         display: 'flex',
         alignItems: 'center',
-        // See the small-viewport branch above: `safe center` keeps the leading
-        // edge reachable when a preview overflows instead of clipping it.
         justifyContent: 'safe center',
       }}
       {...previewNavigationProps}>
       {name.startsWith('SideNav') ? (
-        // A SideNav fills its container's height, as it does beside a page.
-        // Directly in the stage it takes the stage's whole height and shows
-        // its items at the top. A wrapper of content height lets the stage
-        // center it, as it centers every other preview.
         <div style={recovered ? {width: '100%'} : undefined}>
           <DisplayedComponent />
         </div>
-      ) : recovered ? (
-        // A showcase with height but no width takes the stage's width.
+      ) : MiyooComponent != null || recovered ? (
         <div style={{width: '100%'}}>
           <DisplayedComponent />
         </div>

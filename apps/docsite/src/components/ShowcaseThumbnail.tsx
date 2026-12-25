@@ -5,15 +5,10 @@
  *
  * A component's showcase block, cropped and scaled down to a gallery tile.
  *
- * @input  name — component name; keys into the generated showcase registries
+ * @input  name — component name; keys into MiYoo workbench showcases or the
+ *   generated showcase registries
  * @output a 16:10 tile rendering the showcase at 2x, scaled to 0.5
  * @position rendered by the /components gallery, one per component card
- *
- * The first EAGER_SHOWCASE_COUNT tiles (see scripts/generate-data.mjs) are
- * statically imported, so they are part of the page chunk and server-render
- * into the prerendered HTML — a visitor sees them at first paint rather than
- * after hydration plus a chunk fetch. Everything below the fold still loads
- * on approach.
  */
 
 'use client';
@@ -22,14 +17,24 @@ import React, {lazy, Suspense, useRef, useState, useEffect} from 'react';
 import * as stylex from '@stylexjs/stylex';
 import {Skeleton} from '@astryxdesign/core/Skeleton';
 import {Text} from '@astryxdesign/core/Text';
-import {Theme} from '@astryxdesign/core/theme';
+import {Theme, type DefinedTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
+import {canvasTheme} from '@zhoujieh/miyoo-design/themes/canvas';
+import {miyooTheme} from '@zhoujieh/miyoo-design/themes/miyoo';
 import {useThemeMode} from '../app/providers';
 import {showcaseRegistry} from '../generated/showcaseRegistry';
 import {useLocalizedPreview} from './LocalizedPreview';
-
+import {MIYOO_WORKBENCH_SHOWCASES} from './MiyooWorkbenchShowcases';
 import {eagerShowcases} from './eagerShowcases';
 import {LocalizedText} from './LocaleProvider';
+
+export type GalleryPreviewThemeId = 'canvas' | 'miyoo' | 'neutral';
+
+const GALLERY_THEMES: Record<GalleryPreviewThemeId, DefinedTheme> = {
+  canvas: canvasTheme,
+  miyoo: miyooTheme,
+  neutral: neutralTheme,
+};
 
 /** Distance from the viewport at which a lazy tile starts loading. */
 const LAZY_ROOT_MARGIN = '400px';
@@ -45,10 +50,6 @@ const styles = stylex.create({
     contentVisibility: 'auto',
     containIntrinsicSize: 'auto 300px 187px',
   },
-  // The showcase renders at 2x the tile's width and is scaled back by half,
-  // so a 300px tile shows a 600px-wide composition. Expressing that as
-  // `200%` + `scale(0.5)` keeps it pure CSS: no measured width, so no
-  // ResizeObserver, so the tile can render on the server.
   scaler: {
     position: 'absolute' as const,
     top: 0,
@@ -125,29 +126,29 @@ function getLazyShowcase(
   return component;
 }
 
-/**
- * The tile itself: crops and scales whatever preview is placed inside it.
- */
 function ThumbnailFrame({
   children,
   containerRef,
   name,
+  previewTheme = 'canvas',
+  previewMode,
 }: {
   children: React.ReactNode;
   name: string;
   containerRef?: React.Ref<HTMLDivElement>;
+  previewTheme?: GalleryPreviewThemeId;
+  previewMode?: 'light' | 'dark' | 'system';
 }) {
-  // `themeMode`, not `mode`: it stays 'system' until the OS-preference effect
-  // resolves, so a server-rendered tile follows the OS scheme through
-  // light-dark() rather than flashing light for dark-mode visitors — the same
-  // reasoning as the site-level <Theme> in providers.tsx (#2713).
   const {themeMode} = useThemeMode();
   const localizePreview = useLocalizedPreview(undefined, name);
+  const activeTheme = GALLERY_THEMES[previewTheme] ?? canvasTheme;
+  const activeMode = previewMode ?? themeMode;
+
   return (
     <div ref={containerRef} {...stylex.props(styles.container)} inert>
       <div ref={localizePreview} {...stylex.props(styles.scaler)}>
         <ShowcaseErrorBoundary>
-          <Theme theme={neutralTheme} mode={themeMode}>
+          <Theme theme={activeTheme} mode={activeMode}>
             {children}
           </Theme>
         </ShowcaseErrorBoundary>
@@ -156,23 +157,36 @@ function ThumbnailFrame({
   );
 }
 
-/** Above the fold: statically imported, rendered on the server, no skeleton. */
 function EagerThumbnail({
   Component,
   name,
+  previewTheme,
+  previewMode,
 }: {
   Component: React.ComponentType;
   name: string;
+  previewTheme?: GalleryPreviewThemeId;
+  previewMode?: 'light' | 'dark' | 'system';
 }) {
   return (
-    <ThumbnailFrame name={name}>
+    <ThumbnailFrame
+      name={name}
+      previewTheme={previewTheme}
+      previewMode={previewMode}>
       <Component />
     </ThumbnailFrame>
   );
 }
 
-/** Below the fold: the showcase chunk is fetched as the tile nears the viewport. */
-function LazyThumbnail({name}: {name: string}) {
+function LazyThumbnail({
+  name,
+  previewTheme,
+  previewMode,
+}: {
+  name: string;
+  previewTheme?: GalleryPreviewThemeId;
+  previewMode?: 'light' | 'dark' | 'system';
+}) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -192,7 +206,11 @@ function LazyThumbnail({name}: {name: string}) {
   const Component = getLazyShowcase(name);
 
   return (
-    <ThumbnailFrame name={name} containerRef={containerRef}>
+    <ThumbnailFrame
+      name={name}
+      containerRef={containerRef}
+      previewTheme={previewTheme}
+      previewMode={previewMode}>
       {isVisible && Component != null ? (
         <Suspense
           fallback={
@@ -207,11 +225,39 @@ function LazyThumbnail({name}: {name: string}) {
   );
 }
 
-export function ShowcaseThumbnail({name}: {name: string}) {
+export function ShowcaseThumbnail({
+  name,
+  previewTheme = 'canvas',
+  previewMode,
+}: {
+  name: string;
+  previewTheme?: GalleryPreviewThemeId;
+  previewMode?: 'light' | 'dark' | 'system';
+}) {
+  const MiyooEager = MIYOO_WORKBENCH_SHOWCASES[name];
+  if (MiyooEager != null) {
+    return (
+      <EagerThumbnail
+        Component={MiyooEager}
+        name={name}
+        previewTheme={previewTheme}
+        previewMode={previewMode}
+      />
+    );
+  }
   const Eager = eagerShowcases[name];
   return Eager != null ? (
-    <EagerThumbnail Component={Eager} name={name} />
+    <EagerThumbnail
+      Component={Eager}
+      name={name}
+      previewTheme={previewTheme}
+      previewMode={previewMode}
+    />
   ) : (
-    <LazyThumbnail name={name} />
+    <LazyThumbnail
+      name={name}
+      previewTheme={previewTheme}
+      previewMode={previewMode}
+    />
   );
 }

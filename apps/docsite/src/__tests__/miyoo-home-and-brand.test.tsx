@@ -23,12 +23,17 @@ const stubs = vi.hoisted(() => ({
 vi.mock('@stylexjs/stylex', () => ({
   create: (styles: Record<string, unknown>) => styles,
   defineConsts: (consts: Record<string, unknown>) => consts,
+  defineVars: (vars: Record<string, unknown>) =>
+    Object.fromEntries(Object.keys(vars).map(k => [k, `var(${k})`])),
+  createTheme: (_vars: unknown, overrides: Record<string, unknown>) =>
+    overrides,
+  keyframes: () => 'kf',
+  firstThatWorks: (...values: string[]) => values[0],
   props: () => ({}),
 }));
 vi.mock('@astryxdesign/core/Layout', () =>
   stubs.passthrough(['VStack', 'HStack']),
 );
-vi.mock('@astryxdesign/core/theme/tokens.stylex', () => ({spacingVars: {}}));
 vi.mock('../app/providers', () => ({
   useThemeMode: () => ({
     mode: 'light',
