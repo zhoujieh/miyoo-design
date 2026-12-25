@@ -47,7 +47,7 @@
 
 ### 4. 下游产品背书、技术署名与外部联名场景（`endorsements/` · 共 7 个 SVG + 2 张透明 PNG）
 
-服务于微柚相册（`miyoo-album`）、`MiYoo UX Canvas` 等保持独立产品品牌的下游业务页脚署名及对外合作联名，最小高度 `22px`：
+服务于微柚相册（`miyoo-album`）、`MiYoo Canvas` 等保持独立产品品牌的下游业务页脚署名及对外合作联名，最小高度 `22px`：
 
 - `endorsement-zh-studio-{plum,reverse,mono-black}.svg`：**中文官方出品背书标（`图形 + 米由设计 · 出品`）**。
 - `endorsement-en-powered-{plum,reverse,mono-black}.svg`：**英文设计系统驱动背书标（`图形 + Powered by MiYoo Design`）**。

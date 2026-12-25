@@ -9,7 +9,7 @@
  * - Center 3D MiYoo buddy (`/brand/stickers/logo-buddy-03-focus.webp`) with pointer parallax
  * - Full-width giant translucent `MiYoó` wordmark anchored to the stage bottom edge
  * - Left two-tone high-contrast display headline + signature `>>>` capsule CTA
- * - Top-right stacked dark dual-theme live switcher (`微柚相册` / `UX Canvas`)
+ * - Top-right stacked dark dual-theme live switcher (`微柚相册` / `MiYoo Canvas`)
  * - Minimalist downward scroll indicator centered below the stage
  */
 
@@ -103,8 +103,8 @@ export const REAL_PRODUCT_THEMES: Record<RealProductThemeId, HeroThemeSpec> = {
   },
   canvas: {
     id: 'canvas',
-    nameZh: 'UX Canvas',
-    nameEn: 'UX Canvas',
+    nameZh: 'MiYoo Canvas',
+    nameEn: 'MiYoo Canvas',
     exportName: 'canvasTheme',
     subpathShort: './themes/canvas',
     importSubpath: '@zhoujieh/miyoo-design/themes/canvas',
@@ -373,8 +373,8 @@ export function MiyooHeroContentBody({
   const lead = isZh ? '面向真实产品' : 'One design base';
   const emphasis = isZh ? '让设计持续复用' : 'built for real products';
   const subtitle = isZh
-    ? '基于 Astryx 0.7.28 与 React 19 的开源设计系统，统一维护微柚相册与 UX Canvas 的主题、组件与品牌资产。'
-    : 'Open-source themes, components, and workbench primitives built on Astryx 0.7.28 and React 19 — shared by MiYoo Album and UX Canvas.';
+    ? '基于 Astryx 0.7.28 与 React 19 的开源设计系统，统一维护微柚相册与 MiYoo Canvas 的主题、组件与品牌资产。'
+    : 'Open-source themes, components, and workbench primitives built on Astryx 0.7.28 and React 19 — shared by MiYoo Album and MiYoo Canvas.';
 
   return (
     <div className={css.heroInnerLayout}>

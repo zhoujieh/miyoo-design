@@ -159,8 +159,8 @@ export function BrandStudioPage() {
         <div className={css.mastheadSub}>
           <p className={css.heroLead}>
             {isZh
-              ? '米由设计（MiYoo）是独立设计品牌与设计系统载体，涵盖视觉识别、数字产品体验与可复用资产。母品牌主色与旗下微柚相册（miyooTheme）、MiYoo UX Canvas（canvasTheme）的界面主题保持解耦，全部定稿资源已开放下载与 MCP 调用。'
-              : 'MiYoo is an independent design brand and design-system studio spanning visual identity, product experience, and reusable assets. Mother-brand color stays decoupled from MiYoo Album (miyooTheme) and MiYoo UX Canvas (canvasTheme), with every asset open for download and MCP access.'}
+              ? '米由设计（MiYoo）是独立设计品牌与设计系统载体，涵盖视觉识别、数字产品体验与可复用资产。母品牌主色与旗下微柚相册（miyooTheme）、MiYoo Canvas（canvasTheme）的界面主题保持解耦，全部定稿资源已开放下载与 MCP 调用。'
+              : 'MiYoo is an independent design brand and design-system studio spanning visual identity, product experience, and reusable assets. Mother-brand color stays decoupled from MiYoo Album (miyooTheme) and MiYoo Canvas (canvasTheme), with every asset open for download and MCP access.'}
           </p>
 
           <nav
@@ -261,8 +261,8 @@ export function BrandStudioPage() {
               </h3>
               <p className={css.stanceDesc}>
                 {isZh
-                  ? '微柚相册（miyoo-album）与 UX Canvas 保留各自产品定位与界面语义色，不因共用系统而强行同色。'
-                  : 'MiYoo Album and UX Canvas keep their own product identities and semantic palettes while sharing one core.'}
+                  ? '微柚相册（miyoo-album）与 MiYoo Canvas 保留各自产品定位与界面语义色，不因共用系统而强行同色。'
+                  : 'MiYoo Album and MiYoo Canvas keep their own product identities and semantic palettes while sharing one core.'}
               </p>
             </div>
           </div>

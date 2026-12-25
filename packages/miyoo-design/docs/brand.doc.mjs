@@ -31,7 +31,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: 'Mother-brand color Iris Balanced (#764FD1) is strictly decoupled from product UI themes: MiYoo Album (miyooTheme, #3E481D / #F0F0E0) and UX Canvas (canvasTheme, #18181B / #F2F2F4).',
+          text: 'Mother-brand color Iris Balanced (#764FD1) is strictly decoupled from product UI themes: MiYoo Album (miyooTheme, #3E481D / #F0F0E0) and MiYoo Canvas (canvasTheme, #18181B / #F2F2F4).',
         },
       ],
     },

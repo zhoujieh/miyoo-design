@@ -67,8 +67,8 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
   },
   {
     id: 'canvas-light',
-    titleZh: 'UX Canvas · 精准浅色',
-    titleEn: 'UX Canvas · Crisp Light',
+    titleZh: 'MiYoo Canvas · 精准浅色',
+    titleEn: 'MiYoo Canvas · Crisp Light',
     exportName: 'canvasTheme',
     importPath: '@zhoujieh/miyoo-design/themes/canvas',
     modeLabel: 'Light',
@@ -89,8 +89,8 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
   },
   {
     id: 'canvas-dark',
-    titleZh: 'UX Canvas · 暗夜深色',
-    titleEn: 'UX Canvas · Dark Night',
+    titleZh: 'MiYoo Canvas · 暗夜深色',
+    titleEn: 'MiYoo Canvas · Dark Night',
     exportName: 'canvasTheme',
     importPath: '@zhoujieh/miyoo-design/themes/canvas',
     modeLabel: 'Dark',
@@ -119,9 +119,9 @@ function ManifestoAndCapabilities({
       titleZh: '双业务主题与语义令牌',
       titleEn: 'Two Product Themes, One Token API',
       descZh:
-        '微柚相册（miyooTheme）与 UX Canvas（canvasTheme）各维护单一 TS 源，编译输出 light-dark() CSS。',
+        '微柚相册（miyooTheme）与 MiYoo Canvas（canvasTheme）各维护单一 TS 源，编译输出 light-dark() CSS。',
       descEn:
-        'Single-source miyooTheme (MiYoo Album) and canvasTheme (UX Canvas), compiled to zero-runtime light-dark() CSS.',
+        'Single-source miyooTheme (MiYoo Album) and canvasTheme (MiYoo Canvas), compiled to zero-runtime light-dark() CSS.',
       variant: 'themes' as const,
     },
     {
@@ -1328,7 +1328,7 @@ function StickyFocusWorkflow({
                     style={{background: '#F4F4F5', color: '#0E0E10'}}>
                     canvasTheme
                   </span>
-                  <strong>UX Canvas</strong>
+                  <strong>MiYoo Canvas</strong>
                   <code>./themes/canvas</code>
                 </div>
               </div>
@@ -1497,7 +1497,7 @@ function EditorialCollageSection() {
           className={css.collageCol}>
           <div className={`${css.collageStageCard} ${css.collageProductStage}`}>
             <div className={css.workbenchCardTop}>
-              <span>UX Canvas · Workbench</span>
+              <span>MiYoo Canvas · Workbench</span>
               <span className={css.workbenchMiniSeg}>
                 <i>Light</i>
                 <b data-active="true">Dark</b>
@@ -1530,8 +1530,8 @@ function EditorialCollageSection() {
             </h3>
             <p>
               {isZh
-                ? '同时支撑微柚相册与 UX Canvas，8 个高频面板原语与双业务主题同源打包、按版本交付。'
-                : 'Shared across MiYoo Album and UX Canvas with 8 compact primitives and dual themes shipped as versioned packages.'}
+                ? '同时支撑微柚相册与 MiYoo Canvas，8 个高频面板原语与双业务主题同源打包、按版本交付。'
+                : 'Shared across MiYoo Album and MiYoo Canvas with 8 compact primitives and dual themes shipped as versioned packages.'}
             </p>
           </div>
         </div>

@@ -91,7 +91,7 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     expect(html).toContain('@zhoujieh/miyoo-design/themes/canvas');
     expect(html).toContain('@astryxdesign/core 0.7.28');
     expect(html).toContain('微柚相册');
-    expect(html).toContain('UX Canvas');
+    expect(html).toContain('MiYoo Canvas');
     expect(html).toContain('miyooTheme');
     expect(html).toContain('canvasTheme');
     expect(html).toContain('110+');
