@@ -4,7 +4,7 @@
 
 'use client';
 
-import {useState, useRef, type CSSProperties} from 'react';
+import {useEffect, useState, useRef, type CSSProperties} from 'react';
 import {
   MiYooProvider,
   MIYOO_SPRINGS,
@@ -143,7 +143,24 @@ export function MotionPlayground() {
   const [anchor, setAnchor] = useState<MorphAnchor>('bottom-left');
   const [inputText, setInputText] = useState('');
   const [interruptLog, setInterruptLog] = useState(0);
-  const interruptTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const interruptTimersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+  const sendTimersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+
+  const clearTimerList = (ref: {
+    current: Array<ReturnType<typeof setTimeout>>;
+  }) => {
+    for (const timer of ref.current) {
+      clearTimeout(timer);
+    }
+    ref.current = [];
+  };
+
+  useEffect(() => {
+    return () => {
+      clearTimerList(interruptTimersRef);
+      clearTimerList(sendTimersRef);
+    };
+  }, []);
 
   const cycleIsland = () => {
     setIslandState(prev =>
@@ -152,16 +169,14 @@ export function MotionPlayground() {
   };
 
   const runInterruptBurst = () => {
-    if (interruptTimerRef.current) {
-      clearTimeout(interruptTimerRef.current);
-    }
+    clearTimerList(interruptTimersRef);
     const seq: IslandState[] = ['capsule', 'panel', 'dot', 'panel', 'capsule'];
-    seq.forEach((next, idx) => {
-      interruptTimerRef.current = setTimeout(() => {
+    interruptTimersRef.current = seq.map((next, idx) =>
+      setTimeout(() => {
         setIslandState(next);
         setInterruptLog(c => c + 1);
-      }, idx * 85);
-    });
+      }, idx * 85),
+    );
   };
 
   // 3. FluidContent demo
@@ -186,9 +201,12 @@ export function MotionPlayground() {
     if (sendStatus === 'sending') {
       return;
     }
+    clearTimerList(sendTimersRef);
     setSendStatus('sending');
-    setTimeout(() => setSendStatus('done'), 900);
-    setTimeout(() => setSendStatus('idle'), 2300);
+    sendTimersRef.current = [
+      setTimeout(() => setSendStatus('done'), 900),
+      setTimeout(() => setSendStatus('idle'), 2300),
+    ];
   };
 
   // 5. ViewMorph demo
@@ -344,6 +362,10 @@ export function MotionPlayground() {
                   </div>
                   <div
                     style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent:
+                        pulseCount % 2 === 1 ? 'flex-end' : 'flex-start',
                       position: 'relative',
                       height: 28,
                       borderRadius: 9999,
@@ -352,9 +374,7 @@ export function MotionPlayground() {
                       overflow: 'hidden',
                     }}>
                     <motion.div
-                      animate={{
-                        x: pulseCount % 2 === 1 ? 'calc(100% - 20px)' : 0,
-                      }}
+                      layout={!reduced}
                       transition={reduced ? {duration: 0.08} : spring}
                       style={{
                         width: 20,

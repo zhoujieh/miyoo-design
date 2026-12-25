@@ -1,18 +1,14 @@
 // Copyright (c) MiYoo.
 
+'use client';
+
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
   type Transition,
 } from 'motion/react';
-import {
-  useEffect,
-  useMemo,
-  useRef,
-  type CSSProperties,
-  type ReactNode,
-} from 'react';
+import {useMemo, useState, type CSSProperties, type ReactNode} from 'react';
 import {
   reducedMotionTransition,
   resolveMiYooTransition,
@@ -59,12 +55,16 @@ export function AnimatedNumber({
   'data-testid': dataTestId,
 }: AnimatedNumberProps) {
   const prefersReducedMotion = useReducedMotion();
-  const prevRef = useRef<number>(value);
-  const direction = value >= prevRef.current ? 1 : -1;
+  const [track, setTrack] = useState<{value: number; direction: 1 | -1}>({
+    value,
+    direction: 1,
+  });
 
-  useEffect(() => {
-    prevRef.current = value;
-  }, [value]);
+  let direction: 1 | -1 = track.direction;
+  if (track.value !== value) {
+    direction = value >= track.value ? 1 : -1;
+    setTrack({value, direction});
+  }
 
   const effectiveTransition = useMemo(
     () => resolveMiYooTransition(transition, prefersReducedMotion),
@@ -73,7 +73,8 @@ export function AnimatedNumber({
 
   const formatted = format ? format(value) : String(value);
   const characters = formatted.split('');
-  const total = characters.length;
+  const totalDigits = characters.filter(ch => DIGIT_RE.test(ch)).length;
+  let seenDigits = 0;
 
   return (
     <span
@@ -95,20 +96,29 @@ export function AnimatedNumber({
           alignItems: 'baseline',
         }}>
         {characters.map((char, index) => {
-          const slotKey = `pos-${total - 1 - index}`;
           if (!DIGIT_RE.test(char)) {
+            const isTrailing = seenDigits === totalDigits;
+            const staticKey = isTrailing
+              ? `suffix-${index - totalDigits}-${char}`
+              : `sep-${totalDigits - seenDigits}-${char}`;
             return (
               <span
-                key={`${slotKey}-static-${char}`}
+                key={staticKey}
+                data-animated-slot={staticKey}
                 style={{display: 'inline-block'}}>
                 {char}
               </span>
             );
           }
 
+          const digitFromRight = totalDigits - 1 - seenDigits;
+          seenDigits += 1;
+          const slotKey = `digit-${digitFromRight}`;
+
           return (
             <span
               key={slotKey}
+              data-animated-slot={slotKey}
               style={{
                 position: 'relative',
                 display: 'inline-flex',

@@ -1,18 +1,19 @@
 // Copyright (c) MiYoo.
 
+'use client';
+
 import {
   AnimatePresence,
   motion,
   useReducedMotion,
   type Transition,
 } from 'motion/react';
-import {useMemo, useRef, type CSSProperties, type ReactNode} from 'react';
+import {useMemo, type CSSProperties, type ReactNode} from 'react';
 import {
   reducedMotionTransition,
   resolveMiYooTransition,
   springMorph,
 } from './tokens.js';
-import {useElementSize} from './useElementSize.js';
 
 export interface FluidContentProps {
   /** Key identifying the current content view; changing it triggers the transition. */
@@ -63,8 +64,6 @@ export function FluidContent({
   style,
   'data-testid': dataTestId,
 }: FluidContentProps) {
-  const innerRef = useRef<HTMLDivElement>(null);
-  const {height} = useElementSize(innerRef);
   const prefersReducedMotion = useReducedMotion();
 
   const blurPx =
@@ -104,18 +103,17 @@ export function FluidContent({
     ...style,
   };
 
-  const targetHeight = animateHeight && height > 0 ? height : 'auto';
-
   return (
     <motion.div
       data-testid={dataTestId}
       data-fluid-content=""
       className={className}
-      initial={lockInitialHeight ? false : {height: 0}}
-      animate={animateHeight ? {height: targetHeight} : undefined}
+      layout={animateHeight && !prefersReducedMotion}
+      initial={lockInitialHeight ? false : {opacity: 0}}
+      animate={{opacity: 1}}
       transition={effectiveTransition}
       style={containerStyle}>
-      <div ref={innerRef} style={{position: 'relative', width: '100%'}}>
+      <div style={{position: 'relative', width: '100%'}}>
         <AnimatePresence mode={mode} initial={false}>
           <motion.div
             key={contentKey}

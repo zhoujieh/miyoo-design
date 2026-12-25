@@ -1,5 +1,7 @@
 // Copyright (c) MiYoo.
 
+'use client';
+
 import {motion, useReducedMotion, type Transition} from 'motion/react';
 import {useMemo, type CSSProperties} from 'react';
 import {resolveMiYooTransition, springSnappy} from './tokens.js';

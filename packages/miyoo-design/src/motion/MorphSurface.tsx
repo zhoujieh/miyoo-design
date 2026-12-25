@@ -1,5 +1,7 @@
 // Copyright (c) MiYoo.
 
+'use client';
+
 import {
   AnimatePresence,
   motion,
@@ -7,7 +9,6 @@ import {
   type Transition,
 } from 'motion/react';
 import {
-  useLayoutEffect,
   useMemo,
   useRef,
   useState,
@@ -19,6 +20,7 @@ import {
   resolveMiYooTransition,
   springMorph,
 } from './tokens.js';
+import {useIsomorphicLayoutEffect} from './useIsomorphicLayoutEffect.js';
 
 export type MorphAnchor =
   'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'center';
@@ -143,7 +145,7 @@ export function MorphSurface<S extends string = string>({
 
   const activeConfig = states?.[state];
 
-  useLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     if (expandDirection !== 'auto') {
       setFlippedDirection(expandDirection);
       return;
@@ -228,6 +230,10 @@ export function MorphSurface<S extends string = string>({
     overflow: 'hidden',
     position: 'relative',
     opacity: 1,
+    ...(activeConfig?.width !== undefined ? {width: activeConfig.width} : {}),
+    ...(activeConfig?.height !== undefined
+      ? {height: activeConfig.height}
+      : {}),
     ...(backdropFilter
       ? {
           backdropFilter,
@@ -245,10 +251,6 @@ export function MorphSurface<S extends string = string>({
   const animateProps = {
     borderRadius: activeConfig?.borderRadius ?? undefined,
     boxShadow: activeConfig?.boxShadow ?? undefined,
-    ...(activeConfig?.width !== undefined ? {width: activeConfig.width} : {}),
-    ...(activeConfig?.height !== undefined
-      ? {height: activeConfig.height}
-      : {}),
   };
 
   const content = typeof children === 'function' ? children(state) : children;

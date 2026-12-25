@@ -1,5 +1,7 @@
 // Copyright (c) MiYoo.
 
+'use client';
+
 import type {ComponentProps, ReactNode} from 'react';
 import {MotionConfig} from 'motion/react';
 import {Theme} from '@astryxdesign/core/theme';

@@ -219,6 +219,24 @@ describe('AnimatedNumber & MorphStatusLabel', () => {
     expect(screen.getByTestId('num')).toHaveAttribute('aria-label', '125%');
   });
 
+  it('keeps digit slot keys stable when trailing non-digits appear (99 -> 99+)', () => {
+    const fmt = (v: number) => (v > 99 ? '99+' : String(v));
+    const {rerender} = render(
+      <AnimatedNumber value={99} format={fmt} data-testid="badge" />,
+    );
+    const badge = screen.getByTestId('badge');
+    const getSlots = () =>
+      Array.from(badge.querySelectorAll('[data-animated-slot]')).map(el =>
+        el.getAttribute('data-animated-slot'),
+      );
+
+    expect(getSlots()).toEqual(['digit-1', 'digit-0']);
+
+    rerender(<AnimatedNumber value={105} format={fmt} data-testid="badge" />);
+    expect(badge).toHaveAttribute('aria-label', '99+');
+    expect(getSlots()).toEqual(['digit-1', 'digit-0', 'suffix-0-+']);
+  });
+
   it('transitions status label across sending states', () => {
     const {rerender} = render(
       <MorphStatusLabel statusKey="idle" label="发送" data-testid="status" />,
@@ -304,5 +322,75 @@ describe('ViewMorph & startViewMorph', () => {
     expect(mockStart).toHaveBeenCalledTimes(1);
     expect(update).toHaveBeenCalledTimes(1);
     expect(result.usedNativeTransition).toBe(true);
+  });
+
+  it('does not invoke update twice when update throws inside startViewTransition', () => {
+    const boom = new Error('update failed');
+    const update = vi.fn(() => {
+      throw boom;
+    });
+    const onFallback = vi.fn();
+    const mockStart = vi.fn((cb: () => void) => {
+      cb();
+      return {finished: Promise.resolve()};
+    });
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      value: mockStart,
+    });
+
+    expect(() =>
+      startViewMorph(update, {reducedMotion: false, onFallback}),
+    ).toThrow(boom);
+    expect(update).toHaveBeenCalledTimes(1);
+    expect(onFallback).not.toHaveBeenCalled();
+  });
+
+  it('falls back once when startViewTransition itself throws before calling update', async () => {
+    const update = vi.fn();
+    const onFallback = vi.fn();
+    const mockStart = vi.fn(() => {
+      throw new Error('unsupported state');
+    });
+    Object.defineProperty(document, 'startViewTransition', {
+      configurable: true,
+      value: mockStart,
+    });
+
+    const result = startViewMorph(update, {reducedMotion: false, onFallback});
+    await result.finished;
+
+    expect(update).toHaveBeenCalledTimes(1);
+    expect(onFallback).toHaveBeenCalledTimes(1);
+    expect(result.usedNativeTransition).toBe(false);
+  });
+});
+
+describe('use client directive preservation', () => {
+  it('keeps "use client" at top of compiled client modules when dist exists', async () => {
+    const {existsSync, readFileSync} = await import('node:fs');
+    const {resolve} = await import('node:path');
+    const files = [
+      'packages/miyoo-design/dist/MiYooProvider.js',
+      'packages/miyoo-design/dist/motion/MorphSurface.js',
+      'packages/miyoo-design/dist/motion/FluidContent.js',
+      'packages/miyoo-design/dist/motion/SharedIndicator.js',
+      'packages/miyoo-design/dist/motion/AnimatedNumber.js',
+      'packages/miyoo-design/dist/motion/ViewMorph.js',
+      'packages/miyoo-design/dist/motion/useIsomorphicLayoutEffect.js',
+    ];
+    for (const rel of files) {
+      const full = resolve(process.cwd(), rel);
+      if (!existsSync(full)) {
+        continue;
+      }
+      const head = readFileSync(full, 'utf8').replace(
+        /^(?:\s*\/\/[^\n]*\n|\s*\/\*[\s\S]*?\*\/|\s)+/,
+        '',
+      );
+      expect(
+        head.startsWith("'use client'") || head.startsWith('"use client"'),
+      ).toBe(true);
+    }
   });
 });
