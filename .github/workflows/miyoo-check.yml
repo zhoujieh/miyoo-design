@@ -35,11 +35,17 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm miyoo:build
       - run: pnpm miyoo:check
+        env:
+          GITHUB_EVENT_BEFORE: ${{ github.event.before }}
       - name: Generate workspace documentation before its tests
         run: pnpm --filter @astryxdesign/docsite generate
       - name: Check translation audit behavior
         run: node --test apps/docsite/scripts/__tests__/i18n-audit.test.mjs
+      - name: Write the docsite's API surface
+        run: node scripts/api-report/cli.mjs --surface .api-surface-docsite
       - name: Test the complete docsite suite
+        env:
+          ASTRYX_API_SURFACE: .api-surface-docsite
         run: pnpm --filter @astryxdesign/docsite test
       - name: Test affected workspace suites
         env:

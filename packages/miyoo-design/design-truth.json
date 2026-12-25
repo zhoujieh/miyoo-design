@@ -1,0 +1,75 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-24",
+  "owner": "Mori UED",
+  "repository": "zhoujieh/miyoo-design",
+  "distribution": "@zhoujieh/miyoo-design (.tgz export; no manual copies across repos)",
+  "brandAssets": {
+    "favicon.ico": {
+      "path": "apps/docsite/public/favicon.ico",
+      "sha256": "9c1cd9edaaf7e4d80d062775049e9e83154ab89d3eba1d729c6acc178c295a50"
+    },
+    "favicon.svg": {
+      "path": "apps/docsite/public/favicon.svg",
+      "sha256": "273627d8dd43bcecf7974c8658490073e88c73347a3b230d256616dce6f572f1"
+    },
+    "apple-touch-icon.png": {
+      "path": "apps/docsite/public/apple-touch-icon.png",
+      "sha256": "607194ac138a236ab5fe7974b20918ffa5d4e630e81beb7ea27022c802c608e8"
+    },
+    "icon-192.png": {
+      "path": "apps/docsite/public/icon-192.png",
+      "sha256": "1ba836cde647395b977dfc4c886de5e841b73ebc48698ffbadf30f4281a7c7cd"
+    },
+    "icon-512.png": {
+      "path": "apps/docsite/public/icon-512.png",
+      "sha256": "941efe7c28de585591cedc6ece1aac145afe8299b68b2a2a24fc60d0c3f140ed"
+    },
+    "brand-icon.svg": {
+      "path": "apps/docsite/public/brand-icon.svg",
+      "sha256": "fdd855195ee36aa874f05e4b0c202e1caf37f26d55317660831e5c99e6190627"
+    },
+    "miyoo-mark.svg": {
+      "path": "apps/docsite/public/miyoo-mark.svg",
+      "sha256": "fdd855195ee36aa874f05e4b0c202e1caf37f26d55317660831e5c99e6190627"
+    },
+    "miyoo-lockup-en.svg": {
+      "path": "apps/docsite/public/miyoo-lockup-en.svg",
+      "sha256": "12edc8bb2e7afb6186baf5d02ae5e57205f844e6ac8c0f109c50ca89e02e7297"
+    },
+    "miyoo-lockup-zh.svg": {
+      "path": "apps/docsite/public/miyoo-lockup-zh.svg",
+      "sha256": "cd57c7c6c8b93bd463a30e481852721d70722b727ae3376454fd81d90625e389"
+    },
+    "miyoo-social.png": {
+      "path": "apps/docsite/public/miyoo-social.png",
+      "sha256": "0b51c07cdea00739c784ffded1ead64fb1a2a7e329bee172969d4a378bf1179c"
+    },
+    "wordmark-en-plain-plum.svg": {
+      "path": "brand/logos/wordmarks/wordmark-en-plain-plum.svg",
+      "sha256": "2e386041e1e2528ff4ff3916d957d7ef1462b9d0edd4d9b6ca353e0cfdc4b44a"
+    },
+    "wordmark-zh-short-plum.svg": {
+      "path": "brand/logos/wordmarks/wordmark-zh-short-plum.svg",
+      "sha256": "94bbd0e62ab23575521a1c70302d89a9306544c9b0c383a502b2e6881609caeb"
+    },
+    "wordmark-zh-full-plum.svg": {
+      "path": "brand/logos/wordmarks/wordmark-zh-full-plum.svg",
+      "sha256": "a8fe8a981042e9e6658134fb9239a8568f90cee43e098d530b03e847ba83c62d"
+    }
+  },
+  "defaultThemes": {
+    "miyoo-design-pkg-miyoo": "miyooTheme",
+    "miyoo-design-pkg-canvas": "canvasTheme",
+    "miyoo-design-docsite": "apps/docsite/src/themes/astryxTheme.ts",
+    "miyoo-canvas": "canvasTheme",
+    "miyoo-demo": "@astryxdesign/theme-stone",
+    "miyoox-home": "@astryxdesign/theme-neutral"
+  },
+  "bannedAssetPatterns": [
+    "*.v0.svg",
+    "*.v0.ico",
+    "*.v0.png",
+    "*.v0.webp"
+  ]
+}

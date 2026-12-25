@@ -1,6 +1,6 @@
 {
   "name": "@zhoujieh/miyoo-design",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "displayName": "MiYoo Design",
   "private": false,
   "description": "MiYoo Design integration for Astryx, providing the MiYoo Album brand theme (miyoo) and the compact MiYoo Canvas workbench theme (canvas).",
@@ -18,6 +18,7 @@
   "types": "./dist/index.d.ts",
   "files": [
     "astryx.integration.mjs",
+    "design-truth.json",
     "themes",
     "src",
     "docs",
@@ -37,7 +38,10 @@
       "types": "./dist/miyooTheme.d.ts",
       "import": "./dist/miyooTheme.js"
     },
-    "./templates/miyoo-provider": "./templates/miyoo-provider.tsx",
+    "./MiYooProvider": {
+      "types": "./dist/MiYooProvider.d.ts",
+      "import": "./dist/MiYooProvider.js"
+    },
     "./themes/miyoo": {
       "types": "./themes/miyoo/miyoo.d.ts",
       "import": "./themes/miyoo/miyoo.js"
@@ -60,7 +64,8 @@
     "./theme.css": {
       "types": "./themes/miyoo/miyoo.css.d.ts",
       "default": "./themes/miyoo/miyoo.css"
-    }
+    },
+    "./design-truth.json": "./design-truth.json"
   },
   "scripts": {
     "build": "npm run clean && npm run build:theme && npm run build:js && npm run build:types",
