@@ -2,7 +2,7 @@
 
 'use client';
 
-import {motion, useReducedMotion, type Transition} from 'motion/react';
+import {motion, useReducedMotionConfig, type Transition} from 'motion/react';
 import {useMemo, type CSSProperties} from 'react';
 import {resolveMiYooTransition, springSnappy} from './tokens.js';
 
@@ -37,7 +37,7 @@ export function SharedIndicator({
   style,
   'data-testid': dataTestId,
 }: SharedIndicatorProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = Boolean(useReducedMotionConfig());
   const effectiveTransition = useMemo(
     () => resolveMiYooTransition(transition, prefersReducedMotion),
     [transition, prefersReducedMotion],

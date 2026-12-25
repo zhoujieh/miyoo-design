@@ -5,7 +5,7 @@
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
+  useReducedMotionConfig,
   type Transition,
 } from 'motion/react';
 import {
@@ -104,6 +104,30 @@ function toPx(value: number | string | undefined): number | null {
   return null;
 }
 
+/**
+ * Clamp oversized pill radii (e.g. 9999) to half of the numeric target height
+ * so border-radius interpolates smoothly without mid-morph ballooning.
+ */
+function resolveBorderRadius(
+  radius: number | string | undefined,
+  height: number | string | undefined,
+): number | string | undefined {
+  if (radius === undefined) {
+    return undefined;
+  }
+  const radiusPx = toPx(radius);
+  const heightPx = toPx(height);
+  if (
+    radiusPx !== null &&
+    radiusPx >= 999 &&
+    heightPx !== null &&
+    heightPx > 0
+  ) {
+    return Math.round(heightPx / 2);
+  }
+  return radius;
+}
+
 function getPinnedPositionStyle(
   anchor: MorphAnchor,
   resolvedDirection: Exclude<MorphExpandDirection, 'auto'>,
@@ -138,7 +162,7 @@ export function MorphSurface<S extends string = string>({
   'data-testid': dataTestId,
 }: MorphSurfaceProps<S>) {
   const shellRef = useRef<HTMLDivElement>(null);
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = Boolean(useReducedMotionConfig());
   const [flippedDirection, setFlippedDirection] = useState<
     Exclude<MorphExpandDirection, 'auto'>
   >(expandDirection === 'auto' ? ANCHOR_DIRECTION[anchor] : expandDirection);
@@ -222,13 +246,23 @@ export function MorphSurface<S extends string = string>({
     () =>
       prefersReducedMotion
         ? reducedMotionTransition
-        : {duration: 0.14, ease: [0.22, 1, 0.36, 1] as const},
+        : {duration: 0.14, delay: 0.035, ease: [0.22, 1, 0.36, 1] as const},
+    [prefersReducedMotion],
+  );
+
+  const contentExitTransition = useMemo(
+    () =>
+      prefersReducedMotion
+        ? reducedMotionTransition
+        : {duration: 0.07, ease: 'easeOut' as const},
     [prefersReducedMotion],
   );
 
   const outerStyle: CSSProperties = {
     overflow: 'hidden',
     position: 'relative',
+    boxSizing: 'border-box',
+    maxWidth: 'min(100%, calc(100vw - 32px))',
     opacity: 1,
     ...(activeConfig?.width !== undefined ? {width: activeConfig.width} : {}),
     ...(activeConfig?.height !== undefined
@@ -249,7 +283,10 @@ export function MorphSurface<S extends string = string>({
     [className, activeConfig?.className].filter(Boolean).join(' ') || undefined;
 
   const animateProps = {
-    borderRadius: activeConfig?.borderRadius ?? undefined,
+    borderRadius: resolveBorderRadius(
+      activeConfig?.borderRadius,
+      activeConfig?.height,
+    ),
     boxShadow: activeConfig?.boxShadow ?? undefined,
   };
 
@@ -279,7 +316,11 @@ export function MorphSurface<S extends string = string>({
             prefersReducedMotion ? {opacity: 0} : {opacity: 0, scale: 0.98}
           }
           animate={{opacity: 1, scale: 1}}
-          exit={prefersReducedMotion ? {opacity: 0} : {opacity: 0, scale: 0.98}}
+          exit={
+            prefersReducedMotion
+              ? {opacity: 0, transition: contentExitTransition}
+              : {opacity: 0, scale: 0.98, transition: contentExitTransition}
+          }
           transition={contentTransition}
           style={{width: '100%', height: '100%'}}>
           {content}

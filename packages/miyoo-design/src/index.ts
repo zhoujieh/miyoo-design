@@ -35,6 +35,7 @@ export {
   startViewMorph,
   supportsViewTransition,
   motion,
+  MotionConfig,
 } from './motion/index.js';
 export type {
   MiYooSpringName,

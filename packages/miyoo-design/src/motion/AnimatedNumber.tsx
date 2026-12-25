@@ -5,7 +5,7 @@
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
+  useReducedMotionConfig,
   type Transition,
 } from 'motion/react';
 import {useMemo, useState, type CSSProperties, type ReactNode} from 'react';
@@ -54,7 +54,7 @@ export function AnimatedNumber({
   'aria-label': ariaLabel,
   'data-testid': dataTestId,
 }: AnimatedNumberProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = Boolean(useReducedMotionConfig());
   const [track, setTrack] = useState<{value: number; direction: 1 | -1}>({
     value,
     direction: 1,
@@ -186,7 +186,7 @@ export function MorphStatusLabel({
   style,
   'data-testid': dataTestId,
 }: MorphStatusLabelProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = Boolean(useReducedMotionConfig());
   const effectiveTransition = useMemo(
     () => resolveMiYooTransition(transition, prefersReducedMotion),
     [transition, prefersReducedMotion],

@@ -171,6 +171,59 @@ describe('MorphSurface', () => {
     const shell = screen.getByTestId('flip-shell');
     expect(shell).toHaveAttribute('data-morph-direction', 'left-down');
   });
+
+  it('clamps oversized pill borderRadius (9999) to height / 2 and enforces viewport maxWidth', () => {
+    render(
+      <MotionConfig reducedMotion="never">
+        <MorphSurface
+          state="dot"
+          states={{
+            dot: {width: 44, height: 44, borderRadius: 9999},
+            capsule: {width: 368, height: 44, borderRadius: 9999},
+            panel: {width: 420, height: 256, borderRadius: 16},
+          }}
+          data-testid="clamp-shell">
+          {s => <span>{s}</span>}
+        </MorphSurface>
+      </MotionConfig>,
+    );
+
+    const shell = screen.getByTestId('clamp-shell');
+    expect(shell.style.borderRadius).toBe('22px');
+    expect(shell.style.maxWidth).toBe('min(100%, calc(100vw - 32px))');
+    expect(shell.style.boxSizing).toBe('border-box');
+  });
+
+  it('disables layout FLIP and snaps dimensions immediately under MotionConfig reducedMotion="always"', () => {
+    const states = {
+      dot: {width: 44, height: 44, borderRadius: 22},
+      panel: {width: 420, height: 256, borderRadius: 16},
+    };
+
+    const {rerender} = render(
+      <MotionConfig reducedMotion="always">
+        <MorphSurface state="panel" states={states} data-testid="reduced-shell">
+          {s => <span>{s}</span>}
+        </MorphSurface>
+      </MotionConfig>,
+    );
+
+    const shell = screen.getByTestId('reduced-shell');
+    expect(shell.style.width).toBe('420px');
+    expect(shell.style.height).toBe('256px');
+
+    rerender(
+      <MotionConfig reducedMotion="always">
+        <MorphSurface state="dot" states={states} data-testid="reduced-shell">
+          {s => <span>{s}</span>}
+        </MorphSurface>
+      </MotionConfig>,
+    );
+
+    expect(shell.style.width).toBe('44px');
+    expect(shell.style.height).toBe('44px');
+    expect(shell.style.transform).toBe('');
+  });
 });
 
 describe('FluidContent', () => {

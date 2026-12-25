@@ -5,7 +5,7 @@
 import {
   AnimatePresence,
   motion,
-  useReducedMotion,
+  useReducedMotionConfig,
   type Transition,
 } from 'motion/react';
 import {useMemo, type CSSProperties, type ReactNode} from 'react';
@@ -64,7 +64,7 @@ export function FluidContent({
   style,
   'data-testid': dataTestId,
 }: FluidContentProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const prefersReducedMotion = Boolean(useReducedMotionConfig());
 
   const blurPx =
     blur === true

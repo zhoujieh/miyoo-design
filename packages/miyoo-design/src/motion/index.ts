@@ -10,7 +10,7 @@ export {
 } from './tokens.js';
 export type {MiYooSpringName} from './tokens.js';
 
-export {motion} from 'motion/react';
+export {motion, MotionConfig} from 'motion/react';
 
 export {useElementSize} from './useElementSize.js';
 export type {ElementSize} from './useElementSize.js';

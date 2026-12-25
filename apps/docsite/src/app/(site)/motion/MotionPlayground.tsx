@@ -6,7 +6,7 @@
 
 import {useEffect, useState, useRef, type CSSProperties} from 'react';
 import {
-  MiYooProvider,
+  MotionConfig,
   MIYOO_SPRINGS,
   MorphSurface,
   FluidContent,
@@ -16,9 +16,11 @@ import {
   ViewMorph,
   startViewMorph,
   supportsViewTransition,
+  useElementSize,
   motion,
   type MorphAnchor,
 } from '@zhoujieh/miyoo-design';
+import {useThemeMode} from '../../providers';
 import {
   Sparkles,
   Sun,
@@ -38,24 +40,6 @@ import {
 
 type IslandState = 'dot' | 'capsule' | 'panel';
 type SendStatus = 'idle' | 'sending' | 'done';
-
-const ISLAND_STATES = {
-  dot: {
-    width: 44,
-    height: 44,
-    borderRadius: 9999,
-  },
-  capsule: {
-    width: 368,
-    height: 44,
-    borderRadius: 9999,
-  },
-  panel: {
-    width: 420,
-    height: 256,
-    borderRadius: 16,
-  },
-};
 
 const ANCHORS: {value: MorphAnchor; label: string}[] = [
   {value: 'bottom-left', label: '左下'},
@@ -108,7 +92,7 @@ const cardStyle: CSSProperties = {
   border: '1px solid var(--color-border, rgba(120, 120, 128, 0.22))',
   borderRadius: 16,
   padding: 20,
-  background: 'var(--color-surface, var(--color-bg-surface, transparent))',
+  background: 'var(--color-background-surface, transparent)',
 };
 
 const subtleBtnStyle = (active = false): CSSProperties => ({
@@ -122,17 +106,17 @@ const subtleBtnStyle = (active = false): CSSProperties => ({
   fontWeight: 500,
   cursor: 'pointer',
   border: active
-    ? '1px solid var(--color-accent, #5e5ce6)'
+    ? '1px solid var(--color-accent, #15110C)'
     : '1px solid var(--color-border, rgba(120, 120, 128, 0.24))',
   background: active
-    ? 'color-mix(in srgb, var(--color-accent, #5e5ce6) 14%, transparent)'
+    ? 'var(--color-accent-muted, rgba(21, 17, 12, 0.08))'
     : 'transparent',
-  color: 'inherit',
+  color: 'var(--color-text-primary, inherit)',
   transition: 'border-color 140ms ease, background 140ms ease',
 });
 
 export function MotionPlayground() {
-  const [mode, setMode] = useState<'light' | 'dark'>('light');
+  const {mode, toggleMode} = useThemeMode();
   const [reduced, setReduced] = useState(false);
 
   // 1. Tokens demo
@@ -143,8 +127,30 @@ export function MotionPlayground() {
   const [anchor, setAnchor] = useState<MorphAnchor>('bottom-left');
   const [inputText, setInputText] = useState('');
   const [interruptLog, setInterruptLog] = useState(0);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const {width: stageWidth} = useElementSize(stageRef);
   const interruptTimersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
   const sendTimersRef = useRef<Array<ReturnType<typeof setTimeout>>>([]);
+
+  const availableStageWidth =
+    stageWidth > 0 ? Math.max(120, Math.floor(stageWidth - 32)) : 420;
+  const islandStates = {
+    dot: {
+      width: 44,
+      height: 44,
+      borderRadius: 22,
+    },
+    capsule: {
+      width: Math.min(368, availableStageWidth),
+      height: 44,
+      borderRadius: 22,
+    },
+    panel: {
+      width: Math.min(420, availableStageWidth),
+      height: 256,
+      borderRadius: 16,
+    },
+  };
 
   const clearTimerList = (ref: {
     current: Array<ReturnType<typeof setTimeout>>;
@@ -226,6 +232,7 @@ export function MotionPlayground() {
 
   const dockStyle: CSSProperties = {
     position: 'absolute',
+    maxWidth: 'calc(100% - 32px)',
     ...(anchor.includes('top') ? {top: 16} : {bottom: 16}),
     ...(anchor.includes('right') ? {right: 16} : {left: 16}),
     display: 'flex',
@@ -233,12 +240,12 @@ export function MotionPlayground() {
     justifyContent: anchor.includes('right') ? 'flex-end' : 'flex-start',
   };
 
-  const pageBg = mode === 'dark' ? '#121216' : '#f8f8fb';
-  const pageFg = mode === 'dark' ? '#f2f2f7' : '#18181b';
-  const mutedFg = mode === 'dark' ? '#a1a1aa' : '#64646e';
+  const pageBg = 'var(--color-background-body)';
+  const pageFg = 'var(--color-text-primary)';
+  const mutedFg = 'var(--color-text-secondary)';
 
   return (
-    <MiYooProvider mode={mode} reducedMotion={reduced ? 'always' : 'never'}>
+    <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
       <div
         data-testid="motion-playground"
         style={{
@@ -283,7 +290,7 @@ export function MotionPlayground() {
             <div style={{display: 'flex', flexWrap: 'wrap', gap: 8}}>
               <button
                 type="button"
-                onClick={() => setMode(m => (m === 'light' ? 'dark' : 'light'))}
+                onClick={toggleMode}
                 style={subtleBtnStyle(false)}>
                 {mode === 'light' ? <Moon size={14} /> : <Sun size={14} />}
                 <span>{mode === 'light' ? '暗色主题' : '亮色主题'}</span>
@@ -315,8 +322,8 @@ export function MotionPlayground() {
                   1. Motion Tokens（弹簧预设 + 全局减弱动态）
                 </h2>
                 <p style={{margin: 0, fontSize: 13, color: mutedFg}}>
-                  点击右侧触发对比 `springSnappy`、`springMorph`、`springSheet`
-                  收敛速度。
+                  点击右侧触发对比 <code>springSnappy</code>、
+                  <code>springMorph</code>、<code>springSheet</code> 收敛速度。
                 </p>
               </div>
               <button
@@ -352,7 +359,7 @@ export function MotionPlayground() {
                   key={name}
                   style={{
                     display: 'grid',
-                    gridTemplateColumns: '160px 1fr',
+                    gridTemplateColumns: 'minmax(110px, 160px) 1fr',
                     alignItems: 'center',
                     gap: 12,
                   }}>
@@ -380,7 +387,7 @@ export function MotionPlayground() {
                         width: 20,
                         height: 20,
                         borderRadius: 9999,
-                        background: 'var(--color-accent, #5e5ce6)',
+                        background: 'var(--color-accent)',
                       }}
                     />
                   </div>
@@ -461,30 +468,29 @@ export function MotionPlayground() {
             </div>
 
             <div
+              ref={stageRef}
               style={{
                 position: 'relative',
                 height: 320,
                 borderRadius: 12,
-                border: '1px dashed rgba(120,120,128,0.28)',
+                border: '1px dashed var(--color-border)',
                 background:
-                  mode === 'dark'
-                    ? 'radial-gradient(circle at 20% 20%, rgba(94,92,230,0.16), transparent 60%)'
-                    : 'radial-gradient(circle at 20% 20%, rgba(94,92,230,0.09), transparent 60%)',
+                  'radial-gradient(circle at 20% 20%, var(--color-accent-muted), transparent 62%)',
                 overflow: 'hidden',
               }}>
               <div style={dockStyle}>
                 <MorphSurface
                   state={islandState}
-                  states={ISLAND_STATES}
+                  states={islandStates}
                   anchor={anchor}
                   expandDirection="auto"
                   backdropFilter="blur(16px)"
                   style={{
                     background:
                       mode === 'dark'
-                        ? 'rgba(30, 30, 36, 0.86)'
+                        ? 'rgba(28, 28, 32, 0.86)'
                         : 'rgba(255, 255, 255, 0.88)',
-                    border: '1px solid rgba(120, 120, 128, 0.24)',
+                    border: '1px solid var(--color-border)',
                   }}>
                   {state => {
                     if (state === 'dot') {
@@ -715,9 +721,9 @@ export function MotionPlayground() {
                     <div
                       key={`${i}-${msg}`}
                       style={{
-                        padding: '6px 10px',
+                        padding: '8px 12px',
                         borderRadius: 8,
-                        border: '1px solid rgba(120,120,128,0.15)',
+                        background: 'var(--color-accent-muted)',
                       }}>
                       {msg}
                     </div>
@@ -778,10 +784,7 @@ export function MotionPlayground() {
                             layoutId="motion-demo-segment"
                             borderRadius={9999}
                             style={{
-                              background:
-                                mode === 'dark'
-                                  ? 'rgba(94, 92, 230, 0.28)'
-                                  : 'rgba(94, 92, 230, 0.14)',
+                              background: 'var(--color-accent-muted)',
                             }}
                           />
                         ) : null}
@@ -818,10 +821,7 @@ export function MotionPlayground() {
                             layoutId="motion-demo-menu"
                             borderRadius={10}
                             style={{
-                              background:
-                                mode === 'dark'
-                                  ? 'rgba(120, 120, 128, 0.22)'
-                                  : 'rgba(120, 120, 128, 0.12)',
+                              background: 'var(--color-accent-muted)',
                             }}
                           />
                         ) : null}
@@ -856,8 +856,8 @@ export function MotionPlayground() {
                         borderRadius: 9999,
                         fontSize: 14,
                         fontWeight: 600,
-                        background: 'var(--color-accent, #5e5ce6)',
-                        color: '#fff',
+                        background: 'var(--color-accent)',
+                        color: 'var(--color-on-accent)',
                       }}>
                       <AnimatedNumber
                         value={unread}
@@ -989,14 +989,12 @@ export function MotionPlayground() {
                 name="miyoo-demo-card"
                 style={{
                   width: 240,
+                  maxWidth: '100%',
                   borderRadius: 14,
-                  border: '1px solid rgba(120,120,128,0.22)',
+                  border: '1px solid var(--color-border)',
                   padding: 16,
                   cursor: 'pointer',
-                  background:
-                    mode === 'dark'
-                      ? 'linear-gradient(135deg, rgba(94,92,230,0.22), rgba(24,24,27,0.9))'
-                      : 'linear-gradient(135deg, rgba(94,92,230,0.12), rgba(255,255,255,0.96))',
+                  background: 'var(--color-accent-muted)',
                 }}
                 onClick={toggleViewMorph}>
                 <div style={{fontSize: 14, fontWeight: 600, marginBottom: 4}}>
@@ -1012,31 +1010,15 @@ export function MotionPlayground() {
                 style={{
                   width: '100%',
                   borderRadius: 18,
-                  border: '1px solid rgba(120,120,128,0.26)',
+                  border: '1px solid var(--color-border)',
                   padding: 24,
                   display: 'flex',
                   flexDirection: 'column',
                   gap: 12,
-                  background:
-                    mode === 'dark'
-                      ? 'linear-gradient(135deg, rgba(94,92,230,0.26), rgba(24,24,27,0.96))'
-                      : 'linear-gradient(135deg, rgba(94,92,230,0.14), rgba(255,255,255,0.98))',
+                  background: 'var(--color-accent-muted)',
                 }}>
-                <div
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                  }}>
-                  <div style={{fontSize: 18, fontWeight: 600}}>
-                    微柚相册 · 精选集（详情大视图）
-                  </div>
-                  <button
-                    type="button"
-                    onClick={toggleViewMorph}
-                    style={subtleBtnStyle(false)}>
-                    返回卡片
-                  </button>
+                <div style={{fontSize: 18, fontWeight: 600}}>
+                  微柚相册 · 精选集（详情大视图）
                 </div>
                 <p
                   style={{
@@ -1047,14 +1029,15 @@ export function MotionPlayground() {
                   }}>
                   浏览器支持原生 View Transitions（当前环境：
                   {supportsViewTransition() ? '支持' : '不支持，自动回退'}
-                  ）时，卡片与大视图之间共享 `view-transition-name:
-                  miyoo-demo-card` 完成平滑变形。
+                  ）时，卡片与大视图之间共享{' '}
+                  <code>view-transition-name: miyoo-demo-card</code>{' '}
+                  完成平滑变形。
                 </p>
               </ViewMorph>
             )}
           </section>
         </div>
       </div>
-    </MiYooProvider>
+    </MotionConfig>
   );
 }
