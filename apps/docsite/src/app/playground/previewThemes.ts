@@ -28,21 +28,62 @@ const displayNameByPackage = new Map(
   packages.map(p => [p.name, p.displayName]),
 );
 
+const CANONICAL_LABELS: Record<string, string> = {
+  '@zhoujieh/miyoo-design': 'MiYoo Canvas',
+  '@zhoujieh/miyoo-design/miyoo': 'MiYoo Album',
+  canvas: 'MiYoo Canvas',
+  miyoo: 'MiYoo Album',
+};
+
+const THEME_GALLERY_ORDER: ReadonlyArray<string> = [
+  'canvas',
+  'miyoo',
+  'neutral',
+  'stone',
+  'gothic',
+  'matcha',
+  'y2k',
+  'butter',
+];
+
 function toShortName(packageName: string, theme: DefinedTheme): string {
-  if (theme.name) return theme.name;
+  if (theme.name) {
+    return theme.name;
+  }
   return packageName.replace(/^@astryxdesign\/theme-/, '');
 }
 
 /**
- * Produce a clean label. Package displayNames are inconsistent
- * ("Default Theme", "Theme: matcha", "Gothic Theme") — strip the "theme"
- * noise and title-case, falling back to the short package name.
+ * Produce a clean label matching /themes gallery display names. Package
+ * displayNames can be inconsistent ("Default Theme", "Theme: matcha",
+ * "Gothic Theme") — canonical MiYoo theme labels take precedence, otherwise
+ * strip the "theme" noise and title-case, falling back to the short name.
  */
 function toLabel(packageName: string, shortName: string): string {
+  const canonical =
+    CANONICAL_LABELS[packageName] ?? CANONICAL_LABELS[shortName];
+  if (canonical) {
+    return canonical;
+  }
   const display = displayNameByPackage.get(packageName);
   const cleaned = display?.replace(/theme:?/gi, '').trim();
   const base = cleaned || shortName;
   return base.charAt(0).toUpperCase() + base.slice(1);
+}
+
+function compareThemeOrder(a: PlaygroundTheme, b: PlaygroundTheme): number {
+  const ai = THEME_GALLERY_ORDER.indexOf(a.value);
+  const bi = THEME_GALLERY_ORDER.indexOf(b.value);
+  if (ai !== -1 && bi !== -1) {
+    return ai - bi;
+  }
+  if (ai !== -1) {
+    return -1;
+  }
+  if (bi !== -1) {
+    return 1;
+  }
+  return a.label.localeCompare(b.label);
 }
 
 const PLAYGROUND_THEMES: PlaygroundTheme[] = Object.entries(themeObjectsFull)
@@ -50,7 +91,7 @@ const PLAYGROUND_THEMES: PlaygroundTheme[] = Object.entries(themeObjectsFull)
     const value = toShortName(packageName, theme);
     return {value, label: toLabel(packageName, value), theme};
   })
-  .sort((a, b) => a.label.localeCompare(b.label));
+  .sort(compareThemeOrder);
 
 export const PLAYGROUND_THEME_OPTIONS = PLAYGROUND_THEMES.map(
   ({value, label}) => ({value, label}),
@@ -60,8 +101,9 @@ export const themeByValue: Record<string, DefinedTheme> = Object.fromEntries(
   PLAYGROUND_THEMES.map(t => [t.value, t.theme]),
 );
 
-/** Preferred initial theme — MiYoo if present, else the first available. */
+/** Preferred initial theme — MiYoo Canvas if present, else MiYoo Album or first available. */
 export const DEFAULT_PLAYGROUND_THEME =
+  PLAYGROUND_THEMES.find(t => t.value === 'canvas')?.value ??
   PLAYGROUND_THEMES.find(t => t.value === 'miyoo')?.value ??
   PLAYGROUND_THEMES[0]?.value ??
   'default';

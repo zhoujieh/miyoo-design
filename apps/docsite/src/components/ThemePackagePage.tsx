@@ -370,9 +370,13 @@ function ThemeActions({selectedPkgName, customizeHref}: ThemeActionsProps) {
   const {t} = useLocale();
   const slug = packageNameToSlug(selectedPkgName);
   const command = themeUseCommand(selectedPkgName, slug);
-  // Capitalize the slug for the popover copy — some theme packages have no
-  // registered displayName, so the slug is lowercase (e.g. "matcha").
-  const displayName = slug.charAt(0).toUpperCase() + slug.slice(1);
+  // Use canonical MiYoo display names; for upstream packages capitalize the slug.
+  const displayName =
+    selectedPkgName === '@zhoujieh/miyoo-design'
+      ? 'MiYoo Canvas'
+      : selectedPkgName === '@zhoujieh/miyoo-design/miyoo'
+        ? 'MiYoo Album'
+        : slug.charAt(0).toUpperCase() + slug.slice(1);
 
   return (
     <ThemeExplorerActions>
