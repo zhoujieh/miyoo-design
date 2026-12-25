@@ -1,8 +1,8 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 /**
- * Components gallery index — browse all showcases, leading with MiYoo Canvas
- * workbench primitives and live theme switching (`canvasTheme` default).
+ * Components gallery index — browse all showcases, leading with MiYoo Design
+ * workbench primitives and MiYoo Motion primitives under `canvasTheme`.
  */
 
 'use client';
@@ -10,7 +10,6 @@
 import React, {Fragment, useMemo, useState} from 'react';
 import {FlaskConical} from 'lucide-react';
 import * as stylex from '@stylexjs/stylex';
-import {Badge} from '@astryxdesign/core/Badge';
 import {Text, Heading} from '@astryxdesign/core/Text';
 import {VStack, HStack} from '@astryxdesign/core/Layout';
 import {Section} from '@astryxdesign/core/Section';
@@ -22,7 +21,6 @@ import {Button} from '@astryxdesign/core/Button';
 import {Popover} from '@astryxdesign/core/Popover';
 import {Card} from '@astryxdesign/core/Card';
 import {CodeExampleBlock} from '../../../components/CodeExampleBlock';
-import {MiyooCanvasWorkbench} from '../../../components/MiyooCanvasWorkbench';
 import {MIYOO_WORKBENCH_SHOWCASES} from '../../../components/MiyooWorkbenchShowcases';
 import {MIYOO_MOTION_SHOWCASES} from '../../../components/MiyooMotionShowcases';
 import {components as componentRegistry} from '../../../generated/componentRegistry';
@@ -119,11 +117,9 @@ interface CategoryItem {
 function ComponentGrid({
   items,
   previewTheme,
-  previewMode,
 }: {
   items: CategoryItem[];
   previewTheme: GalleryPreviewThemeId;
-  previewMode?: 'light' | 'dark';
 }) {
   const {t} = useLocale();
   return (
@@ -140,27 +136,13 @@ function ComponentGrid({
             padding={0}
             variant="transparent">
             {item.hasShowcase ? (
-              <ShowcaseThumbnail
-                name={item.name}
-                previewTheme={previewTheme}
-                previewMode={previewMode}
-              />
+              <ShowcaseThumbnail name={item.name} previewTheme={previewTheme} />
             ) : (
               <div {...stylex.props(styles.cardImage)} />
             )}
           </ClickableCard>
           <HStack gap={2} vAlign="center">
             <Text type="supporting">{t(item.displayName)}</Text>
-            {item.packageName === MIYOO_PACKAGE_NAME && (
-              <Badge
-                label={
-                  MIYOO_MOTION_SET.has(item.name)
-                    ? 'MiYoo Motion'
-                    : 'MiYoo Canvas'
-                }
-                variant="blue"
-              />
-            )}
             {item.isDeprecated && <DeprecatedBadge />}
           </HStack>
         </VStack>
@@ -174,10 +156,6 @@ export default function ComponentsGalleryPage() {
   const isZh = locale === 'zh-CN';
   const [previewTheme, setPreviewTheme] =
     useState<GalleryPreviewThemeId>('canvas');
-  const [previewModeOverride, setPreviewModeOverride] = useState<
-    'auto' | 'dark' | 'light'
-  >('auto');
-  const [showWorkbench, setShowWorkbench] = useState(true);
 
   const categorizedItems = useMemo(() => {
     const items: CategoryItem[] = [];
@@ -218,7 +196,6 @@ export default function ComponentsGalleryPage() {
     return items;
   }, []);
 
-  /** Dedicated top spotlight list for the 8 `@zhoujieh/miyoo-design` workbench primitives */
   const miyooWorkbenchItems = useMemo(() => {
     const list = categorizedItems.filter(
       item =>
@@ -236,7 +213,6 @@ export default function ComponentsGalleryPage() {
     });
   }, [categorizedItems]);
 
-  /** Dedicated spotlight list for the 5 `@zhoujieh/miyoo-design/motion` primitives */
   const miyooMotionItems = useMemo(() => {
     const list = categorizedItems.filter(
       item =>
@@ -284,9 +260,6 @@ export default function ComponentsGalleryPage() {
       .sort((a, b) => a.displayName.localeCompare(b.displayName));
   }, [categorizedItems]);
 
-  const resolvedPreviewMode =
-    previewModeOverride === 'auto' ? undefined : previewModeOverride;
-
   const pillGroupStyle: React.CSSProperties = {
     display: 'inline-flex',
     alignItems: 'center',
@@ -318,18 +291,11 @@ export default function ComponentsGalleryPage() {
       xstyle={styles.section}>
       <VStack gap={10}>
         <VStack gap={4} hAlign="center">
-          <VStack gap={2} style={{alignItems: 'center'}}>
-            <Text type="display-1" xstyle={styles.heroTitle}>
-              {t('Browse the library')}
-            </Text>
-            <Text type="body" color="secondary" xstyle={styles.heroTitle}>
-              {isZh
-                ? '首屏直看 MiYoo Canvas 工作台原语与 110+ 基础组件实时换肤预览（默认 canvasTheme）。'
-                : 'Preview MiYoo Canvas workbench primitives and 110+ core components live under canvasTheme.'}
-            </Text>
-          </VStack>
+          <Text type="display-1" xstyle={styles.heroTitle}>
+            {t('Browse the library')}
+          </Text>
 
-          <HStack gap={3} vAlign="center">
+          <HStack gap={3} vAlign="center" wrap="wrap" hAlign="center">
             <Popover
               width={380}
               content={
@@ -351,12 +317,12 @@ export default function ComponentsGalleryPage() {
                   <VStack gap={1}>
                     <Text type="body" weight="bold">
                       {isZh
-                        ? '2. 引入 MiYoo Canvas 主题与工作台原语'
-                        : '2. Import MiYoo Canvas theme & primitives'}
+                        ? '2. 引入主题与组件'
+                        : '2. Import theme & primitives'}
                     </Text>
                     <Card padding={0}>
                       <CodeExampleBlock
-                        code={`import {MiYooProvider, PanelShell, Segmented, ToolCapsule} from '@zhoujieh/miyoo-design';\nimport {canvasTheme} from '@zhoujieh/miyoo-design/themes/canvas';`}
+                        code={`import {MiYooProvider, PanelShell, Segmented} from '@zhoujieh/miyoo-design';\nimport {canvasTheme} from '@zhoujieh/miyoo-design/themes/canvas';`}
                         language="typescript"
                         hasCopyButton
                       />
@@ -374,49 +340,22 @@ export default function ComponentsGalleryPage() {
                 }
               />
             </Popover>
-            <Button
-              variant="secondary"
-              size="lg"
-              label={
-                showWorkbench
-                  ? isZh
-                    ? '收起交互工作台'
-                    : 'Hide Live Workbench'
-                  : isZh
-                    ? '展开 MiYoo Canvas 工作台'
-                    : 'Show Live Workbench'
-              }
-              onClick={() => setShowWorkbench(v => !v)}
-            />
-          </HStack>
 
-          {/* Live Gallery Theme & Color-Mode Bar */}
-          <div
-            style={{
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              gap: 10,
-              flexWrap: 'wrap',
-              paddingTop: 4,
-            }}>
             <div
               style={pillGroupStyle}
               role="group"
-              aria-label={
-                isZh ? '全站缩略图预览主题' : 'Gallery preview theme'
-              }>
+              aria-label={isZh ? '预览主题' : 'Preview theme'}>
               <button
                 type="button"
                 style={pillBtnStyle(previewTheme === 'canvas')}
                 onClick={() => setPreviewTheme('canvas')}>
-                MiYoo Canvas · canvasTheme
+                MiYoo Canvas
               </button>
               <button
                 type="button"
                 style={pillBtnStyle(previewTheme === 'miyoo')}
                 onClick={() => setPreviewTheme('miyoo')}>
-                {isZh ? '微柚相册 · miyooTheme' : 'MiYoo Album · miyooTheme'}
+                {isZh ? '微柚相册' : 'MiYoo Album'}
               </button>
               <button
                 type="button"
@@ -425,73 +364,32 @@ export default function ComponentsGalleryPage() {
                 Neutral
               </button>
             </div>
-
-            <div
-              style={pillGroupStyle}
-              role="group"
-              aria-label={isZh ? '缩略图明暗模式' : 'Thumbnail color mode'}>
-              <button
-                type="button"
-                style={pillBtnStyle(previewModeOverride === 'auto')}
-                onClick={() => setPreviewModeOverride('auto')}>
-                {isZh ? '跟随站点' : 'Follow Site'}
-              </button>
-              <button
-                type="button"
-                style={pillBtnStyle(previewModeOverride === 'dark')}
-                onClick={() => setPreviewModeOverride('dark')}>
-                ☾ Dark
-              </button>
-              <button
-                type="button"
-                style={pillBtnStyle(previewModeOverride === 'light')}
-                onClick={() => setPreviewModeOverride('light')}>
-                ☀ Light
-              </button>
-            </div>
-          </div>
+          </HStack>
         </VStack>
 
-        {/* TOP SPOTLIGHT 1: Live Interactive MiYoo Canvas Workbench */}
-        {showWorkbench && <MiyooCanvasWorkbench variant="gallery" />}
-
-        {/* TOP SPOTLIGHT 2: All 8 MiYoo Design Workbench Primitives */}
         {miyooWorkbenchItems.length > 0 && (
           <>
             <Divider />
             <VStack gap={4} id="miyoo-design">
-              <HStack gap={2} vAlign="center">
-                <Heading level={2}>
-                  {isZh
-                    ? 'MiYoo Design 工作台原语'
-                    : 'MiYoo Design Workbench Primitives'}
-                </Heading>
-                <Badge label="@zhoujieh/miyoo-design" variant="blue" />
-              </HStack>
+              <Heading level={2}>
+                {isZh ? 'MiYoo Design' : 'MiYoo Design'}
+              </Heading>
               <ComponentGrid
                 items={miyooWorkbenchItems}
                 previewTheme={previewTheme}
-                previewMode={resolvedPreviewMode}
               />
             </VStack>
           </>
         )}
 
-        {/* TOP SPOTLIGHT 3: All 5 MiYoo Motion Primitives */}
         {miyooMotionItems.length > 0 && (
           <>
             <Divider />
             <VStack gap={4} id="miyoo-motion">
-              <HStack gap={2} vAlign="center">
-                <Heading level={2}>
-                  {isZh ? 'MiYoo Motion 动效原语' : 'MiYoo Motion Primitives'}
-                </Heading>
-                <Badge label="@zhoujieh/miyoo-design/motion" variant="blue" />
-              </HStack>
+              <Heading level={2}>MiYoo Motion</Heading>
               <ComponentGrid
                 items={miyooMotionItems}
                 previewTheme={previewTheme}
-                previewMode={resolvedPreviewMode}
               />
             </VStack>
           </>
@@ -508,11 +406,7 @@ export default function ComponentsGalleryPage() {
               <Divider />
               <VStack gap={4}>
                 <Heading level={2}>{t(cat)}</Heading>
-                <ComponentGrid
-                  items={items}
-                  previewTheme={previewTheme}
-                  previewMode={resolvedPreviewMode}
-                />
+                <ComponentGrid items={items} previewTheme={previewTheme} />
               </VStack>
             </Fragment>
           );
@@ -529,7 +423,6 @@ export default function ComponentsGalleryPage() {
               <ComponentGrid
                 items={category.items}
                 previewTheme={previewTheme}
-                previewMode={resolvedPreviewMode}
               />
             </VStack>
           </Fragment>

@@ -7,19 +7,12 @@
  *
  * @input component preview chrome and preview content from the docsite
  * @output children rendered under the selected preview theme (defaulting to
- *   MiYoo Canvas `canvasTheme`) with optional live switching to `miyooTheme`
- *   and `neutralTheme`
+ *   MiYoo Canvas `canvasTheme`) following the global site light/dark mode
  * @position Component detail previews — wraps the preview container as well as
  * the component so their backgrounds, borders, and content tokens match.
  */
 
-import React, {
-  createContext,
-  use,
-  useEffect,
-  useState,
-  type ReactNode,
-} from 'react';
+import React, {createContext, use, useState, type ReactNode} from 'react';
 import {Theme, type DefinedTheme} from '@astryxdesign/core/theme';
 import {neutralTheme} from '@astryxdesign/theme-neutral/built';
 import {canvasTheme} from '@zhoujieh/miyoo-design/themes/canvas';
@@ -44,8 +37,6 @@ const PREVIEW_THEME_MAP: Record<PreviewThemeId, DefinedTheme> = {
 interface PreviewThemeContextValue {
   themeId: PreviewThemeId;
   setThemeId: (id: PreviewThemeId) => void;
-  previewMode: 'light' | 'dark';
-  setPreviewMode: (mode: 'light' | 'dark') => void;
 }
 
 const PreviewThemeContext = createContext<PreviewThemeContextValue | null>(
@@ -57,19 +48,10 @@ export function ComponentPreviewThemeProvider({
 }: {
   children: ReactNode;
 }) {
-  const {mode: siteMode} = useThemeMode();
   const [themeId, setThemeId] = useState<PreviewThemeId>('canvas');
-  const [previewMode, setPreviewMode] = useState<'light' | 'dark'>(
-    siteMode === 'dark' ? 'dark' : 'light',
-  );
-
-  useEffect(() => {
-    setPreviewMode(siteMode === 'dark' ? 'dark' : 'light');
-  }, [siteMode]);
 
   return (
-    <PreviewThemeContext
-      value={{themeId, setThemeId, previewMode, setPreviewMode}}>
+    <PreviewThemeContext value={{themeId, setThemeId}}>
       {children}
     </PreviewThemeContext>
   );
@@ -105,7 +87,6 @@ export function ComponentPreviewThemeBar() {
     cursor: 'pointer',
     display: 'inline-flex',
     alignItems: 'center',
-    gap: 5,
     backgroundColor: active ? 'var(--color-accent)' : 'transparent',
     color: active ? 'var(--color-on-accent)' : 'var(--color-text-secondary)',
     transition: 'background-color 140ms ease, color 140ms ease',
@@ -116,70 +97,31 @@ export function ComponentPreviewThemeBar() {
       style={{
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'space-between',
-        flexWrap: 'wrap',
+        justifyContent: 'flex-end',
         gap: 8,
-        padding: '6px 0 2px',
       }}>
-      <span
-        style={{
-          fontSize: 12,
-          fontWeight: 500,
-          color: 'var(--color-text-secondary)',
-        }}>
-        {isZh
-          ? '实时预览主题（默认 MiYoo Canvas 工作台）：'
-          : 'Live preview theme (MiYoo Canvas default):'}
-      </span>
-
       <div
-        style={{
-          display: 'flex',
-          alignItems: 'center',
-          gap: 8,
-          flexWrap: 'wrap',
-        }}>
-        <div
-          style={pillGroupStyle}
-          role="group"
-          aria-label={isZh ? '切换组件预览主题' : 'Switch preview theme'}>
-          <button
-            type="button"
-            style={pillBtn(ctx.themeId === 'canvas')}
-            onClick={() => ctx.setThemeId('canvas')}>
-            <span>MiYoo Canvas</span>
-          </button>
-          <button
-            type="button"
-            style={pillBtn(ctx.themeId === 'miyoo')}
-            onClick={() => ctx.setThemeId('miyoo')}>
-            <span>{isZh ? '微柚相册' : 'MiYoo Album'}</span>
-          </button>
-          <button
-            type="button"
-            style={pillBtn(ctx.themeId === 'neutral')}
-            onClick={() => ctx.setThemeId('neutral')}>
-            <span>Neutral</span>
-          </button>
-        </div>
-
-        <div
-          style={pillGroupStyle}
-          role="group"
-          aria-label={isZh ? '切换预览明暗模式' : 'Switch preview color mode'}>
-          <button
-            type="button"
-            style={pillBtn(ctx.previewMode === 'light')}
-            onClick={() => ctx.setPreviewMode('light')}>
-            ☀ Light
-          </button>
-          <button
-            type="button"
-            style={pillBtn(ctx.previewMode === 'dark')}
-            onClick={() => ctx.setPreviewMode('dark')}>
-            ☾ Dark
-          </button>
-        </div>
+        style={pillGroupStyle}
+        role="group"
+        aria-label={isZh ? '切换组件预览主题' : 'Switch preview theme'}>
+        <button
+          type="button"
+          style={pillBtn(ctx.themeId === 'canvas')}
+          onClick={() => ctx.setThemeId('canvas')}>
+          MiYoo Canvas
+        </button>
+        <button
+          type="button"
+          style={pillBtn(ctx.themeId === 'miyoo')}
+          onClick={() => ctx.setThemeId('miyoo')}>
+          {isZh ? '微柚相册' : 'MiYoo Album'}
+        </button>
+        <button
+          type="button"
+          style={pillBtn(ctx.themeId === 'neutral')}
+          onClick={() => ctx.setThemeId('neutral')}>
+          Neutral
+        </button>
       </div>
     </div>
   );
@@ -189,10 +131,9 @@ export function ComponentPreviewTheme({children}: {children: ReactNode}) {
   const {mode} = useThemeMode();
   const ctx = use(PreviewThemeContext);
   const resolvedTheme = PREVIEW_THEME_MAP[ctx?.themeId ?? 'canvas'];
-  const resolvedMode = ctx?.previewMode ?? mode;
 
   return (
-    <Theme theme={resolvedTheme} mode={resolvedMode}>
+    <Theme theme={resolvedTheme} mode={mode}>
       {children}
     </Theme>
   );

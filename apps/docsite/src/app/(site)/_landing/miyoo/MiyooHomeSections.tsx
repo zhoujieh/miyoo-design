@@ -24,7 +24,6 @@ import {
   useScroll,
   useSpring,
 } from '../../../../lib/motionRuntime';
-import {MiyooCanvasWorkbench} from '../../../../components/MiyooCanvasWorkbench';
 import {MiyooSilkShaderCanvas} from './MiyooSilkShaderCanvas';
 import css from './miyooLanding.module.css';
 
@@ -56,15 +55,15 @@ interface ThemeDeckItem {
 
 const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
   {
-    id: 'canvas-dark',
-    titleZh: 'MiYoo Canvas · 暗夜深色',
-    titleEn: 'MiYoo Canvas · Dark Night',
-    exportName: 'canvasTheme',
-    importPath: '@zhoujieh/miyoo-design/themes/canvas',
-    modeLabel: 'Dark',
-    isDarkCard: true,
-    body: '#111114',
-    ink: '#F4F4F5',
+    id: 'miyoo-light',
+    titleZh: '微柚相册 · 暖宣浅色',
+    titleEn: 'MiYoo Album · Warm Light',
+    exportName: 'miyooTheme',
+    importPath: '@zhoujieh/miyoo-design/themes/miyoo',
+    modeLabel: 'Light',
+    isDarkCard: false,
+    body: '#F0F0E0',
+    ink: '#222614',
   },
   {
     id: 'canvas-light',
@@ -78,17 +77,6 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
     ink: '#18181B',
   },
   {
-    id: 'miyoo-light',
-    titleZh: '微柚相册 · 暖宣浅色',
-    titleEn: 'MiYoo Album · Warm Light',
-    exportName: 'miyooTheme',
-    importPath: '@zhoujieh/miyoo-design/themes/miyoo',
-    modeLabel: 'Light',
-    isDarkCard: false,
-    body: '#F0F0E0',
-    ink: '#222614',
-  },
-  {
     id: 'miyoo-dark',
     titleZh: '微柚相册 · 墨绿深色',
     titleEn: 'MiYoo Album · Olive Dark',
@@ -98,6 +86,17 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
     isDarkCard: true,
     body: '#141710',
     ink: '#EEF0E4',
+  },
+  {
+    id: 'canvas-dark',
+    titleZh: 'MiYoo Canvas · 暗夜深色',
+    titleEn: 'MiYoo Canvas · Dark Night',
+    exportName: 'canvasTheme',
+    importPath: '@zhoujieh/miyoo-design/themes/canvas',
+    modeLabel: 'Dark',
+    isDarkCard: true,
+    body: '#111114',
+    ink: '#F4F4F5',
   },
 ];
 
@@ -1716,7 +1715,6 @@ export function MiyooHomeSections({
 }) {
   return (
     <div className={css.sectionsContainer}>
-      <MiyooCanvasWorkbench variant="home" />
       <ManifestoAndCapabilities coreComponentCount={coreComponentCount} />
       <ThemeShowcaseStage />
       <StickyFocusWorkflow coreComponentCount={coreComponentCount} />

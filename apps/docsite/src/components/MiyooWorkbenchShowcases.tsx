@@ -26,6 +26,7 @@ import {Badge} from '@astryxdesign/core/Badge';
 import {Button} from '@astryxdesign/core/Button';
 import {Slider} from '@astryxdesign/core/Slider';
 import {Switch} from '@astryxdesign/core/Switch';
+import {useThemeMode} from '../app/providers';
 import {useLocale} from './LocaleProvider';
 
 const stageWrapStyle: React.CSSProperties = {
@@ -425,9 +426,9 @@ export function ListRowShowcase() {
 
 export function MiYooProviderShowcase() {
   const {locale} = useLocale();
+  const {mode} = useThemeMode();
   const isZh = locale === 'zh-CN';
   const [themeId, setThemeId] = useState<'canvas' | 'miyoo'>('canvas');
-  const [mode, setMode] = useState<'dark' | 'light'>('dark');
 
   return (
     <div style={{...stageWrapStyle, maxWidth: 440}}>
@@ -435,9 +436,8 @@ export function MiYooProviderShowcase() {
         style={{
           display: 'flex',
           alignItems: 'center',
-          justifyContent: 'space-between',
+          justifyContent: 'center',
           gap: 8,
-          flexWrap: 'wrap',
         }}>
         <Segmented
           label={isZh ? '选择业务主题' : 'Select product theme'}
@@ -447,16 +447,6 @@ export function MiYooProviderShowcase() {
           options={[
             {value: 'canvas', label: 'MiYoo Canvas'},
             {value: 'miyoo', label: isZh ? '微柚相册' : 'MiYoo Album'},
-          ]}
-        />
-        <Segmented
-          label={isZh ? '选择明暗模式' : 'Select color mode'}
-          className="ui-segmented-sm"
-          value={mode}
-          onChange={v => setMode(v as 'dark' | 'light')}
-          options={[
-            {value: 'dark', label: 'Dark'},
-            {value: 'light', label: 'Light'},
           ]}
         />
       </div>

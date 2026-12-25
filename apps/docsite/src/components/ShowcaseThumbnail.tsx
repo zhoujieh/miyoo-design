@@ -132,24 +132,21 @@ function ThumbnailFrame({
   containerRef,
   name,
   previewTheme = 'canvas',
-  previewMode,
 }: {
   children: React.ReactNode;
   name: string;
   containerRef?: React.Ref<HTMLDivElement>;
   previewTheme?: GalleryPreviewThemeId;
-  previewMode?: 'light' | 'dark' | 'system';
 }) {
   const {themeMode} = useThemeMode();
   const localizePreview = useLocalizedPreview(undefined, name);
   const activeTheme = GALLERY_THEMES[previewTheme] ?? canvasTheme;
-  const activeMode = previewMode ?? themeMode;
 
   return (
     <div ref={containerRef} {...stylex.props(styles.container)} inert>
       <div ref={localizePreview} {...stylex.props(styles.scaler)}>
         <ShowcaseErrorBoundary>
-          <Theme theme={activeTheme} mode={activeMode}>
+          <Theme theme={activeTheme} mode={themeMode}>
             {children}
           </Theme>
         </ShowcaseErrorBoundary>
@@ -162,18 +159,13 @@ function EagerThumbnail({
   Component,
   name,
   previewTheme,
-  previewMode,
 }: {
   Component: React.ComponentType;
   name: string;
   previewTheme?: GalleryPreviewThemeId;
-  previewMode?: 'light' | 'dark' | 'system';
 }) {
   return (
-    <ThumbnailFrame
-      name={name}
-      previewTheme={previewTheme}
-      previewMode={previewMode}>
+    <ThumbnailFrame name={name} previewTheme={previewTheme}>
       <Component />
     </ThumbnailFrame>
   );
@@ -182,11 +174,9 @@ function EagerThumbnail({
 function LazyThumbnail({
   name,
   previewTheme,
-  previewMode,
 }: {
   name: string;
   previewTheme?: GalleryPreviewThemeId;
-  previewMode?: 'light' | 'dark' | 'system';
 }) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -210,8 +200,7 @@ function LazyThumbnail({
     <ThumbnailFrame
       name={name}
       containerRef={containerRef}
-      previewTheme={previewTheme}
-      previewMode={previewMode}>
+      previewTheme={previewTheme}>
       {isVisible && Component != null ? (
         <Suspense
           fallback={
@@ -229,11 +218,9 @@ function LazyThumbnail({
 export function ShowcaseThumbnail({
   name,
   previewTheme = 'canvas',
-  previewMode,
 }: {
   name: string;
   previewTheme?: GalleryPreviewThemeId;
-  previewMode?: 'light' | 'dark' | 'system';
 }) {
   const MiyooEager =
     MIYOO_WORKBENCH_SHOWCASES[name] ?? MIYOO_MOTION_SHOWCASES[name];
@@ -243,23 +230,13 @@ export function ShowcaseThumbnail({
         Component={MiyooEager}
         name={name}
         previewTheme={previewTheme}
-        previewMode={previewMode}
       />
     );
   }
   const Eager = eagerShowcases[name];
   return Eager != null ? (
-    <EagerThumbnail
-      Component={Eager}
-      name={name}
-      previewTheme={previewTheme}
-      previewMode={previewMode}
-    />
+    <EagerThumbnail Component={Eager} name={name} previewTheme={previewTheme} />
   ) : (
-    <LazyThumbnail
-      name={name}
-      previewTheme={previewTheme}
-      previewMode={previewMode}
-    />
+    <LazyThumbnail name={name} previewTheme={previewTheme} />
   );
 }

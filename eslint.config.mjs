@@ -1286,7 +1286,6 @@ export default defineConfig(
       'apps/docsite/src/components/miyooAvatarPresets.ts',
       'apps/docsite/src/components/MiyooAvatar.tsx',
       'apps/docsite/src/components/BrandMark.tsx',
-      'apps/docsite/src/components/MiyooCanvasWorkbench.tsx',
       'apps/docsite/src/components/MiyooWorkbenchShowcases.tsx',
       'apps/docsite/src/components/MiyooMotionShowcases.tsx',
       'apps/docsite/src/app/(site)/_landing/miyoo/**/*.{ts,tsx}',

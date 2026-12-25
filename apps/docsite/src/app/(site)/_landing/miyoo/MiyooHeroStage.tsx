@@ -167,7 +167,7 @@ export function MiyooHeroProvider({
   children: ReactNode;
 }) {
   const {mode} = useThemeMode();
-  const [activeTheme, setActiveTheme] = useState<RealProductThemeId>('canvas');
+  const [activeTheme, setActiveTheme] = useState<RealProductThemeId>('miyoo');
   const [previewDark, setPreviewDark] = useState(false);
 
   useEffect(() => {
