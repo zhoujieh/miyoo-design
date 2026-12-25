@@ -349,6 +349,11 @@ function linkConsumerNodeModules(tempRoot, repoRoot) {
     [join(repoRoot, 'packages', 'themes', 'neutral'), join(scopeDir, 'theme-neutral')],
     [join(repoRoot, 'node_modules', 'react'), join(consumerNodeModules, 'react')],
     [join(repoRoot, 'node_modules', 'react-dom'), join(consumerNodeModules, 'react-dom')],
+    [
+      join(repoRoot, 'packages', 'miyoo-design', 'node_modules', 'motion'),
+      join(consumerNodeModules, 'motion'),
+    ],
+    [join(repoRoot, 'node_modules', 'motion'), join(consumerNodeModules, 'motion')],
   ];
   for (const [target, linkPath] of links) {
     if (!existsSync(target)) continue;

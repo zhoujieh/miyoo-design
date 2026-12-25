@@ -1384,6 +1384,16 @@
       "aliases": []
     },
     {
+      "name": "component-zhoujieh-miyoo-design-animated-number",
+      "path": "components/zhoujieh-miyoo-design/animated-number",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-fluid-content",
+      "path": "components/zhoujieh-miyoo-design/fluid-content",
+      "aliases": []
+    },
+    {
       "name": "component-zhoujieh-miyoo-design-list-row",
       "path": "components/zhoujieh-miyoo-design/list-row",
       "aliases": []
@@ -1391,6 +1401,11 @@
     {
       "name": "component-zhoujieh-miyoo-design-mi-yoo-provider",
       "path": "components/zhoujieh-miyoo-design/mi-yoo-provider",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-morph-surface",
+      "path": "components/zhoujieh-miyoo-design/morph-surface",
       "aliases": []
     },
     {
@@ -1419,8 +1434,18 @@
       "aliases": []
     },
     {
+      "name": "component-zhoujieh-miyoo-design-shared-indicator",
+      "path": "components/zhoujieh-miyoo-design/shared-indicator",
+      "aliases": []
+    },
+    {
       "name": "component-zhoujieh-miyoo-design-tool-capsule",
       "path": "components/zhoujieh-miyoo-design/tool-capsule",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-view-morph",
+      "path": "components/zhoujieh-miyoo-design/view-morph",
       "aliases": []
     },
     {

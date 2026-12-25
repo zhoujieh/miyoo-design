@@ -191,6 +191,9 @@ export function SharedTopNav() {
     if (pathname.startsWith('/themes')) {
       return 'themes';
     }
+    if (pathname.startsWith('/motion')) {
+      return 'motion';
+    }
     if (pathname.startsWith('/components')) {
       return 'components';
     }
