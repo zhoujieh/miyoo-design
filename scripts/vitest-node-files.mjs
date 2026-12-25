@@ -41,6 +41,7 @@ export const NODE_TEST_EXCLUDE = [
   'packages/charts/**',
   'packages/richtext/**',
   'packages/vega/**',
+  'packages/miyoo-design/**',
   // The React Native packages' tests run under Jest in their own CI lane.
   'packages/react-native/**',
   'packages/react-native-expo/**',

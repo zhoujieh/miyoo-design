@@ -120,6 +120,7 @@ const NAV_ITEMS = [
   {key: 'components', label: 'Components', href: '/components'},
   {key: 'templates', label: 'Templates', href: '/templates'},
   {key: 'themes', label: 'Themes', href: '/themes'},
+  {key: 'motion', label: 'Motion', href: '/motion'},
   {key: 'playground', label: 'Playground', href: '/playground'},
 ] as const;
 
@@ -189,6 +190,9 @@ export function SharedTopNav() {
     }
     if (pathname.startsWith('/themes')) {
       return 'themes';
+    }
+    if (pathname.startsWith('/motion')) {
+      return 'motion';
     }
     if (pathname.startsWith('/components')) {
       return 'components';

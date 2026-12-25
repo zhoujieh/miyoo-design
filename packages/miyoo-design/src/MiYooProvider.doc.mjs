@@ -45,5 +45,12 @@ export const docs = {
         'Theme object applied to this subtree. Defaults to miyooTheme; pass canvasTheme or a custom theme to override.',
       default: 'miyooTheme',
     },
+    {
+      name: 'reducedMotion',
+      type: "'user' | 'always' | 'never'",
+      description:
+        'Global reduced-motion policy forwarded to MotionConfig. Defaults to user preference.',
+      default: "'user'",
+    },
   ],
 };

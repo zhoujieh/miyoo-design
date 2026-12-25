@@ -18,3 +18,36 @@ export {Segmented} from './Segmented.js';
 export type {SegmentedOption, SegmentedProps} from './Segmented.js';
 export {ToolCapsule} from './ToolCapsule.js';
 export type {ToolCapsuleGroup, ToolCapsuleProps} from './ToolCapsule.js';
+export {
+  MIYOO_SPRINGS,
+  reducedMotionTransition,
+  resolveMiYooTransition,
+  springMorph,
+  springSheet,
+  springSnappy,
+  useElementSize,
+  MorphSurface,
+  FluidContent,
+  SharedIndicator,
+  AnimatedNumber,
+  MorphStatusLabel,
+  ViewMorph,
+  startViewMorph,
+  supportsViewTransition,
+  motion,
+} from './motion/index.js';
+export type {
+  MiYooSpringName,
+  ElementSize,
+  MorphAnchor,
+  MorphExpandDirection,
+  MorphStateConfig,
+  MorphSurfaceProps,
+  FluidContentProps,
+  SharedIndicatorProps,
+  AnimatedNumberProps,
+  MorphStatusLabelProps,
+  StartViewMorphOptions,
+  ViewMorphProps,
+  ViewMorphResult,
+} from './motion/index.js';

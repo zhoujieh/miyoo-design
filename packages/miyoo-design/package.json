@@ -42,6 +42,10 @@
       "types": "./dist/MiYooProvider.d.ts",
       "import": "./dist/MiYooProvider.js"
     },
+    "./motion": {
+      "types": "./dist/motion/index.d.ts",
+      "import": "./dist/motion/index.js"
+    },
     "./themes/miyoo": {
       "types": "./themes/miyoo/miyoo.d.ts",
       "import": "./themes/miyoo/miyoo.js"
@@ -67,15 +71,15 @@
   "scripts": {
     "build": "npm run clean && npm run build:theme && npm run build:js && npm run build:types",
     "build:theme": "astryx theme build themes/miyoo/miyooTheme.ts && astryx theme build themes/canvas/canvasTheme.ts",
-    "build:js": "babel src --out-dir dist --extensions .ts,.tsx --out-file-extension .js --ignore \"**/*.doc.mjs,**/*.d.ts\" --config-file ./babel.config.json",
+    "build:js": "babel src --out-dir dist --extensions .ts,.tsx --out-file-extension .js --ignore \"**/*.doc.mjs,**/*.d.ts,**/*.test.ts,**/*.test.tsx,**/__tests__/**\" --config-file ./babel.config.json",
     "build:types": "tsc --project tsconfig.build.json",
     "typecheck": "tsc --project tsconfig.json --noEmit",
     "prepack": "npm run build",
     "clean": "node -e \"require('node:fs').rmSync('dist', {recursive:true, force:true})\""
   },
   "peerDependencies": {
-    "@astryxdesign/core": "0.7.28",
     "@astryxdesign/cli": ">=0.7.28",
+    "@astryxdesign/core": "0.7.28",
     "@astryxdesign/theme-neutral": "0.7.28",
     "react": ">=19.0.0 <20",
     "react-dom": ">=19.0.0 <20"
@@ -91,5 +95,8 @@
     "@babel/core": "catalog:",
     "@babel/preset-react": "catalog:",
     "@babel/preset-typescript": "catalog:"
+  },
+  "dependencies": {
+    "motion": "^15.0.3"
   }
 }
