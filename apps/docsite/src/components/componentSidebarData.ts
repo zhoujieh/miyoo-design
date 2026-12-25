@@ -70,24 +70,34 @@ function enrichItem(
   return {
     ...item,
     displayName:
-      item.label === 'MiYoo Design' ? 'MiYoo Design' : item.displayName,
+      item.label === 'MiYoo Design' || item.label === 'MiYoo Motion'
+        ? item.label
+        : item.displayName,
     packageName,
     isReady: entries.every(entry => entry.isReady),
     entries,
   };
 }
 
-function isMiyooWorkbenchItem(item: ComponentSidebarItem): boolean {
-  return (
-    item.packageName === '@zhoujieh/miyoo-design' ||
-    (item.type === 'group' && item.label === 'MiYoo Design')
-  );
+function getMiyooPinOrder(item: ComponentSidebarItem): number {
+  if (item.type === 'group') {
+    if (item.label === 'MiYoo Design') {
+      return 0;
+    }
+    if (item.label === 'MiYoo Motion') {
+      return 1;
+    }
+  }
+  if (item.packageName === '@zhoujieh/miyoo-design') {
+    return 2;
+  }
+  return 3;
 }
 
 function sortItems(items: ComponentSidebarItem[]) {
   items.sort((a, b) => {
-    const aPin = isMiyooWorkbenchItem(a) ? 0 : 1;
-    const bPin = isMiyooWorkbenchItem(b) ? 0 : 1;
+    const aPin = getMiyooPinOrder(a);
+    const bPin = getMiyooPinOrder(b);
     if (aPin !== bPin) {
       return aPin - bPin;
     }

@@ -24,6 +24,7 @@ import {Card} from '@astryxdesign/core/Card';
 import {CodeExampleBlock} from '../../../components/CodeExampleBlock';
 import {MiyooCanvasWorkbench} from '../../../components/MiyooCanvasWorkbench';
 import {MIYOO_WORKBENCH_SHOWCASES} from '../../../components/MiyooWorkbenchShowcases';
+import {MIYOO_MOTION_SHOWCASES} from '../../../components/MiyooMotionShowcases';
 import {components as componentRegistry} from '../../../generated/componentRegistry';
 import {packages} from '../../../generated/packageRegistry';
 import {showcaseRegistry} from '../../../generated/showcaseRegistry';
@@ -52,6 +53,16 @@ const MIYOO_PRIMITIVE_ORDER = [
   'MiYooProvider',
 ] as const;
 
+const MIYOO_MOTION_ORDER = [
+  'MorphSurface',
+  'FluidContent',
+  'SharedIndicator',
+  'AnimatedNumber',
+  'ViewMorph',
+] as const;
+
+const MIYOO_MOTION_SET = new Set<string>(MIYOO_MOTION_ORDER);
+
 const CATEGORIES = [
   'Action',
   'Chat',
@@ -70,6 +81,7 @@ const CATEGORIES = [
 const SHOWCASE_NAMES = new Set([
   ...Object.keys(showcaseRegistry),
   ...Object.keys(MIYOO_WORKBENCH_SHOWCASES),
+  ...Object.keys(MIYOO_MOTION_SHOWCASES),
 ]);
 
 const packageDisplayNames = new Map(
@@ -140,7 +152,14 @@ function ComponentGrid({
           <HStack gap={2} vAlign="center">
             <Text type="supporting">{t(item.displayName)}</Text>
             {item.packageName === MIYOO_PACKAGE_NAME && (
-              <Badge label="MiYoo Canvas" variant="blue" />
+              <Badge
+                label={
+                  MIYOO_MOTION_SET.has(item.name)
+                    ? 'MiYoo Motion'
+                    : 'MiYoo Canvas'
+                }
+                variant="blue"
+              />
             )}
             {item.isDeprecated && <DeprecatedBadge />}
           </HStack>
@@ -199,10 +218,12 @@ export default function ComponentsGalleryPage() {
     return items;
   }, []);
 
-  /** Dedicated top spotlight list for the 8 `@zhoujieh/miyoo-design` primitives */
+  /** Dedicated top spotlight list for the 8 `@zhoujieh/miyoo-design` workbench primitives */
   const miyooWorkbenchItems = useMemo(() => {
     const list = categorizedItems.filter(
-      item => item.packageName === MIYOO_PACKAGE_NAME,
+      item =>
+        item.packageName === MIYOO_PACKAGE_NAME &&
+        !MIYOO_MOTION_SET.has(item.name),
     );
     return list.sort((a, b) => {
       const ai = MIYOO_PRIMITIVE_ORDER.indexOf(
@@ -210,6 +231,24 @@ export default function ComponentsGalleryPage() {
       );
       const bi = MIYOO_PRIMITIVE_ORDER.indexOf(
         b.name as (typeof MIYOO_PRIMITIVE_ORDER)[number],
+      );
+      return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
+    });
+  }, [categorizedItems]);
+
+  /** Dedicated spotlight list for the 5 `@zhoujieh/miyoo-design/motion` primitives */
+  const miyooMotionItems = useMemo(() => {
+    const list = categorizedItems.filter(
+      item =>
+        item.packageName === MIYOO_PACKAGE_NAME &&
+        MIYOO_MOTION_SET.has(item.name),
+    );
+    return list.sort((a, b) => {
+      const ai = MIYOO_MOTION_ORDER.indexOf(
+        a.name as (typeof MIYOO_MOTION_ORDER)[number],
+      );
+      const bi = MIYOO_MOTION_ORDER.indexOf(
+        b.name as (typeof MIYOO_MOTION_ORDER)[number],
       );
       return (ai === -1 ? 99 : ai) - (bi === -1 ? 99 : bi);
     });
@@ -416,21 +455,41 @@ export default function ComponentsGalleryPage() {
         {/* TOP SPOTLIGHT 1: Live Interactive MiYoo Canvas Workbench */}
         {showWorkbench && <MiyooCanvasWorkbench variant="gallery" />}
 
-        {/* TOP SPOTLIGHT 2: All 8 MiYoo Canvas Workbench Primitives */}
+        {/* TOP SPOTLIGHT 2: All 8 MiYoo Design Workbench Primitives */}
         {miyooWorkbenchItems.length > 0 && (
           <>
             <Divider />
-            <VStack gap={4}>
+            <VStack gap={4} id="miyoo-design">
               <HStack gap={2} vAlign="center">
                 <Heading level={2}>
                   {isZh
-                    ? 'MiYoo Canvas 工作台原语'
-                    : 'MiYoo Canvas Workbench Primitives'}
+                    ? 'MiYoo Design 工作台原语'
+                    : 'MiYoo Design Workbench Primitives'}
                 </Heading>
-                <Badge label="@zhoujieh/miyoo-design v0.2.0" variant="blue" />
+                <Badge label="@zhoujieh/miyoo-design" variant="blue" />
               </HStack>
               <ComponentGrid
                 items={miyooWorkbenchItems}
+                previewTheme={previewTheme}
+                previewMode={resolvedPreviewMode}
+              />
+            </VStack>
+          </>
+        )}
+
+        {/* TOP SPOTLIGHT 3: All 5 MiYoo Motion Primitives */}
+        {miyooMotionItems.length > 0 && (
+          <>
+            <Divider />
+            <VStack gap={4} id="miyoo-motion">
+              <HStack gap={2} vAlign="center">
+                <Heading level={2}>
+                  {isZh ? 'MiYoo Motion 动效原语' : 'MiYoo Motion Primitives'}
+                </Heading>
+                <Badge label="@zhoujieh/miyoo-design/motion" variant="blue" />
+              </HStack>
+              <ComponentGrid
+                items={miyooMotionItems}
                 previewTheme={previewTheme}
                 previewMode={resolvedPreviewMode}
               />

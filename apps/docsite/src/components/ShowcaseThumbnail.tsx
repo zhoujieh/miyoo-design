@@ -25,6 +25,7 @@ import {useThemeMode} from '../app/providers';
 import {showcaseRegistry} from '../generated/showcaseRegistry';
 import {useLocalizedPreview} from './LocalizedPreview';
 import {MIYOO_WORKBENCH_SHOWCASES} from './MiyooWorkbenchShowcases';
+import {MIYOO_MOTION_SHOWCASES} from './MiyooMotionShowcases';
 import {eagerShowcases} from './eagerShowcases';
 import {LocalizedText} from './LocaleProvider';
 
@@ -234,7 +235,8 @@ export function ShowcaseThumbnail({
   previewTheme?: GalleryPreviewThemeId;
   previewMode?: 'light' | 'dark' | 'system';
 }) {
-  const MiyooEager = MIYOO_WORKBENCH_SHOWCASES[name];
+  const MiyooEager =
+    MIYOO_WORKBENCH_SHOWCASES[name] ?? MIYOO_MOTION_SHOWCASES[name];
   if (MiyooEager != null) {
     return (
       <EagerThumbnail

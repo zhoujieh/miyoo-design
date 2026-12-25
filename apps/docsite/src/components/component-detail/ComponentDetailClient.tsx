@@ -25,6 +25,7 @@ import {typeScaleVars} from '@astryxdesign/core/theme/tokens.stylex';
 import {CodeExampleBlock} from '../CodeExampleBlock';
 import {TabList, Tab} from '@astryxdesign/core/TabList';
 import {MIYOO_WORKBENCH_SHOWCASES} from '../MiyooWorkbenchShowcases';
+import {MIYOO_MOTION_SHOWCASES} from '../MiyooMotionShowcases';
 import {ShowcasePreview} from './ShowcasePreview';
 import {ExampleAnchor} from './ExampleAnchor';
 import {
@@ -417,7 +418,9 @@ export function ComponentDetailClient({
 }: ComponentDetailClientProps) {
   const {t} = useLocale();
   const hasShowcase =
-    comp.name in showcaseRegistry || comp.name in MIYOO_WORKBENCH_SHOWCASES;
+    comp.name in showcaseRegistry ||
+    comp.name in MIYOO_WORKBENCH_SHOWCASES ||
+    comp.name in MIYOO_MOTION_SHOWCASES;
   const hasPlayground = hasInteractivePlayground(comp);
   const hasThemingTab =
     CURRENT_TARGET === 'canary' && hasThemingContent(comp.theming);

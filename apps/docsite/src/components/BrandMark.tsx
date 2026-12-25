@@ -1,5 +1,3 @@
-// Copyright (c) Meta Platforms, Inc. and affiliates.
-
 // Copyright (c) MiYoo.
 
 /** The approved mark follows surrounding text in light and dark themes. */

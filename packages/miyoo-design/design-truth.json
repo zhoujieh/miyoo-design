@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-24",
+  "updatedAt": "2026-12-25",
   "owner": "Mori UED",
   "repository": "zhoujieh/miyoo-design",
   "distribution": "@zhoujieh/miyoo-design (.tgz export; no manual copies across repos)",
@@ -35,7 +35,7 @@
     },
     "miyoo-lockup-en.svg": {
       "path": "apps/docsite/public/miyoo-lockup-en.svg",
-      "sha256": "12edc8bb2e7afb6186baf5d02ae5e57205f844e6ac8c0f109c50ca89e02e7297"
+      "sha256": "ddc55e414b381e3ae57956ef64f1e33f604bae5dcea71e3af425c146907cce66"
     },
     "miyoo-lockup-zh.svg": {
       "path": "apps/docsite/public/miyoo-lockup-zh.svg",
@@ -47,7 +47,7 @@
     },
     "wordmark-en-plain-plum.svg": {
       "path": "brand/logos/wordmarks/wordmark-en-plain-plum.svg",
-      "sha256": "2e386041e1e2528ff4ff3916d957d7ef1462b9d0edd4d9b6ca353e0cfdc4b44a"
+      "sha256": "dace8e7aabbf0061f2b3d42ec48bf7b9bd08d3647269dc4218efb17955d1c516"
     },
     "wordmark-zh-short-plum.svg": {
       "path": "brand/logos/wordmarks/wordmark-zh-short-plum.svg",

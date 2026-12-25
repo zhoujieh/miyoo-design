@@ -238,8 +238,7 @@ export function HomePage({
         return;
       }
       const nextSurface =
-        window.scrollY > 12 ||
-        el.getBoundingClientRect().top <= cachedNavHeight;
+        window.scrollY > 8 || el.getBoundingClientRect().top <= cachedNavHeight;
       if (nextSurface === isSurface) {
         return;
       }

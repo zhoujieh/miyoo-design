@@ -63,6 +63,7 @@
       "default": "./themes/canvas/canvas.css"
     },
     "./workbench.css": {
+      "types": "./themes/workbench.css.d.ts",
       "default": "./themes/workbench.css"
     },
     "./theme.css": {

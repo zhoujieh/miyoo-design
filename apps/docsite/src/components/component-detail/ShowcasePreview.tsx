@@ -4,6 +4,7 @@
 
 import {LocalizedText, useLocale} from '../LocaleProvider';
 import {MIYOO_WORKBENCH_SHOWCASES} from '../MiyooWorkbenchShowcases';
+import {MIYOO_MOTION_SHOWCASES} from '../MiyooMotionShowcases';
 import {ButtonGroupShowcaseZhCN} from './ButtonGroupShowcaseZhCN';
 import {useEffect, useState, type ComponentType} from 'react';
 import * as stylex from '@stylexjs/stylex';
@@ -40,8 +41,13 @@ interface ShowcasePreviewProps {
   name: string;
 }
 
+const MIYOO_SHOWCASES: Record<string, ComponentType> = {
+  ...MIYOO_WORKBENCH_SHOWCASES,
+  ...MIYOO_MOTION_SHOWCASES,
+};
+
 export function ShowcasePreview({name}: ShowcasePreviewProps) {
-  const MiyooComponent = MIYOO_WORKBENCH_SHOWCASES[name] ?? null;
+  const MiyooComponent = MIYOO_SHOWCASES[name] ?? null;
   const [loaded, setLoaded] = useState<{
     name: string;
     Component: ComponentType;
@@ -61,7 +67,7 @@ export function ShowcasePreview({name}: ShowcasePreviewProps) {
   );
 
   useEffect(() => {
-    if (MIYOO_WORKBENCH_SHOWCASES[name] != null) {
+    if (MIYOO_SHOWCASES[name] != null) {
       setError(false);
       return;
     }
