@@ -84,14 +84,12 @@
    header, does not push every page's content down by its own height. */
 body:not(:has([data-playground-page])) #astryx-app-shell-main {
   scroll-padding-top: var(--appshell-header-height, 64px);
-  padding-top: var(--appshell-header-height, 64px);
+  padding-top: 0;
 }
 
-/* The home page is excluded from the padding rule above — its sticky hero
-   (data-home-page) is already positioned flush under the nav by its own
-   `top: var(--appshell-header-height, 0px)` rule, and the extra padding
-   here would introduce a visible cream-colored gap between the nav and
-   the hero. scroll-padding-top is kept for anchor-link scrolling. */
+/* The home page is excluded from any top padding — its sticky hero
+   (data-home-page) sits flush under the nav. scroll-padding-top is kept
+   for anchor-link scrolling. */
 body:has([data-home-page]) #astryx-app-shell-main {
   padding-top: 0;
 }
@@ -144,6 +142,13 @@ body:has([data-home-page]) #astryx-app-shell-main {
   border-bottom: none !important;
 }
 
+/* Keep the outermost sticky top nav above every scrolled section, sticky preview
+   stage (z-index: 10), and footer (z-index: 1), while remaining below top-layer
+   modals/popovers and the skip link (9999). */
+.astryx-app-shell-header:where(:not(.astryx-app-shell .astryx-app-shell *)) {
+  z-index: 40;
+}
+
 /* Remove AppShell surface white band behind the homepage top nav so it shares
    the exact paper/obsidian body background seamlessly with the hero margins. */
 body:has([data-home-page])
@@ -151,9 +156,13 @@ body:has([data-home-page])
   background: var(--color-background-body) !important;
 }
 
+/* Do NOT set `isolation: isolate` on `.astryx-top-nav` — CSS Filter Effects
+   defines `isolation: isolate` as a Backdrop Root, which prevents `::before`'s
+   `backdrop-filter` from sampling and blurring scrolled content behind the bar.
+   `.astryx-app-shell-header` (position: sticky; z-index: 40) already keeps the
+   header stacked above page content without blocking backdrop sampling. */
 .astryx-top-nav:where(:not(.astryx-app-shell .astryx-app-shell *)) {
   position: relative;
-  isolation: isolate;
   min-height: 64px;
   padding-block: 10px;
   padding-inline: 18px;
@@ -161,6 +170,13 @@ body:has([data-home-page])
   border-bottom: none !important;
   backdrop-filter: none;
   -webkit-backdrop-filter: none;
+  --miyoo-nav-veil-bg: var(--color-background-surface);
+}
+
+/* Match the homepage warm-paper / obsidian-plum canvas for the nav veil tint */
+body:has([data-home-page])
+  .astryx-top-nav:where(:not(.astryx-app-shell .astryx-app-shell *)) {
+  --miyoo-nav-veil-bg: var(--color-background-body);
 }
 
 .astryx-top-nav:where(:not(.astryx-app-shell .astryx-app-shell *)) > * {
@@ -176,9 +192,10 @@ body:has([data-home-page])
   }
 }
 
-/* Progressive top-to-bottom transparent gradient frosted veil (zero hard bottom edge,
-   z-index: 0 inside isolated top-nav stacking context so backdrop-filter composites
-   reliably in both Chrome and Safari while direct nav children stay at z-index: 1). */
+/* Unified site-wide progressive top-to-bottom transparent gradient frosted veil:
+   invisible at rest (scrollY <= 8) so the nav blends cleanly into every page's
+   surface, smoothly fading in with genuine backdrop blur and feathered bottom
+   edge (zero hard cutline) once scrolling begins. */
 .astryx-top-nav:where(:not(.astryx-app-shell .astryx-app-shell *))::before {
   content: '';
   position: absolute;
@@ -187,9 +204,9 @@ body:has([data-home-page])
   pointer-events: none;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--color-background-body) 88%, transparent) 0%,
-    color-mix(in srgb, var(--color-background-body) 72%, transparent) 58%,
-    color-mix(in srgb, var(--color-background-body) 30%, transparent) 82%,
+    color-mix(in srgb, var(--miyoo-nav-veil-bg) 90%, transparent) 0%,
+    color-mix(in srgb, var(--miyoo-nav-veil-bg) 76%, transparent) 58%,
+    color-mix(in srgb, var(--miyoo-nav-veil-bg) 32%, transparent) 82%,
     transparent 100%
   );
   backdrop-filter: blur(20px) saturate(160%);
@@ -210,20 +227,20 @@ body:has([data-home-page])
     rgba(0, 0, 0, 0.16) 90%,
     transparent 100%
   );
-  opacity: 1;
+  opacity: 0;
   transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-/* On the home page top resting state, keep the nav completely clear */
-body:has([data-home-page]):not([data-nav-mode='surface'])
-  .astryx-top-nav:where(:not(.astryx-app-shell .astryx-app-shell *))::before {
-  opacity: 0;
-}
-
-/* Once scrolling starts, smoothly reveal the top-to-bottom progressive frost veil */
-body[data-nav-mode='surface']
+/* Reveal the unified frosted veil on scroll (any page) or explicit surface mode */
+body:is([data-nav-scrolled='true'], [data-nav-mode='surface'])
   .astryx-top-nav:where(:not(.astryx-app-shell .astryx-app-shell *))::before {
   opacity: 1;
+}
+
+/* Playground owns a full-height tool shell without page scrolling */
+body:has([data-playground-page])
+  .astryx-top-nav:where(:not(.astryx-app-shell .astryx-app-shell *))::before {
+  display: none;
 }
 
 /* Light ink for hero text + nav on a dark slide's backdrop (e.g. Gothic). They

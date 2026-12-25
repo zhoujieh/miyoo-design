@@ -145,6 +145,47 @@ export function SharedTopNav() {
   const navRef = useRef<HTMLElement>(null);
   useAppShellHeaderHeight(navRef);
 
+  // Unified site-wide scroll state for the progressive frosted top nav veil:
+  // completely transparent at rest (scrollY <= 8) on every page, smoothly
+  // revealing the feathered blur veil as soon as scrolling begins.
+  useEffect(() => {
+    if (renderMode === 'drawer') {
+      return;
+    }
+    let rafId: number | null = null;
+    let isScrolled = false;
+
+    const syncScroll = () => {
+      rafId = null;
+      const next = window.scrollY > 8;
+      if (next === isScrolled) {
+        return;
+      }
+      isScrolled = next;
+      if (isScrolled) {
+        document.body.setAttribute('data-nav-scrolled', 'true');
+      } else {
+        document.body.removeAttribute('data-nav-scrolled');
+      }
+    };
+
+    const onScroll = () => {
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(syncScroll);
+      }
+    };
+
+    syncScroll();
+    window.addEventListener('scroll', onScroll, {passive: true});
+    return () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+      }
+      window.removeEventListener('scroll', onScroll);
+      document.body.removeAttribute('data-nav-scrolled');
+    };
+  }, [pathname, renderMode]);
+
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.defaultPrevented) {
