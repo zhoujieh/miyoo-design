@@ -39,7 +39,8 @@ cd "${REPO_ROOT}"
 if [ "${SKIP_LOCAL_BUILD}" != "1" ]; then
   echo "==> [1/5] Ensuring local workspace dependencies & building miyoox.com static portal..."
   pnpm install --frozen-lockfile
-  pnpm miyoo:home:build
+  pnpm miyoo:build
+  pnpm --filter @miyoo/miyoox-home build
 
   if ! grep -q "湘ICP备2026024787号-2" apps/miyoox-home/dist/index.html && \
      ! grep -rq "湘ICP备2026024787号-2" apps/miyoox-home/dist/assets/; then

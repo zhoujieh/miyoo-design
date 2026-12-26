@@ -20,8 +20,9 @@ cd "${REPO_ROOT}"
 echo "==> [1/5] Installing workspace dependencies..."
 pnpm install --frozen-lockfile
 
-echo "==> [2/5] Building miyoox.com static portal (@miyoo/miyoox-home)..."
-pnpm miyoo:home:build
+echo "==> [2/5] Building workspace packages & miyoox.com static portal (@miyoo/miyoox-home)..."
+pnpm miyoo:build
+pnpm --filter @miyoo/miyoox-home build
 
 if ! grep -q "湘ICP备2026024787号-2" apps/miyoox-home/dist/index.html && \
    ! grep -rq "湘ICP备2026024787号-2" apps/miyoox-home/dist/assets/; then
