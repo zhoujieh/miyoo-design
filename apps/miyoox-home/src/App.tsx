@@ -89,12 +89,13 @@ export default function App({isDark, onToggleTheme}: AppProps) {
             aria-hidden="true">
             <LightRays
               raysOrigin="top-center"
-              raysColor={isDark ? '#E4DCF4' : '#5E4D78'}
+              raysColor={isDark ? '#E4DCF4' : '#8E7BA8'}
               lightMode={!isDark}
-              intensity={isDark ? 0.72 : 0.34}
-              opacity={isDark ? 0.92 : 0.48}
-              haze={isDark ? 0.28 : 0.18}
-              atmosphere={isDark ? 0.22 : 0.18}
+              intensity={isDark ? 0.72 : 0.58}
+              opacity={isDark ? 0.92 : 0.72}
+              glow={isDark ? 0.6 : 0.72}
+              haze={isDark ? 0.28 : 0.28}
+              atmosphere={isDark ? 0.22 : 0.24}
               saturation={0}
               noiseAmount={isDark ? 0.05 : 0.04}
               raysSpeed={0.72}

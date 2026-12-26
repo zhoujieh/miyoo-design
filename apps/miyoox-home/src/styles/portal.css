@@ -24,15 +24,22 @@
   /* Monochromatic Specular & Top Aura (Zero Extra Hues) */
   --specular-edge: rgba(255, 255, 255, 0.9);
   --spotlight-color: rgba(118, 79, 209, 0.055);
-  --aura-hero: radial-gradient(
-    78% 48% at 50% 0%,
-    rgba(255, 255, 255, 0.72),
-    transparent 74%
-  );
+  --aura-hero:
+    radial-gradient(
+      64% 46% at 50% 0%,
+      rgba(255, 255, 255, 0.92),
+      rgba(255, 255, 255, 0.32) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      92% 72% at 50% 100%,
+      rgba(230, 222, 211, 0.42),
+      transparent 70%
+    );
   --aura-band: radial-gradient(
-    72% 40% at 50% 0%,
-    rgba(255, 255, 255, 0.56),
-    transparent 70%
+    72% 42% at 50% 0%,
+    rgba(255, 255, 255, 0.68),
+    transparent 72%
   );
   --grain-opacity: 0.024;
 
@@ -819,6 +826,8 @@ button {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
+  min-width: 0;
+  width: 100%;
   gap: 28px;
   will-change: transform, opacity;
 }
@@ -835,7 +844,7 @@ button {
 
 .hero-lead {
   margin: 0;
-  max-width: 520px;
+  max-width: min(520px, 100%);
   font-size: clamp(16px, 1.35vw, 19px);
   line-height: 1.7;
   color: var(--ink-secondary);
@@ -2004,7 +2013,7 @@ button {
   }
 
   .hero-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 36px;
   }
 
@@ -2014,11 +2023,11 @@ button {
   }
 
   .arch-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .closing-inner {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
