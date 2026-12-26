@@ -22,15 +22,8 @@
   --surface-lifted: #ffffff;
   --canvas-card-selected: #f3ecfc;
 
-  /* Elevated Overlay Tokens (Floating Capsule & Popover — Crisp Separation) */
-  --surface-overlay: rgba(255, 255, 255, 0.96);
-  --overlay-border: rgba(34, 28, 38, 0.14);
-  --overlay-top-edge: rgba(255, 255, 255, 0.96);
-  --overlay-shadow:
-    0 16px 40px -10px rgba(34, 28, 38, 0.16),
-    0 4px 12px -2px rgba(34, 28, 38, 0.08);
-  --overlay-hover: #f2ece4;
-  --nav-pill-bg: rgba(34, 28, 38, 0.065);
+  /* Full-Width Feathered Frosted Glass Header Tokens */
+  --header-glass-bg: rgba(247, 243, 238, 0.78);
 
   /* Monochromatic Specular & Top Aura (Zero Extra Hues) */
   --specular-edge: rgba(255, 255, 255, 0.92);
@@ -110,13 +103,8 @@
   --surface-lifted: #342c44;
   --canvas-card-selected: #3b2d56;
 
-  /* Elevated Overlay Tokens (Floating Capsule & Popover — Crisp Separation) */
-  --surface-overlay: rgba(36, 30, 48, 0.96);
-  --overlay-border: rgba(247, 243, 238, 0.14);
-  --overlay-top-edge: rgba(247, 243, 238, 0.18);
-  --overlay-shadow: 0 18px 48px -8px rgba(0, 0, 0, 0.65);
-  --overlay-hover: #302840;
-  --nav-pill-bg: rgba(247, 243, 238, 0.085);
+  /* Full-Width Feathered Frosted Glass Header Tokens */
+  --header-glass-bg: rgba(11, 9, 15, 0.76);
 
   /* Monochromatic Specular & Top Aura (Zero Extra Hues) */
   --specular-edge: rgba(255, 255, 255, 0.12);
@@ -429,7 +417,7 @@ button {
 }
 
 /* ==========================================================================
-   Motion Resizable Floating Capsule Navbar + Official Brand Lockup
+   Full-Width Minimal Smart-Reveal Feathered Frosted Glass Navbar
    ========================================================================== */
 
 .site-header-outer {
@@ -437,147 +425,79 @@ button {
   top: 0;
   left: 0;
   right: 0;
+  width: 100%;
   z-index: 50;
-  pointer-events: none;
   padding: 0 var(--gutter);
+  isolation: isolate;
+  will-change: transform, opacity;
 }
 
-.site-header-anchor {
-  position: relative;
-  max-width: var(--max-width);
-  margin: 0 auto;
+.site-header-outer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: -24px;
+  z-index: -1;
   pointer-events: none;
+  opacity: 0;
+  background-color: var(--header-glass-bg);
+  backdrop-filter: blur(20px) saturate(1.35);
+  -webkit-backdrop-filter: blur(20px) saturate(1.35);
+  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  transition:
+    opacity 240ms var(--ease-editorial),
+    background-color 240ms var(--ease-editorial);
+}
+
+.site-header-outer[data-frosted='true']::before {
+  opacity: 1;
+}
+
+.site-header-outer[data-hidden='true'] {
+  pointer-events: none;
+}
+
+.site-header-outer[data-over-dark='true'] {
+  color-scheme: dark;
+  --header-glass-bg: rgba(23, 19, 29, 0.78);
+  --ink-primary: #f7f3ee;
+  --hairline-strong: rgba(247, 243, 238, 0.24);
+  --iris: #b091e2;
 }
 
 .site-header-bar {
-  pointer-events: auto;
+  position: relative;
   width: 100%;
   max-width: var(--max-width);
   height: var(--header-height);
   margin: 0 auto;
-  padding: 0 2px;
-  display: grid;
-  grid-template-columns: 1fr auto 1fr;
+  display: flex;
   align-items: center;
+  justify-content: space-between;
   gap: 16px;
-  background-color: transparent;
-  border: 1px solid transparent;
-  border-radius: 0;
-  transition:
-    background-color 240ms var(--ease-editorial),
-    border-color 240ms var(--ease-editorial),
-    backdrop-filter 240ms var(--ease-editorial);
-}
-
-.site-header-bar[data-floating='true'] {
-  max-width: 900px;
-  height: 54px;
-  margin-top: 12px;
-  padding: 0 14px 0 20px;
-  background-color: var(--surface-overlay);
-  border-color: var(--overlay-border);
-  border-top-color: var(--overlay-top-edge);
-  border-radius: 999px;
-  box-shadow: var(--overlay-shadow);
-  backdrop-filter: blur(24px) saturate(1.4);
-  -webkit-backdrop-filter: blur(24px) saturate(1.4);
 }
 
 .brand-anchor {
   display: inline-flex;
   align-items: center;
-  justify-self: start;
   padding: 6px 4px;
   color: var(--ink-primary);
-  transition: opacity 180ms ease;
+  transition:
+    opacity 180ms ease,
+    color 220ms var(--ease-editorial);
 }
 
 .brand-anchor:hover {
-  opacity: 0.86;
-}
-
-.navbar-brand-lockup {
-  height: 25px;
-}
-
-.header-nav-desktop {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  justify-self: center;
-}
-
-.animated-bg-item {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.animated-bg-pill {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-
-.animated-bg-content {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-}
-
-.nav-mercury-pill {
-  border-radius: 999px;
-  background-color: var(--nav-pill-bg);
-}
-
-.header-nav-btn {
-  padding: 7px 14px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  white-space: nowrap;
-  border-radius: 999px;
-  transition: color 180ms ease;
-}
-
-.header-nav-btn:hover,
-.header-nav-btn[data-checked='true'],
-.header-nav-btn[aria-expanded='true'] {
-  color: var(--ink-primary);
-}
-
-.nav-chevron-wrap {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--ink-muted);
+  opacity: 0.82;
 }
 
 .header-actions {
   display: flex;
   align-items: center;
   gap: 10px;
-  justify-self: end;
-}
-
-.header-github-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 6px 10px;
-  margin-right: 4px;
-  font-size: 13.5px;
-  font-weight: 500;
-  color: var(--ink-secondary);
-  white-space: nowrap;
-  transition: color 180ms ease;
-}
-
-.header-github-link:hover {
-  color: var(--ink-primary);
 }
 
 .nav-icon-toggle {
@@ -590,140 +510,14 @@ button {
   border-radius: 999px;
   color: var(--ink-primary);
   transition:
-    border-color 180ms ease,
-    color 180ms ease,
-    background-color 180ms ease;
+    border-color 200ms var(--ease-editorial),
+    color 200ms var(--ease-editorial),
+    background-color 200ms var(--ease-editorial);
 }
 
 .nav-icon-toggle:hover {
   border-color: var(--iris);
   color: var(--iris);
-}
-
-.mobile-menu-toggle {
-  display: none;
-  width: 34px;
-  height: 34px;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 999px;
-  color: var(--ink-primary);
-}
-
-/* Desktop Products Popover (Elevated Overlay — Crisp Separation from Any Band) */
-.nav-products-popover {
-  pointer-events: auto;
-  width: min(680px, calc(100vw - 32px));
-  margin: 10px auto 0;
-  padding: 12px;
-  background-color: var(--surface-overlay);
-  border: 1px solid var(--overlay-border);
-  border-top-color: var(--overlay-top-edge);
-  border-radius: 16px;
-  box-shadow: var(--overlay-shadow);
-  backdrop-filter: blur(24px) saturate(1.4);
-  -webkit-backdrop-filter: blur(24px) saturate(1.4);
-}
-
-.nav-products-grid {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 6px;
-}
-
-.nav-product-item {
-  width: 100%;
-  text-align: left;
-  padding: 14px 16px;
-  border-radius: 10px;
-  border: none;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  transition: background-color 180ms ease;
-}
-
-.nav-product-item:hover,
-.nav-product-item:focus-visible {
-  background-color: var(--overlay-hover);
-}
-
-.nav-product-item-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  color: var(--ink-primary);
-}
-
-.nav-product-name {
-  font-family: var(--font-display);
-  font-size: 14.5px;
-  font-weight: 700;
-  letter-spacing: -0.015em;
-}
-
-.nav-product-brief {
-  margin: 0;
-  font-size: 12.5px;
-  font-weight: 300;
-  line-height: 1.45;
-  color: var(--ink-muted);
-}
-
-/* Mobile Motion Drawer (Elevated Overlay) */
-.mobile-nav-drawer {
-  pointer-events: auto;
-  margin-top: 10px;
-  padding: 14px;
-  background-color: var(--surface-overlay);
-  border: 1px solid var(--overlay-border);
-  border-top-color: var(--overlay-top-edge);
-  border-radius: 16px;
-  box-shadow: var(--overlay-shadow);
-  backdrop-filter: blur(24px) saturate(1.4);
-  -webkit-backdrop-filter: blur(24px) saturate(1.4);
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.mobile-nav-group {
-  display: flex;
-  flex-direction: column;
-  border-bottom: 1px solid var(--hairline);
-  padding-bottom: 10px;
-}
-
-.mobile-nav-work-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-primary);
-}
-
-.mobile-nav-work-name {
-  text-align: left;
-}
-
-.mobile-nav-links {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-
-.mobile-nav-link {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 10px 8px;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-secondary);
 }
 
 /* ==========================================================================
@@ -1887,7 +1681,7 @@ button {
   padding: 18px 18px;
   border-bottom: 1px solid var(--hairline);
   display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.9fr) auto;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr) 84px;
   align-items: center;
   gap: 16px;
   transition: background-color 180ms ease;
@@ -2138,7 +1932,7 @@ button {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (<= 1023px, <= 767px, <= 640px)
+   Responsive Breakpoints (<= 1023px, <= 640px)
    ========================================================================== */
 
 @media (max-width: 1023px) {
@@ -2163,34 +1957,6 @@ button {
 
   .closing-inner {
     grid-template-columns: minmax(0, 1fr);
-  }
-}
-
-@media (max-width: 767px) {
-  .site-header-bar {
-    grid-template-columns: auto 1fr;
-  }
-
-  .site-header-bar[data-floating='true'] {
-    padding: 0 12px 0 16px;
-  }
-
-  .navbar-brand-lockup {
-    height: 23px;
-  }
-
-  .header-nav-desktop,
-  .header-github-link,
-  .nav-products-popover {
-    display: none;
-  }
-
-  .mobile-menu-toggle {
-    display: inline-flex;
-  }
-
-  .header-actions {
-    gap: 10px;
   }
 }
 
@@ -2220,7 +1986,7 @@ button {
   }
 
   .arch-row {
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 1fr) 84px;
     gap: 6px 12px;
     padding: 16px 14px;
   }
