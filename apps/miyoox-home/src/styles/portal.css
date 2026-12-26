@@ -964,20 +964,27 @@ button {
 }
 
 .work-stage-caption {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 14px;
-  padding: 0 4px;
+  padding: 0;
 }
 
 .work-stage-summary {
+  width: 100%;
   margin: 0;
   font-size: 14.5px;
   font-weight: 300;
   line-height: 1.75;
   color: var(--ink-secondary);
-  max-width: 64ch;
+  max-width: none;
   text-wrap: pretty;
+}
+
+html[lang='zh-CN'] .work-stage-summary {
+  text-align: justify;
+  text-justify: inter-ideograph;
 }
 
 .work-stage-links {
@@ -1014,18 +1021,27 @@ button {
 }
 
 .work-mobile-caption {
+  width: 100%;
   display: flex;
   flex-direction: column;
   gap: 12px;
+  padding: 0;
 }
 
 .work-mobile-summary {
+  width: 100%;
+  max-width: none;
   margin: 0;
   font-size: 14px;
   font-weight: 300;
   line-height: 1.7;
   color: var(--ink-secondary);
   text-wrap: pretty;
+}
+
+html[lang='zh-CN'] .work-mobile-summary {
+  text-align: justify;
+  text-justify: inter-ideograph;
 }
 
 .work-mobile-links {
@@ -2638,14 +2654,12 @@ button {
   width: min(360px, 100%);
   height: auto;
   display: block;
-  will-change: transform, opacity;
 }
 
 .closing-links-col {
   display: flex;
   flex-direction: column;
   gap: 28px;
-  will-change: transform, opacity;
 }
 
 .closing-statement {
@@ -2672,11 +2686,15 @@ button {
   padding: 20px 0;
   border-bottom: 1px solid var(--hairline);
   color: var(--heading-ink);
-  transition: color 180ms ease;
+  transition:
+    color 220ms var(--ease-editorial),
+    border-color 220ms var(--ease-editorial);
 }
 
-.closing-big-link:hover {
+.closing-big-link:hover,
+.closing-big-link:focus-visible {
   color: var(--iris-text);
+  border-bottom-color: var(--hairline-strong);
 }
 
 .closing-link-stack {
@@ -2695,6 +2713,7 @@ button {
   white-space: nowrap;
   -webkit-text-stroke: 0.016em currentColor;
   paint-order: stroke fill;
+  transition: color 220ms var(--ease-editorial);
 }
 
 .closing-link-host {
@@ -2703,7 +2722,7 @@ button {
   font-weight: 300;
   color: var(--ink-muted);
   white-space: nowrap;
-  transition: color 180ms ease;
+  transition: color 220ms var(--ease-editorial);
 }
 
 .closing-link-arrow {
@@ -2712,11 +2731,13 @@ button {
   justify-content: center;
   flex-shrink: 0;
   color: var(--ink-muted);
-  transition: color 180ms ease;
+  transition: color 220ms var(--ease-editorial);
 }
 
 .closing-big-link:hover .closing-link-host,
-.closing-big-link:hover .closing-link-arrow {
+.closing-big-link:focus-visible .closing-link-host,
+.closing-big-link:hover .closing-link-arrow,
+.closing-big-link:focus-visible .closing-link-arrow {
   color: var(--iris-text);
 }
 

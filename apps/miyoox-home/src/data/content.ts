@@ -23,7 +23,7 @@ export const WORKS: WorkItem[] = [
   {
     id: 'canvas',
     name: {
-      'zh-CN': 'MiYoo Canvas',
+      'zh-CN': '米由设计',
       en: 'MiYoo Canvas',
     },
     menuTitle: 'MiYoo Canvas',
@@ -43,10 +43,10 @@ export const WORKS: WorkItem[] = [
   {
     id: 'design',
     name: {
-      'zh-CN': '米由设计',
-      en: 'MiYoo Design',
+      'zh-CN': '米由设计系统',
+      en: 'MiYoo Design System',
     },
-    menuTitle: 'MiYoo Design',
+    menuTitle: 'MiYoo Design System',
     menuBrief: 'Open-source React 19 design system & brand hub',
     summary: {
       'zh-CN':
@@ -71,14 +71,14 @@ export const WORKS: WorkItem[] = [
   {
     id: 'album',
     name: {
-      'zh-CN': '微柚相册',
+      'zh-CN': '米由相册',
       en: 'MiYoo Album',
     },
     menuTitle: 'MiYoo Album',
     menuBrief: 'Warm-paper photo app built on miyooTheme',
     summary: {
       'zh-CN':
-        '基于 MiYoo Design 暖宣纸主题与 React 19 逐步重构的相册产品，验证设计系统在真实高频移动与桌面体验中的长期演进。',
+        '基于米由设计系统暖宣纸主题与 React 19 逐步重构的相册产品，验证设计系统在真实高频移动与桌面体验中的长期演进。',
       en: 'Photo experience progressively rebuilt on React 19 and the warm-paper miyooTheme, validating the design system across daily mobile and desktop workflows.',
     },
     links: [
@@ -91,7 +91,7 @@ export const WORKS: WorkItem[] = [
   {
     id: 'memo',
     name: {
-      'zh-CN': '微柚记',
+      'zh-CN': '米由妙记',
       en: 'MiYoo Memo',
     },
     menuTitle: 'MiYoo Memo',
@@ -158,7 +158,7 @@ export const SITE_NODES: SiteNode[] = [
     },
     lineageSummary: {
       'zh-CN':
-        '直接消费 @zhoujieh/miyoo-design，向上承接品牌色阶规范，向下驱动 MiYoo Canvas 与微柚相册两套业务主题。',
+        '直接消费 @zhoujieh/miyoo-design，向上承接品牌色阶规范，向下驱动米由设计与米由相册两套业务主题。',
       en: 'Consumes @zhoujieh/miyoo-design directly, inheriting master brand standards while powering both MiYoo Canvas and MiYoo Album product themes.',
     },
     siteEdges: ['miyoox-home', 'brand-center', 'github-org'],
@@ -186,17 +186,17 @@ export const SITE_NODES: SiteNode[] = [
   {
     id: 'canvas-gateway',
     host: 'canvas.miyoox.com',
-    role: {'zh-CN': 'Canvas 评审网关', en: 'Canvas Review Gateway'},
+    role: {'zh-CN': '米由设计评审网关', en: 'Canvas Review Gateway'},
     status: {'zh-CN': '在线', en: 'Live'},
     summary: {
       'zh-CN':
-        '面向多端页面画板与远程批注协作的公网评审网关，承载 MiYoo Canvas 画板快照同步与批注回传。',
+        '面向多端页面画板与远程批注协作的公网评审网关，承载米由设计画板快照同步与批注回传。',
       en: 'Public review gateway powering multi-surface board snapshot sync and remote annotation round-trips for MiYoo Canvas.',
     },
     lineageSummary: {
       'zh-CN':
-        '工作台界面直接消费 MiYoo Design 的 canvasTheme 高密度主题与工作台原语，配合本地 Orca 插件运行。',
-      en: 'Workbench UI directly consumes canvasTheme and workbench primitives from MiYoo Design alongside the local Orca plugin.',
+        '工作台界面直接消费米由设计系统的 canvasTheme 高密度主题与工作台原语，配合本地 Orca 插件运行。',
+      en: 'Workbench UI directly consumes canvasTheme and workbench primitives from MiYoo Design System alongside the local Orca plugin.',
     },
     siteEdges: ['miyoox-home', 'github-org'],
     lineageTargets: ['design-site', 'github-org'],
@@ -209,8 +209,8 @@ export const SITE_NODES: SiteNode[] = [
     href: 'https://github.com/zhoujieh',
     summary: {
       'zh-CN':
-        '公开维护 MiYoo Canvas 与 MiYoo Design 两个 Apache-2.0 开源仓库，源码、主题包与文档站同步演进。',
-      en: 'Public Apache-2.0 repositories maintaining MiYoo Canvas and MiYoo Design, evolving source packages, themes, and docs together.',
+        '公开维护米由设计与米由设计系统两个 Apache-2.0 开源仓库，源码、主题包与文档站同步演进。',
+      en: 'Public Apache-2.0 repositories maintaining MiYoo Canvas and MiYoo Design System, evolving source packages, themes, and docs together.',
     },
     lineageSummary: {
       'zh-CN':

@@ -112,13 +112,23 @@ export function ArchitectureMap() {
 
   const lineageNodes: GraphNodePos[] = [
     {id: 'brand-center', label: 'Brand Tokens', x: 64, y: 40},
-    {id: 'design-site', label: 'MiYoo Design', x: 214, y: 40},
+    {
+      id: 'design-site',
+      label: isZh ? '米由设计系统' : 'MiYoo Design System',
+      x: 214,
+      y: 40,
+    },
     {id: 'github-org', label: 'Apache-2.0', x: 368, y: 40},
     {id: 'miyoox-home', label: 'miyoox.com', x: 64, y: 142},
-    {id: 'canvas-gateway', label: 'MiYoo Canvas', x: 214, y: 142},
+    {
+      id: 'canvas-gateway',
+      label: isZh ? '米由设计' : 'MiYoo Canvas',
+      x: 214,
+      y: 142,
+    },
     {
       id: 'album-downstream',
-      label: isZh ? '微柚相册' : 'MiYoo Album',
+      label: isZh ? '米由相册' : 'MiYoo Album',
       x: 368,
       y: 142,
     },

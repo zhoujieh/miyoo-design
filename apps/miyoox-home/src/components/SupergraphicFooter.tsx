@@ -1,16 +1,9 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {
-  motion,
-  useReducedMotion,
-  useScroll,
-  useSpring,
-  useTransform,
-} from 'motion/react';
-import {useRef, useState} from 'react';
+import {motion, useReducedMotion} from 'motion/react';
+import {useState} from 'react';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
 import {DualArrowIcon} from './ActionButton';
-import {MagneticLink} from './MagneticLink';
 
 const CLOSING_LINKS: Array<{
   label: LocalizedText;
@@ -19,8 +12,8 @@ const CLOSING_LINKS: Array<{
 }> = [
   {
     label: {
-      'zh-CN': '米由设计官网',
-      en: 'MiYoo Design',
+      'zh-CN': '米由设计系统',
+      en: 'MiYoo Design System',
     },
     host: 'design.miyoox.com',
     href: 'https://design.miyoox.com',
@@ -43,29 +36,18 @@ const CLOSING_LINKS: Array<{
   },
 ];
 
+const REVEAL_TRANSITION = {
+  duration: 0.55,
+  ease: [0.22, 1, 0.36, 1] as const,
+};
+
 export function SupergraphicFooter() {
-  const footerRef = useRef<HTMLDivElement>(null);
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const prefersReduced = useReducedMotion();
   const {isZh, pick} = useLocale();
 
-  const {scrollYProgress} = useScroll({
-    target: footerRef,
-    offset: ['start end', 'end end'],
-  });
-  const smoothProgress = useSpring(scrollYProgress, {
-    stiffness: 150,
-    damping: 28,
-    mass: 0.45,
-  });
-
-  const markY = useTransform(smoothProgress, [0, 1], [54, 0]);
-  const markOpacity = useTransform(smoothProgress, [0, 0.85], [0.38, 1]);
-  const linksY = useTransform(smoothProgress, [0, 1], [42, 0]);
-  const linksOpacity = useTransform(smoothProgress, [0, 0.8], [0.42, 1]);
-
   return (
-    <div ref={footerRef} className="closing-band band-closing">
+    <div className="closing-band band-closing">
       <div className="closing-inner">
         <div className="closing-supergraphic-wrap">
           <motion.svg
@@ -73,9 +55,10 @@ export function SupergraphicFooter() {
             viewBox="0 0 240 200"
             role="img"
             aria-label={isZh ? 'MiYoo oó 超级符号' : 'MiYoo oó supergraphic'}
-            style={
-              prefersReduced ? undefined : {y: markY, opacity: markOpacity}
-            }>
+            initial={prefersReduced ? false : {opacity: 0, y: 18}}
+            whileInView={prefersReduced ? undefined : {opacity: 1, y: 0}}
+            viewport={{once: true, amount: 0.2}}
+            transition={REVEAL_TRANSITION}>
             <path
               fill="currentColor"
               fillOpacity="0.14"
@@ -88,9 +71,10 @@ export function SupergraphicFooter() {
 
         <motion.div
           className="closing-links-col"
-          style={
-            prefersReduced ? undefined : {y: linksY, opacity: linksOpacity}
-          }>
+          initial={prefersReduced ? false : {opacity: 0, y: 18}}
+          whileInView={prefersReduced ? undefined : {opacity: 1, y: 0}}
+          viewport={{once: true, amount: 0.2}}
+          transition={REVEAL_TRANSITION}>
           <p className="closing-statement">
             {isZh
               ? '克制、清晰、可验证。所有开源代码与设计规范均可在以下入口直接查阅。'
@@ -104,33 +88,25 @@ export function SupergraphicFooter() {
               const isHovered = hoveredHref === item.href;
               const labelText = pick(item.label);
               return (
-                <MagneticLink
+                <a
                   key={item.href}
                   href={item.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  maxPull={4}
-                  cursorHint="OPEN"
-                  className="closing-big-link roll-trigger"
+                  data-cursor="OPEN"
+                  className="closing-big-link"
                   onMouseEnter={() => setHoveredHref(item.href)}
                   onMouseLeave={() => setHoveredHref(null)}
                   onFocus={() => setHoveredHref(item.href)}
                   onBlur={() => setHoveredHref(null)}>
                   <span className="closing-link-stack">
-                    <span className="closing-link-title roll-text">
-                      <span className="roll-text-track">
-                        <span>{labelText}</span>
-                        <span className="roll-text-clone" aria-hidden="true">
-                          {labelText}
-                        </span>
-                      </span>
-                    </span>
+                    <span className="closing-link-title">{labelText}</span>
                     <span className="closing-link-host">{item.host}</span>
                   </span>
                   <span className="closing-link-arrow">
                     <DualArrowIcon active={isHovered} size={18} />
                   </span>
-                </MagneticLink>
+                </a>
               );
             })}
           </nav>

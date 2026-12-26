@@ -192,9 +192,7 @@ export function CanvasLab() {
       ref={rootRef}
       tabIndex={0}
       className="canvas-lab-root"
-      aria-label={
-        isZh ? 'MiYoo Canvas 交互实验台' : 'MiYoo Canvas interactive lab'
-      }>
+      aria-label={isZh ? '米由设计交互实验台' : 'MiYoo Canvas interactive lab'}>
       <div className="canvas-infinite-surface" data-mode={mode}>
         <div className="canvas-artboards-deck">
           {/* Primary Artboard */}

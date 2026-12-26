@@ -143,8 +143,8 @@ export default function App({isDark, onToggleTheme}: AppProps) {
 
               <p className="hero-lead">
                 {isZh
-                  ? '由周杰独立设计与构建。从面向 AI Coding 的设计画布、开源 React 设计系统，到真实演进中的相册与家庭 Agent。'
-                  : 'Independently designed and built by Zhou Jie. Spanning an AI-coding design canvas, an open-source React design system, and evolving everyday products.'}
+                  ? '专注设计工具、开源设计系统与轻量日常产品，在真实使用中持续演进。'
+                  : 'Crafting design tools, an open-source design system, and everyday products refined through real use.'}
               </p>
 
               <div className="hero-actions">
@@ -156,7 +156,7 @@ export default function App({isDark, onToggleTheme}: AppProps) {
                   magnetic
                   maxPull={5}
                   cursorHint="OPEN">
-                  {isZh ? '打开 MiYoo Design' : 'Open MiYoo Design'}
+                  {isZh ? '打开米由设计系统' : 'Open MiYoo Design System'}
                 </ActionButton>
 
                 <ActionButton
