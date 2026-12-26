@@ -1,0 +1,27 @@
+[Unit]
+Description=MiYoo Design Docsite (design.miyoox.com, loopback only)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+Group=ubuntu
+WorkingDirectory=/srv/miyoo-design/apps/docsite
+Environment=NODE_ENV=production
+Environment=HOSTNAME=127.0.0.1
+Environment=PORT=3100
+Environment=NEXT_PUBLIC_SITE_URL=https://design.miyoox.com
+ExecStart=/usr/local/bin/node /srv/miyoo-design/apps/docsite/node_modules/next/dist/bin/next start --hostname 127.0.0.1 --port 3100
+Restart=on-failure
+RestartSec=3
+LimitNOFILE=65536
+MemoryMax=1G
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/srv/miyoo-design/apps/docsite/.next
+
+[Install]
+WantedBy=multi-user.target

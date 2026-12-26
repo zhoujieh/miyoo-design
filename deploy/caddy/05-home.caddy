@@ -1,0 +1,39 @@
+# Copyright (c) MiYoo.
+#
+# Caddy site configuration for miyoox.com (static open-source project portal)
+# Target path on miyoo-cloud: /etc/caddy/sites.d/05-home.caddy
+#
+# Prerequisites:
+#   1. /etc/caddy/Caddyfile defines (tencent_tls) and imports /etc/caddy/sites.d/*.caddy
+#   2. Static root: /srv/miyoox-home (synced from apps/miyoox-home/dist)
+
+http://miyoox.com, http://www.miyoox.com {
+	redir https://miyoox.com{uri} 301
+}
+
+www.miyoox.com {
+	import tencent_tls
+	redir https://miyoox.com{uri} 301
+}
+
+miyoox.com {
+	import tencent_tls
+	root * /srv/miyoox-home
+	encode zstd gzip
+
+	header {
+		Strict-Transport-Security "max-age=31536000; includeSubDomains"
+		X-Content-Type-Options "nosniff"
+		X-Frame-Options "SAMEORIGIN"
+		Referrer-Policy "strict-origin-when-cross-origin"
+	}
+
+	@assets path /assets/*
+	header @assets Cache-Control "public, max-age=31536000, immutable"
+
+	@html path / /index.html
+	header @html Cache-Control "no-cache"
+
+	try_files {path} {path}/ /index.html
+	file_server
+}

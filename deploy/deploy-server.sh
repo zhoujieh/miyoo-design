@@ -1,25 +1,19 @@
 #!/usr/bin/env bash
 # Copyright (c) MiYoo.
 #
-# One-command domestic server build & deployment script for:
-#   - miyoox.com        (static portal from apps/miyoox-home/dist -> /var/www/miyoox-home)
-#   - design.miyoox.com (Next.js docsite via PM2 on 127.0.0.1:3100 behind Nginx reverse proxy)
+# One-command domestic server build & deployment script for miyoo-cloud (Caddy + systemd + /srv/):
+#   - miyoox.com        (static portal from apps/miyoox-home/dist -> /srv/miyoox-home)
+#   - design.miyoox.com (Next.js docsite via systemd on 127.0.0.1:3100 behind Caddy)
 
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-WEB_ROOT="${WEB_ROOT:-/var/www/miyoox-home}"
-ACME_ROOT="${ACME_ROOT:-/var/www/acme}"
-NGINX_CONF_DEST="${NGINX_CONF_DEST:-/etc/nginx/conf.d/miyoox.conf}"
+WEB_ROOT="${WEB_ROOT:-/srv/miyoox-home}"
+CADDY_SITES_DIR="${CADDY_SITES_DIR:-/etc/caddy/sites.d}"
+SYSTEMD_UNIT_NAME="${SYSTEMD_UNIT_NAME:-miyoo-docsite.service}"
 DESIGN_DOMAIN="${DESIGN_DOMAIN:-design.miyoox.com}"
 DOCSITE_PORT="${DOCSITE_PORT:-3100}"
-INSTALL_NGINX="${INSTALL_NGINX:-1}"
-HTTPS_SCHEME="https"
-HTTP_SCHEME="http"
-
-export NEXT_PUBLIC_SITE_URL="${HTTPS_SCHEME}://${DESIGN_DOMAIN}"
-export DESIGN_DOMAIN
-export DOCSITE_PORT
+INSTALL_CADDY="${INSTALL_CADDY:-1}"
 
 cd "${REPO_ROOT}"
 
@@ -27,9 +21,7 @@ echo "==> [1/5] Installing workspace dependencies..."
 pnpm install --frozen-lockfile
 
 echo "==> [2/5] Building miyoox.com static portal (@miyoo/miyoox-home)..."
-pnpm --filter @astryxdesign/core build
-pnpm --filter @zhoujieh/miyoo-design build
-pnpm --filter @miyoo/miyoox-home build
+pnpm miyoo:home:build
 
 if ! grep -q "湘ICP备2026024787号-2" apps/miyoox-home/dist/index.html && \
    ! grep -rq "湘ICP备2026024787号-2" apps/miyoox-home/dist/assets/; then
@@ -41,36 +33,59 @@ if ! grep -q "43072602000277" apps/miyoox-home/dist/index.html && \
   echo "ERROR: Public Security filing number missing from apps/miyoox-home/dist!" >&2
   exit 1
 fi
-
-echo "==> [3/5] Building design.miyoox.com docsite (@astryxdesign/docsite)..."
-NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" pnpm miyoo:site:build
-
-echo "==> [4/5] Syncing miyoox.com static bundle to ${WEB_ROOT} and reloading PM2..."
-sudo mkdir -p "${WEB_ROOT}" "${ACME_ROOT}"
-sudo rsync -a --delete "${REPO_ROOT}/apps/miyoox-home/dist/" "${WEB_ROOT}/"
-
-if command -v pm2 >/dev/null 2>&1; then
-  pm2 startOrReload "${REPO_ROOT}/deploy/ecosystem.config.cjs" --update-env
-  pm2 save
-else
-  echo "ERROR: pm2 not found. Install globally with: npm install -g pm2" >&2
+if [ ! -f "apps/miyoox-home/dist/mps-beian.png" ]; then
+  echo "ERROR: apps/miyoox-home/dist/mps-beian.png missing!" >&2
   exit 1
 fi
 
-echo "==> [5/5] Validating and reloading Nginx..."
-if [ "${INSTALL_NGINX}" = "1" ]; then
-  if [ -f "/etc/nginx/ssl/miyoox.com/fullchain.pem" ] && [ -f "/etc/nginx/ssl/design.miyoox.com/fullchain.pem" ]; then
-    sudo cp "${REPO_ROOT}/deploy/nginx/miyoox.conf" "${NGINX_CONF_DEST}"
-    sudo nginx -t
-    sudo systemctl reload nginx
-  else
-    echo "WARN: SSL certificates not yet found at /etc/nginx/ssl/{miyoox.com,design.miyoox.com}/fullchain.pem." >&2
-    echo "      Static files (${WEB_ROOT}) and PM2 service (127.0.0.1:${DOCSITE_PORT}) are already live." >&2
-    echo "      Once SSL certs are placed, run: sudo cp ${REPO_ROOT}/deploy/nginx/miyoox.conf ${NGINX_CONF_DEST} && sudo nginx -t && sudo systemctl reload nginx" >&2
-  fi
+echo "==> [3/5] Building ${DESIGN_DOMAIN} docsite (@astryxdesign/docsite)..."
+NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" NEXT_PUBLIC_SITE_URL="https://${DESIGN_DOMAIN}" pnpm miyoo:site:build
+
+if [ ! -f "apps/docsite/public/images/mps-beian.png" ]; then
+  echo "ERROR: apps/docsite/public/images/mps-beian.png missing!" >&2
+  exit 1
+fi
+if ! grep -rq "湘ICP备2026024787号-2" apps/docsite/.next/; then
+  echo "ERROR: ICP filing number missing from apps/docsite/.next!" >&2
+  exit 1
+fi
+if ! grep -rq "43072602000277" apps/docsite/.next/; then
+  echo "ERROR: Public Security filing number missing from apps/docsite/.next!" >&2
+  exit 1
+fi
+
+echo "==> [4/5] Syncing miyoox.com static bundle to ${WEB_ROOT} and restarting ${SYSTEMD_UNIT_NAME}..."
+sudo mkdir -p "${WEB_ROOT}"
+sudo rsync -a --delete "${REPO_ROOT}/apps/miyoox-home/dist/" "${WEB_ROOT}/"
+
+sudo cp "${REPO_ROOT}/deploy/systemd/miyoo-docsite.service" "/etc/systemd/system/${SYSTEMD_UNIT_NAME}"
+sudo systemctl daemon-reload
+sudo systemctl enable "${SYSTEMD_UNIT_NAME}"
+sudo systemctl restart "${SYSTEMD_UNIT_NAME}"
+
+echo "==> [5/5] Validating and reloading Caddy..."
+if [ "${INSTALL_CADDY}" = "1" ]; then
+  sudo mkdir -p "${CADDY_SITES_DIR}"
+  sudo cp "${REPO_ROOT}/deploy/caddy/05-home.caddy" "${CADDY_SITES_DIR}/05-home.caddy"
+  sudo cp "${REPO_ROOT}/deploy/caddy/15-design.caddy" "${CADDY_SITES_DIR}/15-design.caddy"
+  sudo caddy validate --config /etc/caddy/Caddyfile
+  sudo systemctl reload caddy
 fi
 
 echo "==> Verifying loopback health on 127.0.0.1:${DOCSITE_PORT}..."
-sleep 2
-curl -fsS -o /dev/null "${HTTP_SCHEME}://127.0.0.1:${DOCSITE_PORT}/"
-echo "SUCCESS: miyoox.com (${WEB_ROOT}) and design.miyoox.com (127.0.0.1:${DOCSITE_PORT}) are live."
+healthy=0
+for _ in $(seq 1 20); do
+  if curl -fsS -o /dev/null "http://127.0.0.1:${DOCSITE_PORT}/"; then
+    healthy=1
+    break
+  fi
+  sleep 1
+done
+
+if [ "${healthy}" != "1" ]; then
+  echo "ERROR: ${SYSTEMD_UNIT_NAME} failed health check on http://127.0.0.1:${DOCSITE_PORT}/" >&2
+  sudo journalctl -u "${SYSTEMD_UNIT_NAME}" -n 40 --no-pager >&2 || true
+  exit 1
+fi
+
+echo "SUCCESS: miyoox.com (${WEB_ROOT}) and ${DESIGN_DOMAIN} (127.0.0.1:${DOCSITE_PORT}) are live."
