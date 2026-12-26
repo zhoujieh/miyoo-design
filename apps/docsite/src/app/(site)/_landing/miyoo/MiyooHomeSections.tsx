@@ -56,7 +56,7 @@ interface ThemeDeckItem {
 const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
   {
     id: 'miyoo-light',
-    titleZh: '微柚相册 · 暖宣浅色',
+    titleZh: '米由相册 · 暖宣浅色',
     titleEn: 'MiYoo Album · Warm Light',
     exportName: 'miyooTheme',
     importPath: '@zhoujieh/miyoo-design/themes/miyoo',
@@ -67,7 +67,7 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
   },
   {
     id: 'canvas-light',
-    titleZh: 'MiYoo Canvas · 精准浅色',
+    titleZh: '米由设计 · 精准浅色',
     titleEn: 'MiYoo Canvas · Crisp Light',
     exportName: 'canvasTheme',
     importPath: '@zhoujieh/miyoo-design/themes/canvas',
@@ -78,7 +78,7 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
   },
   {
     id: 'miyoo-dark',
-    titleZh: '微柚相册 · 墨绿深色',
+    titleZh: '米由相册 · 墨绿深色',
     titleEn: 'MiYoo Album · Olive Dark',
     exportName: 'miyooTheme',
     importPath: '@zhoujieh/miyoo-design/themes/miyoo',
@@ -89,7 +89,7 @@ const THEME_DECK_ITEMS: readonly ThemeDeckItem[] = [
   },
   {
     id: 'canvas-dark',
-    titleZh: 'MiYoo Canvas · 暗夜深色',
+    titleZh: '米由设计 · 暗夜深色',
     titleEn: 'MiYoo Canvas · Dark Night',
     exportName: 'canvasTheme',
     importPath: '@zhoujieh/miyoo-design/themes/canvas',
@@ -119,7 +119,7 @@ function ManifestoAndCapabilities({
       titleZh: '双业务主题与语义令牌',
       titleEn: 'Two Product Themes, One Token API',
       descZh:
-        '微柚相册（miyooTheme）与 MiYoo Canvas（canvasTheme）各维护单一 TS 源，编译输出 light-dark() CSS。',
+        '米由相册（miyooTheme）与米由设计（canvasTheme）各维护单一 TS 源，编译输出 light-dark() CSS。',
       descEn:
         'Single-source miyooTheme (MiYoo Album) and canvasTheme (MiYoo Canvas), compiled to zero-runtime light-dark() CSS.',
       variant: 'themes' as const,
@@ -610,7 +610,7 @@ function ThemeCardMiniScene({
         <div className={css.specCardLight}>
           <div className={css.specRowBetween}>
             <strong className={css.specCardHeadingLight}>
-              {isZh ? '微柚相册同步' : 'MiYoo Album Sync'}
+              {isZh ? '米由相册同步' : 'MiYoo Album Sync'}
             </strong>
             <span className={css.specStatusOlive}>
               {isZh ? '已同步 · 36 项' : 'Synced · 36 items'}
@@ -1334,7 +1334,7 @@ function StickyFocusWorkflow({
                     style={{background: '#3e481d', color: '#fff'}}>
                     miyooTheme
                   </span>
-                  <strong>{isZh ? '微柚相册' : 'MiYoo Album'}</strong>
+                  <strong>{isZh ? '米由相册' : 'MiYoo Album'}</strong>
                   <code>./themes/miyoo</code>
                 </div>
                 <div
@@ -1345,7 +1345,7 @@ function StickyFocusWorkflow({
                     style={{background: '#F4F4F5', color: '#0E0E10'}}>
                     canvasTheme
                   </span>
-                  <strong>MiYoo Canvas</strong>
+                  <strong>{isZh ? '米由设计' : 'MiYoo Canvas'}</strong>
                   <code>./themes/canvas</code>
                 </div>
               </div>
@@ -1514,7 +1514,9 @@ function EditorialCollageSection() {
           className={css.collageCol}>
           <div className={`${css.collageStageCard} ${css.collageProductStage}`}>
             <div className={css.workbenchCardTop}>
-              <span>MiYoo Canvas · Workbench</span>
+              <span>
+                {isZh ? '米由设计 · 工作台' : 'MiYoo Canvas · Workbench'}
+              </span>
               <span className={css.workbenchMiniSeg}>
                 <i>Light</i>
                 <b data-active="true">Dark</b>
@@ -1547,7 +1549,7 @@ function EditorialCollageSection() {
             </h3>
             <p>
               {isZh
-                ? '同时支撑微柚相册与 MiYoo Canvas，8 个高频面板原语与双业务主题同源打包、按版本交付。'
+                ? '同时支撑米由相册与米由设计，8 个高频面板原语与双业务主题同源打包、按版本交付。'
                 : 'Shared across MiYoo Album and MiYoo Canvas with 8 compact primitives and dual themes shipped as versioned packages.'}
             </p>
           </div>

@@ -349,13 +349,13 @@ export default function ComponentsGalleryPage() {
                 type="button"
                 style={pillBtnStyle(previewTheme === 'canvas')}
                 onClick={() => setPreviewTheme('canvas')}>
-                MiYoo Canvas
+                {isZh ? '米由设计' : 'MiYoo Canvas'}
               </button>
               <button
                 type="button"
                 style={pillBtnStyle(previewTheme === 'miyoo')}
                 onClick={() => setPreviewTheme('miyoo')}>
-                {isZh ? '微柚相册' : 'MiYoo Album'}
+                {isZh ? '米由相册' : 'MiYoo Album'}
               </button>
               <button
                 type="button"
@@ -372,7 +372,7 @@ export default function ComponentsGalleryPage() {
             <Divider />
             <VStack gap={4} id="miyoo-design">
               <Heading level={2}>
-                {isZh ? 'MiYoo Design' : 'MiYoo Design'}
+                {isZh ? '米由设计系统' : 'MiYoo Design System'}
               </Heading>
               <ComponentGrid
                 items={miyooWorkbenchItems}

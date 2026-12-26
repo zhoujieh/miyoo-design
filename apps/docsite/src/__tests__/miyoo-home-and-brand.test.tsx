@@ -90,8 +90,9 @@ describe('MiYoo Softfocus kinetic homepage & external miyoox.com/brand links', (
     expect(html).toContain('@zhoujieh/miyoo-design/themes/miyoo');
     expect(html).toContain('@zhoujieh/miyoo-design/themes/canvas');
     expect(html).toContain('@astryxdesign/core 0.7.28');
-    expect(html).toContain('微柚相册');
-    expect(html).toContain('MiYoo Canvas');
+    expect(html).toContain('米由相册');
+    expect(html).toContain('米由设计');
+    expect(html).not.toContain('微柚相册');
     expect(html).toContain('miyooTheme');
     expect(html).toContain('canvasTheme');
     expect(html).toContain('110+');

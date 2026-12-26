@@ -108,13 +108,13 @@ export function ComponentPreviewThemeBar() {
           type="button"
           style={pillBtn(ctx.themeId === 'canvas')}
           onClick={() => ctx.setThemeId('canvas')}>
-          MiYoo Canvas
+          {isZh ? '米由设计' : 'MiYoo Canvas'}
         </button>
         <button
           type="button"
           style={pillBtn(ctx.themeId === 'miyoo')}
           onClick={() => ctx.setThemeId('miyoo')}>
-          {isZh ? '微柚相册' : 'MiYoo Album'}
+          {isZh ? '米由相册' : 'MiYoo Album'}
         </button>
         <button
           type="button"

@@ -445,8 +445,8 @@ export function MiYooProviderShowcase() {
           value={themeId}
           onChange={v => setThemeId(v as 'canvas' | 'miyoo')}
           options={[
-            {value: 'canvas', label: 'MiYoo Canvas'},
-            {value: 'miyoo', label: isZh ? '微柚相册' : 'MiYoo Album'},
+            {value: 'canvas', label: isZh ? '米由设计' : 'MiYoo Canvas'},
+            {value: 'miyoo', label: isZh ? '米由相册' : 'MiYoo Album'},
           ]}
         />
       </div>

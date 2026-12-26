@@ -6,7 +6,7 @@
  * Implements the MiYoo Mother Brand foundations (Warm Paper #F7F3EE / Obsidian
  * Plum #110E15, Plum Ink #302833 / #F7F3EE, Plus Jakarta Sans + humanist CJK,
  * and Iris Balanced --color-brand accent) while keeping product UI themes
- * (`miyooTheme` for 微柚相册 and `canvasTheme` for MiYoo Canvas) cleanly decoupled.
+ * (`miyooTheme` for 米由相册 and `canvasTheme` for 米由设计) cleanly decoupled.
  */
 
 import {defineTheme, type TokenValue} from '@astryxdesign/core/theme';
