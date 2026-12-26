@@ -86,17 +86,19 @@ function BrandDownloadButton({
   download,
   label,
   variant = 'secondary',
+  size = 'md',
 }: {
   href: string;
   download: string;
   label: string;
   variant?: 'secondary' | 'ghost';
+  size?: 'sm' | 'md';
 }) {
   return (
     <Button
       href={href}
       variant={variant}
-      size="sm"
+      size={size}
       label={label}
       {...({download} as Record<string, string>)}
     />
@@ -700,12 +702,14 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                         download={basename(asset.svg)}
                         label="SVG"
                         variant="secondary"
+                        size="sm"
                       />
                       <BrandDownloadButton
                         href={asset.png}
                         download={basename(asset.png)}
                         label="512"
                         variant="ghost"
+                        size="sm"
                       />
                     </div>
                   </figcaption>
@@ -887,12 +891,14 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                       download={basename(item.light)}
                       label="L"
                       variant="secondary"
+                      size="sm"
                     />
                     <BrandDownloadButton
                       href={item.dark}
                       download={basename(item.dark)}
                       label="D"
                       variant="ghost"
+                      size="sm"
                     />
                   </span>
                 </figcaption>
@@ -1015,7 +1021,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
               </h3>
               <Button
                 variant="secondary"
-                size="sm"
+                size="md"
                 label={
                   copiedMcp
                     ? isZh

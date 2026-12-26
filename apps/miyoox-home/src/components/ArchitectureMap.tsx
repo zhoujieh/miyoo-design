@@ -394,7 +394,7 @@ export function ArchitectureMap() {
                             navigate('/brand');
                           }}
                           variant="secondary"
-                          size="sm"
+                          size="md"
                           label={
                             isZh
                               ? `访问 ${activeNode.host}`
@@ -407,7 +407,7 @@ export function ArchitectureMap() {
                           target="_blank"
                           rel="noopener noreferrer"
                           variant="secondary"
-                          size="sm"
+                          size="md"
                           label={
                             isZh
                               ? `访问 ${activeNode.host}`

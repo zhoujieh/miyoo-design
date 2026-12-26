@@ -1,7 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {Button} from '@astryxdesign/core/Button';
-import {MiYooProvider} from '@zhoujieh/miyoo-design';
+import {Theme} from '@astryxdesign/core/theme';
 import {springMorph, springSheet} from '@zhoujieh/miyoo-design/motion';
 import {
   motion,
@@ -18,6 +18,7 @@ import {useCallback, useEffect, useRef, useState, type FocusEvent} from 'react';
 import {WORKS, type WorkId, type WorkItem} from '../data/content';
 import {useLocale} from '../i18n/LocaleContext';
 import {useRouter} from '../router/RouterContext';
+import {portalTheme} from '../themes/portal';
 import {AlbumLab} from './labs/AlbumLab';
 import {CanvasLab} from './labs/CanvasLab';
 import {DesignLab} from './labs/DesignLab';
@@ -415,7 +416,7 @@ function DesktopWorksStage() {
                     <div className="work-stage-caption">
                       <p className="work-stage-summary">{pick(work.summary)}</p>
                       {work.links.length > 0 ? (
-                        <MiYooProvider mode="dark">
+                        <Theme theme={portalTheme} mode="dark">
                           <div className="work-stage-links">
                             {work.links.map(link => {
                               const isInternal = link.href === '/brand';
@@ -438,13 +439,13 @@ function DesktopWorksStage() {
                                       : undefined
                                   }
                                   variant="secondary"
-                                  size="sm"
+                                  size="md"
                                   label={pick(link.label)}
                                 />
                               );
                             })}
                           </div>
-                        </MiYooProvider>
+                        </Theme>
                       ) : null}
                     </div>
                   </div>
@@ -495,7 +496,7 @@ function MobileWorksStage() {
               <div className="work-mobile-caption">
                 <p className="work-mobile-summary">{pick(work.summary)}</p>
                 {work.links.length > 0 ? (
-                  <MiYooProvider mode="dark">
+                  <Theme theme={portalTheme} mode="dark">
                     <div className="work-mobile-links">
                       {work.links.map(link => {
                         const isInternal = link.href === '/brand';
@@ -514,13 +515,13 @@ function MobileWorksStage() {
                                 : undefined
                             }
                             variant="secondary"
-                            size="sm"
+                            size="md"
                             label={pick(link.label)}
                           />
                         );
                       })}
                     </div>
-                  </MiYooProvider>
+                  </Theme>
                 ) : null}
               </div>
             </motion.article>

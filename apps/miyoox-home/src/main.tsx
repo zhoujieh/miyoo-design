@@ -5,14 +5,16 @@ import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import '@astryxdesign/core/reset.css';
 import '@astryxdesign/core/astryx.css';
-import '@zhoujieh/miyoo-design/theme.css';
+import './themes/portalTheme.css';
 import './brand-mask.css';
 import './styles/portal.css';
-import {MiYooProvider} from '@zhoujieh/miyoo-design';
+import {Theme} from '@astryxdesign/core/theme';
+import {MotionConfig} from '@zhoujieh/miyoo-design/motion';
 import App, {type ColorMode} from './App';
 import {SmoothScrollProvider} from './components/SmoothScrollProvider';
 import {LocaleProvider} from './i18n/LocaleContext';
 import {RouterProvider} from './router/RouterContext';
+import {portalTheme} from './themes/portal';
 
 const THEME_STORAGE_KEY = 'miyoo-home-theme';
 
@@ -97,15 +99,17 @@ function Root() {
   };
 
   return (
-    <MiYooProvider mode={isDark ? 'dark' : 'light'} reducedMotion="user">
-      <LocaleProvider>
-        <SmoothScrollProvider>
-          <RouterProvider>
-            <App isDark={isDark} onToggleTheme={handleToggleTheme} />
-          </RouterProvider>
-        </SmoothScrollProvider>
-      </LocaleProvider>
-    </MiYooProvider>
+    <MotionConfig reducedMotion="user">
+      <Theme theme={portalTheme} mode={isDark ? 'dark' : 'light'}>
+        <LocaleProvider>
+          <SmoothScrollProvider>
+            <RouterProvider>
+              <App isDark={isDark} onToggleTheme={handleToggleTheme} />
+            </RouterProvider>
+          </SmoothScrollProvider>
+        </LocaleProvider>
+      </Theme>
+    </MotionConfig>
   );
 }
 

@@ -3,12 +3,13 @@
 // Copyright (c) MiYoo.
 
 import {IconButton} from '@astryxdesign/core/IconButton';
-import {MiYooProvider} from '@zhoujieh/miyoo-design';
+import {Theme} from '@astryxdesign/core/theme';
 import {springSheet} from '@zhoujieh/miyoo-design/motion';
 import {motion, useReducedMotion} from 'motion/react';
 import {useEffect, useRef, useState} from 'react';
 import type {BrandVideoSlotConfig} from '../data/brandVideos';
 import {useLocale} from '../i18n/LocaleContext';
+import {portalTheme} from '../themes/portal';
 
 export interface BrandVideoSlotProps {
   config: BrandVideoSlotConfig;
@@ -184,7 +185,7 @@ export function BrandVideoSlot({
           {config.src ? <source src={config.src} type="video/mp4" /> : null}
         </video>
 
-        <MiYooProvider mode="dark">
+        <Theme theme={portalTheme} mode="dark">
           {!isPlaying ? (
             <div className="brand-video-center-play-wrap">
               <IconButton
@@ -230,7 +231,7 @@ export function BrandVideoSlot({
               icon={isMuted ? <VolumeMutedGlyph /> : <VolumeOnGlyph />}
             />
           </div>
-        </MiYooProvider>
+        </Theme>
       </motion.div>
     );
   }

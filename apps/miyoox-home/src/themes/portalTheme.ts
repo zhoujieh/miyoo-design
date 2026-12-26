@@ -1,0 +1,115 @@
+// Copyright (c) Meta Platforms, Inc. and affiliates.
+
+// Copyright (c) MiYoo.
+
+/**
+ * MiYoo Master Brand Portal Theme (miyoox.com & miyoox.com/brand).
+ *
+ * Built via `astryx theme build src/themes/portalTheme.ts --out src/themes/portalTheme.css`.
+ * Strictly decoupled from MiYoo Album's olive `miyooTheme`: pure Warm Paper (#F7F3EE),
+ * Deep Plum Ink (#221C26), Obsidian Plum (#0B090F), and restrained Iris focus accent,
+ * with generous pill button proportions calibrated for editorial headlines.
+ */
+
+import {defineTheme} from '@astryxdesign/core/theme';
+import {neutralTheme} from '@astryxdesign/theme-neutral/built';
+
+export const portalTheme = defineTheme({
+  name: 'portal',
+  extends: neutralTheme,
+
+  tokens: {
+    // Master brand neutral plum & warm paper palette (zero green)
+    '--color-accent': 'light-dark(#221C26, #F7F3EE)',
+    '--color-on-accent': 'light-dark(#F7F3EE, #14101B)',
+    '--color-accent-muted':
+      'light-dark(rgba(34, 28, 38, 0.075), rgba(247, 243, 238, 0.12))',
+    '--color-neutral':
+      'light-dark(rgba(34, 28, 38, 0.075), rgba(247, 243, 238, 0.12))',
+
+    '--color-text-primary': 'light-dark(#221C26, #F7F3EE)',
+    '--color-text-secondary': 'light-dark(#55495C, #C1B7C7)',
+    '--color-text-accent': 'light-dark(#221C26, #F7F3EE)',
+    '--color-icon-primary': 'light-dark(#221C26, #F7F3EE)',
+    '--color-icon-secondary': 'light-dark(#55495C, #C1B7C7)',
+    '--color-icon-accent': 'light-dark(#221C26, #F7F3EE)',
+
+    '--color-overlay-hover':
+      'light-dark(rgba(34, 28, 38, 0.07), rgba(247, 243, 238, 0.11))',
+    '--color-overlay-pressed':
+      'light-dark(rgba(34, 28, 38, 0.13), rgba(247, 243, 238, 0.18))',
+    '--color-border': 'light-dark(#D4CBC0, rgba(247, 243, 238, 0.16))',
+
+    '--color-background-body': 'light-dark(#F7F3EE, #0B090F)',
+    '--color-background-surface': 'light-dark(#FFFFFF, #1C1725)',
+    '--color-background-card': 'light-dark(#F8F5F0, #251F33)',
+
+    // Editorial portal button scale (generous proportions for display typography)
+    '--size-element-lg': '50px',
+    '--size-element-md': '40px',
+    '--size-element-sm': '36px',
+
+    '--radius-inner': '8px',
+    '--radius-element': '12px',
+    '--radius-container': '18px',
+    '--radius-page': '24px',
+  },
+
+  // Local high-precision system stacks (zero Google Fonts)
+  typography: {
+    body: {
+      family: 'PingFang SC',
+      fallbacks:
+        '"Hiragino Sans GB", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans SC", sans-serif',
+    },
+    heading: {
+      family: 'PingFang SC',
+      fallbacks:
+        '"Hiragino Sans GB", "SF Pro Display", -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Noto Sans SC", sans-serif',
+    },
+    code: {
+      family: 'SF Mono',
+      fallbacks:
+        '"JetBrains Mono", ui-monospace, Menlo, Monaco, Consolas, monospace',
+    },
+  },
+
+  components: {
+    button: {
+      base: {
+        ':not(.astryx-button-group *, .astryx-input-group *)': {
+          borderRadius: 'var(--radius-full)',
+        },
+        letterSpacing: '-0.01em',
+      },
+      'variant:primary': {
+        ':hover': {
+          backgroundColor: 'light-dark(#764FD1, #DFD3F7)',
+          color: 'light-dark(#FAF8F5, #14101B)',
+        },
+      },
+      'size:lg': {
+        fontSize: '15px',
+        fontWeight: '600',
+        letterSpacing: '-0.01em',
+        ':not(:has(> span > span:only-child > svg))': {
+          paddingInline: '28px',
+        },
+      },
+      'size:md': {
+        fontSize: '14px',
+        fontWeight: '500',
+        ':not(:has(> span > span:only-child > svg))': {
+          paddingInline: '20px',
+        },
+      },
+      'size:sm': {
+        fontSize: '13.5px',
+        fontWeight: '500',
+        ':not(:has(> span > span:only-child > svg))': {
+          paddingInline: '16px',
+        },
+      },
+    },
+  },
+});

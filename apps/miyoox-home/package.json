@@ -4,9 +4,10 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "node scripts/sync-brand-assets.mjs && vite",
-    "build": "node scripts/sync-brand-assets.mjs && vite build",
-    "typecheck": "tsc -b --noEmit",
+    "build:theme": "astryx theme build src/themes/portalTheme.ts --out src/themes/portalTheme.css",
+    "dev": "pnpm build:theme && node scripts/sync-brand-assets.mjs && vite",
+    "build": "pnpm build:theme && node scripts/sync-brand-assets.mjs && vite build",
+    "typecheck": "pnpm build:theme && tsc -b --noEmit",
     "preview": "vite preview --host 127.0.0.1 --port 4175 --strictPort"
   },
   "dependencies": {

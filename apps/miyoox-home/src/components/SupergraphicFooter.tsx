@@ -1,10 +1,11 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {Button} from '@astryxdesign/core/Button';
-import {MiYooProvider} from '@zhoujieh/miyoo-design';
+import {Theme} from '@astryxdesign/core/theme';
 import {motion, useReducedMotion} from 'motion/react';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
 import {useRouter, type PortalRoute} from '../router/RouterContext';
+import {portalTheme} from '../themes/portal';
 
 interface ClosingLinkItem {
   label: LocalizedText;
@@ -116,7 +117,7 @@ export function SupergraphicFooter() {
               : 'Restrained, legible, verifiable. Explore all open-source code and design standards directly below.'}
           </p>
 
-          <MiYooProvider mode="dark">
+          <Theme theme={portalTheme} mode="dark">
             <nav
               className="closing-link-list"
               aria-label={isZh ? '主要入口' : 'Primary links'}>
@@ -149,7 +150,7 @@ export function SupergraphicFooter() {
                 );
               })}
             </nav>
-          </MiYooProvider>
+          </Theme>
         </motion.div>
       </div>
 

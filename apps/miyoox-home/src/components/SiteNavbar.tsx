@@ -2,8 +2,8 @@
 
 import {Button} from '@astryxdesign/core/Button';
 import {IconButton} from '@astryxdesign/core/IconButton';
+import {Theme} from '@astryxdesign/core/theme';
 import {MoonIcon, SunIcon} from '@heroicons/react/20/solid';
-import {MiYooProvider} from '@zhoujieh/miyoo-design';
 import {springSheet} from '@zhoujieh/miyoo-design/motion';
 import {
   motion,
@@ -20,6 +20,7 @@ import {
 } from 'react';
 import {useLocale} from '../i18n/LocaleContext';
 import {useRouter} from '../router/RouterContext';
+import {portalTheme} from '../themes/portal';
 import {useScrollNavigator} from './SmoothScrollProvider';
 
 interface SiteNavbarProps {
@@ -175,7 +176,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
           </a>
 
           {isBrandRoute ? (
-            <MiYooProvider mode={navControlsMode}>
+            <Theme theme={portalTheme} mode={navControlsMode}>
               <Button
                 href="/"
                 variant="ghost"
@@ -183,11 +184,11 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
                 label={isZh ? '返回首页' : 'Home'}
                 onClick={handleBrandClick}
               />
-            </MiYooProvider>
+            </Theme>
           ) : null}
         </div>
 
-        <MiYooProvider mode={navControlsMode}>
+        <Theme theme={portalTheme} mode={navControlsMode}>
           <div className="header-actions">
             <IconButton
               variant="ghost"
@@ -214,7 +215,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
               }
             />
           </div>
-        </MiYooProvider>
+        </Theme>
       </div>
     </motion.header>
   );

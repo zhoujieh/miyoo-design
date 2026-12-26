@@ -1,10 +1,11 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {Button} from '@astryxdesign/core/Button';
-import {MiYooProvider} from '@zhoujieh/miyoo-design';
+import {Theme} from '@astryxdesign/core/theme';
 import {useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
 import {MorphStatusLabel} from '@zhoujieh/miyoo-design/motion';
 import {useLocale} from '../../i18n/LocaleContext';
+import {portalTheme} from '../../themes/portal';
 
 const INSTALL_CMD = 'pnpm add @zhoujieh/miyoo-design';
 
@@ -215,7 +216,7 @@ export function DesignLab() {
 
       <div className="install-strip">
         <code className="install-strip-code">{INSTALL_CMD}</code>
-        <MiYooProvider mode="dark">
+        <Theme theme={portalTheme} mode="dark">
           <Button
             variant="secondary"
             size="sm"
@@ -236,7 +237,7 @@ export function DesignLab() {
               }
             />
           </Button>
-        </MiYooProvider>
+        </Theme>
       </div>
     </div>
   );
