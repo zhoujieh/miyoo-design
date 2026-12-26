@@ -1389,8 +1389,23 @@
       "aliases": []
     },
     {
+      "name": "component-zhoujieh-miyoo-design-crisp-icon",
+      "path": "components/zhoujieh-miyoo-design/crisp-icon",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-floating-portal",
+      "path": "components/zhoujieh-miyoo-design/floating-portal",
+      "aliases": []
+    },
+    {
       "name": "component-zhoujieh-miyoo-design-fluid-content",
       "path": "components/zhoujieh-miyoo-design/fluid-content",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-hover-popover-surface",
+      "path": "components/zhoujieh-miyoo-design/hover-popover-surface",
       "aliases": []
     },
     {
