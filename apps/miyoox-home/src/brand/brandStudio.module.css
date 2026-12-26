@@ -129,7 +129,7 @@
 .indexNav {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 8px;
+  gap: 8px 18px;
   justify-content: flex-start;
 }
 
@@ -137,6 +137,50 @@
   .indexNav {
     justify-content: flex-end;
   }
+}
+
+.indexLink {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--miyoo-ink-secondary);
+  text-decoration: none;
+  border: none;
+  transition: color 160ms ease;
+}
+
+.indexLink:hover {
+  color: var(--miyoo-iris-text);
+}
+
+.compactLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 6px;
+  margin: -2px -6px;
+  border: none;
+  border-radius: 6px;
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--miyoo-ink-primary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 160ms ease,
+    background-color 160ms ease;
+}
+
+.compactLink:hover {
+  color: var(--miyoo-iris-text);
+  background-color: light-dark(
+    rgba(34, 28, 38, 0.055),
+    rgba(247, 243, 238, 0.08)
+  );
+}
+
+.compactLinkMuted {
+  color: var(--miyoo-ink-secondary);
+  font-weight: 500;
 }
 
 /* --- Asymmetric Swiss Editorial Section (sticky left label + right content) --- */

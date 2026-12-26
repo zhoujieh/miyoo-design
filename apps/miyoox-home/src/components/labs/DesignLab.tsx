@@ -2,45 +2,30 @@
 
 import {Button} from '@astryxdesign/core/Button';
 import {Theme} from '@astryxdesign/core/theme';
-import {useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
 import {MorphStatusLabel} from '@zhoujieh/miyoo-design/motion';
+import {useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
 import {useLocale} from '../../i18n/LocaleContext';
 import {portalTheme} from '../../themes/portal';
 
 const INSTALL_CMD = 'pnpm add @zhoujieh/miyoo-design';
 
-function ThemeMicroUI({isZh}: {isZh: boolean}) {
+function ThemeMicroUI({
+  isZh,
+  skinLabel,
+  cardSubtitle,
+}: {
+  isZh: boolean;
+  skinLabel: string;
+  cardSubtitle: string;
+}) {
   return (
     <div className="split-comp-panel">
-      {/* Top Row: Mini Search Slot + 3 Tonal Swatch Dots */}
-      <div className="split-comp-top">
-        <div className="split-comp-search">
-          <svg
-            width="13"
-            height="13"
-            viewBox="0 0 16 16"
-            fill="none"
-            aria-hidden="true">
-            <circle
-              cx="7"
-              cy="7"
-              r="4.75"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            />
-            <path
-              d="M10.5 10.5L13.5 13.5"
-              stroke="currentColor"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-            />
-          </svg>
-          <span className="split-comp-search-text">
-            {isZh ? '搜索组件...' : 'Search components...'}
-          </span>
-          <kbd className="split-comp-kbd">⌘K</kbd>
-        </div>
-
+      {/* Product Skin Context Header (explicitly contrasts the two real products) */}
+      <div className="split-skin-bar">
+        <span className="split-skin-name">
+          <i className="split-skin-dot" aria-hidden="true" />
+          <span>{skinLabel}</span>
+        </span>
         <div className="split-comp-swatches" aria-hidden="true">
           <i className="split-swatch-primary" />
           <i className="split-swatch-focal" />
@@ -48,31 +33,55 @@ function ThemeMicroUI({isZh}: {isZh: boolean}) {
         </div>
       </div>
 
-      {/* Middle Row: 3-Segment Control + Typography Micro-Card */}
+      {/* Identical Shared Component Primitives — Search + Segmented + Card + Actions */}
+      <div className="split-comp-search">
+        <svg
+          width="13"
+          height="13"
+          viewBox="0 0 16 16"
+          fill="none"
+          aria-hidden="true">
+          <circle
+            cx="7"
+            cy="7"
+            r="4.75"
+            stroke="currentColor"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M10.5 10.5L13.5 13.5"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+          />
+        </svg>
+        <span className="split-comp-search-text">
+          {isZh ? '搜索组件或视图...' : 'Search components or views...'}
+        </span>
+        <kbd className="split-comp-kbd">⌘K</kbd>
+      </div>
+
       <div className="split-comp-segmented" aria-hidden="true">
-        <span data-active="true">Button</span>
-        <span>Dialog</span>
-        <span>Tabs</span>
+        <span data-active="true">{isZh ? '概览' : 'Overview'}</span>
+        <span>{isZh ? '令牌' : 'Tokens'}</span>
+        <span>{isZh ? '组件' : 'Parts'}</span>
       </div>
 
       <div className="split-comp-typo-card">
-        <span className="split-comp-typo-title">
-          {isZh ? '米由设计系统' : 'MiYoo Design System'}
-        </span>
+        <span className="split-comp-typo-title">{cardSubtitle}</span>
         <div className="split-comp-skel-stack" aria-hidden="true">
           <span className="split-comp-skel-lg" />
           <span className="split-comp-skel-sm" />
         </div>
       </div>
 
-      {/* Bottom Row: Paired Pill Buttons + Checkbox & Toggle Switch */}
       <div className="split-comp-bottom">
         <div className="split-comp-btn-pair">
           <span className="split-comp-btn-primary">
-            {isZh ? '确认应用' : 'Apply'}
+            {isZh ? '应用主题' : 'Apply'}
           </span>
           <span className="split-comp-btn-secondary">
-            {isZh ? '取消' : 'Cancel'}
+            {isZh ? '还原' : 'Reset'}
           </span>
         </div>
 
@@ -181,10 +190,28 @@ export function DesignLab() {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}>
         <div className="split-pane split-pane-miyoo">
-          <ThemeMicroUI isZh={isZh} />
+          <ThemeMicroUI
+            isZh={isZh}
+            skinLabel={isZh ? '米由相册 · 暖宣纸' : 'MiYoo Album · Warm Paper'}
+            cardSubtitle={
+              isZh
+                ? '同源组件 · 暖宣纸产品皮肤'
+                : 'Shared components · Warm paper skin'
+            }
+          />
         </div>
         <div className="split-pane split-pane-canvas" aria-hidden="true">
-          <ThemeMicroUI isZh={isZh} />
+          <ThemeMicroUI
+            isZh={isZh}
+            skinLabel={
+              isZh ? '米由设计 · 暗色工作台' : 'MiYoo Canvas · Dark Workbench'
+            }
+            cardSubtitle={
+              isZh
+                ? '同源组件 · 高密度暗色皮肤'
+                : 'Shared components · Compact dark skin'
+            }
+          />
         </div>
 
         <div
@@ -192,7 +219,7 @@ export function DesignLab() {
           role="slider"
           tabIndex={0}
           aria-label={
-            isZh ? '双主题对比分割线' : 'Dual-theme comparison divider'
+            isZh ? '双产品皮肤对比分割线' : 'Dual product theme divider'
           }
           aria-valuemin={12}
           aria-valuemax={88}

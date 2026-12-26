@@ -1,11 +1,8 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {Button} from '@astryxdesign/core/Button';
-import {Theme} from '@astryxdesign/core/theme';
 import {motion, useReducedMotion} from 'motion/react';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
 import {useRouter, type PortalRoute} from '../router/RouterContext';
-import {portalTheme} from '../themes/portal';
 
 interface ClosingLinkItem {
   label: LocalizedText;
@@ -117,40 +114,35 @@ export function SupergraphicFooter() {
               : 'Restrained, legible, verifiable. Explore all open-source code and design standards directly below.'}
           </p>
 
-          <Theme theme={portalTheme} mode="dark">
-            <nav
-              className="closing-link-list"
-              aria-label={isZh ? '主要入口' : 'Primary links'}>
-              {closingLinks.map(item => {
-                const labelText = pick(item.label);
-                const isInternal = Boolean(item.internalRoute);
-                return (
-                  <div key={item.href} className="closing-entry-row">
-                    <div className="closing-link-stack">
-                      <span className="closing-link-title">{labelText}</span>
-                      <span className="closing-link-host">{item.host}</span>
-                    </div>
-                    <Button
-                      href={item.href}
-                      target={isInternal ? undefined : '_blank'}
-                      rel={isInternal ? undefined : 'noopener noreferrer'}
-                      variant="secondary"
-                      size="sm"
-                      label={isZh ? '前往' : 'Open'}
-                      onClick={
-                        item.internalRoute
-                          ? event => {
-                              event.preventDefault();
-                              navigate(item.internalRoute!);
-                            }
-                          : undefined
-                      }
-                    />
-                  </div>
-                );
-              })}
-            </nav>
-          </Theme>
+          <nav
+            className="closing-link-list"
+            aria-label={isZh ? '主要入口' : 'Primary links'}>
+            {closingLinks.map(item => {
+              const labelText = pick(item.label);
+              const isInternal = Boolean(item.internalRoute);
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  target={isInternal ? undefined : '_blank'}
+                  rel={isInternal ? undefined : 'noopener noreferrer'}
+                  className="closing-entry-card"
+                  onClick={
+                    item.internalRoute
+                      ? event => {
+                          event.preventDefault();
+                          navigate(item.internalRoute!);
+                        }
+                      : undefined
+                  }>
+                  <span className="closing-link-stack">
+                    <span className="closing-link-title">{labelText}</span>
+                    <span className="closing-link-host">{item.host}</span>
+                  </span>
+                </a>
+              );
+            })}
+          </nav>
         </motion.div>
       </div>
 

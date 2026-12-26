@@ -11,8 +11,11 @@ import {
 } from '@zhoujieh/miyoo-design/motion';
 import {useLocale, type LocalizedText} from '../../i18n/LocaleContext';
 
+type MemoScenarioKind = 'expense' | 'gift' | 'routine';
+
 interface MemoExample {
   id: string;
+  kind: MemoScenarioKind;
   utterance: LocalizedText;
   type: LocalizedText;
   category: LocalizedText;
@@ -22,6 +25,10 @@ interface MemoExample {
   formatKind: 'plain' | 'thousands' | 'hour';
   metricLabel: LocalizedText;
   sharePct: number;
+  detailPrimaryLabel: LocalizedText;
+  detailPrimaryValue: LocalizedText;
+  detailSecondaryLabel: LocalizedText;
+  detailSecondaryValue: LocalizedText;
   scope: LocalizedText;
   syncedLabel: LocalizedText;
 }
@@ -29,6 +36,7 @@ interface MemoExample {
 const EXAMPLES: MemoExample[] = [
   {
     id: 'books',
+    kind: 'expense',
     utterance: {
       'zh-CN': '给娃买绘本 68',
       en: 'Picture books for kid ¥68',
@@ -41,42 +49,59 @@ const EXAMPLES: MemoExample[] = [
     formatKind: 'plain',
     metricLabel: {'zh-CN': '本月育儿预算占比', en: 'Monthly family budget'},
     sharePct: 32,
+    detailPrimaryLabel: {'zh-CN': '归类', en: 'Category'},
+    detailPrimaryValue: {'zh-CN': '自动归入育儿账本', en: 'Auto-filed'},
+    detailSecondaryLabel: {'zh-CN': '本月剩余', en: 'Remaining'},
+    detailSecondaryValue: {'zh-CN': '¥1,360', en: '¥1,360'},
     scope: {'zh-CN': '夫妻共享账本', en: 'Shared family ledger'},
     syncedLabel: {'zh-CN': '已同步双方', en: 'Synced'},
   },
   {
     id: 'redpacket',
+    kind: 'gift',
     utterance: {
       'zh-CN': '收到外婆满月红包 2000',
       en: 'Grandma gift envelope ¥2000',
     },
     type: {'zh-CN': '礼金', en: 'Gift'},
-    category: {'zh-CN': '孩子红包 · 亲友礼金', en: 'Baby · Gift Ledger'},
+    category: {'zh-CN': '孩子红包 · 亲友往来', en: 'Baby · Gift Ledger'},
     amount: 2000,
     amountPrefix: {'zh-CN': '+¥', en: '+¥'},
     amountSuffix: {'zh-CN': '', en: ''},
     formatKind: 'thousands',
-    metricLabel: {'zh-CN': '年度礼金台账进度', en: 'Annual gift ledger'},
+    metricLabel: {'zh-CN': '年度礼金台账', en: 'Annual gift ledger'},
     sharePct: 78,
+    detailPrimaryLabel: {'zh-CN': '亲友来源', en: 'From'},
+    detailPrimaryValue: {'zh-CN': '外婆 · 满月礼金', en: 'Grandma · Milestone'},
+    detailSecondaryLabel: {'zh-CN': '宝宝账户累计', en: 'Total saved'},
+    detailSecondaryValue: {'zh-CN': '¥12,800', en: '¥12,800'},
     scope: {'zh-CN': '孩子专属礼金簿', en: 'Baby gift ledger'},
     syncedLabel: {'zh-CN': '已归档同步', en: 'Archived'},
   },
   {
     id: 'checkup',
+    kind: 'routine',
     utterance: {
       'zh-CN': '周六上午儿保提醒',
       en: 'Sat morning checkup reminder',
     },
-    type: {'zh-CN': '提醒', en: 'Routine'},
-    category: {'zh-CN': '育儿日程 · 儿保', en: 'Family · Checkup'},
+    type: {'zh-CN': '日程', en: 'Routine'},
+    category: {'zh-CN': '育儿提醒 · 常规儿保', en: 'Family · Checkup'},
     amount: 9,
     amountPrefix: {'zh-CN': '周六 ', en: 'Sat '},
     amountSuffix: {'zh-CN': ':00', en: ':00'},
     formatKind: 'hour',
-    metricLabel: {'zh-CN': '本周家庭日程完成度', en: 'Weekly family routines'},
-    sharePct: 60,
+    metricLabel: {'zh-CN': '双人提醒', en: 'Dual alert'},
+    sharePct: 100,
+    detailPrimaryLabel: {'zh-CN': '提前提醒', en: 'Alert'},
+    detailPrimaryValue: {
+      'zh-CN': '周六 08:30 微信推送',
+      en: 'Sat 08:30 WeChat',
+    },
+    detailSecondaryLabel: {'zh-CN': '通知成员', en: 'Members'},
+    detailSecondaryValue: {'zh-CN': '爸爸 & 妈妈', en: 'Mom & Dad'},
     scope: {'zh-CN': '夫妻共享待办', en: 'Shared family tasks'},
-    syncedLabel: {'zh-CN': '已同步日历', en: 'Calendar synced'},
+    syncedLabel: {'zh-CN': '已同步日程', en: 'Synced'},
   },
 ];
 
@@ -97,7 +122,7 @@ export function MemoLab() {
 
   return (
     <div className="memo-lab-root">
-      {/* Top Soft Borderless Prompt Pills with SharedIndicator */}
+      {/* Top Soft Borderless Natural-Language Prompt Switcher */}
       <div
         className="memo-prompt-row"
         role="tablist"
@@ -130,13 +155,23 @@ export function MemoLab() {
         })}
       </div>
 
-      {/* Middle Conversation Stream + Structured Agent Receipt Panel */}
+      {/* WeChat Mini-Program Family Space Stream + Tailored Structured Card */}
       <div className="memo-stream-surface">
+        <div className="memo-wx-bar">
+          <span className="memo-wx-title">
+            {isZh ? '米由妙记 · 家庭空间' : 'MiYoo Memo · Family'}
+          </span>
+          <span className="memo-wx-status">
+            <i className="memo-wx-dot" aria-hidden="true" />
+            <span>{isZh ? '夫妻实时同步' : 'Couple synced'}</span>
+          </span>
+        </div>
+
         {/* Right-aligned User Natural-Language Speech Bubble */}
         <div className="memo-user-row">
           <div className="memo-user-bubble">
             <FluidContent
-              contentKey={`user-${current.id}-${isZh ? 'zh' : 'en'}`}
+              contentKey={`msg-${current.id}-${isZh ? 'zh' : 'en'}`}
               transition={springMorph}
               offset={4}
               animateHeight={false}>
@@ -145,9 +180,8 @@ export function MemoLab() {
           </div>
         </div>
 
-        {/* Left-aligned MiYoo Memo Agent Structured Receipt Card */}
+        {/* Left-aligned Structured Agent Card */}
         <div className="memo-receipt-card">
-          {/* Top Row: Type Pill + Category + Bold Monospace AnimatedNumber */}
           <div className="memo-receipt-head">
             <div className="memo-receipt-meta">
               <FluidContent
@@ -174,34 +208,54 @@ export function MemoLab() {
             </span>
           </div>
 
-          {/* Middle Row: Dynamic Spring Category Share / Progress Bar */}
-          <div className="memo-metric-block">
-            <div className="memo-metric-row">
-              <FluidContent
-                contentKey={`metric-${current.id}-${isZh ? 'zh' : 'en'}`}
-                transition={springMorph}
-                offset={3}
-                animateHeight={false}>
-                <span className="memo-metric-label">
-                  {pick(current.metricLabel)}
-                </span>
-              </FluidContent>
-              <span className="memo-metric-pct">
-                <AnimatedNumber value={current.sharePct} suffix="%" />
-              </span>
-            </div>
+          {/* Differentiated Scenario Block: Budget Bar vs Gift Archive vs Dual Schedule */}
+          <FluidContent
+            contentKey={`body-${current.id}-${isZh ? 'zh' : 'en'}`}
+            transition={springMorph}
+            offset={4}
+            animateHeight={false}>
+            {current.kind === 'expense' ? (
+              <div className="memo-metric-block">
+                <div className="memo-metric-row">
+                  <span className="memo-metric-label">
+                    {pick(current.metricLabel)}
+                  </span>
+                  <span className="memo-metric-pct">
+                    <AnimatedNumber value={current.sharePct} suffix="%" />
+                  </span>
+                </div>
+                <div className="memo-bar-track" aria-hidden="true">
+                  <motion.div
+                    className="memo-bar-fill"
+                    initial={false}
+                    animate={{width: `${current.sharePct}%`}}
+                    transition={springMorph}
+                  />
+                </div>
+              </div>
+            ) : (
+              <div className="memo-detail-grid">
+                <div className="memo-detail-cell">
+                  <span className="memo-detail-key">
+                    {pick(current.detailPrimaryLabel)}
+                  </span>
+                  <span className="memo-detail-val">
+                    {pick(current.detailPrimaryValue)}
+                  </span>
+                </div>
+                <div className="memo-detail-cell">
+                  <span className="memo-detail-key">
+                    {pick(current.detailSecondaryLabel)}
+                  </span>
+                  <span className="memo-detail-val">
+                    {pick(current.detailSecondaryValue)}
+                  </span>
+                </div>
+              </div>
+            )}
+          </FluidContent>
 
-            <div className="memo-bar-track" aria-hidden="true">
-              <motion.div
-                className="memo-bar-fill"
-                initial={false}
-                animate={{width: `${current.sharePct}%`}}
-                transition={springMorph}
-              />
-            </div>
-          </div>
-
-          {/* Bottom Row: Overlapping Couple Shared Avatars + Ledger Scope + Checkmark */}
+          {/* Bottom Row: Overlapping Couple Shared Avatars + Scope + Synced Badge */}
           <div className="memo-shared-footer">
             <div className="memo-shared-left">
               <svg

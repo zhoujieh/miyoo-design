@@ -128,13 +128,16 @@ function DesktopWorkRow({
         className="work-row-trigger roll-trigger"
         data-active={isActive}
         onClick={() => onSelect(index)}>
-        <span className="work-row-name roll-text">
-          <span className="roll-text-track">
-            <span>{title}</span>
-            <span className="roll-text-clone" aria-hidden="true">
-              {title}
+        <span className="work-row-copy">
+          <span className="work-row-name roll-text">
+            <span className="roll-text-track">
+              <span>{title}</span>
+              <span className="roll-text-clone" aria-hidden="true">
+                {title}
+              </span>
             </span>
           </span>
+          <span className="work-row-tagline">{pick(work.tagline)}</span>
         </span>
       </button>
 
@@ -414,6 +417,9 @@ function DesktopWorksStage() {
                     </div>
 
                     <div className="work-stage-caption">
+                      <h3 className="work-stage-headline">
+                        {pick(work.valueHeadline)}
+                      </h3>
                       <p className="work-stage-summary">{pick(work.summary)}</p>
                       {work.links.length > 0 ? (
                         <Theme theme={portalTheme} mode="dark">
@@ -439,7 +445,7 @@ function DesktopWorksStage() {
                                       : undefined
                                   }
                                   variant="secondary"
-                                  size="md"
+                                  size="sm"
                                   label={pick(link.label)}
                                 />
                               );
@@ -486,7 +492,12 @@ function MobileWorksStage() {
               whileInView={prefersReduced ? undefined : {opacity: 1, y: 0}}
               viewport={{once: true, amount: 0.14}}
               transition={springSheet}>
-              <h3 className="work-mobile-name">{pick(work.name)}</h3>
+              <div className="work-mobile-head">
+                <h3 className="work-mobile-name">{pick(work.name)}</h3>
+                <span className="work-mobile-tagline">
+                  {pick(work.tagline)}
+                </span>
+              </div>
 
               <div className="work-mobile-stage-shell">
                 <Spotlight size={260} />
@@ -494,6 +505,9 @@ function MobileWorksStage() {
               </div>
 
               <div className="work-mobile-caption">
+                <h4 className="work-mobile-headline">
+                  {pick(work.valueHeadline)}
+                </h4>
                 <p className="work-mobile-summary">{pick(work.summary)}</p>
                 {work.links.length > 0 ? (
                   <Theme theme={portalTheme} mode="dark">
@@ -515,7 +529,7 @@ function MobileWorksStage() {
                                 : undefined
                             }
                             variant="secondary"
-                            size="md"
+                            size="sm"
                             label={pick(link.label)}
                           />
                         );

@@ -12,10 +12,15 @@ export interface WorkLink {
 export interface WorkItem {
   id: WorkId;
   name: LocalizedText;
-  /** Standardized concise English title & brief used in the navbar dropdown in all locales. */
+  /** Concise positioning subtitle displayed under product name in the index. */
+  tagline: LocalizedText;
+  /** Plain-language core value statement displayed directly under the live stage. */
+  valueHeadline: LocalizedText;
+  /** Concise real-world scenario description. */
+  summary: LocalizedText;
+  /** Standardized concise English title & brief used in metadata/menus. */
   menuTitle: string;
   menuBrief: string;
-  summary: LocalizedText;
   links: WorkLink[];
 }
 
@@ -26,13 +31,21 @@ export const WORKS: WorkItem[] = [
       'zh-CN': '米由设计系统',
       en: 'MiYoo Design System',
     },
-    menuTitle: 'MiYoo Design System',
-    menuBrief: 'Open-source React 19 design system & brand hub',
+    tagline: {
+      'zh-CN': '多产品共享的开源设计系统',
+      en: 'Multi-brand React design system',
+    },
+    valueHeadline: {
+      'zh-CN': '一套组件与品牌真源，同时驱动风格迥异的多款产品',
+      en: 'One component & brand truth, powering distinct products',
+    },
     summary: {
       'zh-CN':
-        '基于 Astryx 0.7.28 与 React 19 的设计系统与品牌规范库，沉淀 200+ 可换肤组件、8 个工作台原语、5 个物理动效原语与双业务主题。',
-      en: 'Open-source React 19 design system and brand hub built on Astryx 0.7.28, shipping 200+ themeable components, 8 workbench primitives, 5 spring motion primitives, and dual product themes.',
+        '服务多端产品研发与品牌资产统一，涵盖 200+ 可换肤组件、工作台原语与物理动效体系。',
+      en: 'Built for multi-product teams needing 200+ themeable components, workbench primitives, and spring motion.',
     },
+    menuTitle: 'MiYoo Design System',
+    menuBrief: 'Open-source React 19 design system & brand hub',
     links: [
       {
         label: {'zh-CN': '组件库官网', en: 'Docs'},
@@ -54,13 +67,21 @@ export const WORKS: WorkItem[] = [
       'zh-CN': '米由设计',
       en: 'MiYoo Canvas',
     },
-    menuTitle: 'MiYoo Canvas',
-    menuBrief: 'Multi-board design canvas for AI coding',
+    tagline: {
+      'zh-CN': 'AI 编程实时设计画布',
+      en: 'Live design canvas for AI coding',
+    },
+    valueHeadline: {
+      'zh-CN': '把 AI 写的真实页面摆上画布，微调样式与批注直通代码',
+      en: 'Put AI-built pages on a live canvas to tune and annotate back to code',
+    },
     summary: {
       'zh-CN':
-        '面向 AI Coding 的通用设计展示画布（Orca 插件）。并排查看多端真实页面画板，按 V 点选元素实时改样式，按 C 就地留批注直发 Agent 修改。',
-      en: 'Universal design canvas for AI coding (Orca plugin). Inspect live multi-surface boards side by side, press V to tune element styles in real time, and press C to leave pinned notes directly for your Agent.',
+        '服务 AI 编程视觉走查场景，多端真页并排对照，按 V 实时调样式、按 C 贴批注直发 Agent 修改。',
+      en: 'An Orca canvas plugin for AI coding review — compare live screens side by side, press V to tweak styles, or C to send edits to your Agent.',
     },
+    menuTitle: 'MiYoo Canvas',
+    menuBrief: 'Multi-board design canvas for AI coding',
     links: [
       {
         label: {'zh-CN': 'GitHub', en: 'GitHub'},
@@ -74,13 +95,21 @@ export const WORKS: WorkItem[] = [
       'zh-CN': '米由相册',
       en: 'MiYoo Album',
     },
-    menuTitle: 'MiYoo Album',
-    menuBrief: 'Warm-paper photo app built on miyooTheme',
+    tagline: {
+      'zh-CN': '多端真实相册产品实践',
+      en: 'Real multi-device photo product',
+    },
+    valueHeadline: {
+      'zh-CN': '在高频日常相册里长期实战，打磨跨端一致的温润浏览体验',
+      en: 'Battle-tested daily inside a real desktop & mobile photo product',
+    },
     summary: {
       'zh-CN':
-        '基于米由设计系统暖宣纸主题与 React 19 逐步重构的相册产品，验证设计系统在真实高频移动与桌面体验中的长期演进。',
-      en: 'Photo experience progressively rebuilt on React 19 and the warm-paper miyooTheme, validating the design system across daily mobile and desktop workflows.',
+        '服务个人与家庭照片整理回看场景，以暖宣纸主题验证设计系统在移动与桌面高频交互下的长期演进。',
+      en: 'Serving everyday photo curation and recall, validating the warm-paper design system across desktop and mobile.',
     },
+    menuTitle: 'MiYoo Album',
+    menuBrief: 'Warm-paper photo app across desktop and mobile',
     links: [
       {
         label: {'zh-CN': '查看主题规范', en: 'Theme tokens'},
@@ -94,13 +123,21 @@ export const WORKS: WorkItem[] = [
       'zh-CN': '米由妙记',
       en: 'MiYoo Memo',
     },
-    menuTitle: 'MiYoo Memo',
-    menuBrief: 'Personal family finance & routine agent',
+    tagline: {
+      'zh-CN': '夫妻共享的家庭 AI 助手',
+      en: 'Shared family AI assistant',
+    },
+    valueHeadline: {
+      'zh-CN': '发一句大白话自动记账、管红包与排日程，夫妻实时共享',
+      en: 'One sentence logs shared expenses, red packets, and family plans',
+    },
     summary: {
       'zh-CN':
-        '面向家庭的个人管理 Agent，以微信小程序承载夫妻共享的自然语言记账、家庭收支、孩子红包礼金与家庭待办。',
-      en: 'Personal family management Agent delivered as a WeChat mini-program for shared natural-language bookkeeping, household budgets, baby gift ledgers, and routines.',
+        '以微信小程序服务日常家庭协作，聊天式记录收支、孩子礼金与育儿提醒，双方账本自动同步。',
+      en: 'A WeChat Mini-Program family agent turning casual messages into synced couple ledgers, kid gift records, and reminders.',
     },
+    menuTitle: 'MiYoo Memo',
+    menuBrief: 'Personal family finance & routine agent',
     links: [],
   },
 ];

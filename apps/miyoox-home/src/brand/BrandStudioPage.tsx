@@ -266,14 +266,13 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             className={css.indexNav}
             aria-label={isZh ? '品牌章节目录' : 'Brand sections'}>
             {SECTION_LINKS.map(link => (
-              <Button
+              <a
                 key={link.href}
                 href={link.href}
-                variant="ghost"
-                size="sm"
-                label={isZh ? link.zh : link.en}
-                onClick={event => handleAnchorClick(event, link.href)}
-              />
+                className={css.indexLink}
+                onClick={event => handleAnchorClick(event, link.href)}>
+                {isZh ? link.zh : link.en}
+              </a>
             ))}
           </nav>
         </div>
@@ -499,29 +498,27 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                         </div>
                       </div>
                       <div className={css.variantLinks}>
-                        <BrandDownloadButton
+                        <a
                           href={item.plum}
                           download={basename(item.plum)}
-                          label={
-                            item.reverse ? (isZh ? '梅墨' : 'Plum') : 'SVG'
-                          }
-                          variant="secondary"
-                        />
+                          className={css.compactLink}>
+                          {item.reverse ? (isZh ? '梅墨' : 'Plum') : 'SVG'}
+                        </a>
                         {item.reverse ? (
-                          <BrandDownloadButton
+                          <a
                             href={item.reverse}
                             download={basename(item.reverse)}
-                            label={isZh ? '反白' : 'White'}
-                            variant="ghost"
-                          />
+                            className={`${css.compactLink} ${css.compactLinkMuted}`}>
+                            {isZh ? '反白' : 'White'}
+                          </a>
                         ) : null}
                         {item.mono ? (
-                          <BrandDownloadButton
+                          <a
                             href={item.mono}
                             download={basename(item.mono)}
-                            label={isZh ? '单黑' : 'Mono'}
-                            variant="ghost"
-                          />
+                            className={`${css.compactLink} ${css.compactLinkMuted}`}>
+                            {isZh ? '单黑' : 'Mono'}
+                          </a>
                         ) : null}
                       </div>
                     </div>
@@ -696,21 +693,19 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     </div>
                     <div
                       className={css.variantLinks}
-                      style={{gap: 6, marginTop: 6}}>
-                      <BrandDownloadButton
+                      style={{gap: 8, marginTop: 4}}>
+                      <a
                         href={asset.svg}
                         download={basename(asset.svg)}
-                        label="SVG"
-                        variant="secondary"
-                        size="sm"
-                      />
-                      <BrandDownloadButton
+                        className={css.compactLink}>
+                        SVG
+                      </a>
+                      <a
                         href={asset.png}
                         download={basename(asset.png)}
-                        label="512"
-                        variant="ghost"
-                        size="sm"
-                      />
+                        className={`${css.compactLink} ${css.compactLinkMuted}`}>
+                        512
+                      </a>
                     </div>
                   </figcaption>
                 </figure>
@@ -774,12 +769,12 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     <div className={css.specimenTitle} style={{fontSize: 12.5}}>
                       {isZh ? item.titleZh : item.titleEn}
                     </div>
-                    <BrandDownloadButton
+                    <a
                       href={item.src}
                       download={item.filename}
-                      label={isZh ? '下载' : 'PNG'}
-                      variant="ghost"
-                    />
+                      className={`${css.compactLink} ${css.compactLinkMuted}`}>
+                      PNG
+                    </a>
                   </figcaption>
                 </figure>
               ))}
@@ -859,12 +854,12 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   <span className={css.specimenTitle} style={{fontSize: 12.5}}>
                     {isZh ? st.zh : st.en}
                   </span>
-                  <BrandDownloadButton
+                  <a
                     href={st.file}
                     download={st.name}
-                    label="WebP"
-                    variant="ghost"
-                  />
+                    className={`${css.compactLink} ${css.compactLinkMuted}`}>
+                    WebP
+                  </a>
                 </div>
               ))}
             </div>
@@ -885,21 +880,19 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   <span className={css.specimenTitle} style={{fontSize: 12.5}}>
                     {isZh ? item.titleZh : item.titleEn}
                   </span>
-                  <span className={css.variantLinks} style={{gap: 4}}>
-                    <BrandDownloadButton
+                  <span className={css.variantLinks} style={{gap: 8}}>
+                    <a
                       href={item.light}
                       download={basename(item.light)}
-                      label="L"
-                      variant="secondary"
-                      size="sm"
-                    />
-                    <BrandDownloadButton
+                      className={css.compactLink}>
+                      L
+                    </a>
+                    <a
                       href={item.dark}
                       download={basename(item.dark)}
-                      label="D"
-                      variant="ghost"
-                      size="sm"
-                    />
+                      className={`${css.compactLink} ${css.compactLinkMuted}`}>
+                      D
+                    </a>
                   </span>
                 </figcaption>
               </figure>
@@ -1056,12 +1049,12 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   <span className={css.dlCat}>{file.category}</span>
                   <span className={css.dlFile}>{file.label}</span>
                   <span className={css.dlMeta}>{file.meta}</span>
-                  <BrandDownloadButton
+                  <a
                     href={file.href}
                     download={basename(file.href)}
-                    label={isZh ? '下载' : 'Download'}
-                    variant="ghost"
-                  />
+                    className={css.compactLink}>
+                    {isZh ? '下载' : 'Download'}
+                  </a>
                 </div>
               ))}
             </div>

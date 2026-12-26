@@ -1,6 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {Button} from '@astryxdesign/core/Button';
 import {IconButton} from '@astryxdesign/core/IconButton';
 import {Theme} from '@astryxdesign/core/theme';
 import {MoonIcon, SunIcon} from '@heroicons/react/20/solid';
@@ -176,15 +175,9 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
           </a>
 
           {isBrandRoute ? (
-            <Theme theme={portalTheme} mode={navControlsMode}>
-              <Button
-                href="/"
-                variant="ghost"
-                size="sm"
-                label={isZh ? '返回首页' : 'Home'}
-                onClick={handleBrandClick}
-              />
-            </Theme>
+            <a href="/" className="navbar-back-home" onClick={handleBrandClick}>
+              {isZh ? '返回首页' : 'Home'}
+            </a>
           ) : null}
         </div>
 

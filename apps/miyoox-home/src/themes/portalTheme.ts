@@ -7,8 +7,8 @@
  *
  * Built via `astryx theme build src/themes/portalTheme.ts --out src/themes/portalTheme.css`.
  * Strictly decoupled from MiYoo Album's olive `miyooTheme`: pure Warm Paper (#F7F3EE),
- * Deep Plum Ink (#221C26), Obsidian Plum (#0B090F), and restrained Iris focus accent,
- * with generous pill button proportions calibrated for editorial headlines.
+ * Deep Plum Ink (#221C26), Obsidian Plum (#0B090F), restrained Iris focus accent,
+ * and crisp architectural button radii (10px lg / 8px md & sm, never full-pill 9999px).
  */
 
 import {defineTheme} from '@astryxdesign/core/theme';
@@ -19,13 +19,13 @@ export const portalTheme = defineTheme({
   extends: neutralTheme,
 
   tokens: {
-    // Master brand neutral plum & warm paper palette (zero green)
+    // Master brand neutral plum & warm paper palette (zero olive green)
     '--color-accent': 'light-dark(#221C26, #F7F3EE)',
     '--color-on-accent': 'light-dark(#F7F3EE, #14101B)',
     '--color-accent-muted':
-      'light-dark(rgba(34, 28, 38, 0.075), rgba(247, 243, 238, 0.12))',
+      'light-dark(rgba(34, 28, 38, 0.065), rgba(247, 243, 238, 0.09))',
     '--color-neutral':
-      'light-dark(rgba(34, 28, 38, 0.075), rgba(247, 243, 238, 0.12))',
+      'light-dark(rgba(34, 28, 38, 0.065), rgba(247, 243, 238, 0.09))',
 
     '--color-text-primary': 'light-dark(#221C26, #F7F3EE)',
     '--color-text-secondary': 'light-dark(#55495C, #C1B7C7)',
@@ -44,14 +44,14 @@ export const portalTheme = defineTheme({
     '--color-background-surface': 'light-dark(#FFFFFF, #1C1725)',
     '--color-background-card': 'light-dark(#F8F5F0, #251F33)',
 
-    // Editorial portal button scale (generous proportions for display typography)
-    '--size-element-lg': '50px',
-    '--size-element-md': '40px',
-    '--size-element-sm': '36px',
+    // Crisp architectural button scale
+    '--size-element-lg': '44px',
+    '--size-element-md': '38px',
+    '--size-element-sm': '34px',
 
-    '--radius-inner': '8px',
-    '--radius-element': '12px',
-    '--radius-container': '18px',
+    '--radius-inner': '6px',
+    '--radius-element': '8px',
+    '--radius-container': '16px',
     '--radius-page': '24px',
   },
 
@@ -77,9 +77,6 @@ export const portalTheme = defineTheme({
   components: {
     button: {
       base: {
-        ':not(.astryx-button-group *, .astryx-input-group *)': {
-          borderRadius: 'var(--radius-full)',
-        },
         letterSpacing: '-0.01em',
       },
       'variant:primary': {
@@ -89,25 +86,34 @@ export const portalTheme = defineTheme({
         },
       },
       'size:lg': {
-        fontSize: '15px',
+        fontSize: '14.5px',
         fontWeight: '600',
         letterSpacing: '-0.01em',
+        ':not(.astryx-button-group *, .astryx-input-group *)': {
+          borderRadius: '10px',
+        },
         ':not(:has(> span > span:only-child > svg))': {
-          paddingInline: '28px',
+          paddingInline: '22px',
         },
       },
       'size:md': {
         fontSize: '14px',
         fontWeight: '500',
+        ':not(.astryx-button-group *, .astryx-input-group *)': {
+          borderRadius: '8px',
+        },
         ':not(:has(> span > span:only-child > svg))': {
-          paddingInline: '20px',
+          paddingInline: '16px',
         },
       },
       'size:sm': {
         fontSize: '13.5px',
         fontWeight: '500',
+        ':not(.astryx-button-group *, .astryx-input-group *)': {
+          borderRadius: '8px',
+        },
         ':not(:has(> span > span:only-child > svg))': {
-          paddingInline: '16px',
+          paddingInline: '13px',
         },
       },
     },

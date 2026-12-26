@@ -36,10 +36,10 @@ const DEFAULT_PINS: PinItem[] = [
     id: 1,
     x: 68,
     y: 48,
-    label: {'zh-CN': '主按钮圆角', en: 'CTA radius'},
+    label: {'zh-CN': '间距微调', en: 'Spacing'},
     text: {
-      'zh-CN': '主按钮圆角收紧，层级更聚焦',
-      en: 'Tighten CTA radius for crisper focus',
+      'zh-CN': '「间距收紧 8px」直发 Agent 改代码',
+      en: '"Tighten spacing 8px" straight to Agent',
     },
     sent: false,
   },
@@ -47,24 +47,24 @@ const DEFAULT_PINS: PinItem[] = [
 
 const SAMPLE_PINS: Array<{label: LocalizedText; text: LocalizedText}> = [
   {
-    label: {'zh-CN': '卡片留白', en: 'Card padding'},
+    label: {'zh-CN': '留白收紧', en: 'Card padding'},
     text: {
-      'zh-CN': '卡片内边距略收，视觉重心更稳',
-      en: 'Tighten card padding to steady visual weight',
+      'zh-CN': '「卡片留白收紧 4px」直发 Agent 改代码',
+      en: '"Tighten card padding 4px" straight to Agent',
     },
   },
   {
     label: {'zh-CN': '色阶分层', en: 'Tonal depth'},
     text: {
-      'zh-CN': '纯靠色阶区分层级，保持零边框',
-      en: 'Separate layers purely with tonal steps',
+      'zh-CN': '「改用暖灰阶背景」直发 Agent 改代码',
+      en: '"Switch to warm tonal fill" straight to Agent',
     },
   },
   {
-    label: {'zh-CN': '主按钮圆角', en: 'CTA radius'},
+    label: {'zh-CN': '按钮圆角', en: 'Button radius'},
     text: {
-      'zh-CN': '对齐右侧详情画板的交互节拍',
-      en: 'Align rhythm with the detail artboard',
+      'zh-CN': '「按钮圆角统一 8px」直发 Agent 改代码',
+      en: '"Align button radius to 8px" straight to Agent',
     },
   },
 ];
@@ -115,7 +115,7 @@ export function CanvasLab() {
     Record<TargetId, {radius: number; padding: number}>
   >({
     card: {radius: 12, padding: 12},
-    button: {radius: 20, padding: 10},
+    button: {radius: 8, padding: 10},
   });
   const [pins, setPins] = useState<PinItem[]>(DEFAULT_PINS);
   const [activePinId, setActivePinId] = useState<number>(DEFAULT_PINS[0].id);
@@ -195,7 +195,7 @@ export function CanvasLab() {
       aria-label={isZh ? '米由设计交互实验台' : 'MiYoo Canvas interactive lab'}>
       <div className="canvas-infinite-surface" data-mode={mode}>
         <div className="canvas-artboards-deck">
-          {/* Primary Artboard */}
+          {/* Primary Desktop Artboard */}
           <div
             className="canvas-artboard-main"
             data-mode={mode}
@@ -207,7 +207,7 @@ export function CanvasLab() {
                 <i />
               </span>
               <span className="canvas-ab-title">
-                {isZh ? '首页画板' : 'Home'}
+                {isZh ? '桌面首页' : 'Desktop Home'}
               </span>
             </div>
 
@@ -266,7 +266,17 @@ export function CanvasLab() {
                     {isZh ? '发布更新' : 'Publish'}
                   </button>
                 </div>
-                <span className="canvas-ab-ghost-pill" aria-hidden="true" />
+
+                {mode === 'style' ? (
+                  <span className="canvas-sync-tag" aria-live="polite">
+                    <i className="canvas-sync-dot" aria-hidden="true" />
+                    {isZh
+                      ? `圆角 ${current.radius}px · 已同步样式`
+                      : `Radius ${current.radius}px · Synced`}
+                  </span>
+                ) : (
+                  <span className="canvas-ab-ghost-pill" aria-hidden="true" />
+                )}
               </div>
             </div>
 
@@ -282,12 +292,12 @@ export function CanvasLab() {
                         className="canvas-pin-node"
                         data-active={isPinActive}
                         data-sent={pin.sent}
-                        initial={{scale: 0.35, opacity: 0}}
-                        animate={{scale: 1, opacity: 1}}
-                        exit={{scale: 0.4, opacity: 0}}
-                        transition={springSnappy}
                         style={{left: `${pin.x}%`, top: `${pin.y}%`}}
-                        aria-label={pick(pin.text)}
+                        initial={{scale: 0, opacity: 0}}
+                        animate={{scale: 1, opacity: 1}}
+                        exit={{scale: 0.6, opacity: 0}}
+                        transition={springSnappy}
+                        aria-label={pick(pin.label)}
                         onClick={event => {
                           event.stopPropagation();
                           setActivePinId(pin.id);
@@ -301,7 +311,7 @@ export function CanvasLab() {
             </AnimatePresence>
           </div>
 
-          {/* Iris Bezier Connector between Primary & Secondary Artboards */}
+          {/* Iris Bezier Connector between Desktop & Mobile Artboards */}
           <svg
             className="canvas-flow-connector"
             viewBox="0 0 64 168"
@@ -328,7 +338,7 @@ export function CanvasLab() {
             ) : null}
           </svg>
 
-          {/* Secondary Detail Artboard / Floating Comment Bubble */}
+          {/* Secondary Mobile Artboard / Floating Comment Bubble */}
           <div className="canvas-right-slot">
             <div
               className="canvas-artboard-secondary"
@@ -340,7 +350,7 @@ export function CanvasLab() {
                   <i />
                 </span>
                 <span className="canvas-ab-title canvas-ab-title-dark">
-                  {isZh ? '详情页' : 'Detail'}
+                  {isZh ? '移动端详情' : 'Mobile Detail'}
                 </span>
               </div>
               <div className="canvas-sec-preview">
@@ -391,10 +401,10 @@ export function CanvasLab() {
                       label={
                         activePin.sent
                           ? isZh
-                            ? '已同步修改'
-                            : 'Synced edits'
+                            ? '已直发 Agent'
+                            : 'Sent to Agent'
                           : isZh
-                            ? '发送 Agent'
+                            ? '直发 Agent'
                             : 'Send to Agent'
                       }
                     />
@@ -412,8 +422,16 @@ export function CanvasLab() {
           aria-label={isZh ? '画布交互模式' : 'Canvas tool mode'}>
           {(
             [
-              {id: 'style', keycap: 'V', label: isZh ? '选择' : 'Select'},
-              {id: 'comment', keycap: 'C', label: isZh ? '批注' : 'Comment'},
+              {
+                id: 'style',
+                keycap: 'V',
+                label: isZh ? '调样式' : 'Style',
+              },
+              {
+                id: 'comment',
+                keycap: 'C',
+                label: isZh ? '贴批注' : 'Comment',
+              },
             ] as const
           ).map(item => {
             const isActive = mode === item.id;
