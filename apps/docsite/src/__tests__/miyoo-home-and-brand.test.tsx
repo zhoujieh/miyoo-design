@@ -57,7 +57,6 @@ vi.mock('next/link', async () => {
 });
 
 import {HomePage} from '../app/(site)/HomePage';
-import {BrandStudioPage} from '../app/(site)/brand/BrandStudioPage';
 import {LocaleScope} from '../components/LocaleProvider';
 import {MotionValue} from '../lib/motionRuntime';
 
@@ -65,10 +64,6 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const landingCssPath = resolve(
   __dirname,
   '../app/(site)/_landing/miyoo/miyooLanding.module.css',
-);
-const brandCssPath = resolve(
-  __dirname,
-  '../app/(site)/brand/brandStudio.module.css',
 );
 const homePagePath = resolve(__dirname, '../app/(site)/HomePage.tsx');
 
@@ -83,8 +78,8 @@ const ALL_EIGHT_PRIMITIVES = [
   'ToolCapsule',
 ] as const;
 
-describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
-  it('renders real MiYoo facts, dual production themes, all 8 exact primitives, peerDep version, and /brand portal in zh-CN with zero typos', () => {
+describe('MiYoo Softfocus kinetic homepage & external miyoox.com/brand links', () => {
+  it('renders real MiYoo facts, dual production themes, all 8 exact primitives, peerDep version, and external miyoox.com/brand portal links in zh-CN with zero typos', () => {
     const html = renderToStaticMarkup(
       <LocaleScope locale="zh-CN">
         <HomePage coreComponentCount={110} />
@@ -115,19 +110,15 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     for (const primitive of ALL_EIGHT_PRIMITIVES) {
       expect(html).toContain(primitive);
     }
-    expect(html).toContain('href="/brand"');
+    expect(html).toContain('href="https://miyoox.com/brand"');
+    expect(html).not.toContain('href="/brand"');
     expect(html).not.toContain('微购');
   });
 
-  it('renders English locale cleanly on homepage and /brand without untranslated 微柚相册 or typos', () => {
+  it('renders English locale cleanly on homepage without untranslated Chinese or typos', () => {
     const homeEn = renderToStaticMarkup(
       <LocaleScope locale="en">
         <HomePage coreComponentCount={110} />
-      </LocaleScope>,
-    );
-    const brandEn = renderToStaticMarkup(
-      <LocaleScope locale="en">
-        <BrandStudioPage />
       </LocaleScope>,
     );
 
@@ -137,43 +128,17 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     expect(homeEn).toContain('Single theme source');
     expect(homeEn).toContain('Brand &amp; theme ramp');
     expect(homeEn).toContain('Start your next release');
+    expect(homeEn).toContain('href="https://miyoox.com/brand"');
     expect(homeEn).not.toContain('Start soft');
     expect(homeEn).not.toContain('ship in focus');
     expect(homeEn).not.toContain('into focus');
     expect(homeEn).not.toContain('微柚相册');
     expect(homeEn).not.toContain('微购');
     expect(homeEn).not.toMatch(/[\u4e00-\u9fff]/);
-
-    expect(brandEn).toContain('Brand VI System v1.0 · Finalized');
-    expect(brandEn).toContain('MiYoo Album');
-    expect(brandEn).not.toContain('微柚相册');
-    expect(brandEn).not.toContain('微购');
-  });
-
-  it('renders standalone /brand studio with C1 lockups, +7% optical lift, Iris Balanced swatches, MiyooAvatar, and 24fps 3D stickers', () => {
-    const html = renderToStaticMarkup(
-      <LocaleScope locale="zh-CN">
-        <BrandStudioPage />
-      </LocaleScope>,
-    );
-
-    expect(html).toContain('品牌视觉规范 v1.0 · 定稿');
-    expect(html).toContain('/miyoo-mark.svg');
-    expect(html).toContain('/miyoo-lockup-zh.svg');
-    expect(html).toContain('/miyoo-lockup-en.svg');
-    expect(html).toContain('+7%');
-    expect(html).toContain('#764FD1');
-    expect(html).toContain('#B091E2');
-    expect(html).toContain('#F7F3EE');
-    expect(html).toContain('/brand/stickers/logo-buddy-01-ok.webp');
-    expect(html).toContain('/brand/stickers/logo-buddy-08-recharge.webp');
-    expect(html).toContain('/brand/3d/miyoo-logo-buddy.glb');
-    expect(html).not.toContain('微购');
   });
 
   it('enforces concentric radii (36/26/18/999px), seamless light/dark notches, bounded sticky, and reduced-motion fallbacks', () => {
     const landingCss = readFileSync(landingCssPath, 'utf8');
-    const brandCss = readFileSync(brandCssPath, 'utf8');
     const homeSource = readFileSync(homePagePath, 'utf8');
 
     // Unified concentric radius scale
@@ -181,21 +146,15 @@ describe('MiYoo Softfocus kinetic homepage & /brand studio', () => {
     expect(landingCss).toContain('border-radius: 26px;');
     expect(landingCss).toContain('border-radius: 18px;');
     expect(landingCss).toContain('border-radius: 999px;');
-    expect(brandCss).toContain('border-radius: 36px;');
-    expect(brandCss).toContain('border-radius: 26px;');
-    expect(brandCss).toContain('border-radius: 18px;');
-    expect(brandCss).toContain('border-radius: 999px;');
 
     // Seamless light (#F7F3EE) & dark (#110E15) notch fillets with 1px overlap
-    for (const cssText of [landingCss, brandCss]) {
-      expect(cssText).toContain('--miyoo-notch-bg');
-      expect(cssText).toContain('--miyoo-notch-clear');
-      expect(cssText).toContain('rgba(247, 243, 238, 0)');
-      expect(cssText).toContain('rgba(17, 14, 21, 0)');
-      expect(cssText).toContain('width: 21px;');
-      expect(cssText).toContain('@media (prefers-reduced-motion: reduce)');
-      expect(cssText).not.toMatch(/position:\s*fixed/);
-    }
+    expect(landingCss).toContain('--miyoo-notch-bg');
+    expect(landingCss).toContain('--miyoo-notch-clear');
+    expect(landingCss).toContain('rgba(247, 243, 238, 0)');
+    expect(landingCss).toContain('rgba(17, 14, 21, 0)');
+    expect(landingCss).toContain('width: 21px;');
+    expect(landingCss).toContain('@media (prefers-reduced-motion: reduce)');
+    expect(landingCss).not.toMatch(/position:\s*fixed/);
 
     // Bounded sticky scroll handoff (never position: fixed), overflow: 'clip' on showcaseOverlay, and stacking isolation
     expect(homeSource).not.toMatch(/position:\s*['"]fixed['"]/);

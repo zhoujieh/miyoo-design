@@ -115,14 +115,24 @@ const styles = stylex.create({
 });
 
 // Primary navigation links, shared by the desktop bar and the mobile drawer.
-const NAV_ITEMS = [
+const NAV_ITEMS: ReadonlyArray<{
+  key: string;
+  label: string;
+  href: string;
+  external?: boolean;
+}> = [
   {key: 'docs', label: 'Docs', href: '/docs/getting-started'},
   {key: 'components', label: 'Components', href: '/components'},
   {key: 'templates', label: 'Templates', href: '/templates'},
   {key: 'themes', label: 'Themes', href: '/themes'},
   {key: 'playground', label: 'Playground', href: '/playground'},
-  {key: 'brand', label: 'Brand', href: '/brand'},
-] as const;
+  {
+    key: 'brand',
+    label: 'Brand',
+    href: 'https://miyoox.com/brand',
+    external: true,
+  },
+];
 
 export function SharedTopNav() {
   const {t, locale} = useLocale();
@@ -241,9 +251,6 @@ export function SharedTopNav() {
     if (pathname.startsWith('/playground')) {
       return 'playground';
     }
-    if (pathname.startsWith('/brand')) {
-      return 'brand';
-    }
     return undefined;
   };
 
@@ -253,6 +260,9 @@ export function SharedTopNav() {
         key={item.key}
         label={t(item.label)}
         href={item.href}
+        as={item.external ? 'a' : undefined}
+        target={item.external ? '_blank' : undefined}
+        rel={item.external ? 'noopener noreferrer' : undefined}
         isSelected={getActiveItem() === item.key}
         onClick={onNavigate}
       />

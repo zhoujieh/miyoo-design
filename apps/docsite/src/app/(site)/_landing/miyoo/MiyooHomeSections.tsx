@@ -149,15 +149,16 @@ function ManifestoAndCapabilities({
       variant: 'templates' as const,
     },
     {
-      href: '/brand',
+      href: 'https://miyoox.com/brand',
+      external: true,
       tagZh: '品牌规范',
       tagEn: 'Brand System',
       titleZh: '字标、色盘与品牌资产',
       titleEn: 'Wordmarks, Palette & Assets',
       descZh:
-        '中英文独立字标轮廓、Iris Balanced 色阶、产品微插画与 3D 精灵全套归档于 /brand。',
+        '中英文独立字标轮廓、Iris Balanced 色阶、产品微插画与 3D 精灵全套归档于 miyoox.com/brand。',
       descEn:
-        'Independent CJK & Latin wordmarks, Iris Balanced tokens, product illustrations, and 3D buddy assets in /brand.',
+        'Independent CJK & Latin wordmarks, Iris Balanced tokens, product illustrations, and 3D buddy assets at miyoox.com/brand.',
       variant: 'brand' as const,
     },
   ];
@@ -235,335 +236,351 @@ function ManifestoAndCapabilities({
       </div>
 
       <div className={css.capabilityGrid}>
-        {cards.map(card => (
-          <Link
-            key={card.href}
-            href={card.href}
-            className={`${css.capabilityCard} ${css[`capabilityCard_${card.variant}`]}`}>
-            {/* Top-right seamless inverted-fillet concave notch with solid circular ↗ button */}
-            <div className={css.capabilityNotch} aria-hidden="true">
-              <span className={css.capabilityCircleBtn}>↗</span>
-            </div>
+        {cards.map(card => {
+          const isExternal = 'external' in card && card.external;
+          const cardClassName = `${css.capabilityCard} ${css[`capabilityCard_${card.variant}`]}`;
+          const cardInner = (
+            <>
+              {/* Top-right seamless inverted-fillet concave notch with solid circular ↗ button */}
+              <div className={css.capabilityNotch} aria-hidden="true">
+                <span className={css.capabilityCircleBtn}>↗</span>
+              </div>
 
-            <div className={css.capabilityTopRow}>
-              <span className={css.capabilityTag}>
-                {isZh ? card.tagZh : card.tagEn}
-              </span>
-            </div>
+              <div className={css.capabilityTopRow}>
+                <span className={css.capabilityTag}>
+                  {isZh ? card.tagZh : card.tagEn}
+                </span>
+              </div>
 
-            {/* Clean, context-specific visual centerpiece per capability */}
-            <div className={css.capabilityVisual} aria-hidden="true">
-              {card.variant === 'themes' && (
-                <div className={css.capVisualThemes}>
-                  <div className={css.capThemePair}>
-                    <div
-                      className={`${css.capThemeMiniCard} ${css.capThemeMiniOlive}`}>
-                      <div className={css.capThemeMiniTop}>
-                        <span className={css.capThemeMiniName}>
-                          <i
-                            className={css.capThemeMiniDot}
-                            style={{background: '#3E481D'}}
-                          />
-                          miyooTheme
-                        </span>
-                        <span className={css.capThemeMiniMode}>
-                          {isZh ? '暖宣' : 'Warm'}
-                        </span>
-                      </div>
-                      <div className={css.capThemeMiniBar} />
-                      <div className={css.capThemeMiniFoot}>
-                        <div className={css.capThemeMiniSwatches}>
-                          <i style={{background: '#3E481D'}} />
-                          <i style={{background: '#C0CBA9'}} />
-                          <i style={{background: '#F0F0E0'}} />
+              {/* Clean, context-specific visual centerpiece per capability */}
+              <div className={css.capabilityVisual} aria-hidden="true">
+                {card.variant === 'themes' && (
+                  <div className={css.capVisualThemes}>
+                    <div className={css.capThemePair}>
+                      <div
+                        className={`${css.capThemeMiniCard} ${css.capThemeMiniOlive}`}>
+                        <div className={css.capThemeMiniTop}>
+                          <span className={css.capThemeMiniName}>
+                            <i
+                              className={css.capThemeMiniDot}
+                              style={{background: '#3E481D'}}
+                            />
+                            miyooTheme
+                          </span>
+                          <span className={css.capThemeMiniMode}>
+                            {isZh ? '暖宣' : 'Warm'}
+                          </span>
                         </div>
-                        <span className={css.capThemeMiniBtnOlive}>
-                          {isZh ? '应用' : 'Apply'}
-                        </span>
+                        <div className={css.capThemeMiniBar} />
+                        <div className={css.capThemeMiniFoot}>
+                          <div className={css.capThemeMiniSwatches}>
+                            <i style={{background: '#3E481D'}} />
+                            <i style={{background: '#C0CBA9'}} />
+                            <i style={{background: '#F0F0E0'}} />
+                          </div>
+                          <span className={css.capThemeMiniBtnOlive}>
+                            {isZh ? '应用' : 'Apply'}
+                          </span>
+                        </div>
+                      </div>
+
+                      <div
+                        className={`${css.capThemeMiniCard} ${css.capThemeMiniCanvas}`}>
+                        <div className={css.capThemeMiniTop}>
+                          <span className={css.capThemeMiniName}>
+                            <i className={css.capThemeCanvasDot} />
+                            canvasTheme
+                          </span>
+                          <span className={css.capThemeMiniMode}>
+                            {isZh ? '中性' : 'Zinc'}
+                          </span>
+                        </div>
+                        <div className={css.capThemeMiniBar} />
+                        <div className={css.capThemeMiniFoot}>
+                          <div className={css.capThemeMiniSwatches}>
+                            <i style={{background: '#18181B'}} />
+                            <i style={{background: '#71717A'}} />
+                            <i style={{background: '#F4F4F5'}} />
+                          </div>
+                          <span className={css.capThemeMiniBtnCanvas}>
+                            {isZh ? '导出' : 'Export'}
+                          </span>
+                        </div>
                       </div>
                     </div>
-
-                    <div
-                      className={`${css.capThemeMiniCard} ${css.capThemeMiniCanvas}`}>
-                      <div className={css.capThemeMiniTop}>
-                        <span className={css.capThemeMiniName}>
-                          <i className={css.capThemeCanvasDot} />
-                          canvasTheme
-                        </span>
-                        <span className={css.capThemeMiniMode}>
-                          {isZh ? '中性' : 'Zinc'}
-                        </span>
-                      </div>
-                      <div className={css.capThemeMiniBar} />
-                      <div className={css.capThemeMiniFoot}>
-                        <div className={css.capThemeMiniSwatches}>
-                          <i style={{background: '#18181B'}} />
-                          <i style={{background: '#71717A'}} />
-                          <i style={{background: '#F4F4F5'}} />
-                        </div>
-                        <span className={css.capThemeMiniBtnCanvas}>
-                          {isZh ? '导出' : 'Export'}
-                        </span>
-                      </div>
-                    </div>
-                  </div>
-                  <div className={css.capThemeTokenPill}>
-                    <svg
-                      width="11"
-                      height="11"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg">
-                      <circle
-                        cx="8"
-                        cy="8"
-                        r="3.2"
-                        stroke="currentColor"
-                        strokeWidth="1.4"
-                      />
-                      <path
-                        d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6"
-                        stroke="currentColor"
-                        strokeWidth="1.3"
-                        strokeLinecap="round"
-                      />
-                    </svg>
-                    <span>light-dark()</span>
-                    <svg
-                      width="10"
-                      height="10"
-                      viewBox="0 0 16 16"
-                      fill="none"
-                      xmlns="http://www.w3.org/2000/svg">
-                      <path
-                        d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"
-                        fill="currentColor"
-                      />
-                    </svg>
-                  </div>
-                </div>
-              )}
-
-              {card.variant === 'components' && (
-                <div className={css.capVisualComponents}>
-                  <div className={css.capCompPanel}>
-                    <div className={css.capCompSearch}>
+                    <div className={css.capThemeTokenPill}>
                       <svg
-                        width="13"
-                        height="13"
+                        width="11"
+                        height="11"
                         viewBox="0 0 16 16"
                         fill="none"
                         xmlns="http://www.w3.org/2000/svg">
                         <circle
-                          cx="7"
-                          cy="7"
-                          r="4.75"
+                          cx="8"
+                          cy="8"
+                          r="3.2"
                           stroke="currentColor"
-                          strokeWidth="1.5"
+                          strokeWidth="1.4"
                         />
                         <path
-                          d="M10.5 10.5L13.5 13.5"
+                          d="M8 1.5V3M8 13V14.5M1.5 8H3M13 8H14.5M3.4 3.4L4.5 4.5M11.5 11.5L12.6 12.6M12.6 3.4L11.5 4.5M4.5 11.5L3.4 12.6"
                           stroke="currentColor"
-                          strokeWidth="1.5"
+                          strokeWidth="1.3"
                           strokeLinecap="round"
                         />
                       </svg>
-                      <span>
-                        {isZh ? '搜索组件...' : 'Search components...'}
-                      </span>
-                      <kbd>⌘K</kbd>
-                    </div>
-
-                    <div className={css.capCompSegmented}>
-                      <span data-active="true">Button</span>
-                      <span>Dialog</span>
-                      <span>Tabs</span>
-                    </div>
-
-                    <div className={css.capCompControls}>
-                      <div className={css.capCompButtons}>
-                        <span className={css.capCompBtnPrimary}>
-                          {isZh ? '确认' : 'Confirm'}
-                        </span>
-                        <span className={css.capCompBtnGhost}>
-                          {isZh ? '取消' : 'Cancel'}
-                        </span>
-                      </div>
-                      <div className={css.capCompToggles}>
-                        <span className={css.capCompCheck}>
-                          <svg
-                            width="10"
-                            height="10"
-                            viewBox="0 0 12 12"
-                            fill="none"
-                            xmlns="http://www.w3.org/2000/svg">
-                            <path
-                              d="M2.5 6.2L5 8.7L9.5 3.6"
-                              stroke="currentColor"
-                              strokeWidth="1.8"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        </span>
-                        <span className={css.capCompSwitch}>
-                          <i />
-                        </span>
-                      </div>
+                      <span>light-dark()</span>
+                      <svg
+                        width="10"
+                        height="10"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg">
+                        <path
+                          d="M13.2 9.8A5.6 5.6 0 0 1 6.2 2.8a5.6 5.6 0 1 0 7 7Z"
+                          fill="currentColor"
+                        />
+                      </svg>
                     </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {card.variant === 'templates' && (
-                <div className={css.capVisualWorkbench}>
-                  <div className={css.capWbShell}>
-                    <div className={css.capWbTopbar}>
-                      <div className={css.capWbDots}>
-                        <span />
-                        <span />
-                        <span />
-                      </div>
-                      <span className={css.capWbTitle}>PanelShell</span>
-                      <span className={css.capWbSeg}>
-                        <b data-active="true">{isZh ? '设计' : 'Design'}</b>
-                        <i>{isZh ? '代码' : 'Code'}</i>
-                      </span>
-                    </div>
-
-                    <div className={css.capWbBody}>
-                      <div className={css.capWbSidebar}>
-                        <span className={css.capWbSectionLabel}>
-                          {isZh ? '图层' : 'Layers'}
+                {card.variant === 'components' && (
+                  <div className={css.capVisualComponents}>
+                    <div className={css.capCompPanel}>
+                      <div className={css.capCompSearch}>
+                        <svg
+                          width="13"
+                          height="13"
+                          viewBox="0 0 16 16"
+                          fill="none"
+                          xmlns="http://www.w3.org/2000/svg">
+                          <circle
+                            cx="7"
+                            cy="7"
+                            r="4.75"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                          />
+                          <path
+                            d="M10.5 10.5L13.5 13.5"
+                            stroke="currentColor"
+                            strokeWidth="1.5"
+                            strokeLinecap="round"
+                          />
+                        </svg>
+                        <span>
+                          {isZh ? '搜索组件...' : 'Search components...'}
                         </span>
-                        <span className={css.capWbListRow} data-active="true">
-                          <i />
-                          <b />
-                        </span>
-                        <span className={css.capWbListRow}>
-                          <i />
-                          <b />
-                        </span>
-                        <span className={css.capWbListRow}>
-                          <i />
-                          <b />
-                        </span>
+                        <kbd>⌘K</kbd>
                       </div>
 
-                      <div className={css.capWbCanvas}>
-                        <div className={css.capWbArtboard}>
-                          <span className={css.capWbArtboardBar} />
-                          <span className={css.capWbArtboardSub} />
+                      <div className={css.capCompSegmented}>
+                        <span data-active="true">Button</span>
+                        <span>Dialog</span>
+                        <span>Tabs</span>
+                      </div>
+
+                      <div className={css.capCompControls}>
+                        <div className={css.capCompButtons}>
+                          <span className={css.capCompBtnPrimary}>
+                            {isZh ? '确认' : 'Confirm'}
+                          </span>
+                          <span className={css.capCompBtnGhost}>
+                            {isZh ? '取消' : 'Cancel'}
+                          </span>
                         </div>
-                        <div className={css.capWbCapsule}>
-                          <span data-active="true">
+                        <div className={css.capCompToggles}>
+                          <span className={css.capCompCheck}>
                             <svg
-                              width="11"
-                              height="11"
-                              viewBox="0 0 16 16"
+                              width="10"
+                              height="10"
+                              viewBox="0 0 12 12"
                               fill="none"
                               xmlns="http://www.w3.org/2000/svg">
                               <path
-                                d="M4 2.5L12.5 8L8.4 9.1L6.6 13.2L4 2.5Z"
-                                fill="currentColor"
-                              />
-                            </svg>
-                          </span>
-                          <span>
-                            <svg
-                              width="11"
-                              height="11"
-                              viewBox="0 0 16 16"
-                              fill="none"
-                              xmlns="http://www.w3.org/2000/svg">
-                              <rect
-                                x="3"
-                                y="3"
-                                width="10"
-                                height="10"
-                                rx="2"
+                                d="M2.5 6.2L5 8.7L9.5 3.6"
                                 stroke="currentColor"
-                                strokeWidth="1.5"
-                              />
-                            </svg>
-                          </span>
-                          <span>
-                            <svg
-                              width="11"
-                              height="11"
-                              viewBox="0 0 16 16"
-                              fill="none"
-                              xmlns="http://www.w3.org/2000/svg">
-                              <path
-                                d="M3.5 4H12.5M8 4V12.5"
-                                stroke="currentColor"
-                                strokeWidth="1.6"
+                                strokeWidth="1.8"
                                 strokeLinecap="round"
+                                strokeLinejoin="round"
                               />
                             </svg>
+                          </span>
+                          <span className={css.capCompSwitch}>
+                            <i />
                           </span>
                         </div>
                       </div>
                     </div>
                   </div>
-                </div>
-              )}
+                )}
 
-              {card.variant === 'brand' && (
-                <div className={css.capVisualBrand}>
-                  <div className={css.capBrandSpecimen}>
-                    <div className={css.capBrandWordmarkSlot}>
-                      <span
-                        className={`miyoo-brand-wordmark ${
-                          isZh
-                            ? 'miyoo-brand-wordmark-zh'
-                            : 'miyoo-brand-wordmark-en'
-                        } ${css.capBrandWordmarkMask}`}
+                {card.variant === 'templates' && (
+                  <div className={css.capVisualWorkbench}>
+                    <div className={css.capWbShell}>
+                      <div className={css.capWbTopbar}>
+                        <div className={css.capWbDots}>
+                          <span />
+                          <span />
+                          <span />
+                        </div>
+                        <span className={css.capWbTitle}>PanelShell</span>
+                        <span className={css.capWbSeg}>
+                          <b data-active="true">{isZh ? '设计' : 'Design'}</b>
+                          <i>{isZh ? '代码' : 'Code'}</i>
+                        </span>
+                      </div>
+
+                      <div className={css.capWbBody}>
+                        <div className={css.capWbSidebar}>
+                          <span className={css.capWbSectionLabel}>
+                            {isZh ? '图层' : 'Layers'}
+                          </span>
+                          <span className={css.capWbListRow} data-active="true">
+                            <i />
+                            <b />
+                          </span>
+                          <span className={css.capWbListRow}>
+                            <i />
+                            <b />
+                          </span>
+                          <span className={css.capWbListRow}>
+                            <i />
+                            <b />
+                          </span>
+                        </div>
+
+                        <div className={css.capWbCanvas}>
+                          <div className={css.capWbArtboard}>
+                            <span className={css.capWbArtboardBar} />
+                            <span className={css.capWbArtboardSub} />
+                          </div>
+                          <div className={css.capWbCapsule}>
+                            <span data-active="true">
+                              <svg
+                                width="11"
+                                height="11"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M4 2.5L12.5 8L8.4 9.1L6.6 13.2L4 2.5Z"
+                                  fill="currentColor"
+                                />
+                              </svg>
+                            </span>
+                            <span>
+                              <svg
+                                width="11"
+                                height="11"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <rect
+                                  x="3"
+                                  y="3"
+                                  width="10"
+                                  height="10"
+                                  rx="2"
+                                  stroke="currentColor"
+                                  strokeWidth="1.5"
+                                />
+                              </svg>
+                            </span>
+                            <span>
+                              <svg
+                                width="11"
+                                height="11"
+                                viewBox="0 0 16 16"
+                                fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path
+                                  d="M3.5 4H12.5M8 4V12.5"
+                                  stroke="currentColor"
+                                  strokeWidth="1.6"
+                                  strokeLinecap="round"
+                                />
+                              </svg>
+                            </span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {card.variant === 'brand' && (
+                  <div className={css.capVisualBrand}>
+                    <div className={css.capBrandSpecimen}>
+                      <div className={css.capBrandWordmarkSlot}>
+                        <span
+                          className={`miyoo-brand-wordmark ${
+                            isZh
+                              ? 'miyoo-brand-wordmark-zh'
+                              : 'miyoo-brand-wordmark-en'
+                          } ${css.capBrandWordmarkMask}`}
+                        />
+                      </div>
+                      <div className={css.capBrandDivider} />
+                      <div className={css.capBrandPaletteRow}>
+                        <span className={css.capBrandChip}>
+                          <i style={{background: '#764FD1'}} />
+                          <em>Iris</em>
+                        </span>
+                        <span className={css.capBrandChip}>
+                          <i style={{background: '#3E481D'}} />
+                          <em>Olive</em>
+                        </span>
+                        <span className={css.capBrandChip}>
+                          <i style={{background: '#302833'}} />
+                          <em>Plum</em>
+                        </span>
+                        <span className={css.capBrandChip}>
+                          <i style={{background: '#F7F3EE'}} />
+                          <em>Paper</em>
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className={css.capBrandBuddyTile}>
+                      <img
+                        src="/brand/stickers/logo-buddy-06-thinking.webp"
+                        alt=""
+                        className={css.capBrandBuddyImg}
                       />
-                    </div>
-                    <div className={css.capBrandDivider} />
-                    <div className={css.capBrandPaletteRow}>
-                      <span className={css.capBrandChip}>
-                        <i style={{background: '#764FD1'}} />
-                        <em>Iris</em>
-                      </span>
-                      <span className={css.capBrandChip}>
-                        <i style={{background: '#3E481D'}} />
-                        <em>Olive</em>
-                      </span>
-                      <span className={css.capBrandChip}>
-                        <i style={{background: '#302833'}} />
-                        <em>Plum</em>
-                      </span>
-                      <span className={css.capBrandChip}>
-                        <i style={{background: '#F7F3EE'}} />
-                        <em>Paper</em>
-                      </span>
+                      <span className={css.capBrandBuddyMeta}>3D · 24fps</span>
                     </div>
                   </div>
+                )}
+              </div>
 
-                  <div className={css.capBrandBuddyTile}>
-                    <img
-                      src="/brand/stickers/logo-buddy-06-thinking.webp"
-                      alt=""
-                      className={css.capBrandBuddyImg}
-                    />
-                    <span className={css.capBrandBuddyMeta}>3D · 24fps</span>
-                  </div>
-                </div>
-              )}
-            </div>
+              <div className={css.capabilityFooter}>
+                <h3 className={css.capabilityTitle}>
+                  {isZh ? card.titleZh : card.titleEn}
+                </h3>
+                <p className={css.capabilityDesc}>
+                  {isZh ? card.descZh : card.descEn}
+                </p>
+              </div>
+            </>
+          );
 
-            <div className={css.capabilityFooter}>
-              <h3 className={css.capabilityTitle}>
-                {isZh ? card.titleZh : card.titleEn}
-              </h3>
-              <p className={css.capabilityDesc}>
-                {isZh ? card.descZh : card.descEn}
-              </p>
-            </div>
-          </Link>
-        ))}
+          return isExternal ? (
+            <a
+              key={card.href}
+              href={card.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={cardClassName}>
+              {cardInner}
+            </a>
+          ) : (
+            <Link key={card.href} href={card.href} className={cardClassName}>
+              {cardInner}
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
@@ -1483,8 +1500,8 @@ function EditorialCollageSection() {
             </h3>
             <p>
               {isZh
-                ? '中英文独立字标、+7% 光学上提规则与 Iris Balanced 色盘统一归档在 /brand，与业务 UI 主题严格解耦。'
-                : 'Independent CJK & Latin wordmarks, +7% optical lift rules, and Iris Balanced tokens live in /brand — separate from product UI themes.'}
+                ? '中英文独立字标、+7% 光学上提规则与 Iris Balanced 色盘统一归档在 miyoox.com/brand，与业务 UI 主题严格解耦。'
+                : 'Independent CJK & Latin wordmarks, +7% optical lift rules, and Iris Balanced tokens live at miyoox.com/brand — separate from product UI themes.'}
             </p>
           </div>
         </div>
@@ -1699,9 +1716,16 @@ function ClosingFocusStage() {
             </span>
           </Link>
 
-          <Link href="/brand" className={css.closingBrandLink}>
-            {isZh ? '查看品牌规范 /brand' : 'Browse Brand Studio /brand'} →
-          </Link>
+          <a
+            href="https://miyoox.com/brand"
+            target="_blank"
+            rel="noopener noreferrer"
+            className={css.closingBrandLink}>
+            {isZh
+              ? '前往品牌中心 miyoox.com/brand'
+              : 'Browse Brand Hub · miyoox.com/brand'}{' '}
+            →
+          </a>
         </div>
       </div>
     </section>

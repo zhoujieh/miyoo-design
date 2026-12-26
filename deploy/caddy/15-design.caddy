@@ -29,6 +29,12 @@ design.miyoox.com {
 	@next_static path /_next/static/*
 	header @next_static Cache-Control "public, max-age=31536000, immutable"
 
+	# Redirect only the legacy /brand page to the master brand portal.
+	# Never match /brand/* so /brand/stickers/*, /brand/manifest.json, and
+	# /brand/kit/* static assets plus /mcp/brand continue serving 200 OK.
+	@legacy_brand path /brand /brand/
+	redir @legacy_brand https://miyoox.com/brand 301
+
 	reverse_proxy 127.0.0.1:3100 {
 		header_up Host {host}
 		header_up X-Real-IP {remote_host}

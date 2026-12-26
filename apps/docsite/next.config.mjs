@@ -152,6 +152,14 @@ const nextConfig = {
   // integration guides on the CLI Integrations and Writing docs pages.
   async redirects() {
     return [
+      // Brand hub moved to the master brand portal at miyoox.com/brand.
+      // Match exact /brand only (never /brand/:path*) so /brand/stickers/*,
+      // /brand/manifest.json, /brand/kit/*, and /mcp/brand remain 200 OK.
+      {
+        source: '/brand',
+        destination: 'https://miyoox.com/brand',
+        permanent: true,
+      },
       // Temporary: a later site version may give these guides pages again.
       ...Object.entries(docRedirects).map(([slug, destination]) => ({
         source: `/docs/${slug}`,
