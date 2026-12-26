@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" width="960" height="540" role="img" aria-label="MiYoo Design system cover">
+  <defs>
+    <pattern id="fine-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#e2e2de" stroke-width="0.9"/>
+    </pattern>
+  </defs>
+
+  <!-- Neutral drafting ground -->
+  <rect width="960" height="540" fill="#f2f2f0"/>
+  <rect width="960" height="540" fill="url(#fine-grid)"/>
+
+  <!-- Corner registration marks -->
+  <g stroke="#b6b6b1" stroke-width="1" fill="none">
+    <path d="M28 40 L28 28 L40 28"/>
+    <path d="M932 40 L932 28 L920 28"/>
+    <path d="M28 500 L28 512 L40 512"/>
+    <path d="M932 500 L932 512 L920 512"/>
+  </g>
+
+  <!-- Left panel: Typography scale ruler -->
+  <g>
+    <rect x="76" y="76" width="388" height="236" rx="12" fill="#ffffff" stroke="#d0d0cb" stroke-width="1.25"/>
+    <text x="108" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#787873" letter-spacing="0.8">TYPE SCALE / TOKENS</text>
+    <line x1="108" y1="122" x2="432" y2="122" stroke="#e5e5e0" stroke-width="1"/>
+    <text x="106" y="216" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="96" font-weight="600" fill="#181817" letter-spacing="-3">Aa</text>
+    <!-- Baseline & cap-height guide lines -->
+    <line x1="104" y1="146" x2="432" y2="146" stroke="#d4d4cf" stroke-width="0.9" stroke-dasharray="3 3"/>
+    <line x1="104" y1="216" x2="432" y2="216" stroke="#b8b8b2" stroke-width="0.9"/>
+    <!-- Type scale step bars -->
+    <g fill="#2b2b29">
+      <rect x="266" y="156" width="144" height="10" rx="2"/>
+      <rect x="266" y="176" width="108" height="8" rx="2" fill="#5b5b57"/>
+      <rect x="266" y="194" width="76" height="7" rx="2" fill="#9a9a94"/>
+    </g>
+    <rect x="108" y="246" width="324" height="10" rx="5" fill="#ecece8"/>
+    <rect x="108" y="246" width="196" height="10" rx="5" fill="#3a3a37"/>
+    <text x="108" y="284" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" fill="#6d6d68">Display 36 · Heading 20 · Body 14</text>
+  </g>
+
+  <!-- Right panel: Minimal oó geometric brand echo -->
+  <g>
+    <rect x="496" y="76" width="388" height="236" rx="12" fill="#1b1b19"/>
+    <!-- Subtle construction circle -->
+    <circle cx="690" cy="194" r="82" fill="none" stroke="#31312e" stroke-width="1" stroke-dasharray="3 4"/>
+    <!-- Left 'o' -->
+    <circle cx="642" cy="206" r="36" fill="none" stroke="#f5f5f2" stroke-width="15"/>
+    <!-- Right 'o' -->
+    <circle cx="738" cy="206" r="36" fill="none" stroke="#f5f5f2" stroke-width="15"/>
+    <!-- Parallel-sided centered acute slash above right 'o' -->
+    <polygon points="731,148 756,118 770,118 745,148" fill="#f5f5f2"/>
+    <text x="528" y="108" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#9a9a94" letter-spacing="0.8">MOTIF · GEOMETRY</text>
+  </g>
+
+  <!-- Bottom Left: Stepped Neutral Color Swatches -->
+  <g>
+    <text x="76" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#70706b" letter-spacing="0.8">NEUTRAL RAMP</text>
+    <rect x="76" y="374" width="60" height="84" rx="8" fill="#161615"/>
+    <rect x="142" y="374" width="60" height="84" rx="8" fill="#3a3a37"/>
+    <rect x="208" y="374" width="60" height="84" rx="8" fill="#6b6b66"/>
+    <rect x="274" y="374" width="60" height="84" rx="8" fill="#a2a29c"/>
+    <rect x="340" y="374" width="60" height="84" rx="8" fill="#d6d6d1"/>
+    <rect x="406" y="374" width="58" height="84" rx="8" fill="#ffffff" stroke="#d0d0cb" stroke-width="1"/>
+  </g>
+
+  <!-- Bottom Right: Component Capsule Slices -->
+  <g>
+    <text x="496" y="358" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" fill="#70706b" letter-spacing="0.8">COMPONENT PRIMITIVES</text>
+    <rect x="496" y="374" width="388" height="84" rx="12" fill="#ffffff" stroke="#d0d0cb" stroke-width="1.25"/>
+    <!-- Filled pill button -->
+    <rect x="524" y="398" width="104" height="36" rx="18" fill="#1b1b19"/>
+    <rect x="550" y="412" width="52" height="8" rx="4" fill="#f5f5f2"/>
+    <!-- Outlined pill button -->
+    <rect x="642" y="398" width="104" height="36" rx="18" fill="#fafaf9" stroke="#bdbdb7" stroke-width="1.25"/>
+    <rect x="668" y="412" width="52" height="8" rx="4" fill="#52524e"/>
+    <!-- Switch control -->
+    <rect x="762" y="401" width="56" height="30" rx="15" fill="#2b2b29"/>
+    <circle cx="803" cy="416" r="11" fill="#ffffff"/>
+    <!-- Small badge dot -->
+    <rect x="832" y="404" width="24" height="24" rx="12" fill="#e8e8e4" stroke="#d0d0cb" stroke-width="1"/>
+    <circle cx="844" cy="416" r="4" fill="#262624"/>
+  </g>
+</svg>
