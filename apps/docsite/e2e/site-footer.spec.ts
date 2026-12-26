@@ -39,6 +39,15 @@ async function checkChannels(page: Page) {
   ).toHaveAttribute('href', '/');
   await expect(footer.locator('a[href="/legal"]')).toBeVisible();
   await expect(
+    footer.getByRole('link', {name: '湘ICP备2026024787号-2'}),
+  ).toHaveAttribute('href', 'https://beian.miit.gov.cn/');
+  await expect(
+    footer.getByRole('link', {name: '湘公网安备43072602000277号'}),
+  ).toHaveAttribute(
+    'href',
+    `${'https://beian.mps.gov.cn/'}#/query/webSearch?code=43072602000277`,
+  );
+  await expect(
     footer.getByText(/©\d{4} (米由设计|MiYoo Design)/),
   ).toBeVisible();
 }

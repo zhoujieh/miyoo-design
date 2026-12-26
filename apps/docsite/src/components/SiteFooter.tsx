@@ -19,8 +19,24 @@ import {getBrandCopy} from '../lib/miyooBrand';
 import {GitHubLogo, XLogo, WeChatLogo, XiaohongshuLogo} from './logos';
 
 const MOBILE = '@media (max-width: 768px)';
+const MIIT_BEIAN_URL = 'https://beian.miit.gov.cn/';
+const ICP_NUMBER = '湘ICP备2026024787号-2';
+const MPS_CODE = '43072602000277';
+const MPS_NUMBER = `湘公网安备${MPS_CODE}号`;
+const MPS_BEIAN_URL = `${'https://beian.mps.gov.cn/'}#/query/webSearch?code=${MPS_CODE}`;
 
 const styles = stylex.create({
+  filingInline: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 5,
+  },
+  filingBadge: {
+    width: 14,
+    height: 15,
+    display: 'block',
+    flexShrink: 0,
+  },
   siteFooter: {
     // Match the section rhythm above (responsive); fall back off the home page.
     paddingTop:
@@ -84,6 +100,9 @@ const styles = stylex.create({
   },
   legalRow: {
     gap: {default: 'normal', [MOBILE]: 'var(--spacing-2)'},
+  },
+  legalLinksRow: {
+    justifyContent: {default: 'flex-start', [MOBILE]: 'center'},
   },
   navLinks: {
     // HStack gap={4}
@@ -216,9 +235,42 @@ function SocialLink({label, href, Icon}: (typeof SOCIAL_LINKS)[number]) {
 function LegalLinks() {
   const {locale} = useLocale();
   return (
-    <Link href="/legal" type="supporting" color="secondary" isStandalone>
-      {getBrandCopy(locale).legalNav}
-    </Link>
+    <>
+      <Link href="/legal" type="supporting" color="secondary" isStandalone>
+        {getBrandCopy(locale).legalNav}
+      </Link>
+      <Link
+        as="a"
+        href={MIIT_BEIAN_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        type="supporting"
+        color="secondary"
+        isStandalone>
+        {ICP_NUMBER}
+      </Link>
+      <Link
+        as="a"
+        href={MPS_BEIAN_URL}
+        target="_blank"
+        rel="noreferrer"
+        type="supporting"
+        color="secondary"
+        isStandalone>
+        <span {...stylex.props(styles.filingInline)}>
+          <Image
+            src="/images/mps-beian.png"
+            alt=""
+            width={14}
+            height={15}
+            unoptimized
+            aria-hidden="true"
+            {...stylex.props(styles.filingBadge)}
+          />
+          <span>{MPS_NUMBER}</span>
+        </span>
+      </Link>
+    </>
   );
 }
 
@@ -262,7 +314,12 @@ export function SiteFooter({year}: {year: number}) {
         <Divider />
 
         <Grid columns={2} align="center" xstyle={[styles.row, styles.legalRow]}>
-          <HStack gap={4} wrap="wrap" align="center" width="100%">
+          <HStack
+            gap={4}
+            wrap="wrap"
+            align="center"
+            width="100%"
+            xstyle={styles.legalLinksRow}>
             <LegalLinks />
           </HStack>
           <Text
