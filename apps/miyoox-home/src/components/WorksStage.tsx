@@ -23,6 +23,7 @@ import {AlbumLab} from './labs/AlbumLab';
 import {CanvasLab} from './labs/CanvasLab';
 import {DesignLab} from './labs/DesignLab';
 import {MemoLab} from './labs/MemoLab';
+import {DarkVeil} from './oss/DarkVeil';
 import {Spotlight} from './oss/Spotlight';
 import {TransitionPanel} from './oss/TransitionPanel';
 import {useScrollNavigator} from './SmoothScrollProvider';
@@ -358,6 +359,23 @@ function DesktopWorksStage() {
       className="works-track-section band-works"
       aria-labelledby="works-heading">
       <div ref={stickyViewportRef} className="works-sticky-viewport">
+        <div className="works-veil-layer" aria-hidden="true">
+          <DarkVeil
+            color="#764FD1"
+            opacity={0.42}
+            brightness={0.62}
+            glow={0.34}
+            sheen={0.22}
+            speed={0.28}
+            scale={1.15}
+            fade={0.35}
+            grain={0.025}
+            mouseInteraction
+            mouseStrength={0.55}
+            dpr={1.25}
+          />
+        </div>
+
         <div className="works-sticky-inner">
           <div className="section-head works-section-head">
             <h2 id="works-heading" className="section-title">
@@ -473,9 +491,25 @@ function MobileWorksStage() {
   return (
     <section
       id="works"
-      className="band-works section-border-bottom"
+      className="works-mobile-section band-works section-border-bottom"
       aria-labelledby="works-heading">
-      <div className="editorial-section">
+      <div className="works-veil-layer" aria-hidden="true">
+        <DarkVeil
+          color="#764FD1"
+          opacity={0.42}
+          brightness={0.62}
+          glow={0.34}
+          sheen={0.22}
+          speed={0.28}
+          scale={1.15}
+          fade={0.35}
+          grain={0.025}
+          mouseInteraction={false}
+          dpr={1.25}
+        />
+      </div>
+
+      <div className="editorial-section works-mobile-inner">
         <div className="section-head">
           <h2 id="works-heading" className="section-title">
             {isZh ? '产品' : 'Products'}

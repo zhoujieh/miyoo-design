@@ -12,16 +12,18 @@ const INSTALL_CMD = 'pnpm add @zhoujieh/miyoo-design';
 function ThemeMicroUI({
   isZh,
   skinLabel,
+  skinAlign = 'left',
   cardSubtitle,
 }: {
   isZh: boolean;
   skinLabel: string;
+  skinAlign?: 'left' | 'right';
   cardSubtitle: string;
 }) {
   return (
     <div className="split-comp-panel">
-      {/* Product Skin Context Header (explicitly contrasts the two real products) */}
-      <div className="split-skin-bar">
+      {/* Product Skin Context Header — left skin on top-left, right skin on top-right so both stay visible at 50% split */}
+      <div className="split-skin-bar" data-align={skinAlign}>
         <span className="split-skin-name">
           <i className="split-skin-dot" aria-hidden="true" />
           <span>{skinLabel}</span>
@@ -192,6 +194,7 @@ export function DesignLab() {
         <div className="split-pane split-pane-miyoo">
           <ThemeMicroUI
             isZh={isZh}
+            skinAlign="left"
             skinLabel={isZh ? '米由相册 · 暖宣纸' : 'MiYoo Album · Warm Paper'}
             cardSubtitle={
               isZh
@@ -203,6 +206,7 @@ export function DesignLab() {
         <div className="split-pane split-pane-canvas" aria-hidden="true">
           <ThemeMicroUI
             isZh={isZh}
+            skinAlign="right"
             skinLabel={
               isZh ? '米由设计 · 暗色工作台' : 'MiYoo Canvas · Dark Workbench'
             }

@@ -152,19 +152,20 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
   const navControlsMode = isDark || overDark ? 'dark' : 'light';
 
   return (
-    <motion.header
+    <header
       className="site-header-outer"
       data-frosted={frosted}
       data-hidden={!visible}
-      data-over-dark={overDark}
-      initial={false}
-      animate={
-        visible
-          ? {y: '0%', opacity: 1}
-          : {y: prefersReduced ? '0%' : '-100%', opacity: 0}
-      }
-      transition={prefersReduced ? {duration: 0} : springSheet}>
-      <div className="site-header-bar">
+      data-over-dark={overDark}>
+      <motion.div
+        className="site-header-bar"
+        initial={false}
+        animate={
+          visible
+            ? {y: '0%', opacity: 1}
+            : {y: prefersReduced ? '0%' : '-100%', opacity: 0}
+        }
+        transition={prefersReduced ? {duration: 0} : springSheet}>
         <div className="navbar-brand-group">
           <a
             href={isBrandRoute ? '/' : '#top'}
@@ -209,7 +210,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
             />
           </div>
         </Theme>
-      </div>
-    </motion.header>
+      </motion.div>
+    </header>
   );
 }

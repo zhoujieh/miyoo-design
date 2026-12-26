@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+import {ArrowRightIcon} from '@heroicons/react/20/solid';
 import {motion, useReducedMotion} from 'motion/react';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
 import {useRouter, type PortalRoute} from '../router/RouterContext';
@@ -126,7 +127,7 @@ export function SupergraphicFooter() {
                   href={item.href}
                   target={isInternal ? undefined : '_blank'}
                   rel={isInternal ? undefined : 'noopener noreferrer'}
-                  className="closing-entry-card"
+                  className="closing-entry-card closing-big-link"
                   onClick={
                     item.internalRoute
                       ? event => {
@@ -138,6 +139,9 @@ export function SupergraphicFooter() {
                   <span className="closing-link-stack">
                     <span className="closing-link-title">{labelText}</span>
                     <span className="closing-link-host">{item.host}</span>
+                  </span>
+                  <span className="closing-link-arrow" aria-hidden="true">
+                    <ArrowRightIcon width={18} height={18} />
                   </span>
                 </a>
               );

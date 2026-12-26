@@ -209,15 +209,7 @@ export default function App({isDark, onToggleTheme}: AppProps) {
       {/* Subtle inline film-grain surface texture (0.024 opacity, zero extra color) */}
       <div className="film-grain-overlay" aria-hidden="true" />
 
-      {/* Subtle viewport optical depth-of-field progressive blur bands */}
-      <div className="viewport-blur-top" aria-hidden="true">
-        <ProgressiveBlur
-          direction="top"
-          blurLayers={6}
-          blurIntensity={0.28}
-          style={{width: '100%', height: '100%'}}
-        />
-      </div>
+      {/* Subtle bottom viewport optical depth-of-field progressive blur band */}
       <motion.div
         className="viewport-blur-bottom"
         style={{opacity: bottomBlurOpacity}}
