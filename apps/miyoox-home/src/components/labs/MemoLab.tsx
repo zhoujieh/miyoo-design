@@ -6,61 +6,84 @@ import {
   FluidContent,
   springMorph,
 } from '@zhoujieh/miyoo-design/motion';
+import {useLocale, type LocalizedText} from '../../i18n/LocaleContext';
 
 interface MemoExample {
   id: string;
-  utterance: string;
-  type: '支出' | '礼金收入' | '家庭待办';
-  category: string;
+  utterance: LocalizedText;
+  type: LocalizedText;
+  category: LocalizedText;
   amount: number;
-  amountPrefix: string;
-  amountSuffix: string;
-  scope: string;
-  note: string;
-  schedule: string;
+  amountPrefix: LocalizedText;
+  amountSuffix: LocalizedText;
+  scope: LocalizedText;
+  note: LocalizedText;
+  schedule: LocalizedText;
 }
 
 const EXAMPLES: MemoExample[] = [
   {
     id: 'books',
-    utterance: '给娃买绘本 68',
-    type: '支出',
-    category: '育儿 · 图书绘本',
+    utterance: {
+      'zh-CN': '给娃买绘本 68',
+      en: 'Picture books for kid ¥68',
+    },
+    type: {'zh-CN': '支出', en: 'Expense'},
+    category: {'zh-CN': '育儿 · 图书绘本', en: 'Family · Books'},
     amount: 68,
-    amountPrefix: '-¥',
-    amountSuffix: '',
-    scope: '夫妻共享账本',
-    note: '自动归入本月育儿支出并同步给另一半',
-    schedule: '已记入今日家庭收支',
+    amountPrefix: {'zh-CN': '-¥', en: '-¥'},
+    amountSuffix: {'zh-CN': '', en: ''},
+    scope: {'zh-CN': '夫妻共享账本', en: 'Shared family ledger'},
+    note: {
+      'zh-CN': '自动归入本月育儿支出并同步给另一半',
+      en: 'Categorized under monthly family spend and synced to your partner',
+    },
+    schedule: {'zh-CN': '已记入今日家庭收支', en: 'Logged to daily expenses'},
   },
   {
     id: 'redpacket',
-    utterance: '收到外婆满月红包 2000',
-    type: '礼金收入',
-    category: '孩子红包 · 亲友礼金',
+    utterance: {
+      'zh-CN': '收到外婆满月红包 2000',
+      en: 'Grandma gift envelope ¥2000',
+    },
+    type: {'zh-CN': '礼金收入', en: 'Gift'},
+    category: {'zh-CN': '孩子红包 · 亲友礼金', en: 'Baby · Gift Ledger'},
     amount: 2000,
-    amountPrefix: '+¥',
-    amountSuffix: '',
-    scope: '孩子专属礼金簿',
-    note: '记录来往人情来源「外婆」，便于后续回礼查询',
-    schedule: '已归档至礼金台账',
+    amountPrefix: {'zh-CN': '+¥', en: '+¥'},
+    amountSuffix: {'zh-CN': '', en: ''},
+    scope: {'zh-CN': '孩子专属礼金簿', en: 'Baby gift ledger'},
+    note: {
+      'zh-CN': '记录来往人情来源「外婆」，便于后续回礼查询',
+      en: 'Tagged gift giver "Grandma" for future reciprocal tracking',
+    },
+    schedule: {'zh-CN': '已归档至礼金台账', en: 'Archived to gift book'},
   },
   {
     id: 'checkup',
-    utterance: '周六上午儿保提醒',
-    type: '家庭待办',
-    category: '育儿日程 · 提醒',
+    utterance: {
+      'zh-CN': '周六上午儿保提醒',
+      en: 'Sat morning checkup reminder',
+    },
+    type: {'zh-CN': '家庭待办', en: 'Routine'},
+    category: {'zh-CN': '育儿日程 · 提醒', en: 'Family · Reminder'},
     amount: 9,
-    amountPrefix: '周六 ',
-    amountSuffix: ':00',
-    scope: '夫妻共享待办',
-    note: '自动创建双人共享日程，提前 1 小时微信提醒',
-    schedule: '待完成 · 已同步日历',
+    amountPrefix: {'zh-CN': '周六 ', en: 'Sat '},
+    amountSuffix: {'zh-CN': ':00', en: ':00'},
+    scope: {'zh-CN': '夫妻共享待办', en: 'Shared family tasks'},
+    note: {
+      'zh-CN': '自动创建双人共享日程，提前 1 小时微信提醒',
+      en: 'Created a shared calendar event with a 1-hour WeChat reminder',
+    },
+    schedule: {
+      'zh-CN': '待完成 · 已同步日历',
+      en: 'Scheduled · Calendar synced',
+    },
   },
 ];
 
 export function MemoLab() {
   const [selectedId, setSelectedId] = useState<string>(EXAMPLES[0].id);
+  const {isZh, pick} = useLocale();
   const current = EXAMPLES.find(item => item.id === selectedId) ?? EXAMPLES[0];
 
   return (
@@ -68,7 +91,7 @@ export function MemoLab() {
       <div
         className="memo-prompt-row"
         role="group"
-        aria-label="自然语言输入例句">
+        aria-label={isZh ? '自然语言输入例句' : 'Natural-language examples'}>
         {EXAMPLES.map(item => (
           <button
             key={item.id}
@@ -76,7 +99,7 @@ export function MemoLab() {
             className="memo-prompt-btn"
             data-active={item.id === selectedId}
             onClick={() => setSelectedId(item.id)}>
-            「{item.utterance}」
+            {isZh ? `「${pick(item.utterance)}」` : `"${pick(item.utterance)}"`}
           </button>
         ))}
       </div>
@@ -93,7 +116,7 @@ export function MemoLab() {
           }}>
           <div style={{minWidth: 0, flex: 1}}>
             <FluidContent
-              contentKey={current.id}
+              contentKey={`${current.id}-${isZh ? 'zh' : 'en'}`}
               transition={springMorph}
               offset={4}
               animateHeight={false}>
@@ -106,10 +129,10 @@ export function MemoLab() {
                     color: 'var(--iris-text)',
                     flexShrink: 0,
                   }}>
-                  {current.type}
+                  {pick(current.type)}
                 </span>
                 <span style={{fontSize: 13, fontWeight: 700}}>
-                  {current.category}
+                  {pick(current.category)}
                 </span>
               </div>
             </FluidContent>
@@ -124,14 +147,14 @@ export function MemoLab() {
             }}>
             <AnimatedNumber
               value={current.amount}
-              prefix={current.amountPrefix}
-              suffix={current.amountSuffix}
+              prefix={pick(current.amountPrefix)}
+              suffix={pick(current.amountSuffix)}
             />
           </span>
         </div>
 
         <FluidContent
-          contentKey={current.id}
+          contentKey={`${current.id}-${isZh ? 'zh' : 'en'}`}
           transition={springMorph}
           offset={6}>
           <div style={{display: 'flex', flexDirection: 'column', gap: 8}}>
@@ -143,9 +166,9 @@ export function MemoLab() {
                 fontWeight: 300,
                 color: 'var(--ink-secondary)',
               }}>
-              <span>归属账本</span>
+              <span>{isZh ? '归属账本' : 'Ledger'}</span>
               <span style={{color: 'var(--ink-primary)', fontWeight: 600}}>
-                {current.scope}
+                {pick(current.scope)}
               </span>
             </div>
             <div
@@ -156,9 +179,9 @@ export function MemoLab() {
                 fontWeight: 300,
                 color: 'var(--ink-secondary)',
               }}>
-              <span>处理状态</span>
+              <span>{isZh ? '处理状态' : 'Status'}</span>
               <span style={{fontFamily: 'var(--font-mono)', fontSize: 12}}>
-                {current.schedule}
+                {pick(current.schedule)}
               </span>
             </div>
             <p
@@ -168,7 +191,7 @@ export function MemoLab() {
                 fontWeight: 300,
                 color: 'var(--ink-muted)',
               }}>
-              {current.note}
+              {pick(current.note)}
             </p>
           </div>
         </FluidContent>

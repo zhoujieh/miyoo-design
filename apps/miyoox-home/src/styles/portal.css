@@ -6,27 +6,34 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  /* 90% Warm Paper Monochromatic Ramp (Subtle Band Luminance Shifts) */
+  /* 90% Warm Paper & Alternating Deep Plum Rhythm (Strict MiYoo Brand Tokens) */
   --surface-base: #f7f3ee;
   --band-hero: #f7f3ee;
-  --band-works: #f1ece4;
-  --band-arch: #faf7f2;
-  --band-closing: #f7f3ee;
+  --band-works: #17131d;
+  --band-arch: #f7f3ee;
+  --band-closing: #131018;
 
   --surface-active: #e9e2d8;
-  --surface-recessed: #ece6df;
-  --surface-stage: #ece6df;
+  --surface-recessed: #eae3d8;
+  --surface-stage: #eae3d8;
   --surface-panel: #f8f5f0;
   --surface-slot: #eee9e1;
   --surface-pill-btn: #eae4dc;
   --surface-lifted: #ffffff;
   --canvas-card-selected: #f3ecfc;
-  --surface-capsule: rgba(250, 247, 242, 0.82);
-  --surface-popover: rgba(250, 247, 242, 0.95);
-  --nav-pill-bg: rgba(48, 40, 51, 0.065);
+
+  /* Elevated Overlay Tokens (Floating Capsule & Popover — Crisp Separation) */
+  --surface-overlay: rgba(255, 255, 255, 0.96);
+  --overlay-border: rgba(34, 28, 38, 0.14);
+  --overlay-top-edge: rgba(255, 255, 255, 0.96);
+  --overlay-shadow:
+    0 16px 40px -10px rgba(34, 28, 38, 0.16),
+    0 4px 12px -2px rgba(34, 28, 38, 0.08);
+  --overlay-hover: #f2ece4;
+  --nav-pill-bg: rgba(34, 28, 38, 0.065);
 
   /* Monochromatic Specular & Top Aura (Zero Extra Hues) */
-  --specular-edge: rgba(255, 255, 255, 0.9);
+  --specular-edge: rgba(255, 255, 255, 0.92);
   --spotlight-color: rgba(118, 79, 209, 0.055);
   --aura-hero:
     radial-gradient(
@@ -47,13 +54,14 @@
     );
   --aura-band: radial-gradient(
     72% 42% at 50% 0%,
-    rgba(255, 255, 255, 0.68),
+    rgba(255, 255, 255, 0.62),
     transparent 72%
   );
   --grain-opacity: 0.024;
 
   /* 8% Plum Neutral Ink & Hairlines */
-  --ink-primary: #302833;
+  --heading-ink: #221c26;
+  --ink-primary: #221c26;
   --ink-secondary: #55495c;
   --ink-muted: #6e6275;
   --hairline: #e4ddd3;
@@ -86,53 +94,59 @@
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* 90% Obsidian Dark Plum Monochromatic Ramp (Subtle Band Luminance Shifts) */
-  --surface-base: #0c0a10;
-  --band-hero: #0c0a10;
-  --band-works: #110e15;
-  --band-arch: #14101a;
-  --band-closing: #0c0a10;
+  /* 90% Obsidian Dark Plum Alternating Depth Rhythm */
+  --surface-base: #0b090f;
+  --band-hero: #0b090f;
+  --band-works: #181421;
+  --band-arch: #0c0a10;
+  --band-closing: #16121e;
 
-  --surface-active: #1c1624;
-  --surface-recessed: #18141f;
-  --surface-stage: #18141f;
-  --surface-panel: #221d2b;
-  --surface-slot: rgba(255, 255, 255, 0.06);
-  --surface-pill-btn: rgba(247, 243, 238, 0.08);
-  --surface-lifted: #312a3d;
-  --canvas-card-selected: #33274a;
-  --surface-capsule: rgba(16, 13, 21, 0.78);
-  --surface-popover: rgba(19, 15, 25, 0.94);
+  --surface-active: #1f192b;
+  --surface-recessed: #1a1524;
+  --surface-stage: #1a1524;
+  --surface-panel: #251f33;
+  --surface-slot: rgba(255, 255, 255, 0.07);
+  --surface-pill-btn: rgba(247, 243, 238, 0.09);
+  --surface-lifted: #342c44;
+  --canvas-card-selected: #3b2d56;
+
+  /* Elevated Overlay Tokens (Floating Capsule & Popover — Crisp Separation) */
+  --surface-overlay: rgba(36, 30, 48, 0.96);
+  --overlay-border: rgba(247, 243, 238, 0.14);
+  --overlay-top-edge: rgba(247, 243, 238, 0.18);
+  --overlay-shadow: 0 18px 48px -8px rgba(0, 0, 0, 0.65);
+  --overlay-hover: #302840;
   --nav-pill-bg: rgba(247, 243, 238, 0.085);
 
   /* Monochromatic Specular & Top Aura (Zero Extra Hues) */
-  --specular-edge: rgba(255, 255, 255, 0.11);
-  --spotlight-color: rgba(255, 255, 255, 0.06);
+  --specular-edge: rgba(255, 255, 255, 0.12);
+  --spotlight-color: rgba(255, 255, 255, 0.065);
   --aura-hero: radial-gradient(
     78% 48% at 50% 0%,
-    rgba(228, 220, 244, 0.06),
+    rgba(228, 220, 244, 0.065),
     transparent 74%
   );
   --aura-band: radial-gradient(
     72% 40% at 50% 0%,
-    rgba(228, 220, 244, 0.042),
+    rgba(228, 220, 244, 0.048),
     transparent 70%
   );
   --grain-opacity: 0.03;
 
-  /* 8% Warm Paper / Plum Neutral Ink & Hairlines */
+  /* 8% Crisp Pure White Headings + Warm Paper / Plum Neutral Ink */
+  --heading-ink: #ffffff;
   --ink-primary: #f7f3ee;
-  --ink-secondary: #bbb1c0;
-  --ink-muted: #a196a8;
-  --hairline: #251e2e;
-  --hairline-strong: #372e43;
+  --ink-secondary: #c1b7c7;
+  --ink-muted: #a397ac;
+  --hairline: #261f32;
+  --hairline-strong: #393048;
 
   /* <= 3% Iris Focal Accent ONLY */
   --iris: #b091e2;
   --iris-soft: #926eda;
   --iris-text: #dfd3f7;
-  --iris-tint: rgba(176, 145, 226, 0.14);
-  --iris-ink-on-solid: #0c0a10;
+  --iris-tint: rgba(176, 145, 226, 0.16);
+  --iris-ink-on-solid: #0b090f;
 }
 
 *,
@@ -225,15 +239,50 @@ button {
   pointer-events: none;
 }
 
-/* Section Monochromatic Luminance Bands + Subtle Top Radial Spotlight Aura */
+/* Section Alternating High-Contrast Bands (Warm Paper <-> Deep Plum) */
 .band-hero {
   background-color: var(--band-hero);
   background-image: var(--aura-hero);
 }
 
+/* Deep Plum Cinema Works Stage (High-contrast reversed dark tokens in Light & Dark) */
 .band-works {
+  color-scheme: dark;
   background-color: var(--band-works);
-  background-image: var(--aura-band);
+  background-image: radial-gradient(
+    76% 42% at 50% 0%,
+    rgba(228, 220, 244, 0.065),
+    transparent 74%
+  );
+  color: #f7f3ee;
+  --surface-base: #17131d;
+  --surface-active: #211b2a;
+  --surface-stage: #221c2c;
+  --surface-panel: #2b2438;
+  --surface-slot: rgba(255, 255, 255, 0.08);
+  --surface-pill-btn: rgba(247, 243, 238, 0.1);
+  --surface-lifted: #372e47;
+  --canvas-card-selected: #3e3059;
+  --heading-ink: #ffffff;
+  --ink-primary: #f7f3ee;
+  --ink-secondary: #cbc2d1;
+  --ink-muted: #a79cb0;
+  --hairline: rgba(247, 243, 238, 0.12);
+  --hairline-strong: rgba(247, 243, 238, 0.22);
+  --iris: #b091e2;
+  --iris-text: #dfd3f7;
+  --iris-tint: rgba(176, 145, 226, 0.18);
+  --iris-ink-on-solid: #17131d;
+  --spotlight-color: rgba(255, 255, 255, 0.07);
+}
+
+[data-theme='dark'] .band-works {
+  --surface-base: #181421;
+  --surface-active: #221c2f;
+  --surface-stage: #231d30;
+  --surface-panel: #2c253b;
+  --surface-lifted: #38304a;
+  --canvas-card-selected: #40325c;
 }
 
 .band-arch {
@@ -241,9 +290,24 @@ button {
   background-image: var(--aura-band);
 }
 
+/* Deep Plum Closing Band & Legal Footer (Reversed dark tokens in Light & Dark) */
 .band-closing {
+  color-scheme: dark;
   background-color: var(--band-closing);
-  background-image: var(--aura-band);
+  background-image: radial-gradient(
+    74% 42% at 50% 0%,
+    rgba(228, 220, 244, 0.05),
+    transparent 72%
+  );
+  color: #f7f3ee;
+  --heading-ink: #ffffff;
+  --ink-primary: #f7f3ee;
+  --ink-secondary: #c8bfd0;
+  --ink-muted: #9f94a9;
+  --hairline: rgba(247, 243, 238, 0.12);
+  --hairline-strong: rgba(247, 243, 238, 0.22);
+  --iris: #b091e2;
+  --iris-text: #dfd3f7;
 }
 
 /* ==========================================================================
@@ -410,12 +474,13 @@ button {
   height: 54px;
   margin-top: 12px;
   padding: 0 14px 0 20px;
-  background-color: var(--surface-capsule);
-  border-color: var(--hairline-strong);
-  border-top-color: var(--specular-edge);
+  background-color: var(--surface-overlay);
+  border-color: var(--overlay-border);
+  border-top-color: var(--overlay-top-edge);
   border-radius: 999px;
-  backdrop-filter: blur(18px) saturate(1.25);
-  -webkit-backdrop-filter: blur(18px) saturate(1.25);
+  box-shadow: var(--overlay-shadow);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
 }
 
 .brand-anchor {
@@ -494,7 +559,7 @@ button {
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
   justify-self: end;
 }
 
@@ -503,6 +568,7 @@ button {
   align-items: center;
   gap: 5px;
   padding: 6px 10px;
+  margin-right: 4px;
   font-size: 13.5px;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -514,7 +580,7 @@ button {
   color: var(--ink-primary);
 }
 
-.theme-toggle {
+.nav-icon-toggle {
   width: 34px;
   height: 34px;
   display: inline-flex;
@@ -529,7 +595,7 @@ button {
     background-color 180ms ease;
 }
 
-.theme-toggle:hover {
+.nav-icon-toggle:hover {
   border-color: var(--iris);
   color: var(--iris);
 }
@@ -545,18 +611,19 @@ button {
   color: var(--ink-primary);
 }
 
-/* Desktop Products Popover (Navbar Menu) */
+/* Desktop Products Popover (Elevated Overlay — Crisp Separation from Any Band) */
 .nav-products-popover {
   pointer-events: auto;
-  width: min(640px, calc(100vw - 32px));
+  width: min(680px, calc(100vw - 32px));
   margin: 10px auto 0;
   padding: 12px;
-  background-color: var(--surface-popover);
-  border: 1px solid var(--hairline-strong);
-  border-top-color: var(--specular-edge);
-  border-radius: 14px;
-  backdrop-filter: blur(22px) saturate(1.3);
-  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+  background-color: var(--surface-overlay);
+  border: 1px solid var(--overlay-border);
+  border-top-color: var(--overlay-top-edge);
+  border-radius: 16px;
+  box-shadow: var(--overlay-shadow);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
 }
 
 .nav-products-grid {
@@ -570,19 +637,16 @@ button {
   text-align: left;
   padding: 14px 16px;
   border-radius: 10px;
-  border: 1px solid transparent;
+  border: none;
   display: flex;
   flex-direction: column;
-  gap: 6px;
-  transition:
-    background-color 180ms ease,
-    border-color 180ms ease;
+  gap: 5px;
+  transition: background-color 180ms ease;
 }
 
 .nav-product-item:hover,
 .nav-product-item:focus-visible {
-  background-color: var(--nav-pill-bg);
-  border-color: var(--hairline);
+  background-color: var(--overlay-hover);
 }
 
 .nav-product-item-head {
@@ -604,21 +668,22 @@ button {
   margin: 0;
   font-size: 12.5px;
   font-weight: 300;
-  line-height: 1.5;
+  line-height: 1.45;
   color: var(--ink-muted);
 }
 
-/* Mobile Motion Drawer */
+/* Mobile Motion Drawer (Elevated Overlay) */
 .mobile-nav-drawer {
   pointer-events: auto;
   margin-top: 10px;
   padding: 14px;
-  background-color: var(--surface-popover);
-  border: 1px solid var(--hairline-strong);
-  border-top-color: var(--specular-edge);
-  border-radius: 14px;
-  backdrop-filter: blur(20px) saturate(1.25);
-  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  background-color: var(--surface-overlay);
+  border: 1px solid var(--overlay-border);
+  border-top-color: var(--overlay-top-edge);
+  border-radius: 16px;
+  box-shadow: var(--overlay-shadow);
+  backdrop-filter: blur(24px) saturate(1.4);
+  -webkit-backdrop-filter: blur(24px) saturate(1.4);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -853,7 +918,7 @@ button {
   font-weight: 800;
   line-height: 1.1;
   letter-spacing: -0.04em;
-  color: var(--ink-primary);
+  color: var(--heading-ink);
 }
 
 .hero-lead {
@@ -926,7 +991,7 @@ button {
   font-weight: 800;
   letter-spacing: -0.04em;
   line-height: 1.15;
-  color: var(--ink-primary);
+  color: var(--heading-ink);
 }
 
 /* ==========================================================================
@@ -1438,6 +1503,7 @@ button {
   --split-chip: #eaece0;
 }
 
+.band-works .split-pane-miyoo,
 [data-theme='dark'] .split-pane-miyoo {
   --split-bg: #20251a;
   --split-panel: #2b3123;
@@ -1459,6 +1525,7 @@ button {
   clip-path: inset(0 0 0 var(--split-pct));
 }
 
+.band-works .split-pane-canvas,
 [data-theme='dark'] .split-pane-canvas {
   --split-bg: #131317;
   --split-panel: #1e1e24;
@@ -1698,6 +1765,7 @@ button {
   border-radius: 18px;
 }
 
+.band-works .album-stage,
 [data-theme='dark'] .album-stage {
   --album-card-bg: #2c3323;
   --album-card-back: #181c13;
@@ -1754,6 +1822,7 @@ button {
   background-color: rgba(62, 72, 29, 0.18);
 }
 
+.band-works .album-stage .editorial-range::-webkit-slider-runnable-track,
 [data-theme='dark'] .album-stage .editorial-range::-webkit-slider-runnable-track {
   background-color: rgba(192, 203, 169, 0.22);
 }
@@ -1762,6 +1831,7 @@ button {
   background-color: rgba(62, 72, 29, 0.18);
 }
 
+.band-works .album-stage .editorial-range::-moz-range-track,
 [data-theme='dark'] .album-stage .editorial-range::-moz-range-track {
   background-color: rgba(192, 203, 169, 0.22);
 }
@@ -1982,7 +2052,7 @@ button {
   font-size: clamp(20px, 2.2vw, 28px);
   font-weight: 700;
   letter-spacing: -0.025em;
-  color: var(--ink-primary);
+  color: var(--heading-ink);
   transition: color 180ms ease;
 }
 

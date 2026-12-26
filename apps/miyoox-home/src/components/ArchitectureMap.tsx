@@ -20,6 +20,7 @@ import {
   type ArchitectureView,
   type SiteNodeId,
 } from '../data/content';
+import {useLocale} from '../i18n/LocaleContext';
 import {ActionButton} from './ActionButton';
 import {Spotlight} from './oss/Spotlight';
 
@@ -48,15 +49,6 @@ const SITE_GRAPH_EDGES: Array<[string, string]> = [
   ['canvas-gateway', 'github-org'],
 ];
 
-const LINEAGE_GRAPH_NODES: GraphNodePos[] = [
-  {id: 'brand-center', label: 'Brand Tokens', x: 64, y: 40},
-  {id: 'design-site', label: 'MiYoo Design', x: 214, y: 40},
-  {id: 'github-org', label: 'Apache-2.0', x: 368, y: 40},
-  {id: 'miyoox-home', label: 'miyoox.com', x: 64, y: 142},
-  {id: 'canvas-gateway', label: 'MiYoo Canvas', x: 214, y: 142},
-  {id: 'album-downstream', label: '微柚相册', x: 368, y: 142},
-];
-
 const LINEAGE_GRAPH_EDGES: Array<[string, string]> = [
   ['brand-center', 'miyoox-home'],
   ['brand-center', 'design-site'],
@@ -80,6 +72,7 @@ export function ArchitectureMap() {
       : false,
   );
   const prefersReduced = useReducedMotion();
+  const {isZh, pick} = useLocale();
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 1023px)');
@@ -117,9 +110,23 @@ export function ArchitectureMap() {
     setScrollNodeId(prev => (prev === nextId ? prev : nextId));
   });
 
+  const lineageNodes: GraphNodePos[] = [
+    {id: 'brand-center', label: 'Brand Tokens', x: 64, y: 40},
+    {id: 'design-site', label: 'MiYoo Design', x: 214, y: 40},
+    {id: 'github-org', label: 'Apache-2.0', x: 368, y: 40},
+    {id: 'miyoox-home', label: 'miyoox.com', x: 64, y: 142},
+    {id: 'canvas-gateway', label: 'MiYoo Canvas', x: 214, y: 142},
+    {
+      id: 'album-downstream',
+      label: isZh ? '微柚相册' : 'MiYoo Album',
+      x: 368,
+      y: 142,
+    },
+  ];
+
   const activeId = hoveredId ?? pinnedId ?? scrollNodeId;
   const activeNode = SITE_NODES.find(n => n.id === activeId) ?? SITE_NODES[0];
-  const graphNodes = view === 'sites' ? SITE_GRAPH_NODES : LINEAGE_GRAPH_NODES;
+  const graphNodes = view === 'sites' ? SITE_GRAPH_NODES : lineageNodes;
   const graphEdges = view === 'sites' ? SITE_GRAPH_EDGES : LINEAGE_GRAPH_EDGES;
   const nodeMap = new Map(graphNodes.map(n => [n.id, n]));
 
@@ -139,17 +146,17 @@ export function ArchitectureMap() {
       <div className="editorial-section">
         <div className="section-head">
           <h2 id="architecture-heading" className="section-title">
-            站点架构
+            {isZh ? '站点架构' : 'Architecture'}
           </h2>
 
           <div
             className="segmented-control"
             role="tablist"
-            aria-label="架构视图切换">
+            aria-label={isZh ? '架构视图切换' : 'Architecture view switch'}>
             {(
               [
-                {id: 'sites', label: '在线站点'},
-                {id: 'lineage', label: '同源关系'},
+                {id: 'sites', label: isZh ? '在线站点' : 'Live Sites'},
+                {id: 'lineage', label: isZh ? '同源关系' : 'Lineage'},
               ] as const
             ).map(item => (
               <button
@@ -179,7 +186,9 @@ export function ArchitectureMap() {
           <motion.div
             className="arch-table"
             role="listbox"
-            aria-label="线上站点与工程节点"
+            aria-label={
+              isZh ? '线上站点与工程节点' : 'Live sites and engineering nodes'
+            }
             style={{y: enableParallax ? tableParallaxY : 0}}
             onMouseLeave={() => setHoveredId(null)}>
             {SITE_NODES.map(node => {
@@ -199,8 +208,8 @@ export function ArchitectureMap() {
                     setPinnedId(prev => (prev === node.id ? null : node.id))
                   }>
                   <span className="arch-host">{node.host}</span>
-                  <span className="arch-role">{node.role}</span>
-                  <span className="arch-status">{node.status}</span>
+                  <span className="arch-role">{pick(node.role)}</span>
+                  <span className="arch-status">{pick(node.status)}</span>
                 </button>
               );
             })}
@@ -217,8 +226,12 @@ export function ArchitectureMap() {
                 role="img"
                 aria-label={
                   view === 'sites'
-                    ? 'MiYoo 在线站点拓扑关系图'
-                    : 'MiYoo 品牌与设计系统同源关系图'
+                    ? isZh
+                      ? 'MiYoo 在线站点拓扑关系图'
+                      : 'MiYoo live sites topology'
+                    : isZh
+                      ? 'MiYoo 品牌与设计系统同源关系图'
+                      : 'MiYoo brand and design system lineage'
                 }>
                 {graphEdges.map(([fromId, toId]) => {
                   const a = nodeMap.get(fromId);
@@ -331,7 +344,7 @@ export function ArchitectureMap() {
 
             <div className="arch-detail-readout">
               <FluidContent
-                contentKey={`${view}-${activeNode.id}`}
+                contentKey={`${view}-${activeNode.id}-${isZh ? 'zh' : 'en'}`}
                 transition={springMorph}
                 offset={6}>
                 <div
@@ -354,8 +367,8 @@ export function ArchitectureMap() {
                       color: 'var(--ink-secondary)',
                     }}>
                     {view === 'sites'
-                      ? activeNode.summary
-                      : activeNode.lineageSummary}
+                      ? pick(activeNode.summary)
+                      : pick(activeNode.lineageSummary)}
                   </p>
 
                   {activeNode.href ? (
@@ -366,7 +379,9 @@ export function ArchitectureMap() {
                         rel="noopener noreferrer"
                         variant="inline"
                         cursorHint="OPEN">
-                        访问 {activeNode.host}
+                        {isZh
+                          ? `访问 ${activeNode.host}`
+                          : `Visit ${activeNode.host}`}
                       </ActionButton>
                     </div>
                   ) : null}

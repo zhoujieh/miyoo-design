@@ -1,6 +1,7 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {useEffect, useLayoutEffect, useRef, useState} from 'react';
+import {useLocale} from '../i18n/LocaleContext';
 
 interface OpticalLensCanvasProps {
   isDark: boolean;
@@ -238,6 +239,7 @@ function compileShader(
 }
 
 export function OpticalLensCanvas({isDark}: OpticalLensCanvasProps) {
+  const {isZh} = useLocale();
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const darkRef = useRef(isDark ? 1 : 0);
@@ -506,13 +508,17 @@ export function OpticalLensCanvas({isDark}: OpticalLensCanvasProps) {
       ref={wrapRef}
       className="hero-optical-stage"
       data-cursor="TRY"
-      aria-label="MiYoo oó 双环光学折射透镜交互画布">
+      aria-label={
+        isZh
+          ? 'MiYoo oó 双环光学折射透镜交互画布'
+          : 'MiYoo oó optical lens canvas'
+      }>
       {fallbackSvg ? (
         <svg
           className="hero-optical-canvas"
           viewBox="0 0 400 300"
           role="img"
-          aria-label="MiYoo oó 光学符号">
+          aria-label={isZh ? 'MiYoo oó 光学符号' : 'MiYoo oó optical symbol'}>
           <g transform="translate(80, 46) scale(1.0)">
             <path
               fill="currentColor"

@@ -2,11 +2,12 @@
 
 import {useState} from 'react';
 import {motion, springSheet} from '@zhoujieh/miyoo-design/motion';
+import {useLocale, type LocalizedText} from '../../i18n/LocaleContext';
 
 interface PhotoFrame {
   id: string;
   date: string;
-  title: string;
+  title: LocalizedText;
   accentShape: 'horizon' | 'arch' | 'grid';
 }
 
@@ -14,19 +15,19 @@ const FRAMES: PhotoFrame[] = [
   {
     id: 'f1',
     date: '2026.10',
-    title: '秋日午后暖光',
+    title: {'zh-CN': '秋日午后暖光', en: 'Autumn afternoon light'},
     accentShape: 'horizon',
   },
   {
     id: 'f2',
     date: '2026.11',
-    title: '庭院建筑折角',
+    title: {'zh-CN': '庭院建筑折角', en: 'Courtyard architecture'},
     accentShape: 'arch',
   },
   {
     id: 'f3',
     date: '2026.12',
-    title: '冬日窗格索引',
+    title: {'zh-CN': '冬日窗格索引', en: 'Winter window grid'},
     accentShape: 'grid',
   },
 ];
@@ -133,6 +134,7 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
 
 export function AlbumLab() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const {isZh, pick} = useLocale();
 
   const cycleNext = () => {
     setActiveIndex(prev => (prev + 1) % FRAMES.length);
@@ -172,7 +174,7 @@ export function AlbumLab() {
                   transition: 'opacity 180ms ease',
                 }}>
                 <span style={{fontSize: 13, fontWeight: 700}}>
-                  {frame.title}
+                  {pick(frame.title)}
                 </span>
                 <span
                   style={{
@@ -195,7 +197,7 @@ export function AlbumLab() {
           max={FRAMES.length - 1}
           step={1}
           value={activeIndex}
-          aria-label="相册时间轴游标"
+          aria-label={isZh ? '相册时间轴游标' : 'Album timeline scrubber'}
           className="editorial-range"
           onChange={e => setActiveIndex(Number(e.target.value))}
         />

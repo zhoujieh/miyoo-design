@@ -19,6 +19,7 @@ import {SupergraphicFooter} from './components/SupergraphicFooter';
 import {WorksStage} from './components/WorksStage';
 import {LightRays} from './components/oss/LightRays';
 import {ProgressiveBlur} from './components/oss/ProgressiveBlur';
+import {useLocale} from './i18n/LocaleContext';
 
 export type ColorMode = 'light' | 'dark' | 'system';
 
@@ -31,6 +32,7 @@ export default function App({isDark, onToggleTheme}: AppProps) {
   const heroRef = useRef<HTMLElement>(null);
   const prefersReduced = useReducedMotion();
   const {scrollToWorkIndex} = useScrollNavigator();
+  const {isZh} = useLocale();
 
   const {scrollYProgress: heroScrollProgress} = useScroll({
     target: heroRef,
@@ -118,18 +120,21 @@ export default function App({isDark, onToggleTheme}: AppProps) {
               }>
               <h1 id="hero-heading" className="hero-headline">
                 <span className="reveal-mask">
-                  <span className="reveal-line">设计工具、系统</span>
+                  <span className="reveal-line">
+                    {isZh ? '设计工具、系统' : 'Design tools, system'}
+                  </span>
                 </span>
                 <span className="reveal-mask">
                   <span className="reveal-line reveal-line-delay-1">
-                    与真实日常产品
+                    {isZh ? '与真实日常产品' : '& everyday products'}
                   </span>
                 </span>
               </h1>
 
               <p className="hero-lead">
-                由周杰独立设计与构建。从面向 AI Coding 的设计画布、开源 React
-                设计系统，到真实演进中的相册与家庭 Agent。
+                {isZh
+                  ? '由周杰独立设计与构建。从面向 AI Coding 的设计画布、开源 React 设计系统，到真实演进中的相册与家庭 Agent。'
+                  : 'Independently designed and built by Zhou Jie. Spanning an AI-coding design canvas, an open-source React design system, and evolving everyday products.'}
               </p>
 
               <div className="hero-actions">
@@ -141,13 +146,13 @@ export default function App({isDark, onToggleTheme}: AppProps) {
                   magnetic
                   maxPull={5}
                   cursorHint="OPEN">
-                  打开 MiYoo Design
+                  {isZh ? '打开 MiYoo Design' : 'Open MiYoo Design'}
                 </ActionButton>
 
                 <ActionButton
                   variant="underline"
                   onClick={() => scrollToWorkIndex(0)}>
-                  浏览作品
+                  {isZh ? '浏览作品' : 'Explore works'}
                 </ActionButton>
               </div>
             </motion.div>

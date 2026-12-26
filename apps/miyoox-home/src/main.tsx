@@ -9,6 +9,7 @@ import './styles/portal.css';
 import {MotionConfig} from '@zhoujieh/miyoo-design/motion';
 import App, {type ColorMode} from './App';
 import {SmoothScrollProvider} from './components/SmoothScrollProvider';
+import {LocaleProvider} from './i18n/LocaleContext';
 
 const THEME_STORAGE_KEY = 'miyoo-home-theme';
 
@@ -94,9 +95,11 @@ function Root() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <SmoothScrollProvider>
-        <App isDark={isDark} onToggleTheme={handleToggleTheme} />
-      </SmoothScrollProvider>
+      <LocaleProvider>
+        <SmoothScrollProvider>
+          <App isDark={isDark} onToggleTheme={handleToggleTheme} />
+        </SmoothScrollProvider>
+      </LocaleProvider>
     </MotionConfig>
   );
 }

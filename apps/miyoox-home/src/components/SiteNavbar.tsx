@@ -1,7 +1,5 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-// Copyright (c) MiYoo.
-
 import {
   Bars3Icon,
   ChevronDownIcon,
@@ -28,6 +26,7 @@ import {
   springSnappy,
 } from '@zhoujieh/miyoo-design/motion';
 import {WORKS} from '../data/content';
+import {useLocale} from '../i18n/LocaleContext';
 import {DualArrowIcon} from './ActionButton';
 import {AnimatedBackground} from './oss/AnimatedBackground';
 import {useScrollNavigator} from './SmoothScrollProvider';
@@ -37,10 +36,34 @@ interface SiteNavbarProps {
   onToggleTheme: (event: ReactMouseEvent<HTMLButtonElement>) => void;
 }
 
+/** Exact Lucide Languages vector glyph matching docsite LanguageSwitcher. */
+function LanguagesIcon() {
+  return (
+    <svg
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true">
+      <path d="m5 8 6 6" />
+      <path d="m4 14 6-6 2-3" />
+      <path d="M2 5h12" />
+      <path d="M7 2h1" />
+      <path d="m22 22-5-10-5 10" />
+      <path d="M14 18h6" />
+    </svg>
+  );
+}
+
 export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
   const {scrollY} = useScroll();
   const prefersReduced = useReducedMotion();
   const {scrollToTop, scrollToTarget, scrollToWorkIndex} = useScrollNavigator();
+  const {isZh, toggleLocale} = useLocale();
 
   const [floating, setFloating] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
@@ -123,6 +146,15 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
     scrollToTop();
   };
 
+  const langLabel = isZh ? 'Switch to English' : '切换为中文';
+  const themeLabel = isZh
+    ? isDark
+      ? '切换为浅色宣纸主题'
+      : '切换为深色暗梅主题'
+    : isDark
+      ? 'Switch to light theme'
+      : 'Switch to dark theme';
+
   return (
     <header className="site-header-outer" data-floating={floating}>
       <div ref={navShellRef} className="site-header-anchor">
@@ -134,7 +166,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
           <a
             href="#top"
             className="brand-anchor"
-            aria-label="MiYoo 首页"
+            aria-label={isZh ? 'MiYoo 首页' : 'MiYoo Home'}
             onClick={handleBrandClick}>
             <span
               className="miyoo-brand-lockup miyoo-brand-lockup-en navbar-brand-lockup"
@@ -142,7 +174,9 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
             />
           </a>
 
-          <nav className="header-nav-desktop" aria-label="主导航">
+          <nav
+            className="header-nav-desktop"
+            aria-label={isZh ? '主导航' : 'Primary navigation'}>
             <AnimatedBackground
               enableHover
               className="nav-mercury-pill"
@@ -159,7 +193,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
                   cancelCloseTimer();
                   setProductsOpen(prev => !prev);
                 }}>
-                <span>产品</span>
+                <span>{isZh ? '产品' : 'Products'}</span>
                 <motion.span
                   className="nav-chevron-wrap"
                   animate={{rotate: productsOpen ? 180 : 0}}
@@ -175,7 +209,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
                 className="header-nav-btn"
                 onMouseEnter={() => setProductsOpen(false)}
                 onClick={handleJumpArch}>
-                架构
+                {isZh ? '架构' : 'Architecture'}
               </a>
 
               <a
@@ -190,7 +224,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
                   setHoveredDesign(true);
                 }}
                 onMouseLeave={() => setHoveredDesign(false)}>
-                <span>设计系统</span>
+                <span>{isZh ? '设计系统' : 'Design System'}</span>
                 <DualArrowIcon active={hoveredDesign} size={13} />
               </a>
             </AnimatedBackground>
@@ -211,10 +245,20 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
 
             <button
               type="button"
-              className="theme-toggle"
+              className="nav-icon-toggle"
+              data-language-switcher=""
+              onClick={toggleLocale}
+              aria-label={langLabel}
+              title={langLabel}>
+              <LanguagesIcon />
+            </button>
+
+            <button
+              type="button"
+              className="nav-icon-toggle theme-toggle"
               onClick={onToggleTheme}
-              aria-label={isDark ? '切换为浅色宣纸主题' : '切换为深色暗梅主题'}
-              title={isDark ? '切换为浅色主题' : '切换为深色主题'}>
+              aria-label={themeLabel}
+              title={themeLabel}>
               {isDark ? (
                 <SunIcon width={15} height={15} aria-hidden="true" />
               ) : (
@@ -226,7 +270,15 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
               type="button"
               className="mobile-menu-toggle"
               aria-expanded={mobileOpen}
-              aria-label={mobileOpen ? '关闭导航菜单' : '打开导航菜单'}
+              aria-label={
+                isZh
+                  ? mobileOpen
+                    ? '关闭导航菜单'
+                    : '打开导航菜单'
+                  : mobileOpen
+                    ? 'Close navigation menu'
+                    : 'Open navigation menu'
+              }
               onClick={() => setMobileOpen(prev => !prev)}>
               {mobileOpen ? (
                 <XMarkIcon width={18} height={18} aria-hidden="true" />
@@ -237,12 +289,12 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
           </div>
         </motion.div>
 
-        {/* Desktop Spring-Expanding Products Popover */}
+        {/* Desktop Spring-Expanding Products Popover (Standardized English Menu Copy) */}
         <AnimatePresence>
           {productsOpen ? (
             <motion.div
               role="menu"
-              aria-label="MiYoo 产品速览"
+              aria-label={isZh ? 'MiYoo 产品速览' : 'MiYoo Products'}
               className="nav-products-popover"
               onMouseEnter={cancelCloseTimer}
               onMouseLeave={scheduleCloseProducts}
@@ -277,7 +329,9 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
                       onBlur={() => setHoveredWorkId(null)}
                       onClick={() => handleSelectWork(index)}>
                       <div className="nav-product-item-head">
-                        <span className="nav-product-name">{work.name}</span>
+                        <span className="nav-product-name">
+                          {work.menuTitle}
+                        </span>
                         <DualArrowIcon active={isHovered} size={13} />
                       </div>
                       <p className="nav-product-brief">{work.menuBrief}</p>
@@ -315,7 +369,9 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
                     type="button"
                     className="mobile-nav-work-row"
                     onClick={() => handleSelectWork(index)}>
-                    <span className="mobile-nav-work-name">{work.name}</span>
+                    <span className="mobile-nav-work-name">
+                      {work.menuTitle}
+                    </span>
                     <DualArrowIcon size={13} />
                   </button>
                 ))}
@@ -326,7 +382,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
                   href="#architecture"
                   className="mobile-nav-link"
                   onClick={handleJumpArch}>
-                  <span>站点架构</span>
+                  <span>{isZh ? '站点架构' : 'Architecture'}</span>
                   <DualArrowIcon size={13} />
                 </a>
                 <a
@@ -335,7 +391,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
                   rel="noopener noreferrer"
                   className="mobile-nav-link"
                   onClick={() => setMobileOpen(false)}>
-                  <span>设计系统</span>
+                  <span>{isZh ? '设计系统' : 'Design System'}</span>
                   <DualArrowIcon size={13} />
                 </a>
                 <a

@@ -13,6 +13,7 @@ import {
 import {useEffect, useRef, useState} from 'react';
 import {springMorph, springSheet} from '@zhoujieh/miyoo-design/motion';
 import {WORKS, type WorkId, type WorkItem} from '../data/content';
+import {useLocale} from '../i18n/LocaleContext';
 import {ActionButton} from './ActionButton';
 import {AlbumLab} from './labs/AlbumLab';
 import {CanvasLab} from './labs/CanvasLab';
@@ -107,6 +108,8 @@ function DesktopWorkRow({
   const end = (index + 1) / SEGMENT_COUNT;
   const segmentScaleX = useTransform(scrollYProgress, [start, end], [0, 1]);
   const prefersReduced = useReducedMotion();
+  const {pick} = useLocale();
+  const title = pick(work.name);
 
   return (
     <div className="work-row" data-active={isActive}>
@@ -120,9 +123,9 @@ function DesktopWorkRow({
         onClick={() => onSelect(index)}>
         <span className="work-row-name roll-text">
           <span className="roll-text-track">
-            <span>{work.name}</span>
+            <span>{title}</span>
             <span className="roll-text-clone" aria-hidden="true">
-              {work.name}
+              {title}
             </span>
           </span>
         </span>
@@ -139,7 +142,7 @@ function DesktopWorkRow({
         style={{overflow: 'hidden'}}
         aria-hidden={!isActive}>
         <div className="work-row-detail-inner">
-          <p className="work-row-summary">{work.summary}</p>
+          <p className="work-row-summary">{pick(work.summary)}</p>
 
           {work.links.length > 0 ? (
             <div className="work-row-links">
@@ -152,7 +155,7 @@ function DesktopWorkRow({
                   variant="inline"
                   cursorHint="OPEN"
                   tabIndex={isActive ? 0 : -1}>
-                  {link.label}
+                  {pick(link.label)}
                 </ActionButton>
               ))}
             </div>
@@ -178,6 +181,7 @@ function DesktopWorksStage() {
   const [direction, setDirection] = useState(1);
   const prefersReduced = useReducedMotion();
   const {scrollToWorkIndex} = useScrollNavigator();
+  const {isZh, pick} = useLocale();
 
   const {scrollYProgress} = useScroll({
     target: worksTrackRef,
@@ -214,6 +218,7 @@ function DesktopWorksStage() {
   });
 
   const activeWork = WORKS[activeIndex] ?? WORKS[0];
+  const activeWorkName = pick(activeWork.name);
 
   return (
     <section
@@ -225,7 +230,7 @@ function DesktopWorksStage() {
         <div className="works-sticky-inner">
           <div className="section-head works-section-head">
             <h2 id="works-heading" className="section-title">
-              产品
+              {isZh ? '产品' : 'Products'}
             </h2>
           </div>
 
@@ -233,7 +238,7 @@ function DesktopWorksStage() {
             <div
               className="works-index"
               role="tablist"
-              aria-label="MiYoo 产品目录">
+              aria-label={isZh ? 'MiYoo 产品目录' : 'MiYoo product index'}>
               {WORKS.map((work, index) => (
                 <DesktopWorkRow
                   key={work.id}
@@ -249,7 +254,11 @@ function DesktopWorksStage() {
             <motion.div
               id={`work-lab-${activeWork.id}`}
               role="tabpanel"
-              aria-label={`${activeWork.name} 交互展示`}
+              aria-label={
+                isZh
+                  ? `${activeWorkName} 交互展示`
+                  : `${activeWorkName} interactive preview`
+              }
               className="works-stage-shell"
               style={{y: prefersReduced ? 0 : stageY}}>
               <Spotlight size={340} />
@@ -277,6 +286,7 @@ function DesktopWorksStage() {
 
 function MobileWorksStage() {
   const prefersReduced = useReducedMotion();
+  const {isZh, pick} = useLocale();
 
   return (
     <section
@@ -286,7 +296,7 @@ function MobileWorksStage() {
       <div className="editorial-section">
         <div className="section-head">
           <h2 id="works-heading" className="section-title">
-            产品
+            {isZh ? '产品' : 'Products'}
           </h2>
         </div>
 
@@ -301,8 +311,8 @@ function MobileWorksStage() {
               viewport={{once: true, amount: 0.14}}
               transition={springSheet}>
               <div className="work-mobile-head">
-                <h3 className="work-mobile-name">{work.name}</h3>
-                <p className="work-mobile-summary">{work.summary}</p>
+                <h3 className="work-mobile-name">{pick(work.name)}</h3>
+                <p className="work-mobile-summary">{pick(work.summary)}</p>
                 {work.links.length > 0 ? (
                   <div className="work-mobile-links">
                     {work.links.map(link => (
@@ -312,7 +322,7 @@ function MobileWorksStage() {
                         target="_blank"
                         rel="noopener noreferrer"
                         variant="inline">
-                        {link.label}
+                        {pick(link.label)}
                       </ActionButton>
                     ))}
                   </div>

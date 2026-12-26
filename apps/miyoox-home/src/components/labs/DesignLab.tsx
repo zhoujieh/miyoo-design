@@ -6,14 +6,16 @@ import {
   motion,
   springSnappy,
 } from '@zhoujieh/miyoo-design/motion';
+import {useLocale} from '../../i18n/LocaleContext';
 
 const INSTALL_CMD = 'pnpm add @zhoujieh/miyoo-design';
 
 interface ThemeSampleProps {
   variant: 'miyoo' | 'canvas';
+  isZh: boolean;
 }
 
-function ThemeMicroUI({variant}: ThemeSampleProps) {
+function ThemeMicroUI({variant, isZh}: ThemeSampleProps) {
   const isMiyoo = variant === 'miyoo';
 
   return (
@@ -23,29 +25,51 @@ function ThemeMicroUI({variant}: ThemeSampleProps) {
           {isMiyoo ? 'miyooTheme' : 'canvasTheme'}
         </span>
         <span className="split-ui-pill">
-          {isMiyoo ? '暖宣橄榄' : '高密度锌灰'}
+          {isMiyoo
+            ? isZh
+              ? '暖宣橄榄'
+              : 'Warm Olive'
+            : isZh
+              ? '高密度锌灰'
+              : 'Dense Zinc'}
         </span>
       </div>
 
       <div className="split-ui-body">
         <div className="split-ui-col">
           <span className="split-ui-title">
-            {isMiyoo ? '相册精选视图' : '画布属性检查器'}
+            {isMiyoo
+              ? isZh
+                ? '相册精选视图'
+                : 'Curated photo view'
+              : isZh
+                ? '画布属性检查器'
+                : 'Canvas inspector'}
           </span>
           <span className="split-ui-desc">
-            {isMiyoo ? '柔和纸感与舒展留白' : '高信息密度与锐利边界'}
+            {isMiyoo
+              ? isZh
+                ? '柔和纸感与舒展留白'
+                : 'Soft paper & calm rhythm'
+              : isZh
+                ? '高信息密度与锐利边界'
+                : 'High density & crisp geometry'}
           </span>
           <div className="split-ui-btn-row">
-            <span className="split-ui-btn split-ui-btn-primary">主要操作</span>
+            <span className="split-ui-btn split-ui-btn-primary">
+              {isZh ? '主要操作' : 'Primary'}
+            </span>
             <span className="split-ui-btn split-ui-btn-secondary">
-              次级操作
+              {isZh ? '次级操作' : 'Secondary'}
             </span>
           </div>
         </div>
 
         <div className="split-ui-col split-ui-col-right">
           <div className="split-ui-switch-row">
-            <span className="split-ui-muted">自动同步</span>
+            <span className="split-ui-muted">
+              {isZh ? '自动同步' : 'Auto sync'}
+            </span>
             <span className="split-ui-switch">
               <span className="split-ui-switch-knob" />
             </span>
@@ -56,9 +80,9 @@ function ThemeMicroUI({variant}: ThemeSampleProps) {
           </div>
 
           <div className="split-ui-chip-row">
-            <span className="split-ui-chip">按钮</span>
-            <span className="split-ui-chip">面板</span>
-            <span className="split-ui-chip">切换</span>
+            <span className="split-ui-chip">{isZh ? '按钮' : 'Button'}</span>
+            <span className="split-ui-chip">{isZh ? '面板' : 'Panel'}</span>
+            <span className="split-ui-chip">{isZh ? '切换' : 'Switch'}</span>
           </div>
         </div>
       </div>
@@ -72,6 +96,7 @@ export function DesignLab() {
   const [ariaPct, setAriaPct] = useState(50);
   const [dragging, setDragging] = useState(false);
   const [copied, setCopied] = useState(false);
+  const {isZh} = useLocale();
 
   const applySplit = (nextPct: number) => {
     const clamped = Math.max(12, Math.min(88, Math.round(nextPct)));
@@ -149,17 +174,19 @@ export function DesignLab() {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}>
         <div className="split-pane split-pane-miyoo">
-          <ThemeMicroUI variant="miyoo" />
+          <ThemeMicroUI variant="miyoo" isZh={isZh} />
         </div>
         <div className="split-pane split-pane-canvas" aria-hidden="true">
-          <ThemeMicroUI variant="canvas" />
+          <ThemeMicroUI variant="canvas" isZh={isZh} />
         </div>
 
         <div
           className="split-divider"
           role="slider"
           tabIndex={0}
-          aria-label="双主题对比分割线"
+          aria-label={
+            isZh ? '双主题对比分割线' : 'Dual-theme comparison divider'
+          }
           aria-valuemin={12}
           aria-valuemax={88}
           aria-valuenow={ariaPct}
@@ -197,8 +224,10 @@ export function DesignLab() {
           data-copied={copied}
           onClick={handleCopy}>
           <MorphStatusLabel
-            statusKey={copied ? 'copied' : 'idle'}
-            label={copied ? '已复制' : '复制命令'}
+            statusKey={`${copied ? 'copied' : 'idle'}-${isZh ? 'zh' : 'en'}`}
+            label={
+              copied ? (isZh ? '已复制' : 'Copied') : isZh ? '复制命令' : 'Copy'
+            }
           />
         </motion.button>
       </div>
