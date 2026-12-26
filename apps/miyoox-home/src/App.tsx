@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+import {Button} from '@astryxdesign/core/Button';
 import {
   motion,
   useReducedMotion,
@@ -9,7 +10,6 @@ import {
 } from 'motion/react';
 import {useEffect, useRef, type MouseEvent} from 'react';
 import {BrandStudioPage} from './brand/BrandStudioPage';
-import {ActionButton} from './components/ActionButton';
 import {ArchitectureMap} from './components/ArchitectureMap';
 import {BrandVideoSlot} from './components/BrandVideoSlot';
 import {OpticalLensCanvas} from './components/OpticalLensCanvas';
@@ -117,22 +117,21 @@ function HomeView({isDark}: {isDark: boolean}) {
             </p>
 
             <div className="hero-actions">
-              <ActionButton
+              <Button
                 href="https://design.miyoox.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 variant="primary"
-                magnetic
-                maxPull={5}
-                cursorHint="OPEN">
-                {isZh ? '打开米由设计系统' : 'Open MiYoo Design System'}
-              </ActionButton>
+                size="lg"
+                label={isZh ? '打开米由设计系统' : 'Open MiYoo Design System'}
+              />
 
-              <ActionButton
-                variant="underline"
-                onClick={() => scrollToWorkIndex(0)}>
-                {isZh ? '浏览作品' : 'Explore works'}
-              </ActionButton>
+              <Button
+                variant="secondary"
+                size="lg"
+                label={isZh ? '浏览作品' : 'Explore works'}
+                onClick={() => scrollToWorkIndex(0)}
+              />
             </div>
           </motion.div>
 
@@ -159,16 +158,16 @@ function HomeView({isDark}: {isDark: boolean}) {
               {isZh ? '品牌' : 'Brand'}
             </h2>
 
-            <ActionButton
+            <Button
               href="/brand"
-              variant="underline"
-              cursorHint="OPEN"
+              variant="secondary"
+              size="md"
+              label={isZh ? '探索品牌中心' : 'Explore Brand Hub'}
               onClick={event => {
                 event.preventDefault();
                 navigate('/brand');
-              }}>
-              {isZh ? '探索品牌中心' : 'Explore Brand Hub'}
-            </ActionButton>
+              }}
+            />
           </div>
 
           <BrandVideoSlot config={BRAND_VIDEO_SLOTS['home-brand-film']} />

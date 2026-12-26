@@ -1,5 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+import {Button} from '@astryxdesign/core/Button';
 import {
   motion,
   useMotionValueEvent,
@@ -22,7 +23,6 @@ import {
 } from '../data/content';
 import {useLocale} from '../i18n/LocaleContext';
 import {useRouter} from '../router/RouterContext';
-import {ActionButton} from './ActionButton';
 import {Spotlight} from './oss/Spotlight';
 
 interface GraphNodePos {
@@ -387,29 +387,33 @@ export function ArchitectureMap() {
                   {activeNode.href ? (
                     <div style={{paddingTop: 2}}>
                       {activeNode.href === '/brand' ? (
-                        <ActionButton
+                        <Button
                           href="/brand"
                           onClick={event => {
                             event.preventDefault();
                             navigate('/brand');
                           }}
-                          variant="inline"
-                          cursorHint="OPEN">
-                          {isZh
-                            ? `访问 ${activeNode.host}`
-                            : `Visit ${activeNode.host}`}
-                        </ActionButton>
+                          variant="secondary"
+                          size="sm"
+                          label={
+                            isZh
+                              ? `访问 ${activeNode.host}`
+                              : `Visit ${activeNode.host}`
+                          }
+                        />
                       ) : (
-                        <ActionButton
+                        <Button
                           href={activeNode.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          variant="inline"
-                          cursorHint="OPEN">
-                          {isZh
-                            ? `访问 ${activeNode.host}`
-                            : `Visit ${activeNode.host}`}
-                        </ActionButton>
+                          variant="secondary"
+                          size="sm"
+                          label={
+                            isZh
+                              ? `访问 ${activeNode.host}`
+                              : `Visit ${activeNode.host}`
+                          }
+                        />
                       )}
                     </div>
                   ) : null}

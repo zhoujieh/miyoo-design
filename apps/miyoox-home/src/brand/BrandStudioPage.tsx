@@ -6,12 +6,14 @@
  * `/brand` — MiYoo Brand Monograph & Open Asset Library (hosted on miyoox.com/brand).
  * Open Swiss editorial layout with zero card-in-card nesting, zero local
  * light/dark switches (everything follows the global site theme automatically),
- * top cinema BrandVideoSlot, and programmatic access via `/brand/manifest.json`
- * and `https://design.miyoox.com/mcp/brand`.
+ * top cinema BrandVideoSlot, component-library Button controls with zero
+ * bottom-border link underlines, and programmatic access via
+ * `/brand/manifest.json` and `https://design.miyoox.com/mcp/brand`.
  */
 
-import {useCallback, useMemo, useState, type MouseEvent} from 'react';
+import {Button} from '@astryxdesign/core/Button';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
+import {useCallback, useMemo, useState, type MouseEvent} from 'react';
 import {BrandVideoSlot} from '../components/BrandVideoSlot';
 import {useScrollNavigator} from '../components/SmoothScrollProvider';
 import {BRAND_VIDEO_SLOTS} from '../data/brandVideos';
@@ -79,6 +81,28 @@ function BlurRevealText({lead, delay = 0.04}: {lead: string; delay?: number}) {
   );
 }
 
+function BrandDownloadButton({
+  href,
+  download,
+  label,
+  variant = 'secondary',
+}: {
+  href: string;
+  download: string;
+  label: string;
+  variant?: 'secondary' | 'ghost';
+}) {
+  return (
+    <Button
+      href={href}
+      variant={variant}
+      size="sm"
+      label={label}
+      {...({download} as Record<string, string>)}
+    />
+  );
+}
+
 const EXPRESSION_LIST: readonly MiyooExpression[] = [
   'idle',
   'empty',
@@ -99,6 +123,20 @@ const LOGO_TABS: ReadonlyArray<{
   {id: 'vertical', zh: '竖排组合', en: 'Vertical'},
   {id: 'wordmark', zh: '独立字标', en: 'Wordmarks'},
   {id: 'endorsement', zh: '背书与联名', en: 'Endorsements'},
+];
+
+const SECTION_LINKS: ReadonlyArray<{
+  href: string;
+  zh: string;
+  en: string;
+}> = [
+  {href: '#story', zh: '背景故事', en: 'Story'},
+  {href: '#marks', zh: '标识与字标', en: 'Marks'},
+  {href: '#colors', zh: '色彩系统', en: 'Color'},
+  {href: '#applications', zh: '应用延展', en: 'Applications'},
+  {href: '#avatar-ip', zh: '形象与 3D', en: 'Character'},
+  {href: '#supergraphics', zh: '辅助图形', en: 'Supergraphics'},
+  {href: '#access', zh: 'MCP 与下载', en: 'MCP & Files'},
 ];
 
 const MCP_SNIPPET = `POST https://design.miyoox.com/mcp/brand
@@ -155,7 +193,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
   );
 
   const handleAnchorClick = useCallback(
-    (event: MouseEvent<HTMLAnchorElement>, selector: string) => {
+    (event: MouseEvent<HTMLElement>, selector: string) => {
       event.preventDefault();
       scrollToTarget(selector, -88);
     },
@@ -225,48 +263,16 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
           <nav
             className={css.indexNav}
             aria-label={isZh ? '品牌章节目录' : 'Brand sections'}>
-            <a
-              href="#story"
-              className={css.indexLink}
-              onClick={e => handleAnchorClick(e, '#story')}>
-              {isZh ? '背景故事' : 'Story'}
-            </a>
-            <a
-              href="#marks"
-              className={css.indexLink}
-              onClick={e => handleAnchorClick(e, '#marks')}>
-              {isZh ? '标识与字标' : 'Marks'}
-            </a>
-            <a
-              href="#colors"
-              className={css.indexLink}
-              onClick={e => handleAnchorClick(e, '#colors')}>
-              {isZh ? '色彩系统' : 'Color'}
-            </a>
-            <a
-              href="#applications"
-              className={css.indexLink}
-              onClick={e => handleAnchorClick(e, '#applications')}>
-              {isZh ? '应用延展' : 'Applications'}
-            </a>
-            <a
-              href="#avatar-ip"
-              className={css.indexLink}
-              onClick={e => handleAnchorClick(e, '#avatar-ip')}>
-              {isZh ? '形象与 3D' : 'Character'}
-            </a>
-            <a
-              href="#supergraphics"
-              className={css.indexLink}
-              onClick={e => handleAnchorClick(e, '#supergraphics')}>
-              {isZh ? '辅助图形' : 'Supergraphics'}
-            </a>
-            <a
-              href="#access"
-              className={css.indexLink}
-              onClick={e => handleAnchorClick(e, '#access')}>
-              {isZh ? 'MCP 与下载' : 'MCP & Files'}
-            </a>
+            {SECTION_LINKS.map(link => (
+              <Button
+                key={link.href}
+                href={link.href}
+                variant="ghost"
+                size="sm"
+                label={isZh ? link.zh : link.en}
+                onClick={event => handleAnchorClick(event, link.href)}
+              />
+            ))}
           </nav>
         </div>
       </header>
@@ -382,12 +388,11 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     {isZh ? '三层语义 · 最小 16px' : '3 layers · min 16px'}
                   </div>
                 </div>
-                <a
+                <BrandDownloadButton
                   href="/miyoo-mark.svg"
                   download="miyoo-mark.svg"
-                  className={css.textLink}>
-                  SVG ↓
-                </a>
+                  label="SVG"
+                />
               </figcaption>
             </figure>
 
@@ -410,12 +415,11 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     {isZh ? 'C1 雕版人文体 · 0.67H' : 'Custom C1 CJK · 0.67H'}
                   </div>
                 </div>
-                <a
+                <BrandDownloadButton
                   href="/miyoo-lockup-zh.svg"
                   download="miyoo-lockup-zh.svg"
-                  className={css.textLink}>
-                  SVG ↓
-                </a>
+                  label="SVG"
+                />
               </figcaption>
             </figure>
 
@@ -436,42 +440,30 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     Plus Jakarta Sans Bold · -0.05em
                   </div>
                 </div>
-                <a
+                <BrandDownloadButton
                   href="/miyoo-lockup-en.svg"
                   download="miyoo-lockup-en.svg"
-                  className={css.textLink}>
-                  SVG ↓
-                </a>
+                  label="SVG"
+                />
               </figcaption>
             </figure>
           </div>
 
           {/* Complete Variant Ledger */}
           <div>
-            <div className={css.underlineTabs} role="tablist">
+            <div className={css.tabButtonBar} role="tablist">
               {LOGO_TABS.map(tab => {
                 const active = logoTab === tab.id;
                 return (
-                  <button
+                  <Button
                     key={tab.id}
-                    type="button"
                     role="tab"
                     aria-selected={active}
+                    variant={active ? 'primary' : 'ghost'}
+                    size="sm"
+                    label={isZh ? tab.zh : tab.en}
                     onClick={() => setLogoTab(tab.id)}
-                    className={`${css.tabBtn} ${active ? css.tabBtnActive : ''}`}>
-                    {isZh ? tab.zh : tab.en}
-                    {active ? (
-                      <motion.span
-                        layoutId="brand-ledger-underline"
-                        className={css.tabUnderline}
-                        transition={{
-                          type: 'spring',
-                          stiffness: 460,
-                          damping: 34,
-                        }}
-                      />
-                    ) : null}
-                  </button>
+                  />
                 );
               })}
             </div>
@@ -505,31 +497,29 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                         </div>
                       </div>
                       <div className={css.variantLinks}>
-                        <a
+                        <BrandDownloadButton
                           href={item.plum}
                           download={basename(item.plum)}
-                          className={css.textLink}>
-                          {item.reverse
-                            ? isZh
-                              ? '梅墨 ↓'
-                              : 'Plum ↓'
-                            : 'SVG ↓'}
-                        </a>
+                          label={
+                            item.reverse ? (isZh ? '梅墨' : 'Plum') : 'SVG'
+                          }
+                          variant="secondary"
+                        />
                         {item.reverse ? (
-                          <a
+                          <BrandDownloadButton
                             href={item.reverse}
                             download={basename(item.reverse)}
-                            className={`${css.textLink} ${css.textLinkMuted}`}>
-                            {isZh ? '反白 ↓' : 'White ↓'}
-                          </a>
+                            label={isZh ? '反白' : 'White'}
+                            variant="ghost"
+                          />
                         ) : null}
                         {item.mono ? (
-                          <a
+                          <BrandDownloadButton
                             href={item.mono}
                             download={basename(item.mono)}
-                            className={`${css.textLink} ${css.textLinkMuted}`}>
-                            {isZh ? '单黑 ↓' : 'Mono ↓'}
-                          </a>
+                            label={isZh ? '单黑' : 'Mono'}
+                            variant="ghost"
+                          />
                         ) : null}
                       </div>
                     </div>
@@ -563,13 +553,15 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     label: isZh ? '0% 机械居中' : '0% Geometric Center',
                   },
                 ].map(opt => (
-                  <button
+                  <Button
                     key={String(opt.lifted)}
-                    type="button"
+                    variant={
+                      opticalLifted === opt.lifted ? 'primary' : 'secondary'
+                    }
+                    size="sm"
+                    label={opt.label}
                     onClick={() => setOpticalLifted(opt.lifted)}
-                    className={`${css.exprBtn} ${opticalLifted === opt.lifted ? css.exprBtnActive : ''}`}>
-                    {opt.label}
-                  </button>
+                  />
                 ))}
               </div>
             </div>
@@ -620,18 +612,17 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
               : 'Iris Balanced and Neutral Plum serve brand touchpoints and collateral. Click any band to copy its HEX value.'}
           </p>
           <div className={css.railActions}>
-            <a
+            <BrandDownloadButton
               href="/brand/brand-tokens.css"
               download="brand-tokens.css"
-              className={css.textLink}>
-              tokens.css ↓
-            </a>
-            <a
+              label="tokens.css"
+            />
+            <BrandDownloadButton
               href="/brand/brand-tokens.json"
               download="brand-tokens.json"
-              className={css.textLink}>
-              tokens.json ↓
-            </a>
+              label="tokens.json"
+              variant="ghost"
+            />
           </div>
         </div>
 
@@ -703,19 +694,19 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     </div>
                     <div
                       className={css.variantLinks}
-                      style={{gap: 10, marginTop: 4}}>
-                      <a
+                      style={{gap: 6, marginTop: 6}}>
+                      <BrandDownloadButton
                         href={asset.svg}
                         download={basename(asset.svg)}
-                        className={css.textLink}>
-                        SVG
-                      </a>
-                      <a
+                        label="SVG"
+                        variant="secondary"
+                      />
+                      <BrandDownloadButton
                         href={asset.png}
                         download={basename(asset.png)}
-                        className={`${css.textLink} ${css.textLinkMuted}`}>
-                        512
-                      </a>
+                        label="512"
+                        variant="ghost"
+                      />
                     </div>
                   </figcaption>
                 </figure>
@@ -747,12 +738,11 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                       </div>
                       <div className={css.specimenNote}>{item.meta}</div>
                     </div>
-                    <a
+                    <BrandDownloadButton
                       href={item.src}
                       download={item.filename}
-                      className={css.textLink}>
-                      PNG ↓
-                    </a>
+                      label="PNG"
+                    />
                   </figcaption>
                 </figure>
               ))}
@@ -780,12 +770,12 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     <div className={css.specimenTitle} style={{fontSize: 12.5}}>
                       {isZh ? item.titleZh : item.titleEn}
                     </div>
-                    <a
+                    <BrandDownloadButton
                       href={item.src}
                       download={item.filename}
-                      className={css.textLink}>
-                      ↓
-                    </a>
+                      label={isZh ? '下载' : 'PNG'}
+                      variant="ghost"
+                    />
                   </figcaption>
                 </figure>
               ))}
@@ -806,12 +796,11 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
               : 'In-product UI uses limbless 5-step grayscale micro-illustrations following the global theme; social media uses 24fps 3D soft-vinyl stickers.'}
           </p>
           <div className={css.railActions}>
-            <a
+            <BrandDownloadButton
               href="/brand/3d/miyoo-logo-buddy.glb"
               download="miyoo-logo-buddy.glb"
-              className={css.textLink}>
-              miyoo-logo-buddy.glb ↓
-            </a>
+              label="miyoo-logo-buddy.glb"
+            />
           </div>
         </div>
 
@@ -837,15 +826,17 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
               </div>
               <div className={css.exprLinks}>
                 {EXPRESSION_LIST.map(key => (
-                  <button
+                  <Button
                     key={key}
-                    type="button"
+                    variant={avatarExpr === key ? 'primary' : 'ghost'}
+                    size="sm"
+                    label={
+                      isZh
+                        ? MIYOO_EXPRESSIONS[key].labelZh
+                        : MIYOO_EXPRESSIONS[key].labelEn
+                    }
                     onClick={() => setAvatarExpr(key)}
-                    className={`${css.exprBtn} ${avatarExpr === key ? css.exprBtnActive : ''}`}>
-                    {isZh
-                      ? MIYOO_EXPRESSIONS[key].labelZh
-                      : MIYOO_EXPRESSIONS[key].labelEn}
-                  </button>
+                  />
                 ))}
               </div>
             </div>
@@ -864,12 +855,12 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   <span className={css.specimenTitle} style={{fontSize: 12.5}}>
                     {isZh ? st.zh : st.en}
                   </span>
-                  <a
+                  <BrandDownloadButton
                     href={st.file}
                     download={st.name}
-                    className={`${css.textLink} ${css.textLinkMuted}`}>
-                    WebP ↓
-                  </a>
+                    label="WebP"
+                    variant="ghost"
+                  />
                 </div>
               ))}
             </div>
@@ -890,19 +881,19 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   <span className={css.specimenTitle} style={{fontSize: 12.5}}>
                     {isZh ? item.titleZh : item.titleEn}
                   </span>
-                  <span className={css.variantLinks} style={{gap: 8}}>
-                    <a
+                  <span className={css.variantLinks} style={{gap: 4}}>
+                    <BrandDownloadButton
                       href={item.light}
                       download={basename(item.light)}
-                      className={css.textLink}>
-                      L
-                    </a>
-                    <a
+                      label="L"
+                      variant="secondary"
+                    />
+                    <BrandDownloadButton
                       href={item.dark}
                       download={basename(item.dark)}
-                      className={`${css.textLink} ${css.textLinkMuted}`}>
-                      D
-                    </a>
+                      label="D"
+                      variant="ghost"
+                    />
                   </span>
                 </figcaption>
               </figure>
@@ -947,12 +938,11 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                       {isZh ? sg.descZh : sg.descEn}
                     </div>
                   </div>
-                  <a
+                  <BrandDownloadButton
                     href={sg.file}
                     download={sg.download}
-                    className={css.textLink}>
-                    SVG ↓
-                  </a>
+                    label="SVG"
+                  />
                 </figcaption>
               </figure>
             ))}
@@ -972,12 +962,11 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
               : 'Brand guidelines are indexed via brand.doc.mjs, alongside a live JSON manifest and read-only MCP endpoint.'}
           </p>
           <div className={css.railActions}>
-            <a
+            <BrandDownloadButton
               href="/brand/manifest.json"
               download="miyoo-brand-manifest.json"
-              className={css.textLink}>
-              manifest.json ↓
-            </a>
+              label="manifest.json"
+            />
           </div>
         </div>
 
@@ -1024,23 +1013,25 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   ? '只读品牌 MCP（brand_list / brand_get）'
                   : 'Read-only Brand MCP (brand_list / brand_get)'}
               </h3>
-              <button
-                type="button"
+              <Button
+                variant="secondary"
+                size="sm"
+                label={
+                  copiedMcp
+                    ? isZh
+                      ? '已复制'
+                      : 'Copied'
+                    : isZh
+                      ? '复制示例'
+                      : 'Copy'
+                }
                 onClick={() =>
                   copyText(MCP_SNIPPET, () => {
                     setCopiedMcp(true);
                     setTimeout(() => setCopiedMcp(false), 1500);
                   })
                 }
-                className={css.exprBtn}>
-                {copiedMcp
-                  ? isZh
-                    ? '已复制'
-                    : 'Copied'
-                  : isZh
-                    ? '复制示例'
-                    : 'Copy'}
-              </button>
+              />
             </div>
             <pre className={css.codeBlock}>
               <code>{MCP_SNIPPET}</code>
@@ -1059,12 +1050,12 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   <span className={css.dlCat}>{file.category}</span>
                   <span className={css.dlFile}>{file.label}</span>
                   <span className={css.dlMeta}>{file.meta}</span>
-                  <a
+                  <BrandDownloadButton
                     href={file.href}
                     download={basename(file.href)}
-                    className={css.textLink}>
-                    ↓
-                  </a>
+                    label={isZh ? '下载' : 'Download'}
+                    variant="ghost"
+                  />
                 </div>
               ))}
             </div>

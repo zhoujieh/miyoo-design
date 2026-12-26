@@ -1,11 +1,9 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+import {Button} from '@astryxdesign/core/Button';
+import {MiYooProvider} from '@zhoujieh/miyoo-design';
 import {useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
-import {
-  MorphStatusLabel,
-  motion,
-  springSnappy,
-} from '@zhoujieh/miyoo-design/motion';
+import {MorphStatusLabel} from '@zhoujieh/miyoo-design/motion';
 import {useLocale} from '../../i18n/LocaleContext';
 
 const INSTALL_CMD = 'pnpm add @zhoujieh/miyoo-design';
@@ -217,20 +215,28 @@ export function DesignLab() {
 
       <div className="install-strip">
         <code className="install-strip-code">{INSTALL_CMD}</code>
-        <motion.button
-          layout
-          transition={springSnappy}
-          type="button"
-          className="copy-cmd-btn"
-          data-copied={copied}
-          onClick={handleCopy}>
-          <MorphStatusLabel
-            statusKey={`${copied ? 'copied' : 'idle'}-${isZh ? 'zh' : 'en'}`}
+        <MiYooProvider mode="dark">
+          <Button
+            variant="secondary"
+            size="sm"
             label={
               copied ? (isZh ? '已复制' : 'Copied') : isZh ? '复制命令' : 'Copy'
             }
-          />
-        </motion.button>
+            onClick={handleCopy}>
+            <MorphStatusLabel
+              statusKey={`${copied ? 'copied' : 'idle'}-${isZh ? 'zh' : 'en'}`}
+              label={
+                copied
+                  ? isZh
+                    ? '已复制'
+                    : 'Copied'
+                  : isZh
+                    ? '复制命令'
+                    : 'Copy'
+              }
+            />
+          </Button>
+        </MiYooProvider>
       </div>
     </div>
   );

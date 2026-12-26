@@ -1,6 +1,10 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+import {Button} from '@astryxdesign/core/Button';
+import {IconButton} from '@astryxdesign/core/IconButton';
 import {MoonIcon, SunIcon} from '@heroicons/react/20/solid';
+import {MiYooProvider} from '@zhoujieh/miyoo-design';
+import {springSheet} from '@zhoujieh/miyoo-design/motion';
 import {
   motion,
   useMotionValueEvent,
@@ -14,7 +18,6 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from 'react';
-import {springSheet} from '@zhoujieh/miyoo-design/motion';
 import {useLocale} from '../i18n/LocaleContext';
 import {useRouter} from '../router/RouterContext';
 import {useScrollNavigator} from './SmoothScrollProvider';
@@ -128,7 +131,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
     }
   });
 
-  const handleBrandClick = (event: ReactMouseEvent<HTMLAnchorElement>) => {
+  const handleBrandClick = (event: ReactMouseEvent<HTMLElement>) => {
     event.preventDefault();
     if (isBrandRoute) {
       navigate('/');
@@ -145,6 +148,8 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
     : isDark
       ? 'Switch to light theme'
       : 'Switch to dark theme';
+
+  const navControlsMode = isDark || overDark ? 'dark' : 'light';
 
   return (
     <motion.header
@@ -170,37 +175,46 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
           </a>
 
           {isBrandRoute ? (
-            <a href="/" className="navbar-back-home" onClick={handleBrandClick}>
-              <span aria-hidden="true">←</span>
-              <span>{isZh ? '返回首页' : 'Home'}</span>
-            </a>
+            <MiYooProvider mode={navControlsMode}>
+              <Button
+                href="/"
+                variant="ghost"
+                size="sm"
+                label={isZh ? '返回首页' : 'Home'}
+                onClick={handleBrandClick}
+              />
+            </MiYooProvider>
           ) : null}
         </div>
 
-        <div className="header-actions">
-          <button
-            type="button"
-            className="nav-icon-toggle"
-            data-language-switcher=""
-            onClick={toggleLocale}
-            aria-label={langLabel}
-            title={langLabel}>
-            <LanguagesIcon />
-          </button>
+        <MiYooProvider mode={navControlsMode}>
+          <div className="header-actions">
+            <IconButton
+              variant="ghost"
+              size="sm"
+              label={langLabel}
+              tooltip={langLabel}
+              data-language-switcher=""
+              onClick={toggleLocale}
+              icon={<LanguagesIcon />}
+            />
 
-          <button
-            type="button"
-            className="nav-icon-toggle theme-toggle"
-            onClick={onToggleTheme}
-            aria-label={themeLabel}
-            title={themeLabel}>
-            {isDark ? (
-              <SunIcon width={15} height={15} aria-hidden="true" />
-            ) : (
-              <MoonIcon width={14} height={14} aria-hidden="true" />
-            )}
-          </button>
-        </div>
+            <IconButton
+              variant="ghost"
+              size="sm"
+              label={themeLabel}
+              tooltip={themeLabel}
+              onClick={onToggleTheme}
+              icon={
+                isDark ? (
+                  <SunIcon width={16} height={16} aria-hidden="true" />
+                ) : (
+                  <MoonIcon width={15} height={15} aria-hidden="true" />
+                )
+              }
+            />
+          </div>
+        </MiYooProvider>
       </div>
     </motion.header>
   );

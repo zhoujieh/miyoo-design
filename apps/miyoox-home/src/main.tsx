@@ -4,9 +4,11 @@ import {StrictMode, useEffect, useState, type MouseEvent} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import '@astryxdesign/core/reset.css';
+import '@astryxdesign/core/astryx.css';
+import '@zhoujieh/miyoo-design/theme.css';
 import './brand-mask.css';
 import './styles/portal.css';
-import {MotionConfig} from '@zhoujieh/miyoo-design/motion';
+import {MiYooProvider} from '@zhoujieh/miyoo-design';
 import App, {type ColorMode} from './App';
 import {SmoothScrollProvider} from './components/SmoothScrollProvider';
 import {LocaleProvider} from './i18n/LocaleContext';
@@ -95,7 +97,7 @@ function Root() {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
+    <MiYooProvider mode={isDark ? 'dark' : 'light'} reducedMotion="user">
       <LocaleProvider>
         <SmoothScrollProvider>
           <RouterProvider>
@@ -103,7 +105,7 @@ function Root() {
           </RouterProvider>
         </SmoothScrollProvider>
       </LocaleProvider>
-    </MotionConfig>
+    </MiYooProvider>
   );
 }
 

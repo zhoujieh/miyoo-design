@@ -105,8 +105,8 @@
   --surface-lifted: #342c44;
   --canvas-card-selected: #3b2d56;
 
-  /* Full-Width Feathered Frosted Glass Header Tokens */
-  --header-glass-bg: rgba(11, 9, 15, 0.76);
+  /* Full-Width Feathered Frosted Glass Header Tokens (airy dark-plum glass) */
+  --header-glass-bg: rgba(36, 30, 49, 0.54);
 
   /* Monochromatic Specular & Top Aura (Zero Extra Hues) */
   --specular-edge: rgba(255, 255, 255, 0.12);
@@ -173,23 +173,18 @@ body {
 
 .portal-root {
   position: relative;
+  color: var(--ink-primary);
+  font-family: var(--font-body);
+  line-height: 1.6;
 }
 
-a {
-  color: inherit;
-  text-decoration: none;
+@layer reset {
+  :where(a) {
+    text-decoration: none;
+  }
 }
 
-button {
-  font: inherit;
-  color: inherit;
-  background: none;
-  border: none;
-  padding: 0;
-  cursor: pointer;
-}
-
-:focus-visible {
+:focus-visible:not(.astryx-button) {
   outline: 2px solid var(--iris);
   outline-offset: 3px;
 }
@@ -455,10 +450,10 @@ button {
   pointer-events: none;
   opacity: 0;
   background-color: var(--header-glass-bg);
-  backdrop-filter: blur(20px) saturate(1.35);
-  -webkit-backdrop-filter: blur(20px) saturate(1.35);
-  mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to bottom, #000 62%, transparent 100%);
+  backdrop-filter: blur(22px) saturate(1.4);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 58%, transparent 100%);
   transition:
     opacity 240ms var(--ease-editorial),
     background-color 240ms var(--ease-editorial);
@@ -474,7 +469,7 @@ button {
 
 .site-header-outer[data-over-dark='true'] {
   color-scheme: dark;
-  --header-glass-bg: rgba(23, 19, 29, 0.78);
+  --header-glass-bg: rgba(38, 32, 52, 0.54);
   --ink-primary: #f7f3ee;
   --hairline-strong: rgba(247, 243, 238, 0.24);
   --iris: #b091e2;
@@ -495,7 +490,7 @@ button {
 .navbar-brand-group {
   display: inline-flex;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .brand-anchor {
@@ -512,123 +507,10 @@ button {
   opacity: 0.82;
 }
 
-.navbar-back-home {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  font-size: 13px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  color: var(--ink-muted);
-  padding: 4px 2px;
-  transition:
-    color 180ms var(--ease-editorial),
-    transform 200ms var(--ease-editorial);
-}
-
-.navbar-back-home:hover,
-.navbar-back-home:focus-visible {
-  color: var(--ink-primary);
-  transform: translateX(-2px);
-}
-
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 10px;
-}
-
-.nav-icon-toggle {
-  width: 34px;
-  height: 34px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--hairline-strong);
-  border-radius: 999px;
-  color: var(--ink-primary);
-  transition:
-    border-color 200ms var(--ease-editorial),
-    color 200ms var(--ease-editorial),
-    background-color 200ms var(--ease-editorial);
-}
-
-.nav-icon-toggle:hover {
-  border-color: var(--iris);
-  color: var(--iris);
-}
-
-/* ==========================================================================
-   ActionButton & Dual-Arrow Clip Slide
-   ========================================================================== */
-
-.dual-arrow-slot {
-  position: relative;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-  flex: none;
-}
-
-.dual-arrow-layer {
-  position: absolute;
-  inset: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.action-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease,
-    border-color 200ms ease;
-}
-
-.action-btn-primary {
-  padding: 13px 22px;
-  background-color: var(--ink-primary);
-  color: var(--surface-base);
-  font-size: 14px;
-  border: 1px solid transparent;
-  border-radius: 3px;
-}
-
-.action-btn-primary:hover {
-  background-color: var(--iris);
-  color: var(--iris-ink-on-solid);
-}
-
-.action-btn-underline {
-  padding: 6px 0;
-  font-size: 14px;
-  color: var(--ink-primary);
-  border-bottom: 1px solid var(--hairline-strong);
-}
-
-.action-btn-underline:hover {
-  border-bottom-color: var(--iris);
-  color: var(--iris-text);
-}
-
-.action-btn-inline {
-  gap: 5px;
-  padding-bottom: 2px;
-  font-size: 13px;
-  color: var(--ink-primary);
-  border-bottom: 1px solid var(--hairline-strong);
-}
-
-.action-btn-inline:hover {
-  border-bottom-color: var(--iris);
-  color: var(--iris-text);
+  gap: 6px;
 }
 
 /* ==========================================================================
@@ -785,7 +667,7 @@ button {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 24px;
+  gap: 12px;
   padding-top: 8px;
 }
 
@@ -1029,7 +911,7 @@ html[lang='zh-CN'] .work-stage-summary {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 20px;
+  gap: 10px;
 }
 
 /* Mobile Vertical Stream (Title -> Live Lab -> Description & Links) */
@@ -1085,7 +967,7 @@ html[lang='zh-CN'] .work-mobile-summary {
 .work-mobile-links {
   display: flex;
   flex-wrap: wrap;
-  gap: 18px;
+  gap: 10px;
 }
 
 .work-mobile-stage-shell {
@@ -2162,28 +2044,6 @@ html[lang='zh-CN'] .work-mobile-summary {
   color: var(--ink-primary);
 }
 
-.copy-cmd-btn {
-  flex-shrink: 0;
-  padding: 6px 13px;
-  border-radius: 999px;
-  border: none;
-  box-shadow: none;
-  background-color: rgba(247, 243, 238, 0.1);
-  font-family: var(--font-body);
-  font-size: 12px;
-  font-weight: 600;
-  color: var(--ink-primary);
-  transition:
-    background-color 180ms ease,
-    color 180ms ease;
-}
-
-.copy-cmd-btn:hover,
-.copy-cmd-btn[data-copied='true'] {
-  background-color: var(--iris-tint);
-  color: var(--iris-text);
-}
-
 /* ==========================================================================
    Lab 3: MiYoo Album — Museum-Grade Warm-Paper Photography Gallery Stack
    ========================================================================== */
@@ -2587,29 +2447,12 @@ html[lang='zh-CN'] .work-mobile-summary {
   display: block;
 }
 
-.brand-video-center-play {
+.brand-video-center-play-wrap {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  width: 64px;
-  height: 64px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(247, 243, 238, 0.14);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  color: #f7f3ee;
-  transition:
-    background-color 200ms var(--ease-editorial),
-    transform 220ms var(--ease-editorial);
-}
-
-.brand-video-center-play:hover {
-  background-color: rgba(176, 145, 226, 0.32);
-  transform: translate(-50%, -50%) scale(1.05);
+  z-index: 3;
 }
 
 .brand-video-controls {
@@ -2620,27 +2463,6 @@ html[lang='zh-CN'] .work-mobile-summary {
   align-items: center;
   gap: 8px;
   z-index: 3;
-}
-
-.brand-video-ctrl-btn {
-  width: 38px;
-  height: 38px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(23, 19, 29, 0.56);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  color: #f7f3ee;
-  transition:
-    background-color 180ms var(--ease-editorial),
-    color 180ms var(--ease-editorial);
-}
-
-.brand-video-ctrl-btn:hover {
-  background-color: rgba(176, 145, 226, 0.34);
-  color: #ffffff;
 }
 
 /* Teaser Optical Cinema Curtain */
@@ -2942,45 +2764,42 @@ html[lang='zh-CN'] .work-mobile-summary {
 .closing-link-list {
   display: flex;
   flex-direction: column;
-  border-top: 1px solid var(--hairline);
+  gap: 10px;
 }
 
-.closing-big-link {
+.closing-entry-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 20px 0;
-  border-bottom: 1px solid var(--hairline);
+  padding: 16px 20px;
+  border: none;
+  border-radius: 14px;
+  background-color: rgba(247, 243, 238, 0.045);
   color: var(--heading-ink);
-  transition:
-    color 220ms var(--ease-editorial),
-    border-color 220ms var(--ease-editorial);
+  transition: background-color 200ms var(--ease-editorial);
 }
 
-.closing-big-link:hover,
-.closing-big-link:focus-visible {
-  color: var(--iris-text);
-  border-bottom-color: var(--hairline-strong);
+.closing-entry-row:hover {
+  background-color: rgba(247, 243, 238, 0.085);
 }
 
 .closing-link-stack {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 5px;
+  gap: 4px;
   min-width: 0;
 }
 
 .closing-link-title {
   font-family: var(--font-display);
-  font-size: clamp(20px, 2.1vw, 26px);
+  font-size: clamp(18px, 1.9vw, 22px);
   font-weight: 800;
   letter-spacing: -0.03em;
   white-space: nowrap;
-  -webkit-text-stroke: 0.016em currentColor;
+  -webkit-text-stroke: 0.014em currentColor;
   paint-order: stroke fill;
-  transition: color 220ms var(--ease-editorial);
 }
 
 .closing-link-host {
@@ -2989,23 +2808,6 @@ html[lang='zh-CN'] .work-mobile-summary {
   font-weight: 300;
   color: var(--ink-muted);
   white-space: nowrap;
-  transition: color 220ms var(--ease-editorial);
-}
-
-.closing-link-arrow {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  color: var(--ink-muted);
-  transition: color 220ms var(--ease-editorial);
-}
-
-.closing-big-link:hover .closing-link-host,
-.closing-big-link:focus-visible .closing-link-host,
-.closing-big-link:hover .closing-link-arrow,
-.closing-big-link:focus-visible .closing-link-arrow {
-  color: var(--iris-text);
 }
 
 .legal-footer {

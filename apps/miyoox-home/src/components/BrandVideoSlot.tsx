@@ -2,9 +2,11 @@
 
 // Copyright (c) MiYoo.
 
+import {IconButton} from '@astryxdesign/core/IconButton';
+import {MiYooProvider} from '@zhoujieh/miyoo-design';
+import {springSheet} from '@zhoujieh/miyoo-design/motion';
 import {motion, useReducedMotion} from 'motion/react';
 import {useEffect, useRef, useState} from 'react';
-import {springSheet} from '@zhoujieh/miyoo-design/motion';
 import type {BrandVideoSlotConfig} from '../data/brandVideos';
 import {useLocale} from '../i18n/LocaleContext';
 
@@ -182,49 +184,53 @@ export function BrandVideoSlot({
           {config.src ? <source src={config.src} type="video/mp4" /> : null}
         </video>
 
-        {!isPlaying ? (
-          <button
-            type="button"
-            className="brand-video-center-play"
-            onClick={togglePlayback}
-            aria-label={isZh ? `播放 ${titleText}` : `Play ${titleText}`}>
-            <PlayGlyph size={20} />
-          </button>
-        ) : null}
+        <MiYooProvider mode="dark">
+          {!isPlaying ? (
+            <div className="brand-video-center-play-wrap">
+              <IconButton
+                variant="secondary"
+                size="lg"
+                onClick={togglePlayback}
+                label={isZh ? `播放 ${titleText}` : `Play ${titleText}`}
+                icon={<PlayGlyph size={20} />}
+              />
+            </div>
+          ) : null}
 
-        <div className="brand-video-controls">
-          <button
-            type="button"
-            className="brand-video-ctrl-btn"
-            onClick={togglePlayback}
-            aria-label={
-              isPlaying
-                ? isZh
-                  ? '暂停影片'
-                  : 'Pause film'
-                : isZh
-                  ? '播放影片'
-                  : 'Play film'
-            }>
-            {isPlaying ? <PauseGlyph /> : <PlayGlyph size={14} />}
-          </button>
+          <div className="brand-video-controls">
+            <IconButton
+              variant="secondary"
+              size="sm"
+              onClick={togglePlayback}
+              label={
+                isPlaying
+                  ? isZh
+                    ? '暂停影片'
+                    : 'Pause film'
+                  : isZh
+                    ? '播放影片'
+                    : 'Play film'
+              }
+              icon={isPlaying ? <PauseGlyph /> : <PlayGlyph size={14} />}
+            />
 
-          <button
-            type="button"
-            className="brand-video-ctrl-btn"
-            onClick={toggleMute}
-            aria-label={
-              isMuted
-                ? isZh
-                  ? '开启声音'
-                  : 'Unmute film'
-                : isZh
-                  ? '静音'
-                  : 'Mute film'
-            }>
-            {isMuted ? <VolumeMutedGlyph /> : <VolumeOnGlyph />}
-          </button>
-        </div>
+            <IconButton
+              variant="secondary"
+              size="sm"
+              onClick={toggleMute}
+              label={
+                isMuted
+                  ? isZh
+                    ? '开启声音'
+                    : 'Unmute film'
+                  : isZh
+                    ? '静音'
+                    : 'Mute film'
+              }
+              icon={isMuted ? <VolumeMutedGlyph /> : <VolumeOnGlyph />}
+            />
+          </div>
+        </MiYooProvider>
       </motion.div>
     );
   }

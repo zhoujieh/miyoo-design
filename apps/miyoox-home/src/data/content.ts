@@ -21,26 +21,6 @@ export interface WorkItem {
 
 export const WORKS: WorkItem[] = [
   {
-    id: 'canvas',
-    name: {
-      'zh-CN': '米由设计',
-      en: 'MiYoo Canvas',
-    },
-    menuTitle: 'MiYoo Canvas',
-    menuBrief: 'Multi-board design canvas for AI coding',
-    summary: {
-      'zh-CN':
-        '面向 AI Coding 的通用设计展示画布（Orca 插件）。并排查看多端真实页面画板，按 V 点选元素实时改样式，按 C 就地留批注直发 Agent 修改。',
-      en: 'Universal design canvas for AI coding (Orca plugin). Inspect live multi-surface boards side by side, press V to tune element styles in real time, and press C to leave pinned notes directly for your Agent.',
-    },
-    links: [
-      {
-        label: {'zh-CN': 'GitHub', en: 'GitHub'},
-        href: 'https://github.com/zhoujieh/miyoo-canvas',
-      },
-    ],
-  },
-  {
     id: 'design',
     name: {
       'zh-CN': '米由设计系统',
@@ -65,6 +45,26 @@ export const WORKS: WorkItem[] = [
       {
         label: {'zh-CN': 'GitHub', en: 'GitHub'},
         href: 'https://github.com/zhoujieh/miyoo-design',
+      },
+    ],
+  },
+  {
+    id: 'canvas',
+    name: {
+      'zh-CN': '米由设计',
+      en: 'MiYoo Canvas',
+    },
+    menuTitle: 'MiYoo Canvas',
+    menuBrief: 'Multi-board design canvas for AI coding',
+    summary: {
+      'zh-CN':
+        '面向 AI Coding 的通用设计展示画布（Orca 插件）。并排查看多端真实页面画板，按 V 点选元素实时改样式，按 C 就地留批注直发 Agent 修改。',
+      en: 'Universal design canvas for AI coding (Orca plugin). Inspect live multi-surface boards side by side, press V to tune element styles in real time, and press C to leave pinned notes directly for your Agent.',
+    },
+    links: [
+      {
+        label: {'zh-CN': 'GitHub', en: 'GitHub'},
+        href: 'https://github.com/zhoujieh/miyoo-canvas',
       },
     ],
   },

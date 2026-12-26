@@ -1,10 +1,10 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
+import {Button} from '@astryxdesign/core/Button';
+import {MiYooProvider} from '@zhoujieh/miyoo-design';
 import {motion, useReducedMotion} from 'motion/react';
-import {useState} from 'react';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
 import {useRouter, type PortalRoute} from '../router/RouterContext';
-import {DualArrowIcon} from './ActionButton';
 
 interface ClosingLinkItem {
   label: LocalizedText;
@@ -75,7 +75,6 @@ const REVEAL_TRANSITION = {
 };
 
 export function SupergraphicFooter() {
-  const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const prefersReduced = useReducedMotion();
   const {route, navigate} = useRouter();
   const {isZh, pick} = useLocale();
@@ -90,7 +89,7 @@ export function SupergraphicFooter() {
             className="closing-supergraphic"
             viewBox="0 0 240 200"
             role="img"
-            aria-label={isZh ? 'MiYoo oó 超级符号' : 'MiYoo oó supergraphic'}
+            aria-label={isZh ? '米由 oó 超级符号' : 'MiYoo oó supergraphic'}
             initial={prefersReduced ? false : {opacity: 0, y: 18}}
             whileInView={prefersReduced ? undefined : {opacity: 1, y: 0}}
             viewport={{once: true, amount: 0.2}}
@@ -117,44 +116,40 @@ export function SupergraphicFooter() {
               : 'Restrained, legible, verifiable. Explore all open-source code and design standards directly below.'}
           </p>
 
-          <nav
-            className="closing-link-list"
-            aria-label={isZh ? '主要入口' : 'Primary links'}>
-            {closingLinks.map(item => {
-              const isHovered = hoveredHref === item.href;
-              const labelText = pick(item.label);
-              const isInternal = Boolean(item.internalRoute);
-              return (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  target={isInternal ? undefined : '_blank'}
-                  rel={isInternal ? undefined : 'noopener noreferrer'}
-                  data-cursor="OPEN"
-                  className="closing-big-link"
-                  onClick={
-                    item.internalRoute
-                      ? event => {
-                          event.preventDefault();
-                          navigate(item.internalRoute!);
-                        }
-                      : undefined
-                  }
-                  onMouseEnter={() => setHoveredHref(item.href)}
-                  onMouseLeave={() => setHoveredHref(null)}
-                  onFocus={() => setHoveredHref(item.href)}
-                  onBlur={() => setHoveredHref(null)}>
-                  <span className="closing-link-stack">
-                    <span className="closing-link-title">{labelText}</span>
-                    <span className="closing-link-host">{item.host}</span>
-                  </span>
-                  <span className="closing-link-arrow">
-                    <DualArrowIcon active={isHovered} size={18} />
-                  </span>
-                </a>
-              );
-            })}
-          </nav>
+          <MiYooProvider mode="dark">
+            <nav
+              className="closing-link-list"
+              aria-label={isZh ? '主要入口' : 'Primary links'}>
+              {closingLinks.map(item => {
+                const labelText = pick(item.label);
+                const isInternal = Boolean(item.internalRoute);
+                return (
+                  <div key={item.href} className="closing-entry-row">
+                    <div className="closing-link-stack">
+                      <span className="closing-link-title">{labelText}</span>
+                      <span className="closing-link-host">{item.host}</span>
+                    </div>
+                    <Button
+                      href={item.href}
+                      target={isInternal ? undefined : '_blank'}
+                      rel={isInternal ? undefined : 'noopener noreferrer'}
+                      variant="secondary"
+                      size="sm"
+                      label={isZh ? '前往' : 'Open'}
+                      onClick={
+                        item.internalRoute
+                          ? event => {
+                              event.preventDefault();
+                              navigate(item.internalRoute!);
+                            }
+                          : undefined
+                      }
+                    />
+                  </div>
+                );
+              })}
+            </nav>
+          </MiYooProvider>
         </motion.div>
       </div>
 
