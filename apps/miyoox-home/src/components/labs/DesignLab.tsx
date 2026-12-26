@@ -10,83 +10,91 @@ import {useLocale} from '../../i18n/LocaleContext';
 
 const INSTALL_CMD = 'pnpm add @zhoujieh/miyoo-design';
 
-interface ThemeSampleProps {
-  variant: 'miyoo' | 'canvas';
-  isZh: boolean;
-}
-
-function ThemeMicroUI({variant, isZh}: ThemeSampleProps) {
-  const isMiyoo = variant === 'miyoo';
-
+function ThemeMicroUI({isZh}: {isZh: boolean}) {
   return (
-    <>
-      <div className="split-ui-head">
-        <span className="split-ui-theme-name">
-          {isMiyoo ? 'miyooTheme' : 'canvasTheme'}
-        </span>
-        <span className="split-ui-pill">
-          {isMiyoo
-            ? isZh
-              ? '暖宣浅色'
-              : 'Warm Light'
-            : isZh
-              ? '锌灰深色'
-              : 'Zinc Dark'}
-        </span>
-      </div>
-
-      <div className="split-ui-body">
-        <div className="split-ui-col">
-          <span className="split-ui-title">
-            {isMiyoo
-              ? isZh
-                ? '相册精选视图'
-                : 'Curated photo view'
-              : isZh
-                ? '画布属性检查器'
-                : 'Canvas inspector'}
+    <div className="split-comp-panel">
+      {/* Top Row: Mini Search Slot + 3 Tonal Swatch Dots */}
+      <div className="split-comp-top">
+        <div className="split-comp-search">
+          <svg
+            width="13"
+            height="13"
+            viewBox="0 0 16 16"
+            fill="none"
+            aria-hidden="true">
+            <circle
+              cx="7"
+              cy="7"
+              r="4.75"
+              stroke="currentColor"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M10.5 10.5L13.5 13.5"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+            />
+          </svg>
+          <span className="split-comp-search-text">
+            {isZh ? '搜索组件...' : 'Search components...'}
           </span>
-          <span className="split-ui-desc">
-            {isMiyoo
-              ? isZh
-                ? '柔和纸感与舒展留白'
-                : 'Soft paper & calm rhythm'
-              : isZh
-                ? '高信息密度与锐利边界'
-                : 'High density & crisp geometry'}
-          </span>
-          <div className="split-ui-btn-row">
-            <span className="split-ui-btn split-ui-btn-primary">
-              {isZh ? '主要操作' : 'Primary'}
-            </span>
-            <span className="split-ui-btn split-ui-btn-secondary">
-              {isZh ? '次级操作' : 'Secondary'}
-            </span>
-          </div>
+          <kbd className="split-comp-kbd">⌘K</kbd>
         </div>
 
-        <div className="split-ui-col split-ui-col-right">
-          <div className="split-ui-switch-row">
-            <span className="split-ui-muted">
-              {isZh ? '自动同步' : 'Auto sync'}
-            </span>
-            <span className="split-ui-switch">
-              <span className="split-ui-switch-knob" />
-            </span>
-          </div>
-
-          <div className="split-ui-bar-track">
-            <span className="split-ui-bar-fill" />
-          </div>
-
-          <div className="split-ui-chip-row">
-            <span className="split-ui-chip">{isZh ? '按钮' : 'Button'}</span>
-            <span className="split-ui-chip">{isZh ? '面板' : 'Panel'}</span>
-            <span className="split-ui-chip">{isZh ? '切换' : 'Switch'}</span>
-          </div>
+        <div className="split-comp-swatches" aria-hidden="true">
+          <i className="split-swatch-primary" />
+          <i className="split-swatch-focal" />
+          <i className="split-swatch-surface" />
         </div>
       </div>
-    </>
+
+      {/* Middle Row: 3-Segment Control + Typography Micro-Card */}
+      <div className="split-comp-segmented" aria-hidden="true">
+        <span data-active="true">Button</span>
+        <span>Dialog</span>
+        <span>Tabs</span>
+      </div>
+
+      <div className="split-comp-typo-card">
+        <span className="split-comp-typo-title">
+          {isZh ? '米由设计系统' : 'MiYoo Design System'}
+        </span>
+        <div className="split-comp-skel-stack" aria-hidden="true">
+          <span className="split-comp-skel-lg" />
+          <span className="split-comp-skel-sm" />
+        </div>
+      </div>
+
+      {/* Bottom Row: Paired Pill Buttons + Checkbox & Toggle Switch */}
+      <div className="split-comp-bottom">
+        <div className="split-comp-btn-pair">
+          <span className="split-comp-btn-primary">
+            {isZh ? '确认应用' : 'Apply'}
+          </span>
+          <span className="split-comp-btn-secondary">
+            {isZh ? '取消' : 'Cancel'}
+          </span>
+        </div>
+
+        <div className="split-comp-toggles" aria-hidden="true">
+          <span className="split-comp-check">
+            <svg width="10" height="10" viewBox="0 0 12 12" fill="none">
+              <path
+                d="M2.5 6.2L5 8.7L9.5 3.6"
+                stroke="currentColor"
+                strokeWidth="1.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+          <span className="split-comp-switch">
+            <i />
+          </span>
+        </div>
+      </div>
+    </div>
   );
 }
 
@@ -163,7 +171,7 @@ export function DesignLab() {
   };
 
   return (
-    <div>
+    <div className="design-lab-root">
       <div
         ref={stageRef}
         className="split-curtain-stage"
@@ -174,10 +182,10 @@ export function DesignLab() {
         onPointerUp={onPointerUp}
         onPointerCancel={onPointerUp}>
         <div className="split-pane split-pane-miyoo">
-          <ThemeMicroUI variant="miyoo" isZh={isZh} />
+          <ThemeMicroUI isZh={isZh} />
         </div>
         <div className="split-pane split-pane-canvas" aria-hidden="true">
-          <ThemeMicroUI variant="canvas" isZh={isZh} />
+          <ThemeMicroUI isZh={isZh} />
         </div>
 
         <div
@@ -208,14 +216,7 @@ export function DesignLab() {
       </div>
 
       <div className="install-strip">
-        <code
-          style={{
-            overflow: 'hidden',
-            textOverflow: 'ellipsis',
-            whiteSpace: 'nowrap',
-          }}>
-          {INSTALL_CMD}
-        </code>
+        <code className="install-strip-code">{INSTALL_CMD}</code>
         <motion.button
           layout
           transition={springSnappy}
