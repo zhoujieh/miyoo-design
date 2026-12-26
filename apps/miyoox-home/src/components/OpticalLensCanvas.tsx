@@ -209,14 +209,13 @@ void main() {
   vec3 accentColor = mix(iris, vec3(1.0), accentSpec * (1.0 - u_dark * 0.35));
   col = mix(col, accentColor, accentMask);
 
-  // Premultiplied transparent edge dissolution: 0% seam against page --surface-base
-  float contentAlpha = clamp(
-    canvasFade * 0.96 + lensMask + accentMask + edgeLine * 0.6,
-    0.0,
-    1.0
-  );
-  float finalAlpha = clamp(max(canvasFade, max(lensMask, accentMask)), 0.0, 1.0) * contentAlpha;
-  gl_FragColor = vec4(col * finalAlpha, finalAlpha);
+  // Premultiplied transparent dissolution: let volumetric LightRays shine
+  // directly behind the Swiss grid while keeping frosted glass rings opaque-rich.
+  float bgPresence = clamp(plainGrid * baseGridAlpha * 3.2 * canvasFade + abs(ripWave) * 0.35 * canvasFade, 0.0, 0.55);
+  float glassPresence = clamp(lensMask * 0.94 + edgeLine * 0.72 + accentMask, 0.0, 1.0);
+  float finalAlpha = clamp(max(bgPresence, glassPresence) * max(canvasFade, max(lensMask, accentMask)), 0.0, 1.0);
+  vec3 outCol = mix(ink, col, clamp(lensMask + accentMask + edgeLine * 0.5, 0.0, 1.0));
+  gl_FragColor = vec4(outCol * finalAlpha, finalAlpha);
 }
 `;
 

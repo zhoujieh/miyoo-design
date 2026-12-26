@@ -1,13 +1,24 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {useEffect, useState, type MouseEvent} from 'react';
+import {
+  motion,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
+import {useRef, type MouseEvent} from 'react';
+import {ActionButton} from './components/ActionButton';
 import {ArchitectureMap} from './components/ArchitectureMap';
-import {MagneticLink} from './components/MagneticLink';
 import {OpticalLensCanvas} from './components/OpticalLensCanvas';
 import {PrecisionReticle} from './components/PrecisionReticle';
 import {ScrollProgressRule} from './components/ScrollProgressRule';
+import {SiteNavbar} from './components/SiteNavbar';
+import {useScrollNavigator} from './components/SmoothScrollProvider';
 import {SupergraphicFooter} from './components/SupergraphicFooter';
 import {WorksStage} from './components/WorksStage';
+import {LightRays} from './components/oss/LightRays';
+import {ProgressiveBlur} from './components/oss/ProgressiveBlur';
 
 export type ColorMode = 'light' | 'dark' | 'system';
 
@@ -16,115 +27,94 @@ interface AppProps {
   onToggleTheme: (event: MouseEvent<HTMLButtonElement>) => void;
 }
 
-function SunIcon() {
-  return (
-    <svg
-      width="15"
-      height="15"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true">
-      <circle cx="12" cy="12" r="4.5" />
-      <path d="M12 2.5v2M12 19.5v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2.5 12h2M19.5 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41" />
-    </svg>
-  );
-}
-
-function MoonIcon() {
-  return (
-    <svg
-      width="14"
-      height="14"
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.8"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true">
-      <path d="M20.2 14.5A8.5 8.5 0 0 1 9.5 3.8a8.5 8.5 0 1 0 10.7 10.7Z" />
-    </svg>
-  );
-}
-
 export default function App({isDark, onToggleTheme}: AppProps) {
-  const [scrolled, setScrolled] = useState(false);
+  const heroRef = useRef<HTMLElement>(null);
+  const prefersReduced = useReducedMotion();
+  const {scrollToWorkIndex} = useScrollNavigator();
 
-  useEffect(() => {
-    let current = window.scrollY > 12;
-    setScrolled(current);
+  const {scrollYProgress: heroScrollProgress} = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
 
-    const onScroll = () => {
-      const next = window.scrollY > 12;
-      if (next !== current) {
-        current = next;
-        setScrolled(next);
-      }
-    };
+  const smoothHero = useSpring(heroScrollProgress, {
+    stiffness: 170,
+    damping: 30,
+    mass: 0.4,
+  });
 
-    window.addEventListener('scroll', onScroll, {passive: true});
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
+  const raysY = useTransform(smoothHero, [0, 1], [0, 90]);
+  const copyY = useTransform(smoothHero, [0, 1], [0, -56]);
+  const copyOpacity = useTransform(smoothHero, [0, 1], [1, 0.25]);
+  const lensY = useTransform(smoothHero, [0, 1], [0, -110]);
+  const lensScale = useTransform(smoothHero, [0, 1], [1, 0.92]);
 
   return (
-    <>
+    <div id="top" className="portal-root">
       <ScrollProgressRule />
       <PrecisionReticle />
 
-      <header className="site-header" data-scrolled={scrolled}>
-        <div className="site-header-inner">
-          <a href="#" className="brand-anchor" aria-label="MiYoo 首页">
-            <span className="brand-mark-silhouette" aria-hidden="true" />
-            <span className="brand-name">MiYoo</span>
-          </a>
+      {/* Subtle inline film-grain surface texture (0.028 opacity, zero extra color) */}
+      <div className="film-grain-overlay" aria-hidden="true" />
 
-          <nav className="header-nav" aria-label="主导航">
-            <a href="#works" className="header-link">
-              作品
-            </a>
-            <a href="#architecture" className="header-link">
-              架构
-            </a>
-            <a
-              href="https://design.miyoox.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="header-link"
-              data-cursor="↗">
-              设计系统 ↗
-            </a>
-          </nav>
+      {/* Subtle viewport optical depth-of-field progressive blur bands */}
+      <div className="viewport-blur-top" aria-hidden="true">
+        <ProgressiveBlur
+          direction="top"
+          blurLayers={6}
+          blurIntensity={0.28}
+          style={{width: '100%', height: '100%'}}
+        />
+      </div>
+      <div className="viewport-blur-bottom" aria-hidden="true">
+        <ProgressiveBlur
+          direction="bottom"
+          blurLayers={6}
+          blurIntensity={0.26}
+          style={{width: '100%', height: '100%'}}
+        />
+      </div>
 
-          <div className="header-actions">
-            <a
-              href="https://github.com/zhoujieh"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="header-link header-link-github"
-              data-cursor="↗">
-              GitHub ↗
-            </a>
-
-            <button
-              type="button"
-              className="theme-toggle"
-              onClick={onToggleTheme}
-              aria-label={isDark ? '切换为浅色宣纸主题' : '切换为深色暗梅主题'}
-              title={isDark ? '切换为浅色主题' : '切换为深色主题'}>
-              {isDark ? <SunIcon /> : <MoonIcon />}
-            </button>
-          </div>
-        </div>
-      </header>
+      <SiteNavbar isDark={isDark} onToggleTheme={onToggleTheme} />
 
       <main>
-        <section className="hero-section" aria-labelledby="hero-heading">
+        <section
+          ref={heroRef}
+          className="hero-section band-hero"
+          aria-labelledby="hero-heading">
+          {/* Layer 1: React Bits Volumetric LightRays (strictly monochromatic) */}
+          <motion.div
+            className="hero-light-rays-layer"
+            style={prefersReduced ? undefined : {y: raysY}}
+            aria-hidden="true">
+            <LightRays
+              raysOrigin="top-center"
+              raysColor={isDark ? '#E4DCF4' : '#5E4D78'}
+              lightMode={!isDark}
+              intensity={isDark ? 0.72 : 0.34}
+              opacity={isDark ? 0.92 : 0.48}
+              haze={isDark ? 0.28 : 0.18}
+              atmosphere={isDark ? 0.22 : 0.18}
+              saturation={0}
+              noiseAmount={isDark ? 0.05 : 0.04}
+              raysSpeed={0.72}
+              lightSpread={0.62}
+              rayLength={2.4}
+              followMouse
+              mouseInfluence={0.08}
+              cursorShadow
+              clickPulse
+              maxDevicePixelRatio={1.25}
+            />
+          </motion.div>
+
           <div className="hero-inner">
-            <div className="hero-copy">
+            {/* Layer 2: Mid-speed parallax editorial headline & actions */}
+            <motion.div
+              className="hero-copy"
+              style={
+                prefersReduced ? undefined : {y: copyY, opacity: copyOpacity}
+              }>
               <h1 id="hero-heading" className="hero-headline">
                 <span className="reveal-mask">
                   <span className="reveal-line">设计工具、系统</span>
@@ -142,30 +132,31 @@ export default function App({isDark, onToggleTheme}: AppProps) {
               </p>
 
               <div className="hero-actions">
-                <MagneticLink
+                <ActionButton
                   href="https://design.miyoox.com"
                   target="_blank"
                   rel="noopener noreferrer"
+                  variant="primary"
+                  magnetic
                   maxPull={5}
-                  cursorHint="↗"
-                  className="btn-primary-solid roll-trigger">
-                  <span className="roll-text">
-                    <span className="roll-text-track">
-                      <span>打开 MiYoo Design ↗</span>
-                      <span className="roll-text-clone" aria-hidden="true">
-                        打开 MiYoo Design ↗
-                      </span>
-                    </span>
-                  </span>
-                </MagneticLink>
+                  cursorHint="OPEN">
+                  打开 MiYoo Design
+                </ActionButton>
 
-                <a href="#works" className="btn-text-underline">
-                  浏览作品 ↓
-                </a>
+                <ActionButton
+                  variant="underline"
+                  onClick={() => scrollToWorkIndex(0)}>
+                  浏览作品
+                </ActionButton>
               </div>
-            </div>
+            </motion.div>
 
-            <OpticalLensCanvas isDark={isDark} />
+            {/* Layer 3: Deep parallax optical oó lens */}
+            <motion.div
+              className="hero-lens-parallax"
+              style={prefersReduced ? undefined : {y: lensY, scale: lensScale}}>
+              <OpticalLensCanvas isDark={isDark} />
+            </motion.div>
           </div>
         </section>
 
@@ -174,6 +165,6 @@ export default function App({isDark, onToggleTheme}: AppProps) {
       </main>
 
       <SupergraphicFooter />
-    </>
+    </div>
   );
 }

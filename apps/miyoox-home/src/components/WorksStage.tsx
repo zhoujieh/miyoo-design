@@ -1,14 +1,30 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {useEffect, useState} from 'react';
-import {FluidContent, motion, springMorph} from '@zhoujieh/miyoo-design/motion';
-import {WORKS, type WorkId} from '../data/content';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+  type MotionValue,
+  type Variants,
+} from 'motion/react';
+import {useEffect, useRef, useState} from 'react';
+import {springMorph, springSheet} from '@zhoujieh/miyoo-design/motion';
+import {WORKS, type WorkId, type WorkItem} from '../data/content';
+import {ActionButton} from './ActionButton';
 import {AlbumLab} from './labs/AlbumLab';
 import {CanvasLab} from './labs/CanvasLab';
 import {DesignLab} from './labs/DesignLab';
 import {MemoLab} from './labs/MemoLab';
+import {Spotlight} from './oss/Spotlight';
+import {TransitionPanel} from './oss/TransitionPanel';
+import {useScrollNavigator} from './SmoothScrollProvider';
 
 const COMPACT_QUERY = '(max-width: 1023px)';
+const SEGMENT_COUNT = WORKS.length;
+const HYSTERESIS = 0.018;
 
 function useIsCompactViewport(): boolean {
   const [compact, setCompact] = useState<boolean>(() =>
@@ -41,96 +57,281 @@ function renderLab(id: WorkId) {
   }
 }
 
-export function WorksStage() {
-  const [activeId, setActiveId] = useState<WorkId>('canvas');
-  const isCompact = useIsCompactViewport();
+const PANEL_VARIANTS: {
+  enter: Variants['enter'];
+  center: Variants['center'];
+  exit: Variants['exit'];
+} = {
+  enter: (direction: number) => ({
+    opacity: 0,
+    y: direction >= 0 ? 28 : -28,
+    scale: 0.97,
+    filter: 'blur(4px)',
+  }),
+  center: {
+    opacity: 1,
+    y: 0,
+    scale: 1,
+    filter: 'blur(0px)',
+  },
+  exit: (direction: number) => ({
+    opacity: 0,
+    y: direction >= 0 ? -24 : 24,
+    scale: 0.98,
+    filter: 'blur(4px)',
+  }),
+};
+
+const REDUCED_PANEL_VARIANTS = {
+  enter: {opacity: 0},
+  center: {opacity: 1},
+  exit: {opacity: 0},
+};
+
+interface DesktopWorkRowProps {
+  work: WorkItem;
+  index: number;
+  isActive: boolean;
+  scrollYProgress: MotionValue<number>;
+  onSelect: (index: number) => void;
+}
+
+function DesktopWorkRow({
+  work,
+  index,
+  isActive,
+  scrollYProgress,
+  onSelect,
+}: DesktopWorkRowProps) {
+  const start = index / SEGMENT_COUNT;
+  const end = (index + 1) / SEGMENT_COUNT;
+  const segmentScaleX = useTransform(scrollYProgress, [start, end], [0, 1]);
+  const prefersReduced = useReducedMotion();
+
+  return (
+    <div className="work-row" data-active={isActive}>
+      <button
+        type="button"
+        role="tab"
+        aria-selected={isActive}
+        aria-controls={`work-lab-${work.id}`}
+        className="work-row-trigger roll-trigger"
+        data-active={isActive}
+        onClick={() => onSelect(index)}>
+        <span className="work-row-name roll-text">
+          <span className="roll-text-track">
+            <span>{work.name}</span>
+            <span className="roll-text-clone" aria-hidden="true">
+              {work.name}
+            </span>
+          </span>
+        </span>
+      </button>
+
+      <motion.div
+        className="work-row-detail"
+        initial={false}
+        animate={{
+          height: isActive ? 'auto' : 0,
+          opacity: isActive ? 1 : 0,
+        }}
+        transition={prefersReduced ? {duration: 0.08} : springMorph}
+        style={{overflow: 'hidden'}}
+        aria-hidden={!isActive}>
+        <div className="work-row-detail-inner">
+          <p className="work-row-summary">{work.summary}</p>
+
+          {work.links.length > 0 ? (
+            <div className="work-row-links">
+              {work.links.map(link => (
+                <ActionButton
+                  key={link.href}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  variant="inline"
+                  cursorHint="OPEN"
+                  tabIndex={isActive ? 0 : -1}>
+                  {link.label}
+                </ActionButton>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      </motion.div>
+
+      {/* Bottom 1.5px Iris single-segment progress hairline (active row only, zero left bar) */}
+      <motion.span
+        className="work-row-progress"
+        data-active={isActive}
+        style={{scaleX: segmentScaleX}}
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
+function DesktopWorksStage() {
+  const worksTrackRef = useRef<HTMLElement>(null);
+  const activeIndexRef = useRef(0);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [direction, setDirection] = useState(1);
+  const prefersReduced = useReducedMotion();
+  const {scrollToWorkIndex} = useScrollNavigator();
+
+  const {scrollYProgress} = useScroll({
+    target: worksTrackRef,
+    offset: ['start start', 'end end'],
+  });
+
+  useMotionValueEvent(scrollYProgress, 'change', latest => {
+    const cur = activeIndexRef.current;
+    const step = 1 / SEGMENT_COUNT;
+    let next = cur;
+
+    if (latest > (cur + 1) * step + HYSTERESIS && cur < SEGMENT_COUNT - 1) {
+      next = Math.min(SEGMENT_COUNT - 1, Math.floor(latest * SEGMENT_COUNT));
+    } else if (latest < cur * step - HYSTERESIS && cur > 0) {
+      next = Math.max(0, Math.floor(latest * SEGMENT_COUNT));
+    }
+
+    if (next !== cur) {
+      setDirection(next > cur ? 1 : -1);
+      activeIndexRef.current = next;
+      setActiveIndex(next);
+    }
+  });
+
+  const rawStageY = useTransform(scrollYProgress, value => {
+    const seg = Math.min(SEGMENT_COUNT - 1, Math.floor(value * SEGMENT_COUNT));
+    const local = Math.min(1, Math.max(0, value * SEGMENT_COUNT - seg));
+    return 18 - local * 36;
+  });
+  const stageY = useSpring(rawStageY, {
+    stiffness: 150,
+    damping: 28,
+    mass: 0.45,
+  });
+
+  const activeWork = WORKS[activeIndex] ?? WORKS[0];
 
   return (
     <section
       id="works"
-      className="editorial-section section-border-bottom"
+      ref={worksTrackRef}
+      className="works-track-section band-works"
       aria-labelledby="works-heading">
-      <div className="section-head">
-        <h2 id="works-heading" className="section-title">
-          产品
-        </h2>
+      <div className="works-sticky-viewport">
+        <div className="works-sticky-inner">
+          <div className="section-head works-section-head">
+            <h2 id="works-heading" className="section-title">
+              产品
+            </h2>
+          </div>
+
+          <div className="works-split">
+            <div
+              className="works-index"
+              role="tablist"
+              aria-label="MiYoo 产品目录">
+              {WORKS.map((work, index) => (
+                <DesktopWorkRow
+                  key={work.id}
+                  work={work}
+                  index={index}
+                  isActive={index === activeIndex}
+                  scrollYProgress={scrollYProgress}
+                  onSelect={scrollToWorkIndex}
+                />
+              ))}
+            </div>
+
+            <motion.div
+              id={`work-lab-${activeWork.id}`}
+              role="tabpanel"
+              aria-label={`${activeWork.name} 交互展示`}
+              className="works-stage-shell"
+              style={{y: prefersReduced ? 0 : stageY}}>
+              <Spotlight size={340} />
+              <TransitionPanel
+                activeIndex={activeIndex}
+                custom={direction}
+                variants={
+                  prefersReduced ? REDUCED_PANEL_VARIANTS : PANEL_VARIANTS
+                }
+                transition={prefersReduced ? {duration: 0.12} : springMorph}
+                className="works-transition-panel">
+                {WORKS.map(work => (
+                  <div key={work.id} className="works-panel-frame">
+                    {renderLab(work.id)}
+                  </div>
+                ))}
+              </TransitionPanel>
+            </motion.div>
+          </div>
+        </div>
       </div>
+    </section>
+  );
+}
 
-      <div className="works-split">
-        <div className="works-index" role="tablist" aria-label="MiYoo 产品目录">
-          {WORKS.map(work => {
-            const isActive = work.id === activeId;
-            return (
-              <div key={work.id} className="work-row" data-active={isActive}>
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={isActive}
-                  aria-controls={`work-lab-${work.id}`}
-                  className="work-row-trigger roll-trigger"
-                  data-active={isActive}
-                  onClick={() => setActiveId(work.id)}>
-                  <span className="work-row-name roll-text">
-                    <span className="roll-text-track">
-                      <span>{work.name}</span>
-                      <span className="roll-text-clone" aria-hidden="true">
-                        {work.name}
-                      </span>
-                    </span>
-                  </span>
-                  <p className="work-row-summary">{work.summary}</p>
-                </button>
+function MobileWorksStage() {
+  const prefersReduced = useReducedMotion();
 
+  return (
+    <section
+      id="works"
+      className="band-works section-border-bottom"
+      aria-labelledby="works-heading">
+      <div className="editorial-section">
+        <div className="section-head">
+          <h2 id="works-heading" className="section-title">
+            产品
+          </h2>
+        </div>
+
+        <div className="works-mobile-stream">
+          {WORKS.map(work => (
+            <motion.article
+              key={work.id}
+              id={`work-card-${work.id}`}
+              className="work-mobile-card"
+              initial={prefersReduced ? false : {opacity: 0, y: 24}}
+              whileInView={prefersReduced ? undefined : {opacity: 1, y: 0}}
+              viewport={{once: true, amount: 0.14}}
+              transition={springSheet}>
+              <div className="work-mobile-head">
+                <h3 className="work-mobile-name">{work.name}</h3>
+                <p className="work-mobile-summary">{work.summary}</p>
                 {work.links.length > 0 ? (
-                  <div className="work-row-links">
+                  <div className="work-mobile-links">
                     {work.links.map(link => (
-                      <a
+                      <ActionButton
                         key={link.href}
                         href={link.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="work-ext-link"
-                        data-cursor="↗">
-                        {link.label} ↗
-                      </a>
+                        variant="inline">
+                        {link.label}
+                      </ActionButton>
                     ))}
                   </div>
                 ) : null}
-
-                {isCompact && isActive ? (
-                  <motion.div
-                    key={`mobile-${work.id}`}
-                    id={`work-lab-mobile-${work.id}`}
-                    role="tabpanel"
-                    className="work-mobile-lab"
-                    initial={{height: 0, opacity: 0}}
-                    animate={{height: 'auto', opacity: 1}}
-                    transition={springMorph}
-                    style={{overflow: 'hidden'}}>
-                    <div className="work-mobile-lab-inner">
-                      {renderLab(work.id)}
-                    </div>
-                  </motion.div>
-                ) : null}
               </div>
-            );
-          })}
-        </div>
 
-        {!isCompact ? (
-          <div
-            id={`work-lab-${activeId}`}
-            role="tabpanel"
-            className="works-sticky-stage">
-            <FluidContent
-              contentKey={activeId}
-              transition={springMorph}
-              offset={8}>
-              {renderLab(activeId)}
-            </FluidContent>
-          </div>
-        ) : null}
+              <div className="work-mobile-stage-shell">
+                <Spotlight size={260} />
+                {renderLab(work.id)}
+              </div>
+            </motion.article>
+          ))}
+        </div>
       </div>
     </section>
   );
+}
+
+export function WorksStage() {
+  const isCompact = useIsCompactViewport();
+  return isCompact ? <MobileWorksStage /> : <DesktopWorksStage />;
 }

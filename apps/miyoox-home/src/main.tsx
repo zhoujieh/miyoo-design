@@ -4,9 +4,11 @@ import {StrictMode, useEffect, useState, type MouseEvent} from 'react';
 import {createRoot} from 'react-dom/client';
 import {flushSync} from 'react-dom';
 import '@astryxdesign/core/reset.css';
+import './brand-mask.css';
 import './styles/portal.css';
 import {MotionConfig} from '@zhoujieh/miyoo-design/motion';
 import App, {type ColorMode} from './App';
+import {SmoothScrollProvider} from './components/SmoothScrollProvider';
 
 const THEME_STORAGE_KEY = 'miyoo-home-theme';
 
@@ -92,7 +94,9 @@ function Root() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <App isDark={isDark} onToggleTheme={handleToggleTheme} />
+      <SmoothScrollProvider>
+        <App isDark={isDark} onToggleTheme={handleToggleTheme} />
+      </SmoothScrollProvider>
     </MotionConfig>
   );
 }

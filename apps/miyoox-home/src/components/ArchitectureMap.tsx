@@ -1,6 +1,14 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {useState} from 'react';
+import {
+  motion,
+  useMotionValueEvent,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from 'motion/react';
+import {useEffect, useRef, useState} from 'react';
 import {
   FluidContent,
   SharedIndicator,
@@ -12,6 +20,8 @@ import {
   type ArchitectureView,
   type SiteNodeId,
 } from '../data/content';
+import {ActionButton} from './ActionButton';
+import {Spotlight} from './oss/Spotlight';
 
 interface GraphNodePos {
   id: string;
@@ -59,9 +69,55 @@ const LINEAGE_GRAPH_EDGES: Array<[string, string]> = [
 ];
 
 export function ArchitectureMap() {
+  const archRef = useRef<HTMLElement>(null);
   const [view, setView] = useState<ArchitectureView>('sites');
-  const [activeId, setActiveId] = useState<SiteNodeId>('miyoox-home');
+  const [scrollNodeId, setScrollNodeId] = useState<SiteNodeId>('miyoox-home');
+  const [hoveredId, setHoveredId] = useState<SiteNodeId | null>(null);
+  const [pinnedId, setPinnedId] = useState<SiteNodeId | null>(null);
+  const [isCompact, setIsCompact] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia('(max-width: 1023px)').matches
+      : false,
+  );
+  const prefersReduced = useReducedMotion();
 
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1023px)');
+    const onChange = (event: MediaQueryListEvent) =>
+      setIsCompact(event.matches);
+    setIsCompact(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  const {scrollYProgress} = useScroll({
+    target: archRef,
+    offset: ['start 75%', 'end 55%'],
+  });
+  const smoothProgress = useSpring(scrollYProgress, {
+    stiffness: 160,
+    damping: 28,
+    mass: 0.45,
+  });
+
+  const basePathLength = useTransform(smoothProgress, [0.04, 0.72], [0, 1]);
+  const tableParallaxY = useTransform(smoothProgress, [0, 1], [20, -16]);
+  const graphParallaxY = useTransform(smoothProgress, [0, 1], [-18, 22]);
+
+  useMotionValueEvent(scrollYProgress, 'change', latest => {
+    if (pinnedId !== null) {
+      return;
+    }
+    const clamped = Math.max(0, Math.min(0.999, (latest - 0.05) / 0.88));
+    const idx = Math.min(
+      SITE_NODES.length - 1,
+      Math.max(0, Math.floor(clamped * SITE_NODES.length)),
+    );
+    const nextId = SITE_NODES[idx]?.id ?? 'miyoox-home';
+    setScrollNodeId(prev => (prev === nextId ? prev : nextId));
+  });
+
+  const activeId = hoveredId ?? pinnedId ?? scrollNodeId;
   const activeNode = SITE_NODES.find(n => n.id === activeId) ?? SITE_NODES[0];
   const graphNodes = view === 'sites' ? SITE_GRAPH_NODES : LINEAGE_GRAPH_NODES;
   const graphEdges = view === 'sites' ? SITE_GRAPH_EDGES : LINEAGE_GRAPH_EDGES;
@@ -72,222 +128,251 @@ export function ArchitectureMap() {
       ? new Set<string>(activeNode.siteEdges)
       : new Set<string>(activeNode.lineageTargets);
 
+  const enableParallax = !prefersReduced && !isCompact;
+
   return (
     <section
       id="architecture"
-      className="editorial-section"
+      ref={archRef}
+      className="band-arch"
       aria-labelledby="architecture-heading">
-      <div className="section-head">
-        <h2 id="architecture-heading" className="section-title">
-          站点架构
-        </h2>
+      <div className="editorial-section">
+        <div className="section-head">
+          <h2 id="architecture-heading" className="section-title">
+            站点架构
+          </h2>
 
-        <div
-          className="segmented-control"
-          role="tablist"
-          aria-label="架构视图切换">
-          {(
-            [
-              {id: 'sites', label: '在线站点'},
-              {id: 'lineage', label: '同源关系'},
-            ] as const
-          ).map(item => (
-            <button
-              key={item.id}
-              type="button"
-              role="tab"
-              aria-selected={view === item.id}
-              data-active={view === item.id}
-              className="segmented-btn"
-              onClick={() => setView(item.id)}>
-              {view === item.id ? (
-                <SharedIndicator
-                  layoutId="arch-view-indicator"
-                  className="segmented-indicator"
-                  transition={springSnappy}
-                />
-              ) : null}
-              <span style={{position: 'relative', zIndex: 1}}>
-                {item.label}
-              </span>
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div className="arch-grid">
-        <div
-          className="arch-table"
-          role="listbox"
-          aria-label="线上站点与工程节点">
-          {SITE_NODES.map(node => {
-            const isActive = node.id === activeId;
-            return (
+          <div
+            className="segmented-control"
+            role="tablist"
+            aria-label="架构视图切换">
+            {(
+              [
+                {id: 'sites', label: '在线站点'},
+                {id: 'lineage', label: '同源关系'},
+              ] as const
+            ).map(item => (
               <button
-                key={node.id}
+                key={item.id}
                 type="button"
-                role="option"
-                aria-selected={isActive}
-                className="arch-row"
-                data-active={isActive}
-                onMouseEnter={() => setActiveId(node.id)}
-                onFocus={() => setActiveId(node.id)}
-                onClick={() => setActiveId(node.id)}>
-                <span className="arch-host">{node.host}</span>
-                <span className="arch-role">{node.role}</span>
-                <span className="arch-status">
-                  {node.href ? `${node.ctaLabel ?? '访问'} ↗` : node.status}
+                role="tab"
+                aria-selected={view === item.id}
+                data-active={view === item.id}
+                className="segmented-btn"
+                onClick={() => setView(item.id)}>
+                {view === item.id ? (
+                  <SharedIndicator
+                    layoutId="arch-view-indicator"
+                    className="segmented-indicator"
+                    transition={springSnappy}
+                  />
+                ) : null}
+                <span style={{position: 'relative', zIndex: 1}}>
+                  {item.label}
                 </span>
               </button>
-            );
-          })}
+            ))}
+          </div>
         </div>
 
-        <div className="arch-side-panel">
-          <div className="arch-svg-frame">
-            <svg
-              width="100%"
-              viewBox="0 0 440 184"
-              role="img"
-              aria-label="站点与系统依赖轨迹图">
-              {graphEdges.map(([fromId, toId]) => {
-                const a = nodeMap.get(fromId);
-                const b = nodeMap.get(toId);
-                if (!a || !b) {
-                  return null;
-                }
-                const isLit =
-                  (fromId === activeId && activeTargets.has(toId)) ||
-                  (toId === activeId && activeTargets.has(fromId));
+        <div className="arch-grid">
+          <motion.div
+            className="arch-table"
+            role="listbox"
+            aria-label="线上站点与工程节点"
+            style={{y: enableParallax ? tableParallaxY : 0}}
+            onMouseLeave={() => setHoveredId(null)}>
+            {SITE_NODES.map(node => {
+              const isActive = node.id === activeId;
+              return (
+                <button
+                  key={node.id}
+                  type="button"
+                  role="option"
+                  aria-selected={isActive}
+                  className="arch-row"
+                  data-active={isActive}
+                  onMouseEnter={() => setHoveredId(node.id)}
+                  onFocus={() => setHoveredId(node.id)}
+                  onBlur={() => setHoveredId(null)}
+                  onClick={() =>
+                    setPinnedId(prev => (prev === node.id ? null : node.id))
+                  }>
+                  <span className="arch-host">{node.host}</span>
+                  <span className="arch-role">{node.role}</span>
+                  <span className="arch-status">{node.status}</span>
+                </button>
+              );
+            })}
+          </motion.div>
 
-                return (
-                  <g key={`${fromId}-${toId}`}>
-                    <line
-                      x1={a.x}
-                      y1={a.y}
-                      x2={b.x}
-                      y2={b.y}
-                      stroke="var(--ink-primary)"
-                      strokeOpacity={isLit ? '0.26' : '0.12'}
-                      strokeWidth="1"
-                    />
-                    {isLit ? (
-                      <line
+          <motion.div
+            className="arch-side-panel"
+            style={{y: enableParallax ? graphParallaxY : 0}}>
+            <div className="arch-svg-frame">
+              <Spotlight size={260} />
+              <svg
+                width="100%"
+                viewBox="0 0 440 184"
+                role="img"
+                aria-label={
+                  view === 'sites'
+                    ? 'MiYoo 在线站点拓扑关系图'
+                    : 'MiYoo 品牌与设计系统同源关系图'
+                }>
+                {graphEdges.map(([fromId, toId]) => {
+                  const a = nodeMap.get(fromId);
+                  const b = nodeMap.get(toId);
+                  if (!a || !b) {
+                    return null;
+                  }
+                  const isLit =
+                    (fromId === activeId && activeTargets.has(toId)) ||
+                    (toId === activeId && activeTargets.has(fromId));
+
+                  return (
+                    <g key={`${view}-${fromId}-${toId}`}>
+                      <motion.line
                         x1={a.x}
                         y1={a.y}
                         x2={b.x}
                         y2={b.y}
-                        stroke="var(--iris)"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        pathLength={100}
-                        className="arch-beam-path"
+                        stroke="var(--ink-primary)"
+                        strokeOpacity={isLit ? 0.3 : 0.14}
+                        strokeWidth="1"
+                        style={{
+                          pathLength: prefersReduced ? 1 : basePathLength,
+                        }}
                       />
-                    ) : null}
-                  </g>
-                );
-              })}
+                      {isLit ? (
+                        <line
+                          x1={a.x}
+                          y1={a.y}
+                          x2={b.x}
+                          y2={b.y}
+                          stroke="var(--iris)"
+                          strokeWidth="1.5"
+                          strokeLinecap="round"
+                          pathLength={100}
+                          className="arch-beam-path"
+                        />
+                      ) : null}
+                    </g>
+                  );
+                })}
 
-              {graphNodes.map(node => {
-                const isSelected = node.id === activeId;
-                const isLinked = activeTargets.has(node.id);
-                const selectableSite = SITE_NODES.find(s => s.id === node.id);
-                return (
-                  <g
-                    key={node.id}
-                    transform={`translate(${node.x}, ${node.y})`}
-                    style={{cursor: selectableSite ? 'pointer' : 'default'}}
-                    onClick={() => {
-                      if (selectableSite) {
-                        setActiveId(selectableSite.id);
-                      }
-                    }}>
-                    {selectableSite ? (
-                      <circle r={14} fill="transparent" />
-                    ) : null}
-                    <circle
-                      r={isSelected ? 4.5 : 3}
-                      fill={
-                        isSelected
-                          ? 'var(--iris)'
-                          : isLinked
-                            ? 'var(--ink-primary)'
-                            : 'var(--surface-base)'
-                      }
-                      stroke={
-                        isSelected
-                          ? 'var(--iris)'
-                          : isLinked
-                            ? 'var(--ink-primary)'
-                            : 'var(--ink-muted)'
-                      }
-                      strokeWidth="1.2"
-                    />
-                    <text
-                      y={node.y > 110 ? 20 : -12}
-                      textAnchor="middle"
-                      fill={
-                        isSelected
-                          ? 'var(--iris-text)'
-                          : isLinked
-                            ? 'var(--ink-primary)'
-                            : 'var(--ink-muted)'
-                      }
-                      style={{
-                        fontFamily: 'var(--font-mono)',
-                        fontSize: 10.5,
-                        fontWeight: isSelected ? 600 : 500,
+                {graphNodes.map(node => {
+                  const isSelected = node.id === activeId;
+                  const isLinked = activeTargets.has(node.id);
+                  const selectableSite = SITE_NODES.find(s => s.id === node.id);
+                  return (
+                    <g
+                      key={node.id}
+                      transform={`translate(${node.x}, ${node.y})`}
+                      style={{cursor: selectableSite ? 'pointer' : 'default'}}
+                      onMouseEnter={() => {
+                        if (selectableSite) {
+                          setHoveredId(selectableSite.id);
+                        }
+                      }}
+                      onMouseLeave={() => setHoveredId(null)}
+                      onClick={() => {
+                        if (selectableSite) {
+                          setPinnedId(prev =>
+                            prev === selectableSite.id
+                              ? null
+                              : selectableSite.id,
+                          );
+                        }
                       }}>
-                      {node.label}
-                    </text>
-                  </g>
-                );
-              })}
-            </svg>
-          </div>
+                      {selectableSite ? (
+                        <circle r={16} fill="transparent" />
+                      ) : null}
+                      <circle
+                        r={isSelected ? 4.8 : 3.2}
+                        fill={
+                          isSelected
+                            ? 'var(--iris)'
+                            : isLinked
+                              ? 'var(--ink-primary)'
+                              : 'var(--surface-base)'
+                        }
+                        stroke={
+                          isSelected
+                            ? 'var(--iris)'
+                            : isLinked
+                              ? 'var(--ink-primary)'
+                              : 'var(--ink-muted)'
+                        }
+                        strokeWidth="1.2"
+                      />
+                      <text
+                        y={node.y > 110 ? 20 : -12}
+                        textAnchor="middle"
+                        fill={
+                          isSelected
+                            ? 'var(--iris-text)'
+                            : isLinked
+                              ? 'var(--ink-primary)'
+                              : 'var(--ink-muted)'
+                        }
+                        style={{
+                          fontFamily: 'var(--font-mono)',
+                          fontSize: 10.5,
+                          fontWeight: isSelected ? 600 : 500,
+                        }}>
+                        {node.label}
+                      </text>
+                    </g>
+                  );
+                })}
+              </svg>
+            </div>
 
-          <div className="arch-detail-readout">
-            <FluidContent
-              contentKey={`${view}-${activeNode.id}`}
-              transition={springMorph}
-              offset={6}>
-              <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
-                <span
-                  style={{
-                    fontFamily: 'var(--font-mono)',
-                    fontSize: 15,
-                    fontWeight: 600,
-                  }}>
-                  {activeNode.host}
-                </span>
+            <div className="arch-detail-readout">
+              <FluidContent
+                contentKey={`${view}-${activeNode.id}`}
+                transition={springMorph}
+                offset={6}>
+                <div
+                  style={{display: 'flex', flexDirection: 'column', gap: 10}}>
+                  <span
+                    style={{
+                      fontFamily: 'var(--font-mono)',
+                      fontSize: 15,
+                      fontWeight: 600,
+                    }}>
+                    {activeNode.host}
+                  </span>
 
-                <p
-                  style={{
-                    margin: 0,
-                    fontSize: 14,
-                    lineHeight: 1.7,
-                    color: 'var(--ink-secondary)',
-                  }}>
-                  {view === 'sites'
-                    ? activeNode.summary
-                    : activeNode.lineageSummary}
-                </p>
+                  <p
+                    style={{
+                      margin: 0,
+                      fontSize: 14,
+                      lineHeight: 1.7,
+                      color: 'var(--ink-secondary)',
+                    }}>
+                    {view === 'sites'
+                      ? activeNode.summary
+                      : activeNode.lineageSummary}
+                  </p>
 
-                {activeNode.href ? (
-                  <div style={{paddingTop: 2}}>
-                    <a
-                      href={activeNode.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="work-ext-link"
-                      data-cursor="↗">
-                      访问 {activeNode.host} ↗
-                    </a>
-                  </div>
-                ) : null}
-              </div>
-            </FluidContent>
-          </div>
+                  {activeNode.href ? (
+                    <div style={{paddingTop: 2}}>
+                      <ActionButton
+                        href={activeNode.href}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        variant="inline"
+                        cursorHint="OPEN">
+                        访问 {activeNode.host}
+                      </ActionButton>
+                    </div>
+                  ) : null}
+                </div>
+              </FluidContent>
+            </div>
+          </motion.div>
         </div>
       </div>
     </section>

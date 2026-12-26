@@ -10,6 +10,7 @@ export interface WorkLink {
 export interface WorkItem {
   id: WorkId;
   name: string;
+  menuBrief: string;
   summary: string;
   links: WorkLink[];
 }
@@ -18,6 +19,7 @@ export const WORKS: WorkItem[] = [
   {
     id: 'canvas',
     name: 'MiYoo Canvas',
+    menuBrief: '面向 AI Coding 的多端设计展示与批注画布',
     summary:
       '面向 AI Coding 的通用设计展示画布（Orca 插件）。并排查看多端真实页面画板，按 V 点选元素实时改样式，按 C 就地留批注直发 Agent 修改。',
     links: [
@@ -30,6 +32,7 @@ export const WORKS: WorkItem[] = [
   {
     id: 'design',
     name: 'MiYoo Design',
+    menuBrief: '基于 React 19 的开源设计系统与双主题规范库',
     summary:
       '基于 Astryx 0.7.28 与 React 19 的设计系统与品牌规范库，沉淀 200+ 可换肤组件、8 个工作台原语、5 个物理动效原语与双业务主题。',
     links: [
@@ -50,6 +53,7 @@ export const WORKS: WorkItem[] = [
   {
     id: 'album',
     name: '微柚相册 · MiYoo Album',
+    menuBrief: '暖宣橄榄主题与 React 19 演进中的相册产品',
     summary:
       '基于 MiYoo Design 暖宣橄榄主题与 React 19 逐步重构的相册产品，验证设计系统在真实高频移动与桌面体验中的长期演进。',
     links: [
@@ -62,6 +66,7 @@ export const WORKS: WorkItem[] = [
   {
     id: 'memo',
     name: 'MiYoo Memo · 微柚记',
+    menuBrief: '面向家庭的夫妻共享记账、礼金与待办 Agent',
     summary:
       '面向家庭的个人管理 Agent，以微信小程序承载夫妻共享的自然语言记账、家庭收支、孩子红包礼金与家庭待办。',
     links: [],

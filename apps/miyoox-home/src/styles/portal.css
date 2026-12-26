@@ -1,4 +1,4 @@
-/* MiYoo (miyoox.com) — Editorial-Kinetic Spatial Architecture
+/* MiYoo (miyoox.com) — Monochromatic Optical Depth & Scroll-Driven Architecture
  * Strict 90 / 8 / 2 Color Discipline · Zero Drop-Shadow · Nesting <= 1
  */
 
@@ -6,19 +6,42 @@
 [data-theme='light'] {
   color-scheme: light;
 
-  /* 90% Warm Paper Canvas + 1-Step Tonal Ramp */
+  /* 90% Warm Paper Monochromatic Ramp (Subtle Band Luminance Shifts) */
   --surface-base: #f7f3ee;
-  --surface-active: #efeae2;
+  --band-hero: #f7f3ee;
+  --band-works: #f1ece4;
+  --band-arch: #faf7f2;
+  --band-closing: #f7f3ee;
+
+  --surface-active: #e9e2d8;
   --surface-recessed: #ece6df;
+  --surface-stage: rgba(255, 255, 255, 0.72);
   --surface-lifted: #ffffff;
-  --surface-header: rgba(247, 243, 238, 0.92);
+  --surface-capsule: rgba(250, 247, 242, 0.82);
+  --surface-popover: rgba(250, 247, 242, 0.95);
+  --nav-pill-bg: rgba(48, 40, 51, 0.065);
+
+  /* Monochromatic Specular & Top Aura (Zero Extra Hues) */
+  --specular-edge: rgba(255, 255, 255, 0.9);
+  --spotlight-color: rgba(118, 79, 209, 0.055);
+  --aura-hero: radial-gradient(
+    78% 48% at 50% 0%,
+    rgba(255, 255, 255, 0.72),
+    transparent 74%
+  );
+  --aura-band: radial-gradient(
+    72% 40% at 50% 0%,
+    rgba(255, 255, 255, 0.56),
+    transparent 70%
+  );
+  --grain-opacity: 0.024;
 
   /* 8% Plum Neutral Ink & Hairlines */
   --ink-primary: #302833;
   --ink-secondary: #55495c;
   --ink-muted: #6e6275;
-  --hairline: #eae4dc;
-  --hairline-strong: #d6cec5;
+  --hairline: #e4ddd3;
+  --hairline-strong: #d4cbc0;
 
   /* <= 3% Iris Focal Accent ONLY */
   --iris: #764fd1;
@@ -41,32 +64,55 @@
   --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
   --max-width: 1360px;
   --gutter: clamp(20px, 4vw, 56px);
-  --header-height: 64px;
+  --header-height: 68px;
 }
 
 [data-theme='dark'] {
   color-scheme: dark;
 
-  /* 90% Obsidian Dark Plum Canvas + 1-Step Tonal Ramp */
-  --surface-base: #110e15;
-  --surface-active: #1d1724;
-  --surface-recessed: #1c1722;
-  --surface-lifted: #272032;
-  --surface-header: rgba(17, 14, 21, 0.92);
+  /* 90% Obsidian Dark Plum Monochromatic Ramp (Subtle Band Luminance Shifts) */
+  --surface-base: #0c0a10;
+  --band-hero: #0c0a10;
+  --band-works: #110e15;
+  --band-arch: #16121c;
+  --band-closing: #0c0a10;
+
+  --surface-active: #1c1624;
+  --surface-recessed: #191420;
+  --surface-stage: rgba(25, 20, 32, 0.84);
+  --surface-lifted: #241d2e;
+  --surface-capsule: rgba(16, 13, 21, 0.78);
+  --surface-popover: rgba(19, 15, 25, 0.94);
+  --nav-pill-bg: rgba(247, 243, 238, 0.085);
+
+  /* Monochromatic Specular & Top Aura (Zero Extra Hues) */
+  --specular-edge: rgba(255, 255, 255, 0.11);
+  --spotlight-color: rgba(255, 255, 255, 0.06);
+  --aura-hero: radial-gradient(
+    78% 48% at 50% 0%,
+    rgba(228, 220, 244, 0.06),
+    transparent 74%
+  );
+  --aura-band: radial-gradient(
+    72% 40% at 50% 0%,
+    rgba(228, 220, 244, 0.042),
+    transparent 70%
+  );
+  --grain-opacity: 0.03;
 
   /* 8% Warm Paper / Plum Neutral Ink & Hairlines */
   --ink-primary: #f7f3ee;
   --ink-secondary: #aba0af;
   --ink-muted: #988d9f;
-  --hairline: #282130;
-  --hairline-strong: #3a3145;
+  --hairline: #251e2e;
+  --hairline-strong: #372e43;
 
   /* <= 3% Iris Focal Accent ONLY */
   --iris: #b091e2;
   --iris-soft: #926eda;
   --iris-text: #dfd3f7;
   --iris-tint: rgba(176, 145, 226, 0.14);
-  --iris-ink-on-solid: #110e15;
+  --iris-ink-on-solid: #0c0a10;
 }
 
 *,
@@ -81,8 +127,16 @@ html {
   font-family: var(--font-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  scroll-behavior: smooth;
   overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+html.lenis {
+  scroll-behavior: auto;
 }
 
 body {
@@ -91,6 +145,10 @@ body {
   color: var(--ink-primary);
   line-height: 1.6;
   overflow-x: clip;
+}
+
+.portal-root {
+  position: relative;
 }
 
 a {
@@ -110,6 +168,62 @@ button {
 :focus-visible {
   outline: 2px solid var(--iris);
   outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Atmospheric Tactile Layers (Inline Film Grain + ProgressiveBlur Depth)
+   ========================================================================== */
+
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='1'/%3E%3C/svg%3E");
+  background-repeat: repeat;
+  background-size: 180px 180px;
+}
+
+.viewport-blur-top {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 44px;
+  z-index: 35;
+  pointer-events: none;
+}
+
+.viewport-blur-bottom {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 52px;
+  z-index: 35;
+  pointer-events: none;
+}
+
+/* Section Monochromatic Luminance Bands + Subtle Top Radial Spotlight Aura */
+.band-hero {
+  background-color: var(--band-hero);
+  background-image: var(--aura-hero);
+}
+
+.band-works {
+  background-color: var(--band-works);
+  background-image: var(--aura-band);
+}
+
+.band-arch {
+  background-color: var(--band-arch);
+  background-image: var(--aura-band);
+}
+
+.band-closing {
+  background-color: var(--band-closing);
+  background-image: var(--aura-band);
 }
 
 /* ==========================================================================
@@ -152,7 +266,6 @@ button {
   height: 1.5px;
   background-color: var(--iris);
   transform-origin: 0 50%;
-  transform: scaleX(0);
   z-index: 80;
   pointer-events: none;
   will-change: transform;
@@ -179,7 +292,7 @@ button {
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 10px;
+  font-size: 9.5px;
   font-weight: 600;
   letter-spacing: 0.06em;
   color: var(--iris-ink-on-solid);
@@ -195,17 +308,17 @@ button {
 }
 
 .precision-reticle[data-visible='true'] {
-  opacity: 0.3;
+  opacity: 0.28;
 }
 
 .precision-reticle[data-visible='true'][data-pressed='true'] {
-  opacity: 0.52;
+  opacity: 0.5;
 }
 
 .precision-reticle[data-mode='active'] {
-  width: 48px;
+  width: 50px;
   height: 22px;
-  margin-left: -24px;
+  margin-left: -25px;
   margin-top: -11px;
   border-color: var(--iris);
   background-color: var(--iris);
@@ -232,85 +345,153 @@ button {
 }
 
 /* ==========================================================================
-   Sticky Hairline Header
+   Motion Resizable Floating Capsule Navbar + Official Brand Lockup
    ========================================================================== */
 
-.site-header {
-  position: sticky;
+.site-header-outer {
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 50;
-  height: var(--header-height);
-  background-color: var(--surface-header);
-  backdrop-filter: blur(16px) saturate(1.1);
-  -webkit-backdrop-filter: blur(16px) saturate(1.1);
-  border-bottom: 1px solid transparent;
-  transition: border-color 220ms ease;
-}
-
-.site-header[data-scrolled='true'] {
-  border-bottom-color: var(--hairline);
-}
-
-.site-header-inner {
-  max-width: var(--max-width);
-  height: 100%;
-  margin: 0 auto;
+  pointer-events: none;
   padding: 0 var(--gutter);
+}
+
+.site-header-anchor {
+  position: relative;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  pointer-events: none;
+}
+
+.site-header-bar {
+  pointer-events: auto;
+  width: 100%;
+  max-width: var(--max-width);
+  height: var(--header-height);
+  margin: 0 auto;
+  padding: 0 2px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   gap: 16px;
+  background-color: transparent;
+  border: 1px solid transparent;
+  border-radius: 0;
+  transition:
+    background-color 240ms var(--ease-editorial),
+    border-color 240ms var(--ease-editorial),
+    backdrop-filter 240ms var(--ease-editorial);
+}
+
+.site-header-bar[data-floating='true'] {
+  max-width: 900px;
+  height: 54px;
+  margin-top: 12px;
+  padding: 0 14px 0 20px;
+  background-color: var(--surface-capsule);
+  border-color: var(--hairline-strong);
+  border-top-color: var(--specular-edge);
+  border-radius: 999px;
+  backdrop-filter: blur(18px) saturate(1.25);
+  -webkit-backdrop-filter: blur(18px) saturate(1.25);
 }
 
 .brand-anchor {
   display: inline-flex;
   align-items: center;
-  gap: 10px;
   justify-self: start;
+  padding: 6px 4px;
   color: var(--ink-primary);
+  transition: opacity 180ms ease;
 }
 
-.brand-mark-silhouette {
-  display: inline-block;
-  flex: none;
-  height: 20px;
-  aspect-ratio: 227 / 223;
-  background-color: currentColor;
-  mask: url('/miyoo-mark.svg') center / contain no-repeat;
-  -webkit-mask: url('/miyoo-mark.svg') center / contain no-repeat;
+.brand-anchor:hover {
+  opacity: 0.86;
 }
 
-.brand-name {
-  font-family: var(--font-display);
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
+.navbar-brand-lockup {
+  height: 25px;
 }
 
-.header-nav {
+.header-nav-desktop {
   display: flex;
   align-items: center;
-  gap: 28px;
+  gap: 4px;
   justify-self: center;
 }
 
-.header-link {
+.animated-bg-item {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.animated-bg-pill {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.animated-bg-content {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.nav-mercury-pill {
+  border-radius: 999px;
+  background-color: var(--nav-pill-bg);
+}
+
+.header-nav-btn {
+  padding: 7px 14px;
   font-size: 14px;
   font-weight: 500;
   color: var(--ink-secondary);
-  transition: color 180ms ease;
   white-space: nowrap;
+  border-radius: 999px;
+  transition: color 180ms ease;
 }
 
-.header-link:hover {
+.header-nav-btn:hover,
+.header-nav-btn[data-checked='true'],
+.header-nav-btn[aria-expanded='true'] {
   color: var(--ink-primary);
+}
+
+.nav-chevron-wrap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
 }
 
 .header-actions {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 14px;
   justify-self: end;
+}
+
+.header-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 10px;
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  transition: color 180ms ease;
+}
+
+.header-github-link:hover {
+  color: var(--ink-primary);
 }
 
 .theme-toggle {
@@ -331,6 +512,205 @@ button {
 .theme-toggle:hover {
   border-color: var(--iris);
   color: var(--iris);
+}
+
+.mobile-menu-toggle {
+  display: none;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 999px;
+  color: var(--ink-primary);
+}
+
+/* Desktop Products Popover (Navbar Menu) */
+.nav-products-popover {
+  pointer-events: auto;
+  width: min(640px, calc(100vw - 32px));
+  margin: 10px auto 0;
+  padding: 12px;
+  background-color: var(--surface-popover);
+  border: 1px solid var(--hairline-strong);
+  border-top-color: var(--specular-edge);
+  border-radius: 14px;
+  backdrop-filter: blur(22px) saturate(1.3);
+  -webkit-backdrop-filter: blur(22px) saturate(1.3);
+}
+
+.nav-products-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.nav-product-item {
+  width: 100%;
+  text-align: left;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition:
+    background-color 180ms ease,
+    border-color 180ms ease;
+}
+
+.nav-product-item:hover,
+.nav-product-item:focus-visible {
+  background-color: var(--nav-pill-bg);
+  border-color: var(--hairline);
+}
+
+.nav-product-item-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  color: var(--ink-primary);
+}
+
+.nav-product-name {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.nav-product-brief {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+/* Mobile Motion Drawer */
+.mobile-nav-drawer {
+  pointer-events: auto;
+  margin-top: 10px;
+  padding: 14px;
+  background-color: var(--surface-popover);
+  border: 1px solid var(--hairline-strong);
+  border-top-color: var(--specular-edge);
+  border-radius: 14px;
+  backdrop-filter: blur(20px) saturate(1.25);
+  -webkit-backdrop-filter: blur(20px) saturate(1.25);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mobile-nav-group {
+  display: flex;
+  flex-direction: column;
+  border-bottom: 1px solid var(--hairline);
+  padding-bottom: 10px;
+}
+
+.mobile-nav-work-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-primary);
+}
+
+.mobile-nav-work-name {
+  text-align: left;
+}
+
+.mobile-nav-links {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mobile-nav-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+}
+
+/* ==========================================================================
+   ActionButton & Dual-Arrow Clip Slide
+   ========================================================================== */
+
+.dual-arrow-slot {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex: none;
+}
+
+.dual-arrow-layer {
+  position: absolute;
+  inset: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease,
+    border-color 200ms ease;
+}
+
+.action-btn-primary {
+  padding: 13px 22px;
+  background-color: var(--ink-primary);
+  color: var(--surface-base);
+  font-size: 14px;
+  border: 1px solid transparent;
+  border-radius: 3px;
+}
+
+.action-btn-primary:hover {
+  background-color: var(--iris);
+  color: var(--iris-ink-on-solid);
+}
+
+.action-btn-underline {
+  padding: 6px 0;
+  font-size: 14px;
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.action-btn-underline:hover {
+  border-bottom-color: var(--iris);
+  color: var(--iris-text);
+}
+
+.action-btn-inline {
+  gap: 5px;
+  padding-bottom: 2px;
+  font-size: 13px;
+  color: var(--ink-primary);
+  border-bottom: 1px solid var(--hairline-strong);
+}
+
+.action-btn-inline:hover {
+  border-bottom-color: var(--iris);
+  color: var(--iris-text);
 }
 
 /* ==========================================================================
@@ -377,10 +757,6 @@ button {
   animation-delay: 80ms;
 }
 
-.reveal-line-delay-2 {
-  animation-delay: 160ms;
-}
-
 @keyframes miyoo-line-reveal {
   from {
     opacity: 0;
@@ -393,18 +769,42 @@ button {
 }
 
 /* ==========================================================================
-   Screen 1 — Full-Bleed Swiss Typography x Optical Lens Hero
+   Screen 1 — Volumetric LightRays + 3-Layer Parallax Optical Hero
    ========================================================================== */
 
 .hero-section {
   position: relative;
-  min-height: clamp(680px, calc(100svh - var(--header-height)), 960px);
+  overflow: clip;
+  min-height: clamp(680px, 100svh, 980px);
+  padding-top: var(--header-height);
   display: flex;
   align-items: center;
   border-bottom: 1px solid var(--hairline);
 }
 
+.hero-light-rays-layer {
+  position: absolute;
+  inset: -8% 0 -6% 0;
+  z-index: 0;
+  pointer-events: none;
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 72%,
+    rgba(0, 0, 0, 0) 100%
+  );
+  will-change: transform;
+}
+
 .hero-inner {
+  position: relative;
+  z-index: 1;
   width: 100%;
   max-width: var(--max-width);
   margin: 0 auto;
@@ -420,14 +820,7 @@ button {
   flex-direction: column;
   align-items: flex-start;
   gap: 28px;
-}
-
-.hero-index {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.14em;
-  color: var(--ink-muted);
-  text-transform: uppercase;
+  will-change: transform, opacity;
 }
 
 .hero-headline {
@@ -456,44 +849,9 @@ button {
   padding-top: 8px;
 }
 
-.btn-primary-solid {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 13px 22px;
-  background-color: var(--ink-primary);
-  color: var(--surface-base);
-  font-size: 14px;
-  font-weight: 500;
-  letter-spacing: -0.01em;
-  border-radius: 2px;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
-}
-
-.btn-primary-solid:hover {
-  background-color: var(--iris);
-  color: var(--iris-ink-on-solid);
-}
-
-.btn-text-underline {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 0;
-  font-size: 14px;
-  font-weight: 500;
-  color: var(--ink-primary);
-  border-bottom: 1px solid var(--hairline-strong);
-  transition:
-    border-color 200ms ease,
-    color 200ms ease;
-}
-
-.btn-text-underline:hover {
-  border-bottom-color: var(--iris);
-  color: var(--iris-text);
+.hero-lens-parallax {
+  width: 100%;
+  will-change: transform;
 }
 
 .hero-optical-stage {
@@ -548,14 +906,62 @@ button {
 }
 
 /* ==========================================================================
-   Screen 2 — Left Swiss Index x Right Sticky Live Interactive Lab
+   OSS Spotlight Sheen (Monochromatic, Zero Dirty Shadow)
    ========================================================================== */
+
+.oss-spotlight {
+  position: absolute;
+  border-radius: 999px;
+  pointer-events: none;
+  background: radial-gradient(
+    circle at center,
+    var(--spotlight-color) 0%,
+    transparent 70%
+  );
+  filter: blur(26px);
+  opacity: 0;
+  transition: opacity 260ms ease;
+  z-index: 0;
+}
+
+.oss-spotlight[data-hovered='true'] {
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Screen 2 — Scroll-Driven Sticky Stage x TransitionPanel Live Labs
+   ========================================================================== */
+
+.works-track-section {
+  position: relative;
+  min-height: 360vh;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.works-sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100svh;
+  display: flex;
+  align-items: center;
+}
+
+.works-sticky-inner {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 84px var(--gutter) 32px;
+}
+
+.works-section-head {
+  margin-bottom: clamp(20px, 2.8vh, 32px);
+}
 
 .works-split {
   display: grid;
   grid-template-columns: minmax(0, 0.42fr) minmax(0, 0.58fr);
   gap: clamp(32px, 4.5vw, 64px);
-  align-items: start;
+  align-items: center;
 }
 
 .works-index {
@@ -565,25 +971,37 @@ button {
 .work-row {
   position: relative;
   border-bottom: 1px solid var(--hairline);
-  transition: background-color 200ms ease;
+  opacity: 0.54;
+  transition:
+    background-color 220ms ease,
+    opacity 220ms ease;
+}
+
+.work-row:hover {
+  opacity: 0.86;
 }
 
 .work-row[data-active='true'] {
   background-color: var(--surface-active);
+  opacity: 1;
 }
 
 .work-row-trigger {
   width: 100%;
   text-align: left;
-  padding: 24px 20px 18px;
+  padding: 20px 20px;
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 8px;
+}
+
+.work-row[data-active='true'] .work-row-trigger {
+  padding-bottom: 10px;
 }
 
 .work-row-name {
   font-family: var(--font-display);
-  font-size: clamp(20px, 1.8vw, 24px);
+  font-size: clamp(19px, 1.65vw, 23px);
   font-weight: 600;
   letter-spacing: -0.02em;
   color: var(--ink-secondary);
@@ -595,15 +1013,17 @@ button {
   color: var(--ink-primary);
 }
 
-.work-row-summary {
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.65;
-  color: var(--ink-muted);
-  transition: color 180ms ease;
+.work-row-detail-inner {
+  padding: 0 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
 }
 
-.work-row[data-active='true'] .work-row-summary {
+.work-row-summary {
+  margin: 0;
+  font-size: 13.5px;
+  line-height: 1.65;
   color: var(--ink-secondary);
 }
 
@@ -611,32 +1031,108 @@ button {
   display: flex;
   flex-wrap: wrap;
   gap: 16px;
-  padding: 0 20px 20px;
 }
 
-.work-ext-link {
-  font-size: 13px;
-  font-weight: 500;
+.work-row-progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1.5px;
+  background-color: var(--iris);
+  transform-origin: 0 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+  will-change: transform;
+}
+
+.work-row-progress[data-active='true'] {
+  opacity: 1;
+}
+
+/* Interactive Lab Outer Shell (1 surface step, 1px specular top edge, 0 shadow) */
+.works-stage-shell {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-stage);
+  border: 1px solid var(--hairline);
+  border-top-color: var(--specular-edge);
+  padding: clamp(20px, 2.6vw, 32px);
+  will-change: transform;
+}
+
+.works-transition-panel {
+  position: relative;
+  z-index: 1;
+  min-height: 364px;
+}
+
+.works-panel-frame {
+  width: 100%;
+}
+
+/* Mobile Vertical Stream (All 4 Works & Live Labs Visible on Scroll) */
+.works-mobile-stream {
+  display: flex;
+  flex-direction: column;
+  gap: 44px;
+}
+
+.work-mobile-card {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--hairline);
+}
+
+.work-mobile-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.work-mobile-name {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
   color: var(--ink-primary);
-  border-bottom: 1px solid var(--hairline-strong);
-  padding-bottom: 2px;
-  transition:
-    color 180ms ease,
-    border-color 180ms ease;
 }
 
-.work-ext-link:hover {
-  color: var(--iris-text);
-  border-bottom-color: var(--iris);
+.work-mobile-summary {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--ink-secondary);
 }
 
-/* Sticky Right Lab Stage (1 tonal surface step, 0 drop-shadow, 0 nested boxes) */
-.works-sticky-stage {
-  position: sticky;
-  top: 96px;
-  background-color: var(--surface-recessed);
-  padding: clamp(20px, 2.8vw, 32px);
+.work-mobile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  padding-top: 4px;
 }
+
+.work-mobile-stage-shell {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-stage);
+  border: 1px solid var(--hairline);
+  border-top-color: var(--specular-edge);
+  padding: 18px;
+}
+
+.work-mobile-stage-shell > :not(.oss-spotlight) {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   Interactive Lab Internals (Preserved & Cohesive)
+   ========================================================================== */
 
 .lab-toolbar {
   display: flex;
@@ -645,7 +1141,6 @@ button {
   margin-bottom: 16px;
 }
 
-/* Segmented Switch (reusable with SharedIndicator) */
 .segmented-control {
   position: relative;
   display: inline-flex;
@@ -679,7 +1174,7 @@ button {
   border: 1px solid var(--hairline-strong);
 }
 
-/* Lab 01: MiYoo Canvas */
+/* Lab: MiYoo Canvas */
 .canvas-board {
   position: relative;
   min-height: 250px;
@@ -858,7 +1353,7 @@ button {
   color: var(--iris-text);
 }
 
-/* Design Split Curtain (Full-width symmetric 2-column micro-UI, authentic light & dark themes) */
+/* Lab: Design Split Curtain (Authentic Light & Dark Themes) */
 .split-curtain-stage {
   --split-pct: 50%;
   position: relative;
@@ -1096,9 +1591,6 @@ button {
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 700;
   transition: transform 160ms var(--ease-editorial);
 }
 
@@ -1138,7 +1630,7 @@ button {
   color: var(--iris-text);
 }
 
-/* Lab 03: MiYoo Album Warm Paper Spring Stack */
+/* Lab: MiYoo Album Warm Paper Spring Stack */
 .album-stage {
   --album-card-bg: #fafaf2;
   --album-canvas: rgba(62, 72, 29, 0.07);
@@ -1227,7 +1719,7 @@ button {
   border-color: var(--album-card-bg);
 }
 
-/* Lab 04: MiYoo Memo NL Parser */
+/* Lab: MiYoo Memo NL Parser */
 .memo-prompt-row {
   display: flex;
   flex-wrap: wrap;
@@ -1257,17 +1749,8 @@ button {
   padding: 20px;
 }
 
-/* Mobile Accordion Lab (single layer inside active row, zero redundant tone wrapper) */
-.work-mobile-lab {
-  display: none;
-}
-
-.work-mobile-lab-inner {
-  padding: 4px 16px 20px;
-}
-
 /* ==========================================================================
-   Screen 3 — Swiss Timetable Architecture & SVG Topology
+   Screen 3 — Scroll-Driven Architecture Topology & Counter-Parallax
    ========================================================================== */
 
 .arch-grid {
@@ -1279,6 +1762,7 @@ button {
 
 .arch-table {
   border-top: 1px solid var(--hairline);
+  will-change: transform;
 }
 
 .arch-row {
@@ -1342,11 +1826,21 @@ button {
   display: flex;
   flex-direction: column;
   gap: 24px;
+  will-change: transform;
 }
 
 .arch-svg-frame {
-  background-color: var(--surface-recessed);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--surface-stage);
+  border: 1px solid var(--hairline);
+  border-top-color: var(--specular-edge);
   padding: 20px;
+}
+
+.arch-svg-frame > svg {
+  position: relative;
+  z-index: 1;
 }
 
 .arch-detail-readout {
@@ -1369,7 +1863,7 @@ button {
 }
 
 /* ==========================================================================
-   Screen 4 — Giant oó Supergraphic & Legal Dual Beian Footer
+   Screen 4 — Curtain Parallax oó Supergraphic & Dual Beian Legal Footer
    ========================================================================== */
 
 .closing-band {
@@ -1394,13 +1888,14 @@ button {
   width: min(360px, 100%);
   height: auto;
   display: block;
-  will-change: transform;
+  will-change: transform, opacity;
 }
 
 .closing-links-col {
   display: flex;
   flex-direction: column;
   gap: 28px;
+  will-change: transform, opacity;
 }
 
 .closing-statement {
@@ -1419,7 +1914,7 @@ button {
 
 .closing-big-link {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   justify-content: space-between;
   gap: 16px;
   padding: 16px 0;
@@ -1436,12 +1931,23 @@ button {
   color: var(--iris-text);
 }
 
+.closing-link-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  color: var(--ink-muted);
+  transition: color 180ms ease;
+}
+
+.closing-big-link:hover .closing-link-meta {
+  color: var(--iris-text);
+}
+
 .closing-link-host {
   font-family: var(--font-mono);
   font-size: 12px;
-  color: var(--ink-muted);
   white-space: nowrap;
-  flex-shrink: 0;
 }
 
 .legal-footer {
@@ -1488,10 +1994,15 @@ button {
 }
 
 /* ==========================================================================
-   Responsive Breakpoints (<= 1024px & <= 640px)
+   Responsive Breakpoints (<= 1023px, <= 767px, <= 640px)
    ========================================================================== */
 
 @media (max-width: 1023px) {
+  .hero-section {
+    min-height: auto;
+    padding-top: calc(var(--header-height) + 18px);
+  }
+
   .hero-inner {
     grid-template-columns: 1fr;
     gap: 36px;
@@ -1500,18 +2011,6 @@ button {
   .hero-optical-stage {
     min-height: 280px;
     max-height: 400px;
-  }
-
-  .works-split {
-    grid-template-columns: 1fr;
-  }
-
-  .works-sticky-stage {
-    display: none;
-  }
-
-  .work-mobile-lab {
-    display: block;
   }
 
   .arch-grid {
@@ -1523,28 +2022,35 @@ button {
   }
 }
 
-@media (max-width: 640px) {
-  .site-header-inner {
-    grid-template-columns: auto 1fr auto;
+@media (max-width: 767px) {
+  .site-header-bar {
+    grid-template-columns: auto 1fr;
   }
 
-  .header-nav {
-    gap: 16px;
-    justify-self: center;
+  .site-header-bar[data-floating='true'] {
+    padding: 0 12px 0 16px;
   }
 
-  .header-link-github {
+  .navbar-brand-lockup {
+    height: 23px;
+  }
+
+  .header-nav-desktop,
+  .header-github-link,
+  .nav-products-popover {
     display: none;
   }
 
-  .work-row-trigger {
-    padding: 20px 16px 14px;
+  .mobile-menu-toggle {
+    display: inline-flex;
   }
 
-  .work-row-links {
-    padding: 0 16px 16px;
+  .header-actions {
+    gap: 10px;
   }
+}
 
+@media (max-width: 640px) {
   .lab-controls-grid {
     grid-template-columns: 1fr;
   }
@@ -1593,7 +2099,7 @@ button {
   .closing-big-link {
     flex-direction: column;
     align-items: flex-start;
-    gap: 4px;
+    gap: 6px;
     font-size: 19px;
   }
 }

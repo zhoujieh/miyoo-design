@@ -185,7 +185,17 @@ export function DesignLab() {
           aria-valuenow={ariaPct}
           onKeyDown={onKeyDown}>
           <span className="split-handle" aria-hidden="true">
-            ↔
+            <svg
+              width="14"
+              height="14"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round">
+              <path d="M5.5 4.5 2 8l3.5 3.5M10.5 4.5 14 8l-3.5 3.5" />
+            </svg>
           </span>
         </div>
       </div>
