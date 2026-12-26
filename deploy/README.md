@@ -20,20 +20,25 @@
 2. **SSL 证书放置**：将申请好的证书放置于：
    - `/etc/nginx/ssl/miyoox.com/fullchain.pem` 与 `privkey.pem`
    - `/etc/nginx/ssl/design.miyoox.com/fullchain.pem` 与 `privkey.pem`
-     （若使用 `*.miyoox.com` 通配符证书，可将两处路径指向同一套证书文件。）
+     （若使用 `*.miyoox.com` 通配符证书，可将两处软链或拷贝为同一套证书文件。）
 3. **运行环境**：确保服务器已安装 Node.js（22+）、`pnpm`、`pm2`（`npm i -g pm2`）、`nginx` 与 `rsync`。
 
-## 3. 一键构建并上线
+## 3. 两种一键上线方式（任选其一）
 
-在服务器克隆本仓库 `main` 分支后直接执行：
+### 方式 A：从本地 Mac 构建并直推服务器（推荐，适合 2C2G/2C4G 轻量云主机）
+
+无需在服务器上拉取 GitHub 或占用大内存编译 Next.js，直接在本地 Mac 仓库根目录执行：
+
+```bash
+./deploy/push-from-mac.sh root@<你的国内服务器公网IP>
+```
+
+### 方式 B：在服务器上拉取仓库构建上线（适合 4G+ 内存服务器）
+
+先在本地推送 `git push origin main`，然后在服务器仓库目录执行：
 
 ```bash
 ./deploy/deploy-server.sh
 ```
 
-脚本会自动完成：
-
-1. 构建 `@miyoo/miyoox-home` 并校验构建产物中已包含 `湘ICP备2026024787号-2` 与 `43072602000277`；
-2. 注入 `NEXT_PUBLIC_SITE_URL` 构建 `@astryxdesign/docsite`（含 `/brand`、`/sitemap.xml` 与预览静态页）；
-3. 同步静态门户至 `/var/www/miyoox-home`，通过 PM2 启动/热重载 `miyoo-docsite`（仅绑定 `127.0.0.1:3100`）；
-4. 写入 `/etc/nginx/conf.d/miyoox.conf`，执行 `nginx -t` 语法自检并平滑 `systemctl reload nginx`。
+两个脚本均会自动校验构建产物中包含 `湘ICP备2026024787号-2` 与 `43072602000277`，启动/热重载 PM2 守护进程（`127.0.0.1:3100`），并在检测到 SSL 证书就绪后自动完成 `nginx -t` 校验与平滑重载。

@@ -43,7 +43,7 @@ if ! grep -q "43072602000277" apps/miyoox-home/dist/index.html && \
 fi
 
 echo "==> [3/5] Building design.miyoox.com docsite (@astryxdesign/docsite)..."
-pnpm miyoo:site:build
+NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" pnpm miyoo:site:build
 
 echo "==> [4/5] Syncing miyoox.com static bundle to ${WEB_ROOT} and reloading PM2..."
 sudo mkdir -p "${WEB_ROOT}" "${ACME_ROOT}"
@@ -59,9 +59,15 @@ fi
 
 echo "==> [5/5] Validating and reloading Nginx..."
 if [ "${INSTALL_NGINX}" = "1" ]; then
-  sudo cp "${REPO_ROOT}/deploy/nginx/miyoox.conf" "${NGINX_CONF_DEST}"
-  sudo nginx -t
-  sudo systemctl reload nginx
+  if [ -f "/etc/nginx/ssl/miyoox.com/fullchain.pem" ] && [ -f "/etc/nginx/ssl/design.miyoox.com/fullchain.pem" ]; then
+    sudo cp "${REPO_ROOT}/deploy/nginx/miyoox.conf" "${NGINX_CONF_DEST}"
+    sudo nginx -t
+    sudo systemctl reload nginx
+  else
+    echo "WARN: SSL certificates not yet found at /etc/nginx/ssl/{miyoox.com,design.miyoox.com}/fullchain.pem." >&2
+    echo "      Static files (${WEB_ROOT}) and PM2 service (127.0.0.1:${DOCSITE_PORT}) are already live." >&2
+    echo "      Once SSL certs are placed, run: sudo cp ${REPO_ROOT}/deploy/nginx/miyoox.conf ${NGINX_CONF_DEST} && sudo nginx -t && sudo systemctl reload nginx" >&2
+  fi
 fi
 
 echo "==> Verifying loopback health on 127.0.0.1:${DOCSITE_PORT}..."
