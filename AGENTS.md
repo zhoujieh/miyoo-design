@@ -1,6 +1,6 @@
 # MiYoo Design（米由设计）
 
-本仓库是 `zhoujieh/miyoo-design`，公开开源维护（本仓库整体与 MiYoo 自有扩展包 `packages/miyoo-design/` 按 Apache-2.0 开源分发；所含上游 Astryx 及第三方来源内容保留其原有 MIT 等许可证与版权声明，见 `LICENSE.astryx` 及各子包声明）。基于 Astryx 已发布源码，保留其组件、CLI、Templates、主题工具和文档网站。产品仓库是 `zhoujieh/miyoo-album`（微柚相册）及下游画布/工作台等项目；原 `zhoujieh/WEUX` 保持原状。全程中文，按自然语言需求直接推进，不要求迭代编号、Issue、PR、固定文档套件或独立验收会话。
+本仓库是 `zhoujieh/miyoo-design`，公开开源维护（本仓库整体与 MiYoo 自有扩展包 `packages/miyoo-design/` 按 Apache-2.0 开源分发；所含上游 Astryx 及第三方来源内容保留其原有 MIT 等许可证与版权声明，见 `LICENSE.astryx` 及各子包声明）。基于 Astryx 已发布源码，保留其组件、CLI、Templates、主题工具和文档网站。产品仓库是 `zhoujieh/miyoo-album`（米由相册）及米由妙记、下游画布/工作台等项目；原 `zhoujieh/WEUX` 保持原状。全程中文，按自然语言需求直接推进，不要求迭代编号、Issue、PR、固定文档套件或独立验收会话。
 
 ## 从这里开始
 
@@ -24,7 +24,7 @@ Codex 技能引用原 Claude 协议，原文随上游保留；MiYoo 的范围和
 
 - `packages/core`、`packages/cli` 和上游主题等保留上游实现。先用 integration 扩展主题/组件/模板/文档；确需改 Core 时明确记录补丁，并让网站和产品消费同一派生版本。
 - 每个主题只有一个 authoring 源（如 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`、`packages/miyoo-design/themes/canvas/canvasTheme.ts`）。生成的 JS/CSS 由脚本产出；网站和 `MiYooProvider` 消费同一构建主题。
-- 微柚相册主题已接入用户提供的 `miyoo-theme.ts`。保留其显式参数，未覆盖的基础值继承 Neutral；后续修改继续维护唯一主题源，不从 Playground 选择状态推断新的设计决定。
+- 米由相册主题已接入用户提供的 `miyoo-theme.ts`。保留其显式参数，未覆盖的基础值继承 Neutral；后续修改继续维护唯一主题源，不从 Playground 选择状态推断新的设计决定。
 - 可发现资产使用 Astryx 规定的同名 `.doc.mjs` 和对应类型；manifest 定位目录，不另建一份手工资产目录。
 - 主题、公共组件和模板要包含适用说明及必要状态。模板复制进产品后由产品维护；共享组件依赖通过包版本升级生效。
 - 包必须带公共 JS/types/CSS，消费者不得引用本机路径或 workspace 内部文件。React/ReactDOM 由消费者提供，限定 React 19，避免重复运行时。
@@ -46,8 +46,8 @@ Codex 技能引用原 Claude 协议，原文随上游保留；MiYoo 的范围和
 - `origin` 是 MiYoo 维护仓库；`upstream` 是只读 Astryx。禁止向上游推送。
 - 复用匹配分支；需隔离时使用清楚的主题名，不要求编号。Git 写操作串行，不强推或覆盖其他成果。按当前授权提交/同步，PR 按需。
 - 上游自动发布、外部服务和定时工作流已移到 `.github/upstream-workflows/`，不自动执行；MiYoo 基础 CI 在主分支推送、PR 和手动操作时检查构建与测试，不发布包。
-- 网站独立部署在 Vercel 的 `weux / miyoo-design` 项目，生产分支为 `main`。按用户最新要求，根目录及 `apps/docsite/vercel.json` 的 `git.deploymentEnabled` 统一保持 `false`，关闭所有分支的 Git 自动部署。Git 推送只同步代码；仅在用户明确要求部署时才执行对应部署，不因推送自动恢复部署开关。核对目标提交和部署状态，不把代码合并或构建通过视为全站汉化完成；历史暂停及质量标准见 `docs/i18n/offline-fix-20261108.md`。不误操作旧 WEUX 或产品站点，不修改 Vercel 访问保护。
-- 网站使用 `miyoo:site` / `miyoo:site:build` 固定读取本仓库资产，不切到上游 `latest` 公开包快照。生产与预览都保持 Vercel Authentication `All Deployments`；`noindex` 不是访问控制。域名、区域和环境配置见 `docs/部署与访问.md`。设计站发布与产品组件包升级、产品发布分别执行。
+- 门户（`miyoox.com` / `miyoox.com/brand`）与米由设计系统文档站（`design.miyoox.com`）统一部署在国内自管云主机 `miyoo-cloud`（`43.138.152.12` · Caddy 自动 HTTPS + `systemd` + `/srv/`）。向 `main` 推送仅同步源码并触发 `.github/workflows/miyoo-check.yml` 校验，绝不自动部署线上；仅在用户明确要求发布时显式执行 `pnpm deploy:home`、`pnpm deploy:design` 或 `pnpm deploy:all`。严守双备案红线（两站页脚必须保留 `湘ICP备2026024787号-2`、`湘公网安备43072602000277号` 与警徽图标 `mps-beian.png`）与环回端口隔离红线（`miyoo-docsite.service` 仅监听 `127.0.0.1:3100`，严禁直出公网）。不误操作旧 WEUX 或产品站点。
+- 文档站使用 `miyoo:site` / `miyoo:site:build` 固定读取本仓库 workspace 资产，不切到上游 `latest` 公开包快照。域名分流、发布命令、验收清单与应急回滚见 `docs/部署与访问.md` 与 `deploy/README.md`。设计站发布与产品组件包升级、产品发布分别执行。
 - 子代理默认 Luna（`gpt-6-luna`），显式推理等级、任务自包含、按文件职责分工；主代理复核后统一同步。
 - Issue 与看板约定（仅在使用 Issue/里程碑时遵守，不强制日常小改建单）：沿用 MiYoo 统一 9 个全中文标签（`需求`/`缺陷`、`已排期`、`待开发`/`开发中`/`评审中`/`待验收`、`高优先`/`阻塞`）；挂入 Milestone 同步加 `已排期`、移出版本同步摘掉，正常关单保留作记录。
 - 对应看板：GitHub Project #2「MiYoo Design」（`PVT_kwHOALfIWM4BwuPW`，Status 字段 `PVTSSF_lAHOALfIWM4BwuPWzhupZE0`：`待定池=2c6dac9b`、`待开发=257e8f4d`、`开发中=e64d7ad4`、`评审中=5c074457`、`待验收=f91ad870`、`已完成=9380835a`）。

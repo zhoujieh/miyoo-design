@@ -2,7 +2,7 @@
 
 MiYoo 开源设计系统，基于 Astryx `v0.7.28` 维护。保留上游完整组件、Templates、主题编辑工具、CLI 和文档网站；本仓库整体与自有扩展包 `packages/miyoo-design/` 按 Apache-2.0 开源分发（见 `LICENSE`），所含上游 Astryx 内容保留其原有 MIT 许可与版权声明（见 `LICENSE.astryx` 及各子包声明）。
 
-- 产品：[微柚相册](https://github.com/zhoujieh/miyoo-album)
+- 产品：[米由相册](https://github.com/zhoujieh/miyoo-album)
 - Agent 入口：[AGENTS.md](AGENTS.md)
 - 品牌定位与视觉资产库：[brand/README.md](brand/README.md)
 - 上游基线与许可：[UPSTREAM.md](UPSTREAM.md)、[LICENSE](LICENSE)、[LICENSE.astryx](LICENSE.astryx)、[MIYOO-NOTICE.md](MIYOO-NOTICE.md)
@@ -25,7 +25,7 @@ npx --yes pnpm@11.10.0 miyoo:check
 npx --yes pnpm@11.10.0 miyoo:site
 ```
 
-默认本地入口为 `http://localhost:3000`。首次启动前需完成上面的 workspace build；网站会读取同一源码基线的组件、主题、模板和文档。MiYoo 网站脚本固定读取本仓库源码，避免正式构建切换到上游公开包快照而遗漏自有资产。根目录及 `apps/docsite/vercel.json` 默认关闭 Git 自动部署（`git.deploymentEnabled: false`），仅在明确授权时执行部署；域名与访问保护见 [部署与访问](docs/部署与访问.md)。
+默认本地入口为 `http://localhost:3000`。首次启动前需完成上面的 workspace build；网站会读取同一源码基线的组件、主题、模板和文档。MiYoo 网站脚本固定读取本仓库源码，避免正式构建切换到上游公开包快照而遗漏自有资产。推送代码仅同步仓库与执行 CI 检查，线上双站（`miyoox.com` 与 `design.miyoox.com`）统一通过国内云主机 `miyoo-cloud` 显式执行 `pnpm deploy:home` / `pnpm deploy:design` / `pnpm deploy:all` 发布，详见 [部署与访问](docs/部署与访问.md) 与 [deploy/README.md](deploy/README.md)。
 
 开发验证、CI 范围和 AI 技能约定见 [开发说明](docs/development.md)；分支治理与里程碑规则见 [Git 分支与上游治理规范](docs/git-and-upstream-governance.md)；跟进 Astryx 版本见 [上游更新步骤](UPSTREAM.md#更新步骤)。
 
@@ -43,7 +43,7 @@ npx --yes pnpm@11.10.0 miyoo:pack
 
 ## 主题状态
 
-- `miyoo`（默认）：延续用户提供的 `miyoo-theme.ts` 作为微柚相册品牌主题。浅色、深色、字体、阴影、动效与组件覆盖均保留导出值；未覆盖的基础参数继承 Astryx Neutral。唯一源为 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`。
+- `miyoo`（默认）：延续用户提供的 `miyoo-theme.ts` 作为米由相册品牌主题。浅色、深色、字体、阴影、动效与组件覆盖均保留导出值；未覆盖的基础参数继承 Astryx Neutral。唯一源为 `packages/miyoo-design/themes/miyoo/miyooTheme.ts`。
 - `canvas`：面向 MiYoo 画布工作台的紧凑双主题，继承 Astryx Neutral 并配置画布浅/深核心语义色、语义圆角与紧凑容器内边距。唯一源为 `packages/miyoo-design/themes/canvas/canvasTheme.ts`。
 
 JS/CSS 由同版本 CLI 构建。产品通过 `MiYooProvider` 应用主题（默认使用 `miyooTheme`，支持通过 `theme` prop 传入 `canvasTheme` 等主题），默认跟随系统，也支持显式浅色或深色。主题包可供设计网站引用；网站自身的界面主题配置独立维护。

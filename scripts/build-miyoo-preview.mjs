@@ -13,6 +13,7 @@ import {replaceScript, replaceCss} from 'vite-plugin-singlefile';
 import {transform} from 'esbuild';
 import ts from 'typescript';
 import {astryxStylex} from '../packages/build/dist/vite.mjs';
+import {execFileSync} from 'node:child_process';
 import {createRequire} from 'node:module';
 import {Script} from 'node:vm';
 import {readFile, writeFile, mkdir} from 'node:fs/promises';
@@ -122,10 +123,30 @@ await build({
 // Astryx extracts and separates StyleX layers in writeBundle. Inline only
 // AFTER that hook has finished, including the stylesheet it adds to the HTML.
 let html = await readFile(path.join(outDir, 'index.html'), 'utf8');
+function resolveSourceCommit() {
+  const envCommit = process.env.GITHUB_SHA?.trim();
+  if (envCommit && /^[a-f0-9]{40}$/i.test(envCommit)) {
+    return envCommit.toLowerCase();
+  }
+  try {
+    const gitCommit = execFileSync('git', ['rev-parse', 'HEAD'], {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim();
+    if (/^[a-f0-9]{40}$/i.test(gitCommit)) {
+      return gitCommit.toLowerCase();
+    }
+  } catch {
+    // Ignore when building outside a git checkout.
+  }
+  return undefined;
+}
+
 // Add document metadata before embedding registry examples: those JavaScript
 // strings can themselves contain a literal closing head tag.
-const sourceCommit = process.env.VERCEL_GIT_COMMIT_SHA;
-if (sourceCommit && /^[a-f0-9]{40}$/.test(sourceCommit)) {
+const sourceCommit = resolveSourceCommit();
+if (sourceCommit) {
   html = html.replace('</head>', `<meta name="miyoo-preview-commit" content="${sourceCommit}" /></head>`);
 }
 const tags = [...html.matchAll(/<(?:script|link)\b[^>]*>/gi)].map(match => match[0]);

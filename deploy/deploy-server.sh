@@ -38,8 +38,13 @@ if [ ! -f "apps/miyoox-home/dist/mps-beian.png" ]; then
   echo "ERROR: apps/miyoox-home/dist/mps-beian.png missing!" >&2
   exit 1
 fi
+if [ ! -f "apps/miyoox-home/dist/brand/manifest.json" ]; then
+  echo "ERROR: apps/miyoox-home/dist/brand/manifest.json missing!" >&2
+  exit 1
+fi
 
-echo "==> [3/5] Building ${DESIGN_DOMAIN} docsite (@astryxdesign/docsite)..."
+echo "==> [3/5] Cleaning stale .next/dev (preserving .next/cache) & building ${DESIGN_DOMAIN} docsite (@astryxdesign/docsite)..."
+rm -rf apps/docsite/.next/dev
 NODE_OPTIONS="${NODE_OPTIONS:---max-old-space-size=4096}" NEXT_PUBLIC_SITE_URL="https://${DESIGN_DOMAIN}" pnpm miyoo:site:build
 
 if [ ! -f "apps/docsite/public/images/mps-beian.png" ]; then

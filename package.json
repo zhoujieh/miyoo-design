@@ -117,7 +117,10 @@
     "miyoo:site": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite dev",
     "miyoo:site:build": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite build",
     "miyoo:home": "pnpm --filter @miyoo/miyoox-home dev",
-    "miyoo:home:build": "pnpm --filter @astryxdesign/core build && pnpm --filter @zhoujieh/miyoo-design build && pnpm --filter @miyoo/miyoox-home build"
+    "miyoo:home:build": "pnpm --filter @astryxdesign/core build && pnpm --filter @zhoujieh/miyoo-design build && pnpm --filter @miyoo/miyoox-home build",
+    "deploy:home": "bash deploy/push-from-mac.sh --only home miyoo-cloud",
+    "deploy:design": "bash deploy/push-from-mac.sh --only design miyoo-cloud",
+    "deploy:all": "bash deploy/push-from-mac.sh --only all miyoo-cloud"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",

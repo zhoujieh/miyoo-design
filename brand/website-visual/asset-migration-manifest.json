@@ -126,7 +126,7 @@
       "defaultLooping": false
     },
     "deploymentGate": {
-      "vercelGitDeploymentEnabled": false,
+      "autoDeployOnGitPush": false,
       "requireExplicitUserApproval": true
     }
   }

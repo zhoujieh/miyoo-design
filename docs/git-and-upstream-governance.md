@@ -7,7 +7,7 @@
 1. **唯一常驻主分支：`main`**
    - 仓库仅保留 `main` 作为长期常驻分支；禁止向 `main` 强推（Force Push）或直接删除。
    - 合并至 `main` 前须通过 `.github/workflows/miyoo-check.yml`（`MiYoo foundation check`）校验。
-   - 根目录与 `apps/docsite/vercel.json` 保持 `git.deploymentEnabled: false`，代码合入 `main` 不自动触发 Vercel 部署；仅在明确授权发布时执行部署。
+   - 推送至 `main` 仅同步源码并运行 `.github/workflows/miyoo-check.yml` 校验，不自动触发线上部署；生产发布统一显式执行 `pnpm deploy:home` / `pnpm deploy:design` / `pnpm deploy:all`（详见 [部署与访问](部署与访问.md) 与 [deploy/README.md](../deploy/README.md)）。
 
 2. **短生命周期任务分支命名规范（合入即删）**
    - `brand/<topic>`：品牌 VI 资产设计与规范落地（改动范围集中在 `brand/` 或经确认后同步至 `apps/docsite/public/`）。
@@ -26,12 +26,14 @@
 
 1. **本地只读无通配符 `upstream` 远端配置**
    本地固定按以下方式维护 `upstream`，禁止设置 `+refs/heads/*:refs/remotes/upstream/*` 通配拉取，并将 `pushurl` 锁死为 `DISABLE`：
+
    ```sh
    git remote add upstream https://github.com/meta/astryx.git
    git remote set-url --push upstream DISABLE
    git config remote.upstream.tagOpt --no-tags
    git config --unset-all remote.upstream.fetch
    ```
+
    这样即便执行 `git fetch --all`，也不会将上游的数百个日常开发分支或标签拉入本地，更无法误推到 `upstream` 或转推至 `origin`。
 
 2. **仅按明确发布的 Release Tag / 固定 SHA 单点抓取**

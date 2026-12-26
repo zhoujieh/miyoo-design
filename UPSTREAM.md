@@ -17,7 +17,7 @@ MiYoo 自有资产位于 `packages/miyoo-design/`；网站品牌与自有资产�
 
 ## 许可与外部服务
 
-本仓库整体与 `packages/miyoo-design/` 按 Apache-2.0 许可开源分发（见根 `LICENSE`、`packages/miyoo-design/LICENSE` 与 `MIYOO-NOTICE.md`）。上游 MIT 来源内容继续按原许可使用，完整保留版权与许可文本（见 `LICENSE.astryx` 及各上游子包 `package.json`）。字体、图标及示例素材遵循各自许可。上游工作流存档在 `.github/upstream-workflows/`，原发布/外部服务配置不自动成为 MiYoo 配置。当前网站默认不启用上游 Vercel 访问分析，且根目录与 `apps/docsite/vercel.json` 的 `git.deploymentEnabled` 保持 `false`。
+本仓库整体与 `packages/miyoo-design/` 按 Apache-2.0 许可开源分发（见根 `LICENSE`、`packages/miyoo-design/LICENSE` 与 `MIYOO-NOTICE.md`）。上游 MIT 来源内容继续按原许可使用，完整保留版权与许可文本（见 `LICENSE.astryx` 及各上游子包 `package.json`）。字体、图标及示例素材遵循各自许可。上游工作流与第三方云平台配置存档在 `.github/upstream-workflows/`，不自动成为 MiYoo 配置；当前门户（`miyoox.com`）与米由设计系统文档站（`design.miyoox.com`）完全部署在国内自管云主机（`miyoo-cloud` · Caddy + `systemd` + `/srv/`），默认不启用上游第三方统计分析服务。
 
 ## 下游工具补丁
 
@@ -69,6 +69,6 @@ git show -s --format='%H %T %s' <目标SHA>
 
 1. 执行 `pnpm miyoo:pack` 生成 `.tgz` 产物（或按授权发布至 registry），并在隔离临时目录配合同版本 Core / CLI 实测主题与文档发现；记录包版本、来源提交和 SHA-256。
 2. 在同一变更中更新本文的当前基线 tag、固定提交、基线 tree、上一基线记录、旧基线核验命令示例及下游补丁核对记录。
-3. 下游各项目（画布工作台、微柚相册等）按自身版本节奏自愿升级，互不强绑；设计站发布与扩展包升级分别验收。
+3. 下游各项目（画布工作台、米由相册、米由妙记等）按自身版本节奏自愿升级，互不强绑；设计站发布与扩展包升级分别验收。
 
 日常验证和自动 CI 的覆盖范围见 [开发说明](docs/development.md)。配置或流程调整本身不自动推送、发布包或触发产品升级。
