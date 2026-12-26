@@ -121,6 +121,12 @@ export const docs = {
       default: '16',
     },
     {
+      name: 'portalContainer',
+      type: 'Element | DocumentFragment | null',
+      description:
+        'Optional FloatingPortal target container so the morphing surface escapes ancestor overflow:hidden or transform clipping.',
+    },
+    {
       name: 'layoutId',
       type: 'string',
       description:
@@ -222,6 +228,8 @@ export const docsZh = {
     backdropFilter:
       '可选的恒定 CSS backdrop-filter 滤镜，不参与变形过程中的模糊半径插值。',
     viewportPadding: '自动防溢出翻转计算使用的视口安全边距（像素）。',
+    portalContainer:
+      '可选的 FloatingPortal 挂载目标节点，避免变形容器被祖先 overflow:hidden 或 transform 裁切。',
     layoutId: '用于隔离嵌套 MorphSurface 布局投影的唯一标识。',
     className: '附加在外层变形容器上的自定义 CSS 类名。',
     style: '合并到外层变形容器上的附加内联样式。',

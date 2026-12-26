@@ -112,7 +112,7 @@
     "specs:for": "node scripts/specs-for-file.mjs",
     "check:published-manifests": "node scripts/npm/published-manifests.mjs",
     "miyoo:build": "pnpm build && pnpm --filter @zhoujieh/miyoo-design build",
-    "miyoo:check": "node scripts/check-miyoo-core-guard.mjs && node scripts/check-miyoo-theme-radius.mjs && pnpm --filter @zhoujieh/miyoo-design exec astryx integration check --strict && node scripts/verify-miyoo-package.mjs",
+    "miyoo:check": "node scripts/check-miyoo-core-guard.mjs && node scripts/check-miyoo-brand-truth.mjs && node scripts/check-miyoo-icon-scale.mjs && node scripts/check-miyoo-theme-radius.mjs && pnpm --filter @zhoujieh/miyoo-design exec astryx integration check --strict && node scripts/verify-miyoo-package.mjs",
     "miyoo:pack": "pnpm --filter @zhoujieh/miyoo-design pack --pack-destination artifacts",
     "miyoo:site": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite dev",
     "miyoo:site:build": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite build",

@@ -15,6 +15,7 @@ import {
   type CSSProperties,
   type ReactNode,
 } from 'react';
+import {FloatingPortal} from '../FloatingPortal.js';
 import {
   reducedMotionTransition,
   resolveMiYooTransition,
@@ -58,6 +59,12 @@ export interface MorphSurfaceProps<S extends string = string> {
   backdropFilter?: string;
   /** Fallback viewport padding (px) used for auto-flip collision checks. */
   viewportPadding?: number;
+  /**
+   * Optional portal mount target (e.g. `document.body` or a stable overlay
+   * root) so the morphing surface escapes ancestor `overflow: hidden` or
+   * `transform` clipping contexts.
+   */
+  portalContainer?: Element | DocumentFragment | null;
   /** Rendered surface content for the active state. */
   children: ReactNode | ((state: S) => ReactNode);
   /** Unique layout group key for nested layout projection isolation. */
@@ -153,6 +160,7 @@ export function MorphSurface<S extends string = string>({
   transition = springMorph,
   backdropFilter,
   viewportPadding = 16,
+  portalContainer,
   children,
   layoutId,
   className,
@@ -292,7 +300,7 @@ export function MorphSurface<S extends string = string>({
 
   const content = typeof children === 'function' ? children(state) : children;
 
-  return (
+  const surface = (
     <motion.div
       ref={shellRef}
       layout={!prefersReducedMotion}
@@ -328,4 +336,12 @@ export function MorphSurface<S extends string = string>({
       </AnimatePresence>
     </motion.div>
   );
+
+  if (portalContainer) {
+    return (
+      <FloatingPortal container={portalContainer}>{surface}</FloatingPortal>
+    );
+  }
+
+  return surface;
 }
