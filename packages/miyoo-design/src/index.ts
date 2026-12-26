@@ -18,6 +18,19 @@ export {Segmented} from './Segmented.js';
 export type {SegmentedOption, SegmentedProps} from './Segmented.js';
 export {ToolCapsule} from './ToolCapsule.js';
 export type {ToolCapsuleGroup, ToolCapsuleProps} from './ToolCapsule.js';
+export {FloatingPortal} from './FloatingPortal.js';
+export type {FloatingPortalProps} from './FloatingPortal.js';
+export {useHoverBridge} from './useHoverBridge.js';
+export type {
+  HoverBridgePanelProps,
+  HoverBridgeTriggerProps,
+  UseHoverBridgeOptions,
+  UseHoverBridgeResult,
+} from './useHoverBridge.js';
+export {HoverPopoverSurface} from './HoverPopoverSurface.js';
+export type {HoverPopoverSurfaceProps} from './HoverPopoverSurface.js';
+export {CrispIcon} from './CrispIcon.js';
+export type {CrispIconProps} from './CrispIcon.js';
 export {
   MIYOO_SPRINGS,
   reducedMotionTransition,
