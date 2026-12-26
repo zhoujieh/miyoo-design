@@ -10,7 +10,8 @@
   --surface-base: #f7f3ee;
   --band-hero: #f7f3ee;
   --band-works: #17131d;
-  --band-arch: #f7f3ee;
+  --band-brand-showcase: #f7f3ee;
+  --band-arch: #f1ece4;
   --band-closing: #131018;
 
   --surface-active: #e9e2d8;
@@ -91,6 +92,7 @@
   --surface-base: #0b090f;
   --band-hero: #0b090f;
   --band-works: #181421;
+  --band-brand-showcase: #0b090f;
   --band-arch: #0c0a10;
   --band-closing: #16121e;
 
@@ -271,6 +273,16 @@ button {
   --surface-panel: #2c253b;
   --surface-lifted: #38304a;
   --canvas-card-selected: #40325c;
+}
+
+.band-brand-showcase {
+  background-color: var(--band-brand-showcase);
+  background-image: var(--aura-band);
+}
+
+.band-brand-page {
+  background-color: var(--surface-base);
+  min-height: 100svh;
 }
 
 .band-arch {
@@ -480,6 +492,12 @@ button {
   gap: 16px;
 }
 
+.navbar-brand-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+}
+
 .brand-anchor {
   display: inline-flex;
   align-items: center;
@@ -492,6 +510,26 @@ button {
 
 .brand-anchor:hover {
   opacity: 0.82;
+}
+
+.navbar-back-home {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-muted);
+  padding: 4px 2px;
+  transition:
+    color 180ms var(--ease-editorial),
+    transform 200ms var(--ease-editorial);
+}
+
+.navbar-back-home:hover,
+.navbar-back-home:focus-visible {
+  color: var(--ink-primary);
+  transform: translateX(-2px);
 }
 
 .header-actions {
@@ -2507,7 +2545,236 @@ html[lang='zh-CN'] .work-mobile-summary {
 }
 
 /* ==========================================================================
-   Screen 3 — Scroll-Driven Architecture Topology & Counter-Parallax
+   Screen 3 & /brand Top — Cinema Brand Video Slot (v2.2 Borderless Zero-Shadow)
+   ========================================================================== */
+
+.brand-showcase-head {
+  align-items: baseline;
+}
+
+.brand-video-stage {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  background-color: #17131d;
+  border: none;
+  box-shadow: none;
+  isolation: isolate;
+  color: #f7f3ee;
+}
+
+[data-theme='dark'] .brand-video-stage {
+  background-color: #15111c;
+}
+
+.brand-video-stage-wide {
+  aspect-ratio: 16 / 9;
+}
+
+.brand-video-stage-cinema {
+  aspect-ratio: 21 / 9;
+  min-height: 280px;
+}
+
+.brand-video-element {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.brand-video-center-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(247, 243, 238, 0.14);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f7f3ee;
+  transition:
+    background-color 200ms var(--ease-editorial),
+    transform 220ms var(--ease-editorial);
+}
+
+.brand-video-center-play:hover {
+  background-color: rgba(176, 145, 226, 0.32);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.brand-video-controls {
+  position: absolute;
+  right: clamp(16px, 2.2vw, 28px);
+  bottom: clamp(16px, 2.2vw, 28px);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 3;
+}
+
+.brand-video-ctrl-btn {
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(23, 19, 29, 0.56);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  color: #f7f3ee;
+  transition:
+    background-color 180ms var(--ease-editorial),
+    color 180ms var(--ease-editorial);
+}
+
+.brand-video-ctrl-btn:hover {
+  background-color: rgba(176, 145, 226, 0.34);
+  color: #ffffff;
+}
+
+/* Teaser Optical Cinema Curtain */
+.brand-video-aura {
+  position: absolute;
+  inset: -18%;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      46% 58% at 52% 46%,
+      rgba(176, 145, 226, 0.17) 0%,
+      rgba(118, 79, 209, 0.06) 44%,
+      transparent 76%
+    ),
+    radial-gradient(
+      70% 60% at 18% 92%,
+      rgba(118, 79, 209, 0.08) 0%,
+      transparent 68%
+    );
+  animation: miyoo-film-aura-breathe 9s ease-in-out infinite;
+  will-change: opacity, transform;
+}
+
+@keyframes miyoo-film-aura-breathe {
+  0%,
+  100% {
+    opacity: 0.72;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+}
+
+.brand-video-supergraphic-wrap {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.brand-video-supergraphic {
+  width: min(360px, 44%);
+  height: auto;
+  display: block;
+}
+
+.brand-video-stage-cinema .brand-video-supergraphic {
+  width: min(290px, 34%);
+}
+
+.brand-video-emblem {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.brand-video-emblem-ring {
+  width: clamp(54px, 5.2vw, 70px);
+  height: clamp(54px, 5.2vw, 70px);
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding-left: 2px;
+  background-color: rgba(247, 243, 238, 0.075);
+  color: rgba(247, 243, 238, 0.86);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  transition:
+    transform 320ms var(--ease-editorial),
+    background-color 320ms var(--ease-editorial);
+}
+
+.brand-video-stage:hover .brand-video-emblem-ring {
+  transform: scale(1.04);
+  background-color: rgba(176, 145, 226, 0.16);
+}
+
+.brand-video-caption {
+  position: absolute;
+  left: clamp(22px, 3.2vw, 44px);
+  bottom: clamp(20px, 2.8vw, 38px);
+  right: clamp(22px, 3.2vw, 44px);
+  max-width: 540px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.brand-video-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(223, 211, 247, 0.84);
+}
+
+.brand-video-status-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background-color: #b091e2;
+  flex: none;
+}
+
+.brand-video-title {
+  font-family: var(--font-display);
+  font-size: clamp(20px, 2.2vw, 30px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+  color: #ffffff;
+}
+
+.brand-video-subtitle {
+  margin: 0;
+  font-size: clamp(13px, 1.15vw, 14.5px);
+  line-height: 1.55;
+  color: rgba(247, 243, 238, 0.66);
+}
+
+/* ==========================================================================
+   Screen 4 — Scroll-Driven Architecture Topology & Counter-Parallax
    ========================================================================== */
 
 .arch-grid {
@@ -2884,6 +3151,15 @@ html[lang='zh-CN'] .work-mobile-summary {
   .closing-link-title {
     font-size: 20px;
   }
+
+  .brand-video-stage-cinema {
+    aspect-ratio: 16 / 9;
+    min-height: 220px;
+  }
+
+  .brand-video-subtitle {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -2902,6 +3178,7 @@ html[lang='zh-CN'] .work-mobile-summary {
 
   .reveal-line,
   .arch-beam-path,
+  .brand-video-aura,
   .canvas-pin-node[data-active='true'] .canvas-pin-halo {
     animation: none !important;
   }

@@ -10,6 +10,7 @@ import {MotionConfig} from '@zhoujieh/miyoo-design/motion';
 import App, {type ColorMode} from './App';
 import {SmoothScrollProvider} from './components/SmoothScrollProvider';
 import {LocaleProvider} from './i18n/LocaleContext';
+import {RouterProvider} from './router/RouterContext';
 
 const THEME_STORAGE_KEY = 'miyoo-home-theme';
 
@@ -97,7 +98,9 @@ function Root() {
     <MotionConfig reducedMotion="user">
       <LocaleProvider>
         <SmoothScrollProvider>
-          <App isDark={isDark} onToggleTheme={handleToggleTheme} />
+          <RouterProvider>
+            <App isDark={isDark} onToggleTheme={handleToggleTheme} />
+          </RouterProvider>
         </SmoothScrollProvider>
       </LocaleProvider>
     </MotionConfig>

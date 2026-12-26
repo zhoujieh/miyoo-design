@@ -17,6 +17,7 @@ import {WORKS} from '../data/content';
 
 interface ScrollNavigatorContextValue {
   scrollToTop: () => void;
+  scrollToTopImmediate: () => void;
   scrollToTarget: (selector: string, offset?: number) => void;
   scrollToWorkIndex: (index: number) => void;
 }
@@ -49,6 +50,13 @@ function ScrollNavigatorBridge({children}: {children: ReactNode}) {
   const scrollToTop = useCallback(() => {
     scrollToY(0, 0.9);
   }, [scrollToY]);
+
+  const scrollToTopImmediate = useCallback(() => {
+    if (lenis) {
+      lenis.scrollTo(0, {immediate: true});
+    }
+    window.scrollTo(0, 0);
+  }, [lenis]);
 
   const scrollToTarget = useCallback(
     (selector: string, offset = -76) => {
@@ -97,10 +105,11 @@ function ScrollNavigatorBridge({children}: {children: ReactNode}) {
   const value = useMemo(
     () => ({
       scrollToTop,
+      scrollToTopImmediate,
       scrollToTarget,
       scrollToWorkIndex,
     }),
-    [scrollToTop, scrollToTarget, scrollToWorkIndex],
+    [scrollToTop, scrollToTopImmediate, scrollToTarget, scrollToWorkIndex],
   );
 
   return (

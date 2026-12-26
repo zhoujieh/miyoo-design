@@ -60,7 +60,7 @@ export const WORKS: WorkItem[] = [
       },
       {
         label: {'zh-CN': '品牌中心', en: 'Brand'},
-        href: 'https://design.miyoox.com/brand',
+        href: '/brand',
       },
       {
         label: {'zh-CN': 'GitHub', en: 'GitHub'},
@@ -166,14 +166,14 @@ export const SITE_NODES: SiteNode[] = [
   },
   {
     id: 'brand-center',
-    host: 'design.miyoox.com/brand',
+    host: 'miyoox.com/brand',
     role: {'zh-CN': '品牌规范与资产库', en: 'Brand Hub & Assets'},
     status: {'zh-CN': '在线', en: 'Live'},
-    href: 'https://design.miyoox.com/brand',
+    href: '/brand',
     summary: {
       'zh-CN':
-        '沉淀 MiYoo 母品牌视觉识别、C1 字标、oó 超级符号与 3D 精灵资产库，确保主站与设计文档站血脉同源。',
-      en: 'Canonical archive of MiYoo identity guidelines, outlined wordmarks, oó supergraphics, and 3D buddy assets keeping the portal and docs visually unified.',
+        '沉淀米由母品牌视觉识别、独立中英文字标、oó 超级符号与 3D 精灵资产库，直接承载于母品牌门户并与设计系统文档站血脉同源。',
+      en: 'Canonical archive of MiYoo identity guidelines, independent wordmarks, oó supergraphics, and 3D buddy assets hosted directly on the master brand portal.',
     },
     lineageSummary: {
       'zh-CN':

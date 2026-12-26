@@ -14,6 +14,7 @@ import {useEffect, useRef, useState} from 'react';
 import {springMorph, springSheet} from '@zhoujieh/miyoo-design/motion';
 import {WORKS, type WorkId, type WorkItem} from '../data/content';
 import {useLocale} from '../i18n/LocaleContext';
+import {useRouter} from '../router/RouterContext';
 import {ActionButton} from './ActionButton';
 import {AlbumLab} from './labs/AlbumLab';
 import {CanvasLab} from './labs/CanvasLab';
@@ -149,6 +150,7 @@ function DesktopWorksStage() {
   const [direction, setDirection] = useState(1);
   const prefersReduced = useReducedMotion();
   const {scrollToWorkIndex} = useScrollNavigator();
+  const {navigate} = useRouter();
   const {isZh, pick} = useLocale();
 
   const {scrollYProgress} = useScroll({
@@ -250,17 +252,30 @@ function DesktopWorksStage() {
                       <p className="work-stage-summary">{pick(work.summary)}</p>
                       {work.links.length > 0 ? (
                         <div className="work-stage-links">
-                          {work.links.map(link => (
-                            <ActionButton
-                              key={link.href}
-                              href={link.href}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              variant="inline"
-                              cursorHint="OPEN">
-                              {pick(link.label)}
-                            </ActionButton>
-                          ))}
+                          {work.links.map(link => {
+                            const isInternal = link.href === '/brand';
+                            return (
+                              <ActionButton
+                                key={link.href}
+                                href={link.href}
+                                target={isInternal ? undefined : '_blank'}
+                                rel={
+                                  isInternal ? undefined : 'noopener noreferrer'
+                                }
+                                onClick={
+                                  isInternal
+                                    ? event => {
+                                        event.preventDefault();
+                                        navigate('/brand');
+                                      }
+                                    : undefined
+                                }
+                                variant="inline"
+                                cursorHint="OPEN">
+                                {pick(link.label)}
+                              </ActionButton>
+                            );
+                          })}
                         </div>
                       ) : null}
                     </div>
@@ -277,6 +292,7 @@ function DesktopWorksStage() {
 
 function MobileWorksStage() {
   const prefersReduced = useReducedMotion();
+  const {navigate} = useRouter();
   const {isZh, pick} = useLocale();
 
   return (
@@ -312,16 +328,27 @@ function MobileWorksStage() {
                 <p className="work-mobile-summary">{pick(work.summary)}</p>
                 {work.links.length > 0 ? (
                   <div className="work-mobile-links">
-                    {work.links.map(link => (
-                      <ActionButton
-                        key={link.href}
-                        href={link.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="inline">
-                        {pick(link.label)}
-                      </ActionButton>
-                    ))}
+                    {work.links.map(link => {
+                      const isInternal = link.href === '/brand';
+                      return (
+                        <ActionButton
+                          key={link.href}
+                          href={link.href}
+                          target={isInternal ? undefined : '_blank'}
+                          rel={isInternal ? undefined : 'noopener noreferrer'}
+                          onClick={
+                            isInternal
+                              ? event => {
+                                  event.preventDefault();
+                                  navigate('/brand');
+                                }
+                              : undefined
+                          }
+                          variant="inline">
+                          {pick(link.label)}
+                        </ActionButton>
+                      );
+                    })}
                   </div>
                 ) : null}
               </div>

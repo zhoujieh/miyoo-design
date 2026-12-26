@@ -122,5 +122,8 @@ apps/storybook/.storybook/lab-readiness/
 # Authenticated, self-contained Playground runtime (generated at build time)
 /apps/docsite/public/miyoo-preview.html
 
+# Synced at dev/build time from single-source apps/docsite/public/brand/
+/apps/miyoox-home/public/brand/
+
 # pnpm content-addressable store
 .pnpm-store/

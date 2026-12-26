@@ -64,10 +64,6 @@ export function LocaleProvider({children}: {children: ReactNode}) {
 
   useEffect(() => {
     document.documentElement.lang = locale;
-    document.title =
-      locale === 'zh-CN'
-        ? 'MiYoo（米由）— 设计工具、系统与真实日常产品'
-        : 'MiYoo — Design Tools, System & Everyday Products';
   }, [locale]);
 
   const value = useMemo<LocaleContextValue>(

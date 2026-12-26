@@ -21,6 +21,7 @@ import {
   type SiteNodeId,
 } from '../data/content';
 import {useLocale} from '../i18n/LocaleContext';
+import {useRouter} from '../router/RouterContext';
 import {ActionButton} from './ActionButton';
 import {Spotlight} from './oss/Spotlight';
 
@@ -34,9 +35,9 @@ interface GraphNodePos {
 const SITE_GRAPH_NODES: GraphNodePos[] = [
   {id: 'miyoox-home', label: 'miyoox.com', x: 76, y: 92},
   {id: 'design-site', label: 'design.miyoox.com', x: 244, y: 38},
-  {id: 'brand-center', label: '/brand', x: 374, y: 92},
+  {id: 'brand-center', label: 'miyoox.com/brand', x: 364, y: 92},
   {id: 'canvas-gateway', label: 'canvas.miyoox.com', x: 244, y: 146},
-  {id: 'github-org', label: 'github/zhoujieh', x: 374, y: 146},
+  {id: 'github-org', label: 'github/zhoujieh', x: 364, y: 146},
 ];
 
 const SITE_GRAPH_EDGES: Array<[string, string]> = [
@@ -72,6 +73,7 @@ export function ArchitectureMap() {
       : false,
   );
   const prefersReduced = useReducedMotion();
+  const {navigate} = useRouter();
   const {isZh, pick} = useLocale();
 
   useEffect(() => {
@@ -384,16 +386,31 @@ export function ArchitectureMap() {
 
                   {activeNode.href ? (
                     <div style={{paddingTop: 2}}>
-                      <ActionButton
-                        href={activeNode.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        variant="inline"
-                        cursorHint="OPEN">
-                        {isZh
-                          ? `访问 ${activeNode.host}`
-                          : `Visit ${activeNode.host}`}
-                      </ActionButton>
+                      {activeNode.href === '/brand' ? (
+                        <ActionButton
+                          href="/brand"
+                          onClick={event => {
+                            event.preventDefault();
+                            navigate('/brand');
+                          }}
+                          variant="inline"
+                          cursorHint="OPEN">
+                          {isZh
+                            ? `访问 ${activeNode.host}`
+                            : `Visit ${activeNode.host}`}
+                        </ActionButton>
+                      ) : (
+                        <ActionButton
+                          href={activeNode.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          variant="inline"
+                          cursorHint="OPEN">
+                          {isZh
+                            ? `访问 ${activeNode.host}`
+                            : `Visit ${activeNode.host}`}
+                        </ActionButton>
+                      )}
                     </div>
                   ) : null}
                 </div>

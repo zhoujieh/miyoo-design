@@ -3,13 +3,17 @@
 import {motion, useReducedMotion} from 'motion/react';
 import {useState} from 'react';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
+import {useRouter, type PortalRoute} from '../router/RouterContext';
 import {DualArrowIcon} from './ActionButton';
 
-const CLOSING_LINKS: Array<{
+interface ClosingLinkItem {
   label: LocalizedText;
   host: string;
   href: string;
-}> = [
+  internalRoute?: PortalRoute;
+}
+
+const HOME_CLOSING_LINKS: ClosingLinkItem[] = [
   {
     label: {
       'zh-CN': '米由设计系统',
@@ -21,10 +25,39 @@ const CLOSING_LINKS: Array<{
   {
     label: {
       'zh-CN': '品牌规范中心',
-      en: 'Brand Center',
+      en: 'Brand Hub',
     },
-    host: 'design.miyoox.com/brand',
-    href: 'https://design.miyoox.com/brand',
+    host: 'miyoox.com/brand',
+    href: '/brand',
+    internalRoute: '/brand',
+  },
+  {
+    label: {
+      'zh-CN': 'GitHub 开源仓',
+      en: 'GitHub Open Source',
+    },
+    host: 'github.com/zhoujieh',
+    href: 'https://github.com/zhoujieh',
+  },
+];
+
+const BRAND_CLOSING_LINKS: ClosingLinkItem[] = [
+  {
+    label: {
+      'zh-CN': '米由母品牌门户',
+      en: 'MiYoo Portal Home',
+    },
+    host: 'miyoox.com',
+    href: '/',
+    internalRoute: '/',
+  },
+  {
+    label: {
+      'zh-CN': '米由设计系统',
+      en: 'MiYoo Design System',
+    },
+    host: 'design.miyoox.com',
+    href: 'https://design.miyoox.com',
   },
   {
     label: {
@@ -44,7 +77,10 @@ const REVEAL_TRANSITION = {
 export function SupergraphicFooter() {
   const [hoveredHref, setHoveredHref] = useState<string | null>(null);
   const prefersReduced = useReducedMotion();
+  const {route, navigate} = useRouter();
   const {isZh, pick} = useLocale();
+  const closingLinks =
+    route === '/brand' ? BRAND_CLOSING_LINKS : HOME_CLOSING_LINKS;
 
   return (
     <div className="closing-band band-closing">
@@ -83,18 +119,27 @@ export function SupergraphicFooter() {
 
           <nav
             className="closing-link-list"
-            aria-label={isZh ? '主要外部入口' : 'Primary external links'}>
-            {CLOSING_LINKS.map(item => {
+            aria-label={isZh ? '主要入口' : 'Primary links'}>
+            {closingLinks.map(item => {
               const isHovered = hoveredHref === item.href;
               const labelText = pick(item.label);
+              const isInternal = Boolean(item.internalRoute);
               return (
                 <a
                   key={item.href}
                   href={item.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  target={isInternal ? undefined : '_blank'}
+                  rel={isInternal ? undefined : 'noopener noreferrer'}
                   data-cursor="OPEN"
                   className="closing-big-link"
+                  onClick={
+                    item.internalRoute
+                      ? event => {
+                          event.preventDefault();
+                          navigate(item.internalRoute!);
+                        }
+                      : undefined
+                  }
                   onMouseEnter={() => setHoveredHref(item.href)}
                   onMouseLeave={() => setHoveredHref(null)}
                   onFocus={() => setHoveredHref(item.href)}
@@ -115,7 +160,7 @@ export function SupergraphicFooter() {
 
       <footer className="legal-footer">
         <div className="legal-footer-inner">
-          <span>{isZh ? '© 2026 MiYoo（米由）' : '© 2026 MiYoo'}</span>
+          <span>{isZh ? '© 2026 米由' : '© 2026 MiYoo'}</span>
 
           <div className="legal-beian-group">
             <a

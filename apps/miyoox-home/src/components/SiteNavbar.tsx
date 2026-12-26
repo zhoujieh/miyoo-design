@@ -16,6 +16,7 @@ import {
 } from 'react';
 import {springSheet} from '@zhoujieh/miyoo-design/motion';
 import {useLocale} from '../i18n/LocaleContext';
+import {useRouter} from '../router/RouterContext';
 import {useScrollNavigator} from './SmoothScrollProvider';
 
 interface SiteNavbarProps {
@@ -53,7 +54,9 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
   const {scrollY} = useScroll();
   const prefersReduced = useReducedMotion();
   const {scrollToTop} = useScrollNavigator();
+  const {route, navigate} = useRouter();
   const {isZh, toggleLocale} = useLocale();
+  const isBrandRoute = route === '/brand';
 
   const [visible, setVisible] = useState(true);
   const [frosted, setFrosted] = useState(false);
@@ -80,10 +83,14 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
   }, [isDark]);
 
   useEffect(() => {
+    prevYRef.current = window.scrollY;
+    anchorYRef.current = window.scrollY;
+    setVisible(true);
+    setFrosted(window.scrollY >= 48);
     syncOverDark();
     window.addEventListener('resize', syncOverDark, {passive: true});
     return () => window.removeEventListener('resize', syncOverDark);
-  }, [syncOverDark]);
+  }, [syncOverDark, route]);
 
   useMotionValueEvent(scrollY, 'change', latest => {
     const prev = prevYRef.current;
@@ -123,7 +130,11 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
 
   const handleBrandClick = (event: ReactMouseEvent<HTMLAnchorElement>) => {
     event.preventDefault();
-    scrollToTop();
+    if (isBrandRoute) {
+      navigate('/');
+    } else {
+      scrollToTop();
+    }
   };
 
   const langLabel = isZh ? 'Switch to English' : '切换为中文';
@@ -149,13 +160,22 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
       }
       transition={prefersReduced ? {duration: 0} : springSheet}>
       <div className="site-header-bar">
-        <a
-          href="#top"
-          className="brand-anchor"
-          aria-label={isZh ? 'MiYoo 首页' : 'MiYoo Home'}
-          onClick={handleBrandClick}>
-          <span className="miyoo-brand-mark" aria-hidden="true" />
-        </a>
+        <div className="navbar-brand-group">
+          <a
+            href={isBrandRoute ? '/' : '#top'}
+            className="brand-anchor"
+            aria-label={isZh ? '米由首页' : 'MiYoo Home'}
+            onClick={handleBrandClick}>
+            <span className="miyoo-brand-mark" aria-hidden="true" />
+          </a>
+
+          {isBrandRoute ? (
+            <a href="/" className="navbar-back-home" onClick={handleBrandClick}>
+              <span aria-hidden="true">←</span>
+              <span>{isZh ? '返回首页' : 'Home'}</span>
+            </a>
+          ) : null}
+        </div>
 
         <div className="header-actions">
           <button
