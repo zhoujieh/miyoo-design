@@ -130,12 +130,12 @@ export default function App({isDark, onToggleTheme}: AppProps) {
               }>
               <h1 id="hero-heading" className="hero-headline">
                 <span className="reveal-mask">
-                  <span className="reveal-line">
+                  <span className="reveal-line hero-headline-line">
                     {isZh ? '设计工具、系统' : 'Design tools, system'}
                   </span>
                 </span>
                 <span className="reveal-mask">
-                  <span className="reveal-line reveal-line-delay-1">
+                  <span className="reveal-line reveal-line-delay-1 hero-headline-line">
                     {isZh ? '与真实日常产品' : '& everyday products'}
                   </span>
                 </span>

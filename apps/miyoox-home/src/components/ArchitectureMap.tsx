@@ -359,11 +359,12 @@ export function ArchitectureMap() {
                   </span>
 
                   <p
+                    className="arch-detail-summary"
                     style={{
                       margin: 0,
                       fontSize: 14,
                       fontWeight: 300,
-                      lineHeight: 1.7,
+                      lineHeight: 1.75,
                       color: 'var(--ink-secondary)',
                     }}>
                     {view === 'sites'

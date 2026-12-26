@@ -19,24 +19,24 @@ const CLOSING_LINKS: Array<{
 }> = [
   {
     label: {
-      'zh-CN': 'MiYoo Design 组件库官网',
-      en: 'MiYoo Design Documentation',
+      'zh-CN': '米由设计官网',
+      en: 'MiYoo Design',
     },
     host: 'design.miyoox.com',
     href: 'https://design.miyoox.com',
   },
   {
     label: {
-      'zh-CN': 'MiYoo 品牌规范与资产中心',
-      en: 'MiYoo Brand Guidelines & Assets',
+      'zh-CN': '品牌规范中心',
+      en: 'Brand Center',
     },
     host: 'design.miyoox.com/brand',
     href: 'https://design.miyoox.com/brand',
   },
   {
     label: {
-      'zh-CN': 'GitHub 开源源码仓',
-      en: 'GitHub Open-Source Repositories',
+      'zh-CN': 'GitHub 开源仓',
+      en: 'GitHub Open Source',
     },
     host: 'github.com/zhoujieh',
     href: 'https://github.com/zhoujieh',
@@ -116,17 +116,19 @@ export function SupergraphicFooter() {
                   onMouseLeave={() => setHoveredHref(null)}
                   onFocus={() => setHoveredHref(item.href)}
                   onBlur={() => setHoveredHref(null)}>
-                  <span className="roll-text">
-                    <span className="roll-text-track">
-                      <span>{labelText}</span>
-                      <span className="roll-text-clone" aria-hidden="true">
-                        {labelText}
+                  <span className="closing-link-stack">
+                    <span className="closing-link-title roll-text">
+                      <span className="roll-text-track">
+                        <span>{labelText}</span>
+                        <span className="roll-text-clone" aria-hidden="true">
+                          {labelText}
+                        </span>
                       </span>
                     </span>
-                  </span>
-                  <span className="closing-link-meta">
                     <span className="closing-link-host">{item.host}</span>
-                    <DualArrowIcon active={isHovered} size={15} />
+                  </span>
+                  <span className="closing-link-arrow">
+                    <DualArrowIcon active={isHovered} size={18} />
                   </span>
                 </MagneticLink>
               );
