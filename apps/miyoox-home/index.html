@@ -3,48 +3,58 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>MiYoo（米由）— 个人开源项目</title>
+    <title>MiYoo（米由）— 设计工具、系统与真实日常产品</title>
     <meta
       name="description"
-      content="MiYoo（米由）个人开源项目目录，涵盖多画板协作工作台、开源设计系统与可交互前端示例。" />
+      content="MiYoo（米由）母品牌门户。由周杰独立设计与构建，涵盖面向 AI Coding 的设计画布 MiYoo Canvas、开源 React 设计系统 MiYoo Design、微柚相册与家庭管理 Agent MiYoo Memo。" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" href="/favicon.ico" />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('miyoo-home-theme');
+          var isDark =
+            saved === 'dark' ||
+            (saved !== 'light' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches);
+          document.documentElement.dataset.theme = isDark ? 'dark' : 'light';
+        } catch (_e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>
     <noscript>
-      <main>
-        <h1>MiYoo（米由）— 个人开源项目</h1>
-        <p>个人开源项目目录</p>
+      <main style="max-width: 720px; margin: 48px auto; padding: 0 24px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; line-height: 1.7;">
+        <h1>MiYoo（米由）— 设计工具、系统与真实日常产品</h1>
+        <p>由周杰独立设计与构建。从面向 AI Coding 的设计画布、开源 React 设计系统，到真实演进中的相册与家庭 Agent。</p>
         <ul>
           <li>
             <a
               href="https://github.com/zhoujieh/miyoo-canvas"
               target="_blank"
               rel="noopener noreferrer"
-              >MiYoo Canvas — 桌面端设计展示画布与多画板协作工作台</a
+              >MiYoo Canvas (v0.14.0, Apache-2.0) — 面向 AI Coding 的通用设计展示画布（Orca 插件）</a
             >
           </li>
           <li>
             <a
-              href="https://github.com/zhoujieh/miyoo-design"
+              href="https://design.miyoox.com"
               target="_blank"
               rel="noopener noreferrer"
-              >MiYoo Design — 基于 Astryx 扩展的开源设计系统</a
+              >MiYoo Design (v0.2.1, Apache-2.0) — 基于 Astryx 0.7.28 与 React 19 的设计系统与品牌规范库</a
             >
           </li>
           <li>
-            <a
-              href="https://github.com/zhoujieh/miyoo-demo"
-              target="_blank"
-              rel="noopener noreferrer"
-              >MiYoo Demo — 独立可交互前端示例应用</a
-            >
+            微柚相册 · MiYoo Album — 基于 MiYoo Design 暖宣橄榄主题与 React 19 逐步重构的相册产品
+          </li>
+          <li>
+            MiYoo Memo · 微柚记 — 面向家庭的个人管理 Agent，以微信小程序承载夫妻共享记账、收支与待办
           </li>
         </ul>
         <footer>
           <p>
-            © 2026 MiYoo（米由） · 个人开源项目 ·
+            © 2026 MiYoo（米由） ·
             <a
               href="https://beian.miit.gov.cn/"
               target="_blank"
@@ -52,7 +62,10 @@
               >湘ICP备2026024787号-2</a
             >
             ·
-            <a href="https://beian.mps.gov.cn/" target="_blank" rel="noreferrer"
+            <a
+              href="https://beian.mps.gov.cn/#/query/webSearch?code=43072602000277"
+              target="_blank"
+              rel="noopener noreferrer"
               >湘公网安备43072602000277号</a
             >
           </p>
