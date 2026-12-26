@@ -89,7 +89,6 @@ export function MemoLab() {
             alignItems: 'baseline',
             gap: 12,
             paddingBottom: 14,
-            borderBottom: '1px solid var(--hairline)',
             marginBottom: 14,
           }}>
           <div style={{minWidth: 0, flex: 1}}>
@@ -103,13 +102,13 @@ export function MemoLab() {
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: 11,
-                    fontWeight: 600,
+                    fontWeight: 700,
                     color: 'var(--iris-text)',
                     flexShrink: 0,
                   }}>
                   {current.type}
                 </span>
-                <span style={{fontSize: 13, fontWeight: 600}}>
+                <span style={{fontSize: 13, fontWeight: 700}}>
                   {current.category}
                 </span>
               </div>
@@ -119,7 +118,7 @@ export function MemoLab() {
             style={{
               fontFamily: 'var(--font-mono)',
               fontSize: 22,
-              fontWeight: 600,
+              fontWeight: 700,
               letterSpacing: '-0.02em',
               flexShrink: 0,
             }}>
@@ -141,10 +140,11 @@ export function MemoLab() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 fontSize: 13,
+                fontWeight: 300,
                 color: 'var(--ink-secondary)',
               }}>
               <span>归属账本</span>
-              <span style={{color: 'var(--ink-primary)', fontWeight: 500}}>
+              <span style={{color: 'var(--ink-primary)', fontWeight: 600}}>
                 {current.scope}
               </span>
             </div>
@@ -153,6 +153,7 @@ export function MemoLab() {
                 display: 'flex',
                 justifyContent: 'space-between',
                 fontSize: 13,
+                fontWeight: 300,
                 color: 'var(--ink-secondary)',
               }}>
               <span>处理状态</span>
@@ -164,6 +165,7 @@ export function MemoLab() {
               style={{
                 margin: '6px 0 0',
                 fontSize: 13,
+                fontWeight: 300,
                 color: 'var(--ink-muted)',
               }}>
               {current.note}

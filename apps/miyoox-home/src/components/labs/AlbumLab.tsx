@@ -34,7 +34,12 @@ const FRAMES: PhotoFrame[] = [
 function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
   if (shape === 'horizon') {
     return (
-      <svg width="100%" height="100" viewBox="0 0 220 100" aria-hidden="true">
+      <svg
+        width="100%"
+        height="100"
+        viewBox="0 0 220 100"
+        style={{borderRadius: 10, overflow: 'hidden'}}
+        aria-hidden="true">
         <rect width="220" height="100" fill="var(--album-canvas)" />
         <line
           x1="0"
@@ -57,7 +62,12 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
   }
   if (shape === 'arch') {
     return (
-      <svg width="100%" height="100" viewBox="0 0 220 100" aria-hidden="true">
+      <svg
+        width="100%"
+        height="100"
+        viewBox="0 0 220 100"
+        style={{borderRadius: 10, overflow: 'hidden'}}
+        aria-hidden="true">
         <rect width="220" height="100" fill="var(--album-canvas)" />
         <path
           d="M56 100 V48 A54 54 0 0 1 164 48 V100"
@@ -78,7 +88,12 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
     );
   }
   return (
-    <svg width="100%" height="100" viewBox="0 0 220 100" aria-hidden="true">
+    <svg
+      width="100%"
+      height="100"
+      viewBox="0 0 220 100"
+      style={{borderRadius: 10, overflow: 'hidden'}}
+      aria-hidden="true">
       <rect width="220" height="100" fill="var(--album-canvas)" />
       <line
         x1="73"
@@ -139,6 +154,7 @@ export function AlbumLab() {
             <motion.div
               key={frame.id}
               className="album-photo-card"
+              data-front={isFront}
               style={{
                 zIndex: isFront ? 3 : 2 - offset,
               }}
@@ -155,7 +171,7 @@ export function AlbumLab() {
                   opacity: isFront ? 1 : 0,
                   transition: 'opacity 180ms ease',
                 }}>
-                <span style={{fontSize: 13, fontWeight: 600}}>
+                <span style={{fontSize: 13, fontWeight: 700}}>
                   {frame.title}
                 </span>
                 <span

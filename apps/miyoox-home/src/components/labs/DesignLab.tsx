@@ -15,8 +15,6 @@ interface ThemeSampleProps {
 
 function ThemeMicroUI({variant}: ThemeSampleProps) {
   const isMiyoo = variant === 'miyoo';
-  const radius = isMiyoo ? '10px' : '4px';
-  const controlRadius = isMiyoo ? '8px' : '3px';
 
   return (
     <>
@@ -24,12 +22,12 @@ function ThemeMicroUI({variant}: ThemeSampleProps) {
         <span className="split-ui-theme-name">
           {isMiyoo ? 'miyooTheme' : 'canvasTheme'}
         </span>
-        <span className="split-ui-pill" style={{borderRadius: controlRadius}}>
+        <span className="split-ui-pill">
           {isMiyoo ? '暖宣橄榄' : '高密度锌灰'}
         </span>
       </div>
 
-      <div className="split-ui-body" style={{borderRadius: radius}}>
+      <div className="split-ui-body">
         <div className="split-ui-col">
           <span className="split-ui-title">
             {isMiyoo ? '相册精选视图' : '画布属性检查器'}
@@ -38,14 +36,8 @@ function ThemeMicroUI({variant}: ThemeSampleProps) {
             {isMiyoo ? '柔和纸感与舒展留白' : '高信息密度与锐利边界'}
           </span>
           <div className="split-ui-btn-row">
-            <span
-              className="split-ui-btn split-ui-btn-primary"
-              style={{borderRadius: controlRadius}}>
-              主要操作
-            </span>
-            <span
-              className="split-ui-btn split-ui-btn-secondary"
-              style={{borderRadius: controlRadius}}>
+            <span className="split-ui-btn split-ui-btn-primary">主要操作</span>
+            <span className="split-ui-btn split-ui-btn-secondary">
               次级操作
             </span>
           </div>
@@ -64,21 +56,9 @@ function ThemeMicroUI({variant}: ThemeSampleProps) {
           </div>
 
           <div className="split-ui-chip-row">
-            <span
-              className="split-ui-chip"
-              style={{borderRadius: controlRadius}}>
-              按钮
-            </span>
-            <span
-              className="split-ui-chip"
-              style={{borderRadius: controlRadius}}>
-              面板
-            </span>
-            <span
-              className="split-ui-chip"
-              style={{borderRadius: controlRadius}}>
-              切换
-            </span>
+            <span className="split-ui-chip">按钮</span>
+            <span className="split-ui-chip">面板</span>
+            <span className="split-ui-chip">切换</span>
           </div>
         </div>
       </div>

@@ -39,8 +39,8 @@ export function CanvasLab() {
   const [stylesMap, setStylesMap] = useState<
     Record<TargetId, {radius: number; padding: number}>
   >({
-    card: {radius: 8, padding: 18},
-    button: {radius: 4, padding: 10},
+    card: {radius: 14, padding: 18},
+    button: {radius: 20, padding: 10},
   });
   const [pins, setPins] = useState<PinItem[]>(DEFAULT_PINS);
 
@@ -163,13 +163,14 @@ export function CanvasLab() {
               setSelected('card');
             }
           }}>
-          <div style={{fontSize: 14, fontWeight: 600, marginBottom: 8}}>
+          <div style={{fontSize: 14, fontWeight: 700, marginBottom: 8}}>
             多端真实页面画板
           </div>
           <p
             style={{
               margin: '0 0 14px',
               fontSize: 13,
+              fontWeight: 300,
               color: 'var(--ink-secondary)',
             }}>
             {mode === 'style'

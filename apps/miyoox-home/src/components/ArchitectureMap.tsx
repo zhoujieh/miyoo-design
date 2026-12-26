@@ -340,7 +340,7 @@ export function ArchitectureMap() {
                     style={{
                       fontFamily: 'var(--font-mono)',
                       fontSize: 15,
-                      fontWeight: 600,
+                      fontWeight: 700,
                     }}>
                     {activeNode.host}
                   </span>
@@ -349,6 +349,7 @@ export function ArchitectureMap() {
                     style={{
                       margin: 0,
                       fontSize: 14,
+                      fontWeight: 300,
                       lineHeight: 1.7,
                       color: 'var(--ink-secondary)',
                     }}>

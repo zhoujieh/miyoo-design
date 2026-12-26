@@ -238,7 +238,7 @@ void main() {
     vec3 tone = clamp(1.0 - (1.0 - hue / max(max(hue.r, max(hue.g, hue.b)), 1e-4)) * 1.8, 0.0, 1.0);
     float warm = clamp((min(tone.r, tone.g) - tone.b) * 2.0, 0.0, 1.0);
     vec3 ink = tone * (mix(0.66, 0.94, warm) - 0.1 * smoothstep(0.4, 1.2, energy));
-    float density = clamp(0.82 * (1.0 - exp(-1.5 * energy * energy)) * uOpacity + grain, 0.0, 1.0);
+    float density = clamp(0.82 * (1.0 - exp(-2.3 * pow(max(energy, 0.0), 1.15))) * uOpacity + grain, 0.0, 1.0);
     fragColor = vec4(ink * density, density);
     return;
   }
