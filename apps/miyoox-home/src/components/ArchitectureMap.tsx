@@ -78,12 +78,9 @@ export function ArchitectureMap() {
       className="editorial-section"
       aria-labelledby="architecture-heading">
       <div className="section-head">
-        <div>
-          <div className="section-kicker">02 — SITES & ARCHITECTURE</div>
-          <h2 id="architecture-heading" className="section-title">
-            站点与架构
-          </h2>
-        </div>
+        <h2 id="architecture-heading" className="section-title">
+          站点架构
+        </h2>
 
         <div
           className="segmented-control"
@@ -136,8 +133,6 @@ export function ArchitectureMap() {
                 onMouseEnter={() => setActiveId(node.id)}
                 onFocus={() => setActiveId(node.id)}
                 onClick={() => setActiveId(node.id)}>
-                <span className="arch-row-bar" aria-hidden="true" />
-                <span className="arch-code">{node.code}</span>
                 <span className="arch-host">{node.host}</span>
                 <span className="arch-role">{node.role}</span>
                 <span className="arch-status">
@@ -150,24 +145,6 @@ export function ArchitectureMap() {
 
         <div className="arch-side-panel">
           <div className="arch-svg-frame">
-            <div
-              style={{
-                display: 'flex',
-                justifyContent: 'space-between',
-                alignItems: 'center',
-                marginBottom: 12,
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
-                color: 'var(--ink-muted)',
-              }}>
-              <span>
-                {view === 'sites'
-                  ? 'TOPOLOGY / Caddy + systemd 节点拓扑'
-                  : 'LINEAGE / 主题与资产上下游流向'}
-              </span>
-              <span>{activeNode.code}</span>
-            </div>
-
             <svg
               width="100%"
               viewBox="0 0 440 184"
@@ -191,7 +168,7 @@ export function ArchitectureMap() {
                       x2={b.x}
                       y2={b.y}
                       stroke="var(--ink-primary)"
-                      strokeOpacity="0.12"
+                      strokeOpacity={isLit ? '0.26' : '0.12'}
                       strokeWidth="1"
                     />
                     {isLit ? (
@@ -202,7 +179,9 @@ export function ArchitectureMap() {
                         y2={b.y}
                         stroke="var(--iris)"
                         strokeWidth="1.5"
-                        className="arch-pulse-path"
+                        strokeLinecap="round"
+                        pathLength={100}
+                        className="arch-beam-path"
                       />
                     ) : null}
                   </g>
@@ -217,7 +196,7 @@ export function ArchitectureMap() {
                     key={node.id}
                     transform={`translate(${node.x}, ${node.y})`}>
                     <circle
-                      r={isSelected ? 5 : 3.5}
+                      r={isSelected ? 4.5 : 3}
                       fill={
                         isSelected
                           ? 'var(--iris)'
@@ -262,32 +241,15 @@ export function ArchitectureMap() {
               contentKey={`${view}-${activeNode.id}`}
               transition={springMorph}
               offset={6}>
-              <div style={{display: 'flex', flexDirection: 'column', gap: 12}}>
-                <div
+              <div style={{display: 'flex', flexDirection: 'column', gap: 10}}>
+                <span
                   style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    justifyContent: 'space-between',
-                    alignItems: 'baseline',
-                    gap: 8,
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 15,
+                    fontWeight: 600,
                   }}>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: 15,
-                      fontWeight: 600,
-                    }}>
-                    {activeNode.host}
-                  </span>
-                  <span
-                    style={{
-                      fontFamily: 'var(--font-mono)',
-                      fontSize: 11,
-                      color: 'var(--ink-muted)',
-                    }}>
-                    {activeNode.runtime}
-                  </span>
-                </div>
+                  {activeNode.host}
+                </span>
 
                 <p
                   style={{
@@ -296,35 +258,20 @@ export function ArchitectureMap() {
                     lineHeight: 1.7,
                     color: 'var(--ink-secondary)',
                   }}>
-                  {activeNode.summary}
+                  {view === 'sites'
+                    ? activeNode.summary
+                    : activeNode.lineageSummary}
                 </p>
 
-                <div
-                  style={{
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 6,
-                    paddingTop: 6,
-                    fontSize: 12,
-                    color: 'var(--ink-muted)',
-                  }}>
-                  <span>技术栈：{activeNode.stack}</span>
-                  <span>
-                    {view === 'sites'
-                      ? activeNode.directionNote
-                      : activeNode.lineageNote}
-                  </span>
-                </div>
-
                 {activeNode.href ? (
-                  <div style={{paddingTop: 4}}>
+                  <div style={{paddingTop: 2}}>
                     <a
                       href={activeNode.href}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="work-ext-link"
                       data-cursor="↗">
-                      打开 {activeNode.host} ↗
+                      访问 {activeNode.host} ↗
                     </a>
                   </div>
                 ) : null}

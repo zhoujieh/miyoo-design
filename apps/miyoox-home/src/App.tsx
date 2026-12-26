@@ -122,12 +122,9 @@ export default function App({isDark, onToggleTheme}: AppProps) {
       </header>
 
       <main>
-        {/* Screen 1 — Full-Bleed Swiss Typography x WebGL Optical Lens */}
         <section className="hero-section" aria-labelledby="hero-heading">
           <div className="hero-inner">
             <div className="hero-copy">
-              <div className="hero-index">MIYOO / STUDIO &amp; PRODUCTS</div>
-
               <h1 id="hero-heading" className="hero-headline">
                 <span className="reveal-mask">
                   <span className="reveal-line">设计工具、系统</span>
@@ -163,7 +160,7 @@ export default function App({isDark, onToggleTheme}: AppProps) {
                 </MagneticLink>
 
                 <a href="#works" className="btn-text-underline">
-                  浏览 4 件作品 ↓
+                  浏览作品 ↓
                 </a>
               </div>
             </div>
@@ -172,14 +169,10 @@ export default function App({isDark, onToggleTheme}: AppProps) {
           </div>
         </section>
 
-        {/* Screen 2 — Left Swiss Index x Right Sticky Live Interactive Lab */}
         <WorksStage />
-
-        {/* Screen 3 — Swiss Timetable Architecture & Topology */}
         <ArchitectureMap />
       </main>
 
-      {/* Screen 4 — Giant oó Supergraphic & Dual Beian Footer */}
       <SupergraphicFooter />
     </>
   );

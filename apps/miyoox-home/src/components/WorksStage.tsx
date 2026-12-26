@@ -30,15 +30,9 @@ export function WorksStage() {
       className="editorial-section section-border-bottom"
       aria-labelledby="works-heading">
       <div className="section-head">
-        <div>
-          <div className="section-kicker">01 — SELECTED WORKS</div>
-          <h2 id="works-heading" className="section-title">
-            四件真实作品
-          </h2>
-        </div>
-        <p className="section-note">
-          点击或切换左侧条目，右侧实时载入该产品对应的可操作交互原型。两项开源公开，两项在真实日常中持续演进。
-        </p>
+        <h2 id="works-heading" className="section-title">
+          产品
+        </h2>
       </div>
 
       <div className="works-split">
@@ -47,7 +41,6 @@ export function WorksStage() {
             const isActive = work.id === activeId;
             return (
               <div key={work.id} className="work-row" data-active={isActive}>
-                <span className="work-row-indicator" aria-hidden="true" />
                 <button
                   type="button"
                   role="tab"
@@ -56,26 +49,20 @@ export function WorksStage() {
                   className="work-row-trigger roll-trigger"
                   data-active={isActive}
                   onClick={() => setActiveId(work.id)}>
-                  <div className="work-row-top">
-                    <div className="work-row-title-group">
-                      <span className="work-row-num">{work.index}</span>
-                      <span className="work-row-name roll-text">
-                        <span className="roll-text-track">
-                          <span>{work.name}</span>
-                          <span className="roll-text-clone" aria-hidden="true">
-                            {work.name}
-                          </span>
-                        </span>
+                  <span className="work-row-name roll-text">
+                    <span className="roll-text-track">
+                      <span>{work.name}</span>
+                      <span className="roll-text-clone" aria-hidden="true">
+                        {work.name}
                       </span>
-                    </div>
-                    <span className="work-row-meta">{work.meta}</span>
-                  </div>
+                    </span>
+                  </span>
                   <p className="work-row-summary">{work.summary}</p>
                 </button>
 
-                <div className="work-row-links">
-                  {work.links.length > 0 ? (
-                    work.links.map(link => (
+                {work.links.length > 0 ? (
+                  <div className="work-row-links">
+                    {work.links.map(link => (
                       <a
                         key={link.href}
                         href={link.href}
@@ -85,15 +72,10 @@ export function WorksStage() {
                         data-cursor="↗">
                         {link.label} ↗
                       </a>
-                    ))
-                  ) : (
-                    <span className="work-private-note">
-                      私有仓库 · 微信小程序家庭自用演进中
-                    </span>
-                  )}
-                </div>
+                    ))}
+                  </div>
+                ) : null}
 
-                {/* Mobile (< 1024px) in-place accordion lab */}
                 {isActive ? (
                   <div
                     id={`work-lab-mobile-${work.id}`}
@@ -112,7 +94,6 @@ export function WorksStage() {
           })}
         </div>
 
-        {/* Desktop (>= 1024px) sticky live interactive lab */}
         <div
           id={`work-lab-${activeId}`}
           role="tabpanel"

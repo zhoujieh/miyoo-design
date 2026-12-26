@@ -65,14 +65,6 @@ export function MemoLab() {
 
   return (
     <div>
-      <div className="lab-header">
-        <div className="lab-title-group">
-          <span className="lab-code">LAB 04</span>
-          <span className="lab-title">自然语言实时拆解台</span>
-        </div>
-        <span className="lab-hint">点击真实生活例句体验拆解</span>
-      </div>
-
       <div
         className="memo-prompt-row"
         role="group"

@@ -12,100 +12,100 @@ interface ThemeSampleProps {
 function ThemeMicroUI({variant}: ThemeSampleProps) {
   const isMiyoo = variant === 'miyoo';
   const accent = isMiyoo ? '#3E481D' : '#18181B';
-  const border = isMiyoo ? 'rgba(62, 72, 29, 0.22)' : 'rgba(24, 24, 27, 0.16)';
+  const border = isMiyoo ? 'rgba(62, 72, 29, 0.2)' : 'rgba(24, 24, 27, 0.16)';
   const panelBg = isMiyoo ? '#FAFAF2' : '#FFFFFF';
+  const chipBg = isMiyoo ? '#ECEED9' : '#E7E7EB';
   const muted = isMiyoo ? '#59633A' : '#52525B';
+  const radius = isMiyoo ? '10px' : '4px';
+  const controlRadius = isMiyoo ? '8px' : '3px';
 
   return (
     <>
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          paddingBottom: 10,
-          borderBottom: `1px solid ${border}`,
-        }}>
-        <span
-          style={{
-            fontFamily: 'var(--font-mono)',
-            fontSize: 11,
-            fontWeight: 600,
-          }}>
-          {isMiyoo ? 'miyooTheme · 暖宣橄榄' : 'canvasTheme · 高密度锌灰'}
+      <div className="split-ui-head" style={{borderBottomColor: border}}>
+        <span className="split-ui-theme-name">
+          {isMiyoo ? 'miyooTheme' : 'canvasTheme'}
         </span>
         <span
-          style={{fontFamily: 'var(--font-mono)', fontSize: 10, color: muted}}>
-          {isMiyoo ? '#F0F0E0 / #3E481D' : '#F2F2F4 / #18181B'}
+          className="split-ui-pill"
+          style={{
+            backgroundColor: chipBg,
+            color: accent,
+            borderRadius: controlRadius,
+          }}>
+          {isMiyoo ? '暖宣橄榄' : '高密度锌灰'}
         </span>
       </div>
 
       <div
+        className="split-ui-body"
         style={{
           backgroundColor: panelBg,
-          border: `1px solid ${border}`,
-          padding: isMiyoo ? '14px 16px' : '11px 14px',
-          borderRadius: isMiyoo ? '10px' : '4px',
-          display: 'flex',
-          flexDirection: 'column',
-          gap: 10,
+          borderColor: border,
+          borderRadius: radius,
         }}>
-        <div
-          style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center',
-          }}>
-          <span style={{fontSize: 13, fontWeight: 600}}>
-            {isMiyoo
-              ? '相册精选 · 柔和呼吸密度'
-              : '画布检查器 · 紧凑工作台密度'}
+        <div className="split-ui-col">
+          <span className="split-ui-title">
+            {isMiyoo ? '相册精选视图' : '画布属性检查器'}
           </span>
-          <span
-            style={{
-              fontFamily: 'var(--font-mono)',
-              fontSize: 11,
-              color: muted,
-            }}>
-            200+ 组件同源
+          <span className="split-ui-desc" style={{color: muted}}>
+            {isMiyoo ? '柔和纸感与舒展留白' : '高信息密度与锐利边界'}
           </span>
+          <div className="split-ui-btn-row">
+            <span
+              className="split-ui-btn"
+              style={{
+                backgroundColor: accent,
+                color: '#FFFFFF',
+                borderRadius: controlRadius,
+              }}>
+              主要操作
+            </span>
+            <span
+              className="split-ui-btn"
+              style={{
+                border: `1px solid ${border}`,
+                borderRadius: controlRadius,
+              }}>
+              次级操作
+            </span>
+          </div>
         </div>
-        <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
-          <span
-            style={{
-              display: 'inline-block',
-              padding: isMiyoo ? '6px 14px' : '5px 11px',
-              backgroundColor: accent,
-              color: '#FFFFFF',
-              fontSize: 12,
-              fontWeight: 500,
-              borderRadius: isMiyoo ? '8px' : '3px',
-            }}>
-            主要操作
-          </span>
-          <span
-            style={{
-              display: 'inline-block',
-              padding: isMiyoo ? '6px 12px' : '5px 10px',
-              border: `1px solid ${border}`,
-              fontSize: 12,
-              borderRadius: isMiyoo ? '8px' : '3px',
-            }}>
-            次级按钮
-          </span>
-        </div>
-      </div>
 
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          fontFamily: 'var(--font-mono)',
-          fontSize: 11,
-          color: muted,
-        }}>
-        <span>Astryx 0.7.28 · React 19</span>
-        <span>{isMiyoo ? '微柚相册主题' : 'MiYoo Canvas 主题'}</span>
+        <div
+          className="split-ui-col split-ui-col-right"
+          style={{borderLeftColor: border}}>
+          <div className="split-ui-switch-row">
+            <span style={{fontSize: 12, color: muted}}>自动同步</span>
+            <span className="split-ui-switch" style={{backgroundColor: accent}}>
+              <span className="split-ui-switch-knob" />
+            </span>
+          </div>
+
+          <div className="split-ui-bar-track" style={{backgroundColor: chipBg}}>
+            <span
+              className="split-ui-bar-fill"
+              style={{backgroundColor: accent}}
+            />
+          </div>
+
+          <div className="split-ui-chip-row">
+            <span
+              className="split-ui-chip"
+              style={{backgroundColor: chipBg, borderRadius: controlRadius}}>
+              按钮
+            </span>
+            <span
+              className="split-ui-chip"
+              style={{backgroundColor: chipBg, borderRadius: controlRadius}}>
+              面板
+            </span>
+            <span
+              className="split-ui-chip"
+              style={{backgroundColor: chipBg, borderRadius: controlRadius}}>
+              切换
+            </span>
+          </div>
+        </div>
       </div>
     </>
   );
@@ -113,8 +113,8 @@ function ThemeMicroUI({variant}: ThemeSampleProps) {
 
 export function DesignLab() {
   const stageRef = useRef<HTMLDivElement>(null);
-  const splitPctRef = useRef(52);
-  const [ariaPct, setAriaPct] = useState(52);
+  const splitPctRef = useRef(50);
+  const [ariaPct, setAriaPct] = useState(50);
   const [copied, setCopied] = useState(false);
 
   const applySplit = (nextPct: number) => {
@@ -173,7 +173,7 @@ export function DesignLab() {
     try {
       await navigator.clipboard.writeText(INSTALL_CMD);
     } catch {
-      // Clipboard may be unavailable in restricted contexts; still give feedback
+      // Clipboard may be unavailable
     }
     setCopied(true);
     window.setTimeout(() => setCopied(false), 1800);
@@ -181,14 +181,6 @@ export function DesignLab() {
 
   return (
     <div>
-      <div className="lab-header">
-        <div className="lab-title-group">
-          <span className="lab-code">LAB 02</span>
-          <span className="lab-title">双业务主题无级切片对比</span>
-        </div>
-        <span className="lab-hint">左右拖拽中轴或按方向键</span>
-      </div>
-
       <div
         ref={stageRef}
         className="split-curtain-stage"
