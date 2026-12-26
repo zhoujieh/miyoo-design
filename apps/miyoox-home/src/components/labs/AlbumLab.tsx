@@ -35,29 +35,35 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
   if (shape === 'horizon') {
     return (
       <svg width="100%" height="100" viewBox="0 0 220 100" aria-hidden="true">
-        <rect width="220" height="100" fill="rgba(62, 72, 29, 0.06)" />
+        <rect width="220" height="100" fill="var(--album-canvas)" />
         <line
           x1="0"
           y1="66"
           x2="220"
           y2="66"
-          stroke="#3E481D"
-          strokeOpacity="0.35"
+          stroke="var(--album-ink)"
+          strokeOpacity="0.42"
           strokeWidth="1"
         />
-        <circle cx="164" cy="36" r="16" fill="#3E481D" fillOpacity="0.82" />
+        <circle
+          cx="164"
+          cy="36"
+          r="16"
+          fill="var(--album-ink)"
+          fillOpacity="0.86"
+        />
       </svg>
     );
   }
   if (shape === 'arch') {
     return (
       <svg width="100%" height="100" viewBox="0 0 220 100" aria-hidden="true">
-        <rect width="220" height="100" fill="rgba(62, 72, 29, 0.06)" />
+        <rect width="220" height="100" fill="var(--album-canvas)" />
         <path
           d="M56 100 V48 A54 54 0 0 1 164 48 V100"
           fill="none"
-          stroke="#3E481D"
-          strokeOpacity="0.55"
+          stroke="var(--album-ink)"
+          strokeOpacity="0.6"
           strokeWidth="1.5"
         />
         <rect
@@ -65,46 +71,46 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
           y="52"
           width="36"
           height="48"
-          fill="#3E481D"
-          fillOpacity="0.22"
+          fill="var(--album-ink)"
+          fillOpacity="0.24"
         />
       </svg>
     );
   }
   return (
     <svg width="100%" height="100" viewBox="0 0 220 100" aria-hidden="true">
-      <rect width="220" height="100" fill="rgba(62, 72, 29, 0.06)" />
+      <rect width="220" height="100" fill="var(--album-canvas)" />
       <line
         x1="73"
         y1="0"
         x2="73"
         y2="100"
-        stroke="#3E481D"
-        strokeOpacity="0.24"
+        stroke="var(--album-ink)"
+        strokeOpacity="0.3"
       />
       <line
         x1="147"
         y1="0"
         x2="147"
         y2="100"
-        stroke="#3E481D"
-        strokeOpacity="0.24"
+        stroke="var(--album-ink)"
+        strokeOpacity="0.3"
       />
       <line
         x1="0"
         y1="50"
         x2="220"
         y2="50"
-        stroke="#3E481D"
-        strokeOpacity="0.24"
+        stroke="var(--album-ink)"
+        strokeOpacity="0.3"
       />
       <rect
         x="147"
         y="0"
         width="73"
         height="50"
-        fill="#3E481D"
-        fillOpacity="0.18"
+        fill="var(--album-ink)"
+        fillOpacity="0.22"
       />
     </svg>
   );
@@ -123,19 +129,17 @@ export function AlbumLab() {
         {FRAMES.map((frame, index) => {
           const offset = (index - activeIndex + FRAMES.length) % FRAMES.length;
           const isFront = offset === 0;
-          const x = offset === 0 ? 0 : offset === 1 ? 36 : -36;
-          const y = offset === 0 ? 0 : 12;
+          const x = offset === 0 ? 0 : offset === 1 ? 34 : -34;
+          const y = offset === 0 ? 0 : 10;
           const rotate = offset === 0 ? 0 : offset === 1 ? 3.5 : -3.5;
           const scale = isFront ? 1 : 0.92;
-          const opacity = isFront ? 1 : 0.72;
+          const opacity = isFront ? 1 : 0.78;
 
           return (
             <motion.div
               key={frame.id}
               className="album-photo-card"
               style={{
-                backgroundColor: 'var(--surface-lifted)',
-                color: 'var(--ink-primary)',
                 zIndex: isFront ? 3 : 2 - offset,
               }}
               animate={{x, y, rotate, scale, opacity}}
@@ -148,6 +152,8 @@ export function AlbumLab() {
                   justifyContent: 'space-between',
                   alignItems: 'baseline',
                   gap: 8,
+                  opacity: isFront ? 1 : 0,
+                  transition: 'opacity 180ms ease',
                 }}>
                 <span style={{fontSize: 13, fontWeight: 600}}>
                   {frame.title}
@@ -156,7 +162,7 @@ export function AlbumLab() {
                   style={{
                     fontFamily: 'var(--font-mono)',
                     fontSize: 11,
-                    opacity: 0.6,
+                    color: 'var(--album-muted)',
                   }}>
                   {frame.date}
                 </span>

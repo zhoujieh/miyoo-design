@@ -1,12 +1,32 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {useState} from 'react';
-import {FluidContent, springMorph} from '@zhoujieh/miyoo-design/motion';
+import {useEffect, useState} from 'react';
+import {FluidContent, motion, springMorph} from '@zhoujieh/miyoo-design/motion';
 import {WORKS, type WorkId} from '../data/content';
 import {AlbumLab} from './labs/AlbumLab';
 import {CanvasLab} from './labs/CanvasLab';
 import {DesignLab} from './labs/DesignLab';
 import {MemoLab} from './labs/MemoLab';
+
+const COMPACT_QUERY = '(max-width: 1023px)';
+
+function useIsCompactViewport(): boolean {
+  const [compact, setCompact] = useState<boolean>(() =>
+    typeof window !== 'undefined'
+      ? window.matchMedia(COMPACT_QUERY).matches
+      : false,
+  );
+
+  useEffect(() => {
+    const mq = window.matchMedia(COMPACT_QUERY);
+    const onChange = (event: MediaQueryListEvent) => setCompact(event.matches);
+    setCompact(mq.matches);
+    mq.addEventListener('change', onChange);
+    return () => mq.removeEventListener('change', onChange);
+  }, []);
+
+  return compact;
+}
 
 function renderLab(id: WorkId) {
   switch (id) {
@@ -23,6 +43,7 @@ function renderLab(id: WorkId) {
 
 export function WorksStage() {
   const [activeId, setActiveId] = useState<WorkId>('canvas');
+  const isCompact = useIsCompactViewport();
 
   return (
     <section
@@ -76,35 +97,39 @@ export function WorksStage() {
                   </div>
                 ) : null}
 
-                {isActive ? (
-                  <div
+                {isCompact && isActive ? (
+                  <motion.div
+                    key={`mobile-${work.id}`}
                     id={`work-lab-mobile-${work.id}`}
-                    className="work-mobile-lab">
-                    <div
-                      style={{
-                        backgroundColor: 'var(--surface-recessed)',
-                        padding: 16,
-                      }}>
+                    role="tabpanel"
+                    className="work-mobile-lab"
+                    initial={{height: 0, opacity: 0}}
+                    animate={{height: 'auto', opacity: 1}}
+                    transition={springMorph}
+                    style={{overflow: 'hidden'}}>
+                    <div className="work-mobile-lab-inner">
                       {renderLab(work.id)}
                     </div>
-                  </div>
+                  </motion.div>
                 ) : null}
               </div>
             );
           })}
         </div>
 
-        <div
-          id={`work-lab-${activeId}`}
-          role="tabpanel"
-          className="works-sticky-stage">
-          <FluidContent
-            contentKey={activeId}
-            transition={springMorph}
-            offset={8}>
-            {renderLab(activeId)}
-          </FluidContent>
-        </div>
+        {!isCompact ? (
+          <div
+            id={`work-lab-${activeId}`}
+            role="tabpanel"
+            className="works-sticky-stage">
+            <FluidContent
+              contentKey={activeId}
+              transition={springMorph}
+              offset={8}>
+              {renderLab(activeId)}
+            </FluidContent>
+          </div>
+        ) : null}
       </div>
     </section>
   );

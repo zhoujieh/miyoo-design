@@ -1,7 +1,11 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {useRef, useState, type KeyboardEvent, type PointerEvent} from 'react';
-import {MorphStatusLabel} from '@zhoujieh/miyoo-design/motion';
+import {
+  MorphStatusLabel,
+  motion,
+  springSnappy,
+} from '@zhoujieh/miyoo-design/motion';
 
 const INSTALL_CMD = 'pnpm add @zhoujieh/miyoo-design';
 
@@ -11,97 +15,68 @@ interface ThemeSampleProps {
 
 function ThemeMicroUI({variant}: ThemeSampleProps) {
   const isMiyoo = variant === 'miyoo';
-  const accent = isMiyoo ? '#3E481D' : '#18181B';
-  const border = isMiyoo ? 'rgba(62, 72, 29, 0.2)' : 'rgba(24, 24, 27, 0.16)';
-  const panelBg = isMiyoo ? '#FAFAF2' : '#FFFFFF';
-  const chipBg = isMiyoo ? '#ECEED9' : '#E7E7EB';
-  const muted = isMiyoo ? '#59633A' : '#52525B';
   const radius = isMiyoo ? '10px' : '4px';
   const controlRadius = isMiyoo ? '8px' : '3px';
 
   return (
     <>
-      <div className="split-ui-head" style={{borderBottomColor: border}}>
+      <div className="split-ui-head">
         <span className="split-ui-theme-name">
           {isMiyoo ? 'miyooTheme' : 'canvasTheme'}
         </span>
-        <span
-          className="split-ui-pill"
-          style={{
-            backgroundColor: chipBg,
-            color: accent,
-            borderRadius: controlRadius,
-          }}>
+        <span className="split-ui-pill" style={{borderRadius: controlRadius}}>
           {isMiyoo ? '暖宣橄榄' : '高密度锌灰'}
         </span>
       </div>
 
-      <div
-        className="split-ui-body"
-        style={{
-          backgroundColor: panelBg,
-          borderColor: border,
-          borderRadius: radius,
-        }}>
+      <div className="split-ui-body" style={{borderRadius: radius}}>
         <div className="split-ui-col">
           <span className="split-ui-title">
             {isMiyoo ? '相册精选视图' : '画布属性检查器'}
           </span>
-          <span className="split-ui-desc" style={{color: muted}}>
+          <span className="split-ui-desc">
             {isMiyoo ? '柔和纸感与舒展留白' : '高信息密度与锐利边界'}
           </span>
           <div className="split-ui-btn-row">
             <span
-              className="split-ui-btn"
-              style={{
-                backgroundColor: accent,
-                color: '#FFFFFF',
-                borderRadius: controlRadius,
-              }}>
+              className="split-ui-btn split-ui-btn-primary"
+              style={{borderRadius: controlRadius}}>
               主要操作
             </span>
             <span
-              className="split-ui-btn"
-              style={{
-                border: `1px solid ${border}`,
-                borderRadius: controlRadius,
-              }}>
+              className="split-ui-btn split-ui-btn-secondary"
+              style={{borderRadius: controlRadius}}>
               次级操作
             </span>
           </div>
         </div>
 
-        <div
-          className="split-ui-col split-ui-col-right"
-          style={{borderLeftColor: border}}>
+        <div className="split-ui-col split-ui-col-right">
           <div className="split-ui-switch-row">
-            <span style={{fontSize: 12, color: muted}}>自动同步</span>
-            <span className="split-ui-switch" style={{backgroundColor: accent}}>
+            <span className="split-ui-muted">自动同步</span>
+            <span className="split-ui-switch">
               <span className="split-ui-switch-knob" />
             </span>
           </div>
 
-          <div className="split-ui-bar-track" style={{backgroundColor: chipBg}}>
-            <span
-              className="split-ui-bar-fill"
-              style={{backgroundColor: accent}}
-            />
+          <div className="split-ui-bar-track">
+            <span className="split-ui-bar-fill" />
           </div>
 
           <div className="split-ui-chip-row">
             <span
               className="split-ui-chip"
-              style={{backgroundColor: chipBg, borderRadius: controlRadius}}>
+              style={{borderRadius: controlRadius}}>
               按钮
             </span>
             <span
               className="split-ui-chip"
-              style={{backgroundColor: chipBg, borderRadius: controlRadius}}>
+              style={{borderRadius: controlRadius}}>
               面板
             </span>
             <span
               className="split-ui-chip"
-              style={{backgroundColor: chipBg, borderRadius: controlRadius}}>
+              style={{borderRadius: controlRadius}}>
               切换
             </span>
           </div>
@@ -115,6 +90,7 @@ export function DesignLab() {
   const stageRef = useRef<HTMLDivElement>(null);
   const splitPctRef = useRef(50);
   const [ariaPct, setAriaPct] = useState(50);
+  const [dragging, setDragging] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const applySplit = (nextPct: number) => {
@@ -140,6 +116,7 @@ export function DesignLab() {
 
   const onPointerDown = (event: PointerEvent<HTMLDivElement>) => {
     event.currentTarget.setPointerCapture(event.pointerId);
+    setDragging(true);
     updateFromClientX(event.clientX);
   };
 
@@ -154,6 +131,7 @@ export function DesignLab() {
     if (event.currentTarget.hasPointerCapture(event.pointerId)) {
       event.currentTarget.releasePointerCapture(event.pointerId);
     }
+    setDragging(false);
     setAriaPct(splitPctRef.current);
   };
 
@@ -185,9 +163,11 @@ export function DesignLab() {
         ref={stageRef}
         className="split-curtain-stage"
         data-cursor="DRAG"
+        data-dragging={dragging}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
-        onPointerUp={onPointerUp}>
+        onPointerUp={onPointerUp}
+        onPointerCancel={onPointerUp}>
         <div className="split-pane split-pane-miyoo">
           <ThemeMicroUI variant="miyoo" />
         </div>
@@ -219,12 +199,18 @@ export function DesignLab() {
           }}>
           {INSTALL_CMD}
         </code>
-        <button type="button" className="copy-cmd-btn" onClick={handleCopy}>
+        <motion.button
+          layout
+          transition={springSnappy}
+          type="button"
+          className="copy-cmd-btn"
+          data-copied={copied}
+          onClick={handleCopy}>
           <MorphStatusLabel
             statusKey={copied ? 'copied' : 'idle'}
             label={copied ? '已复制' : '复制命令'}
           />
-        </button>
+        </motion.button>
       </div>
     </div>
   );

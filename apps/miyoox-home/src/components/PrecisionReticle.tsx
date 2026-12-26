@@ -49,17 +49,7 @@ export function PrecisionReticle() {
       }
     };
 
-    const onPointerMove = (event: PointerEvent) => {
-      targetX = event.clientX;
-      targetY = event.clientY;
-      if (!visible) {
-        curX = targetX;
-        curY = targetY;
-        visible = true;
-        ring.dataset.visible = 'true';
-      }
-
-      const target = event.target instanceof Element ? event.target : null;
+    const syncModeAtTarget = (target: Element | null) => {
       const cursorEl = target?.closest<HTMLElement>('[data-cursor]');
       const hint = cursorEl?.dataset.cursor ?? '';
 
@@ -71,21 +61,57 @@ export function PrecisionReticle() {
       } else {
         ring.dataset.mode = 'idle';
       }
+    };
 
+    const onPointerMove = (event: PointerEvent) => {
+      targetX = event.clientX;
+      targetY = event.clientY;
+      if (!visible) {
+        curX = targetX;
+        curY = targetY;
+        visible = true;
+        ring.dataset.visible = 'true';
+      }
+
+      const target = event.target instanceof Element ? event.target : null;
+      syncModeAtTarget(target);
       ensureLoop();
+    };
+
+    const onScroll = () => {
+      if (!visible) {
+        return;
+      }
+      const el = document.elementFromPoint(targetX, targetY);
+      syncModeAtTarget(el);
+    };
+
+    const onPointerDown = () => {
+      ring.dataset.pressed = 'true';
+    };
+
+    const onPointerUp = () => {
+      ring.dataset.pressed = 'false';
     };
 
     const onPointerLeave = () => {
       visible = false;
       ring.dataset.visible = 'false';
       ring.dataset.mode = 'idle';
+      ring.dataset.pressed = 'false';
     };
 
     window.addEventListener('pointermove', onPointerMove, {passive: true});
+    window.addEventListener('scroll', onScroll, {passive: true});
+    window.addEventListener('pointerdown', onPointerDown, {passive: true});
+    window.addEventListener('pointerup', onPointerUp, {passive: true});
     document.addEventListener('pointerleave', onPointerLeave, {passive: true});
 
     return () => {
       window.removeEventListener('pointermove', onPointerMove);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('pointerup', onPointerUp);
       document.removeEventListener('pointerleave', onPointerLeave);
       if (rafId) {
         window.cancelAnimationFrame(rafId);

@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {useEffect, useRef, useState} from 'react';
+import {useEffect, useLayoutEffect, useRef, useState} from 'react';
 
 interface OpticalLensCanvasProps {
   isDark: boolean;
@@ -199,7 +199,7 @@ void main() {
   col = mix(col, ink, edgeLine * mix(0.22, 0.30, u_dark));
 
   // Subtle iris shimmer on ripple crest
-  col = mix(col, iris, abs(ripWave) * 0.20);
+  col = mix(col, iris, abs(ripWave) * 0.22);
 
   // 40-deg Iris accent prism positioned above the right "o" ring
   vec2 accentPos = c2 + vec2(0.072, 0.265);
@@ -209,7 +209,14 @@ void main() {
   vec3 accentColor = mix(iris, vec3(1.0), accentSpec * (1.0 - u_dark * 0.35));
   col = mix(col, accentColor, accentMask);
 
-  gl_FragColor = vec4(col, 1.0);
+  // Premultiplied transparent edge dissolution: 0% seam against page --surface-base
+  float contentAlpha = clamp(
+    canvasFade * 0.96 + lensMask + accentMask + edgeLine * 0.6,
+    0.0,
+    1.0
+  );
+  float finalAlpha = clamp(max(canvasFade, max(lensMask, accentMask)), 0.0, 1.0) * contentAlpha;
+  gl_FragColor = vec4(col * finalAlpha, finalAlpha);
 }
 `;
 
@@ -235,10 +242,13 @@ export function OpticalLensCanvas({isDark}: OpticalLensCanvasProps) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const darkRef = useRef(isDark ? 1 : 0);
+  const syncThemeDrawRef = useRef<((darkVal: number) => void) | null>(null);
   const [fallbackSvg, setFallbackSvg] = useState(false);
 
-  useEffect(() => {
-    darkRef.current = isDark ? 1 : 0;
+  useLayoutEffect(() => {
+    const nextDark = isDark ? 1 : 0;
+    darkRef.current = nextDark;
+    syncThemeDrawRef.current?.(nextDark);
   }, [isDark]);
 
   useEffect(() => {
@@ -249,7 +259,8 @@ export function OpticalLensCanvas({isDark}: OpticalLensCanvasProps) {
     }
 
     const gl = canvas.getContext('webgl', {
-      alpha: false,
+      alpha: true,
+      premultipliedAlpha: true,
       antialias: true,
       depth: false,
       stencil: false,
@@ -368,7 +379,14 @@ export function OpticalLensCanvas({isDark}: OpticalLensCanvasProps) {
       gl.uniform1f(uRippleAge, rippleAge);
       gl.uniform1f(uDark, reducedMotion ? darkRef.current : darkSmooth);
 
+      gl.clearColor(0, 0, 0, 0);
+      gl.clear(gl.COLOR_BUFFER_BIT);
       gl.drawArrays(gl.TRIANGLES, 0, 6);
+    };
+
+    syncThemeDrawRef.current = (darkVal: number) => {
+      darkSmooth = darkVal;
+      drawFrame(performance.now());
     };
 
     const loop = (now: number) => {
@@ -470,6 +488,7 @@ export function OpticalLensCanvas({isDark}: OpticalLensCanvasProps) {
     startLoop();
 
     return () => {
+      syncThemeDrawRef.current = null;
       stopLoop();
       observer.disconnect();
       resizeObserver.disconnect();
@@ -482,16 +501,6 @@ export function OpticalLensCanvas({isDark}: OpticalLensCanvasProps) {
       gl.deleteShader(fs);
     };
   }, []);
-
-  useEffect(() => {
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return;
-    }
-    const wrap = wrapRef.current;
-    if (wrap) {
-      wrap.dispatchEvent(new Event('resize'));
-    }
-  }, [isDark]);
 
   return (
     <div

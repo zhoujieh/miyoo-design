@@ -191,10 +191,20 @@ export function ArchitectureMap() {
               {graphNodes.map(node => {
                 const isSelected = node.id === activeId;
                 const isLinked = activeTargets.has(node.id);
+                const selectableSite = SITE_NODES.find(s => s.id === node.id);
                 return (
                   <g
                     key={node.id}
-                    transform={`translate(${node.x}, ${node.y})`}>
+                    transform={`translate(${node.x}, ${node.y})`}
+                    style={{cursor: selectableSite ? 'pointer' : 'default'}}
+                    onClick={() => {
+                      if (selectableSite) {
+                        setActiveId(selectableSite.id);
+                      }
+                    }}>
+                    {selectableSite ? (
+                      <circle r={14} fill="transparent" />
+                    ) : null}
                     <circle
                       r={isSelected ? 4.5 : 3}
                       fill={
@@ -225,8 +235,8 @@ export function ArchitectureMap() {
                       }
                       style={{
                         fontFamily: 'var(--font-mono)',
-                        fontSize: 10,
-                        fontWeight: isSelected ? 600 : 400,
+                        fontSize: 10.5,
+                        fontWeight: isSelected ? 600 : 500,
                       }}>
                       {node.label}
                     </text>

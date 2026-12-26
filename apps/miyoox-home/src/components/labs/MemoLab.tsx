@@ -92,18 +92,28 @@ export function MemoLab() {
             borderBottom: '1px solid var(--hairline)',
             marginBottom: 14,
           }}>
-          <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
-            <span
-              style={{
-                fontFamily: 'var(--font-mono)',
-                fontSize: 11,
-                color: 'var(--iris)',
-              }}>
-              {current.type}
-            </span>
-            <span style={{fontSize: 13, fontWeight: 600}}>
-              {current.category}
-            </span>
+          <div style={{minWidth: 0, flex: 1}}>
+            <FluidContent
+              contentKey={current.id}
+              transition={springMorph}
+              offset={4}
+              animateHeight={false}>
+              <div style={{display: 'flex', alignItems: 'center', gap: 10}}>
+                <span
+                  style={{
+                    fontFamily: 'var(--font-mono)',
+                    fontSize: 11,
+                    fontWeight: 600,
+                    color: 'var(--iris-text)',
+                    flexShrink: 0,
+                  }}>
+                  {current.type}
+                </span>
+                <span style={{fontSize: 13, fontWeight: 600}}>
+                  {current.category}
+                </span>
+              </div>
+            </FluidContent>
           </div>
           <span
             style={{
@@ -111,6 +121,7 @@ export function MemoLab() {
               fontSize: 22,
               fontWeight: 600,
               letterSpacing: '-0.02em',
+              flexShrink: 0,
             }}>
             <AnimatedNumber
               value={current.amount}

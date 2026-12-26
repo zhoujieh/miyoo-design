@@ -3,8 +3,11 @@
 import {useEffect, useRef, useState, type MouseEvent} from 'react';
 import {
   AnimatedNumber,
+  FluidContent,
   MorphStatusLabel,
   SharedIndicator,
+  motion,
+  springMorph,
   springSnappy,
 } from '@zhoujieh/miyoo-design/motion';
 
@@ -152,6 +155,7 @@ export function CanvasLab() {
           style={{
             borderRadius: `${stylesMap.card.radius}px`,
             padding: `${stylesMap.card.padding}px`,
+            cursor: mode === 'style' ? 'pointer' : undefined,
           }}
           onClick={event => {
             if (mode === 'style') {
@@ -192,77 +196,84 @@ export function CanvasLab() {
 
         {mode === 'comment'
           ? pins.map(pin => (
-              <span
+              <motion.span
                 key={pin.id}
                 className="canvas-pin"
+                initial={{scale: 0.4, opacity: 0}}
+                animate={{scale: 1, opacity: 1}}
+                transition={springSnappy}
                 style={{left: `${pin.x}%`, top: `${pin.y}%`}}
               />
             ))
           : null}
       </div>
 
-      {mode === 'style' ? (
-        <div className="lab-controls-grid">
-          <label className="slider-field">
-            <span className="slider-label-row">
-              <span>圆角</span>
-              <span className="slider-value">
-                <AnimatedNumber value={current.radius} suffix="px" />
+      <FluidContent contentKey={mode} transition={springMorph} offset={6}>
+        {mode === 'style' ? (
+          <div className="lab-controls-grid">
+            <label className="slider-field">
+              <span className="slider-label-row">
+                <span>圆角</span>
+                <span className="slider-value">
+                  <AnimatedNumber value={current.radius} suffix="px" />
+                </span>
               </span>
-            </span>
-            <input
-              type="range"
-              min={0}
-              max={24}
-              value={current.radius}
-              className="editorial-range"
-              onChange={e => updateCurrent('radius', Number(e.target.value))}
-            />
-          </label>
+              <input
+                type="range"
+                min={0}
+                max={24}
+                value={current.radius}
+                className="editorial-range"
+                onChange={e => updateCurrent('radius', Number(e.target.value))}
+              />
+            </label>
 
-          <label className="slider-field">
-            <span className="slider-label-row">
-              <span>内边距</span>
-              <span className="slider-value">
-                <AnimatedNumber value={current.padding} suffix="px" />
+            <label className="slider-field">
+              <span className="slider-label-row">
+                <span>内边距</span>
+                <span className="slider-value">
+                  <AnimatedNumber value={current.padding} suffix="px" />
+                </span>
               </span>
-            </span>
-            <input
-              type="range"
-              min={8}
-              max={24}
-              value={current.padding}
-              className="editorial-range"
-              onChange={e => updateCurrent('padding', Number(e.target.value))}
-            />
-          </label>
-        </div>
-      ) : (
-        <div className="annotation-list">
-          {pins.map(pin => (
-            <div key={pin.id} className="annotation-item">
-              <span
-                style={{
-                  overflow: 'hidden',
-                  textOverflow: 'ellipsis',
-                  whiteSpace: 'nowrap',
-                }}>
-                {pin.text}
-              </span>
-              <button
-                type="button"
-                className="annotation-send-btn"
-                data-sent={pin.sent}
-                onClick={() => markSent(pin.id)}>
-                <MorphStatusLabel
-                  statusKey={pin.sent ? 'sent' : 'ready'}
-                  label={pin.sent ? '已直发 Agent' : '直发 Agent'}
-                />
-              </button>
-            </div>
-          ))}
-        </div>
-      )}
+              <input
+                type="range"
+                min={8}
+                max={24}
+                value={current.padding}
+                className="editorial-range"
+                onChange={e => updateCurrent('padding', Number(e.target.value))}
+              />
+            </label>
+          </div>
+        ) : (
+          <div className="annotation-list">
+            {pins.map(pin => (
+              <div key={pin.id} className="annotation-item">
+                <span
+                  style={{
+                    overflow: 'hidden',
+                    textOverflow: 'ellipsis',
+                    whiteSpace: 'nowrap',
+                  }}>
+                  {pin.text}
+                </span>
+                <motion.button
+                  layout
+                  transition={springSnappy}
+                  type="button"
+                  className="annotation-send-btn"
+                  data-sent={pin.sent}
+                  onClick={() => markSent(pin.id)}>
+                  <MorphStatusLabel
+                    statusKey={pin.sent ? 'sent' : 'ready'}
+                    label={pin.sent ? '已直发 Agent' : '直发 Agent'}
+                  />
+                </motion.button>
+              </div>
+            ))}
+          </div>
+        )}
+      </FluidContent>
     </div>
   );
 }
