@@ -1498,12 +1498,26 @@
 
 /* ============================================================================
  * Screen 3: 150px+ Giant Background Text + Rotated Deck + Circle/Stepped Badges
+ * Deep Plum Cinema Stage (36px Softfocus container for high-contrast section rhythm)
  * ========================================================================== */
 .deckStageSection {
   display: flex;
   flex-direction: column;
   gap: 32px;
+  padding: clamp(24px, 4.8vw, 60px);
+  border-radius: clamp(24px, 3.2vw, 36px);
+  background:
+    radial-gradient(
+      76% 44% at 50% 0%,
+      light-dark(rgba(176, 145, 226, 0.12), rgba(176, 145, 226, 0.16)),
+      transparent 72%
+    ),
+    light-dark(#17131d, #1c1628);
   contain: layout style;
+}
+
+.deckStageSection > * {
+  color-scheme: dark;
 }
 
 .deckBadgesRow {
@@ -1518,7 +1532,7 @@
   width: 152px;
   height: 152px;
   border-radius: 999px;
-  background: light-dark(#ece6df, #1c1722);
+  background: #251e32;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1534,19 +1548,19 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: light-dark(#181320, #f7f3ee);
+  color: #f7f3ee;
 }
 
 .circleDataLabel {
   font-size: 12px;
   font-weight: 600;
-  color: light-dark(#181320, #f7f3ee);
+  color: #f7f3ee;
   margin-top: 4px;
 }
 
 .circleDataSub {
   font-size: 11px;
-  color: light-dark(#726a7d, #9e95ab);
+  color: #b4abbf;
 }
 
 /* Stepped notched data card */
@@ -1559,7 +1573,7 @@
 
 .steppedDataTopTab {
   position: relative;
-  background: light-dark(#ece6df, #1c1722);
+  background: #251e32;
   padding: 12px 24px 10px;
   border-top-left-radius: 22px;
   border-top-right-radius: 22px;
@@ -1575,7 +1589,7 @@
   background: radial-gradient(
     circle 20px at 0 0,
     transparent 19.75px,
-    light-dark(#ece6df, #1c1722) 20.5px
+    #251e32 20.5px
   );
   pointer-events: none;
 }
@@ -1585,11 +1599,11 @@
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: light-dark(#181320, #f7f3ee);
+  color: #f7f3ee;
 }
 
 .steppedDataBody {
-  background: light-dark(#ece6df, #1c1722);
+  background: #251e32;
   padding: 18px 24px;
   border-radius: 26px 0 26px 26px;
   display: flex;
@@ -1601,12 +1615,12 @@
 .steppedDataTitle {
   font-size: 14px;
   font-weight: 600;
-  color: light-dark(#181320, #f7f3ee);
+  color: #f7f3ee;
 }
 
 .steppedDataMeta {
   font-size: 12.5px;
-  color: light-dark(#726a7d, #9e95ab);
+  color: #b4abbf;
 }
 
 .deckArena {
@@ -1661,11 +1675,11 @@
 }
 
 .giantTextMuted {
-  color: light-dark(rgba(114, 106, 125, 0.42), rgba(158, 149, 171, 0.34));
+  color: rgba(196, 186, 214, 0.28);
 }
 
 .giantTextInk {
-  color: light-dark(rgba(24, 19, 32, 0.9), rgba(247, 243, 238, 0.9));
+  color: rgba(247, 243, 238, 0.92);
 }
 
 .rotatedDeckStack {
@@ -2215,7 +2229,7 @@
 
 .deckDragHint {
   font-size: 12px;
-  color: light-dark(#726a7d, #9e95ab);
+  color: #b4abbf;
   letter-spacing: -0.01em;
 }
 
@@ -2224,24 +2238,27 @@
   height: 44px;
   border-radius: 999px;
   border: none;
-  background: light-dark(#ece6df, #1c1722);
-  color: light-dark(#181320, #f7f3ee);
+  background: #282136;
+  color: #f7f3ee;
   font-size: 16px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition:
+    transform 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 180ms ease;
 }
 
 .circleControlBtn:hover {
+  background: #352c47;
   transform: scale(1.06);
 }
 
 .deckNavIndicator {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12.5px;
-  color: light-dark(#726a7d, #9e95ab);
+  color: #b4abbf;
 }
 
 /* ============================================================================
@@ -2750,11 +2767,18 @@
 
 /* ============================================================================
  * Screen 5: 3-Column Strictly Aligned Editorial Showcase
+ * Soft Iris Mist / Deep Plum 36px Stage
  * ========================================================================== */
 .collageSection {
   display: flex;
   flex-direction: column;
   gap: 32px;
+  padding: clamp(24px, 4.8vw, 60px);
+  border-radius: clamp(24px, 3.2vw, 36px);
+  background: light-dark(
+    linear-gradient(180deg, #f2eef9 0%, #ece6f6 100%),
+    linear-gradient(180deg, #161121 0%, #1c162b 100%)
+  );
   contain: layout style;
 }
 
@@ -2826,7 +2850,7 @@
     radial-gradient(rgba(24, 19, 32, 0.06) 1px, transparent 1px),
     radial-gradient(rgba(247, 243, 238, 0.08) 1px, transparent 1px)
   ),
-    light-dark(#efeae2, #1c1722);
+    light-dark(#faf7f2, #241d35);
   background-size: 18px 18px, auto;
   color: light-dark(#181320, #f7f3ee);
 }
@@ -2935,11 +2959,11 @@
 /* Column 2: Product Dual-Theme Workbench Card */
 .collageProductStage {
   background: light-dark(
-    linear-gradient(145deg, #f1f2f5 0%, #eceef2 100%),
+    linear-gradient(145deg, #ffffff 0%, #f7f5fb 100%),
     radial-gradient(
       90% 80% at 85% 15%,
       rgba(61, 176, 255, 0.14) 0%,
-      #121118 62%
+      #110e19 64%
     )
   );
   color: light-dark(#181320, #f4f4f5);
@@ -3007,11 +3031,11 @@
 /* Column 3: Motion Optical Spring Physics Card */
 .collageMotionStage {
   background: light-dark(
-    linear-gradient(145deg, #f2effb 0%, #eeeaf9 100%),
+    linear-gradient(145deg, #ffffff 0%, #f8f6fd 100%),
     radial-gradient(
       95% 85% at 72% 32%,
-      rgba(109, 76, 246, 0.34) 0%,
-      #151024 62%
+      rgba(118, 79, 209, 0.34) 0%,
+      #110d1c 64%
     )
   );
   color: light-dark(#181320, #f7f3ee);
@@ -3044,7 +3068,7 @@
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
-  color: light-dark(#726a7d, #9e95ab);
+  color: light-dark(#55495c, #b4abbf);
 }
 
 /* ============================================================================
