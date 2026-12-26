@@ -43,6 +43,8 @@ interface LibraryProject {
   license: string;
   language: string;
   repoUrl: string;
+  siteUrl?: string;
+  siteLabel?: string;
   imageUrl: string;
   imageAlt: string;
 }
@@ -50,6 +52,9 @@ interface LibraryProject {
 const GITHUB_PROFILE_URL = 'https://github.com/zhoujieh';
 const MIIT_BEIAN_URL = 'https://beian.miit.gov.cn/';
 const ICP_NUMBER = '湘ICP备2026024787号-2';
+const MPS_CODE = '43072602000277';
+const MPS_NUMBER = `湘公网安备${MPS_CODE}号`;
+const MPS_BEIAN_URL = `${'https://beian.mps.gov.cn/'}#/query/webSearch?code=${MPS_CODE}`;
 
 const CATEGORIES: Array<'全部' | ProjectCategory> = [
   '全部',
@@ -82,6 +87,8 @@ const PROJECTS: LibraryProject[] = [
     license: 'Apache-2.0',
     language: 'TypeScript',
     repoUrl: 'https://github.com/zhoujieh/miyoo-design',
+    siteUrl: '//design.miyoox.com',
+    siteLabel: '文档与品牌站',
     imageUrl: '/covers/miyoo-design.svg',
     imageAlt: 'MiYoo Design 开源设计系统与中性色阶示意图',
   },
@@ -145,6 +152,17 @@ const styles = stylex.create({
     justifyContent: 'space-between',
     gap: 12,
   },
+  filingInline: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 5,
+  },
+  filingBadge: {
+    width: 14,
+    height: 15,
+    display: 'block',
+    flexShrink: 0,
+  },
 });
 
 function LibraryCard({item}: {item: LibraryProject}) {
@@ -173,11 +191,23 @@ function LibraryCard({item}: {item: LibraryProject}) {
           <Text type="body" size="sm" color="secondary">
             {item.description}
           </Text>
-          <HStack gap={2} vAlign="center">
+          <HStack gap={3} vAlign="center" wrap="wrap">
+            {item.siteUrl && item.siteLabel ? (
+              <Link
+                href={item.siteUrl}
+                {...EXTERNAL_LINK_PROPS}
+                color="primary"
+                size="sm">
+                <HStack gap={1} vAlign="center">
+                  <span>{item.siteLabel}</span>
+                  <Icon icon={ExternalLinkIcon} size="sm" color="inherit" />
+                </HStack>
+              </Link>
+            ) : null}
             <Link
               href={item.repoUrl}
               {...EXTERNAL_LINK_PROPS}
-              color="primary"
+              color={item.siteUrl ? 'secondary' : 'primary'}
               size="sm">
               <HStack gap={1} vAlign="center">
                 <span>GitHub 仓库</span>
@@ -410,7 +440,24 @@ export default function App({isDark, onToggleTheme}: AppProps) {
                     size="sm">
                     {ICP_NUMBER}
                   </Link>
-                  {/* 公安联网备案号挂接位：待备案核准后填入真实编号与跳转链接 */}
+                  <Link
+                    href={MPS_BEIAN_URL}
+                    target="_blank"
+                    rel="noreferrer"
+                    color="secondary"
+                    size="sm">
+                    <span {...stylex.props(styles.filingInline)}>
+                      <img
+                        src="/mps-beian.png"
+                        alt=""
+                        width={14}
+                        height={15}
+                        aria-hidden="true"
+                        {...stylex.props(styles.filingBadge)}
+                      />
+                      <span>{MPS_NUMBER}</span>
+                    </span>
+                  </Link>
                 </HStack>
               </div>
             </footer>
