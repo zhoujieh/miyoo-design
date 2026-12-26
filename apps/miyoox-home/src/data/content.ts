@@ -75,7 +75,7 @@ export const WORKS: WorkItem[] = [
       en: 'MiYoo Album',
     },
     menuTitle: 'MiYoo Album',
-    menuBrief: 'Warm-paper photo experience built on miyooTheme',
+    menuBrief: 'Warm-paper photo app built on miyooTheme',
     summary: {
       'zh-CN':
         '基于 MiYoo Design 暖宣橄榄主题与 React 19 逐步重构的相册产品，验证设计系统在真实高频移动与桌面体验中的长期演进。',

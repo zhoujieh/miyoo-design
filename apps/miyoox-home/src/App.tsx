@@ -34,6 +34,13 @@ export default function App({isDark, onToggleTheme}: AppProps) {
   const {scrollToWorkIndex} = useScrollNavigator();
   const {isZh} = useLocale();
 
+  const {scrollYProgress: pageScrollProgress} = useScroll();
+  const bottomBlurOpacity = useTransform(
+    pageScrollProgress,
+    [0.9, 0.98],
+    [1, 0],
+  );
+
   const {scrollYProgress: heroScrollProgress} = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
@@ -68,14 +75,17 @@ export default function App({isDark, onToggleTheme}: AppProps) {
           style={{width: '100%', height: '100%'}}
         />
       </div>
-      <div className="viewport-blur-bottom" aria-hidden="true">
+      <motion.div
+        className="viewport-blur-bottom"
+        style={{opacity: bottomBlurOpacity}}
+        aria-hidden="true">
         <ProgressiveBlur
           direction="bottom"
           blurLayers={6}
           blurIntensity={0.26}
           style={{width: '100%', height: '100%'}}
         />
-      </div>
+      </motion.div>
 
       <SiteNavbar isDark={isDark} onToggleTheme={onToggleTheme} />
 
