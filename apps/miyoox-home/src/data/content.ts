@@ -43,7 +43,7 @@ export const WORKS: WorkItem[] = [
   {
     id: 'design',
     name: {
-      'zh-CN': 'MiYoo Design',
+      'zh-CN': '米由设计',
       en: 'MiYoo Design',
     },
     menuTitle: 'MiYoo Design',
@@ -71,15 +71,15 @@ export const WORKS: WorkItem[] = [
   {
     id: 'album',
     name: {
-      'zh-CN': '微柚相册 · MiYoo Album',
+      'zh-CN': '微柚相册',
       en: 'MiYoo Album',
     },
     menuTitle: 'MiYoo Album',
     menuBrief: 'Warm-paper photo app built on miyooTheme',
     summary: {
       'zh-CN':
-        '基于 MiYoo Design 暖宣橄榄主题与 React 19 逐步重构的相册产品，验证设计系统在真实高频移动与桌面体验中的长期演进。',
-      en: 'Photo experience progressively rebuilt on React 19 and the warm-paper olive miyooTheme, validating the design system across daily mobile and desktop workflows.',
+        '基于 MiYoo Design 暖宣纸主题与 React 19 逐步重构的相册产品，验证设计系统在真实高频移动与桌面体验中的长期演进。',
+      en: 'Photo experience progressively rebuilt on React 19 and the warm-paper miyooTheme, validating the design system across daily mobile and desktop workflows.',
     },
     links: [
       {
@@ -91,7 +91,7 @@ export const WORKS: WorkItem[] = [
   {
     id: 'memo',
     name: {
-      'zh-CN': 'MiYoo Memo · 微柚记',
+      'zh-CN': '微柚记',
       en: 'MiYoo Memo',
     },
     menuTitle: 'MiYoo Memo',

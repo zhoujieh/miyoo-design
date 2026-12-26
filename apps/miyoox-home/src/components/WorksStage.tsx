@@ -97,6 +97,7 @@ interface DesktopWorkRowProps {
   onSelect: (index: number) => void;
 }
 
+/** Pure left-column chapter switcher: product name + Iris progress hairline only. */
 function DesktopWorkRow({
   work,
   index,
@@ -107,7 +108,6 @@ function DesktopWorkRow({
   const start = index / SEGMENT_COUNT;
   const end = (index + 1) / SEGMENT_COUNT;
   const segmentScaleX = useTransform(scrollYProgress, [start, end], [0, 1]);
-  const prefersReduced = useReducedMotion();
   const {pick} = useLocale();
   const title = pick(work.name);
 
@@ -130,38 +130,6 @@ function DesktopWorkRow({
           </span>
         </span>
       </button>
-
-      <motion.div
-        className="work-row-detail"
-        initial={false}
-        animate={{
-          height: isActive ? 'auto' : 0,
-          opacity: isActive ? 1 : 0,
-        }}
-        transition={prefersReduced ? {duration: 0.08} : springMorph}
-        style={{overflow: 'hidden'}}
-        aria-hidden={!isActive}>
-        <div className="work-row-detail-inner">
-          <p className="work-row-summary">{pick(work.summary)}</p>
-
-          {work.links.length > 0 ? (
-            <div className="work-row-links">
-              {work.links.map(link => (
-                <ActionButton
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  variant="inline"
-                  cursorHint="OPEN"
-                  tabIndex={isActive ? 0 : -1}>
-                  {pick(link.label)}
-                </ActionButton>
-              ))}
-            </div>
-          ) : null}
-        </div>
-      </motion.div>
 
       {/* Bottom 1.5px Iris single-segment progress hairline (active row only, zero left bar) */}
       <motion.span
@@ -259,9 +227,8 @@ function DesktopWorksStage() {
                   ? `${activeWorkName} 交互展示`
                   : `${activeWorkName} interactive preview`
               }
-              className="works-stage-shell"
+              className="works-stage-column"
               style={{y: prefersReduced ? 0 : stageY}}>
-              <Spotlight size={340} />
               <TransitionPanel
                 activeIndex={activeIndex}
                 custom={direction}
@@ -272,7 +239,31 @@ function DesktopWorksStage() {
                 className="works-transition-panel">
                 {WORKS.map(work => (
                   <div key={work.id} className="works-panel-frame">
-                    {renderLab(work.id)}
+                    <div className="works-stage-shell">
+                      <Spotlight size={340} />
+                      <div className="works-stage-content">
+                        {renderLab(work.id)}
+                      </div>
+                    </div>
+
+                    <div className="work-stage-caption">
+                      <p className="work-stage-summary">{pick(work.summary)}</p>
+                      {work.links.length > 0 ? (
+                        <div className="work-stage-links">
+                          {work.links.map(link => (
+                            <ActionButton
+                              key={link.href}
+                              href={link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              variant="inline"
+                              cursorHint="OPEN">
+                              {pick(link.label)}
+                            </ActionButton>
+                          ))}
+                        </div>
+                      ) : null}
+                    </div>
                   </div>
                 ))}
               </TransitionPanel>
@@ -310,8 +301,14 @@ function MobileWorksStage() {
               whileInView={prefersReduced ? undefined : {opacity: 1, y: 0}}
               viewport={{once: true, amount: 0.14}}
               transition={springSheet}>
-              <div className="work-mobile-head">
-                <h3 className="work-mobile-name">{pick(work.name)}</h3>
+              <h3 className="work-mobile-name">{pick(work.name)}</h3>
+
+              <div className="work-mobile-stage-shell">
+                <Spotlight size={260} />
+                {renderLab(work.id)}
+              </div>
+
+              <div className="work-mobile-caption">
                 <p className="work-mobile-summary">{pick(work.summary)}</p>
                 {work.links.length > 0 ? (
                   <div className="work-mobile-links">
@@ -327,11 +324,6 @@ function MobileWorksStage() {
                     ))}
                   </div>
                 ) : null}
-              </div>
-
-              <div className="work-mobile-stage-shell">
-                <Spotlight size={260} />
-                {renderLab(work.id)}
               </div>
             </motion.article>
           ))}

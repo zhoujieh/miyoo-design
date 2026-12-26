@@ -42,13 +42,14 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
         style={{borderRadius: 10, overflow: 'hidden'}}
         aria-hidden="true">
         <rect width="220" height="100" fill="var(--album-canvas)" />
+        <rect y="64" width="220" height="36" fill="var(--album-sand)" />
         <line
           x1="0"
-          y1="66"
+          y1="64"
           x2="220"
-          y2="66"
+          y2="64"
           stroke="var(--album-ink)"
-          strokeOpacity="0.42"
+          strokeOpacity="0.28"
           strokeWidth="1"
         />
         <circle
@@ -56,7 +57,7 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
           cy="36"
           r="16"
           fill="var(--album-ink)"
-          fillOpacity="0.86"
+          fillOpacity="0.88"
         />
       </svg>
     );
@@ -71,19 +72,23 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
         aria-hidden="true">
         <rect width="220" height="100" fill="var(--album-canvas)" />
         <path
+          d="M56 100 V48 A54 54 0 0 1 164 48 V100 Z"
+          fill="var(--album-sand)"
+        />
+        <path
           d="M56 100 V48 A54 54 0 0 1 164 48 V100"
           fill="none"
           stroke="var(--album-ink)"
-          strokeOpacity="0.6"
+          strokeOpacity="0.58"
           strokeWidth="1.5"
         />
         <rect
           x="92"
-          y="52"
+          y="54"
           width="36"
-          height="48"
+          height="46"
           fill="var(--album-ink)"
-          fillOpacity="0.24"
+          fillOpacity="0.84"
         />
       </svg>
     );
@@ -96,13 +101,22 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
       style={{borderRadius: 10, overflow: 'hidden'}}
       aria-hidden="true">
       <rect width="220" height="100" fill="var(--album-canvas)" />
+      <rect x="147" y="0" width="73" height="50" fill="var(--album-sand)" />
+      <rect
+        x="0"
+        y="50"
+        width="73"
+        height="50"
+        fill="var(--album-ink)"
+        fillOpacity="0.16"
+      />
       <line
         x1="73"
         y1="0"
         x2="73"
         y2="100"
         stroke="var(--album-ink)"
-        strokeOpacity="0.3"
+        strokeOpacity="0.24"
       />
       <line
         x1="147"
@@ -110,7 +124,7 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
         x2="147"
         y2="100"
         stroke="var(--album-ink)"
-        strokeOpacity="0.3"
+        strokeOpacity="0.24"
       />
       <line
         x1="0"
@@ -118,15 +132,14 @@ function MinimalComposition({shape}: {shape: PhotoFrame['accentShape']}) {
         x2="220"
         y2="50"
         stroke="var(--album-ink)"
-        strokeOpacity="0.3"
+        strokeOpacity="0.24"
       />
-      <rect
-        x="147"
-        y="0"
-        width="73"
-        height="50"
+      <circle
+        cx="183"
+        cy="25"
+        r="9"
         fill="var(--album-ink)"
-        fillOpacity="0.22"
+        fillOpacity="0.82"
       />
     </svg>
   );

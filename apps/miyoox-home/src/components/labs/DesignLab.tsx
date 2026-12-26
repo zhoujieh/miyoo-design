@@ -27,11 +27,11 @@ function ThemeMicroUI({variant, isZh}: ThemeSampleProps) {
         <span className="split-ui-pill">
           {isMiyoo
             ? isZh
-              ? '暖宣橄榄'
-              : 'Warm Olive'
+              ? '暖宣浅色'
+              : 'Warm Light'
             : isZh
-              ? '高密度锌灰'
-              : 'Dense Zinc'}
+              ? '锌灰深色'
+              : 'Zinc Dark'}
         </span>
       </div>
 
