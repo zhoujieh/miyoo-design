@@ -228,6 +228,7 @@ export default defineConfig(
       '**/internal/eslint-plugin-astryx/**',
       '.github/scripts/**',
       'scripts/**',
+      'deploy/**',
       // Canonical consumer fixtures are validated and built in copied,
       // standalone sandboxes rather than linted as workspace source.
       'internal/vibe-tests/fixtures/**',

@@ -115,7 +115,9 @@
     "miyoo:check": "node scripts/check-miyoo-core-guard.mjs && node scripts/check-miyoo-theme-radius.mjs && pnpm --filter @zhoujieh/miyoo-design exec astryx integration check --strict && node scripts/verify-miyoo-package.mjs",
     "miyoo:pack": "pnpm --filter @zhoujieh/miyoo-design pack --pack-destination artifacts",
     "miyoo:site": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite dev",
-    "miyoo:site:build": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite build"
+    "miyoo:site:build": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite build",
+    "miyoo:home": "pnpm --filter @miyoo/miyoox-home dev",
+    "miyoo:home:build": "pnpm --filter @astryxdesign/core build && pnpm --filter @zhoujieh/miyoo-design build && pnpm --filter @miyoo/miyoox-home build"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.12.1",
