@@ -31,9 +31,16 @@ miyoox.com {
 	@assets path /assets/*
 	header @assets Cache-Control "public, max-age=31536000, immutable"
 
-	@html path / /index.html
+	@html path / /index.html /brand /brand/
 	header @html Cache-Control "no-cache"
 
-	try_files {path} {path}/ /index.html
+	# /srv/miyoox-home/brand/ is a real static asset directory (manifest.json,
+	# stickers/*, kit/*) with no index.html. Rewrite SPA entry /brand and /brand/
+	# directly to /index.html and drop {path}/ from try_files so /brand serves
+	# the SPA shell while /brand/* static files still resolve directly via {path}.
+	@spa_brand path /brand /brand/
+	rewrite @spa_brand /index.html
+
+	try_files {path} /index.html
 	file_server
 }
