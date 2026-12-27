@@ -776,3 +776,438 @@ export const DOWNLOAD_INDEX_GROUPS = [
     ],
   },
 ] as const;
+
+/* ============================================================================
+ * Structured Typography & Color Ramp Data
+ * Single source of truth synced verbatim from:
+ * - brand/foundations/brand-tokens.json (v1.1.0)
+ * - brand/foundations/brand-tokens.css
+ * - brand/logos/TYPOGRAPHY-CONSTRUCTION-SPEC.md (v1.2)
+ * ========================================================================== */
+
+export type BrandTypeTrackId = 'display' | 'editorial' | 'body' | 'mono';
+
+export interface BrandTypeTrack {
+  id: BrandTypeTrackId;
+  token: string;
+  nameZh: string;
+  nameEn: string;
+  roleZh: string;
+  roleEn: string;
+  primaryFamily: string;
+  stack: string;
+  defaultSize: number;
+  defaultLineHeight: number;
+  defaultWeight: number;
+  defaultTracking: string;
+  glyphZh: string;
+  glyphEn: string;
+}
+
+export const BRAND_TYPE_TRACKS: readonly BrandTypeTrack[] = [
+  {
+    id: 'display',
+    token: '--miyoo-font-display',
+    nameZh: '展示标题轨 · Display',
+    nameEn: 'Display',
+    roleZh:
+      '页面主标题、规范章节标题与大尺幅展板宣言，强调几何张力与紧缩字距。',
+    roleEn:
+      'Hero headlines, monograph chapters, and large exhibition titles with crisp, tight tracking.',
+    primaryFamily: 'Plus Jakarta Sans / PingFang SC',
+    stack:
+      "'Plus Jakarta Sans', 'PingFang SC', 'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif",
+    defaultSize: 44,
+    defaultLineHeight: 1.08,
+    defaultWeight: 600,
+    defaultTracking: '-0.035em',
+    glyphZh: '永序',
+    glyphEn: 'Aa',
+  },
+  {
+    id: 'editorial',
+    token: '--miyoo-font-editorial',
+    nameZh: '编辑衬线轨 · Editorial',
+    nameEn: 'Editorial',
+    roleZh: '品牌故事引语、专题扉页与长篇论述中的人文强调，带来纸媒书卷温度。',
+    roleEn:
+      'Origin stories, pull quotes, and monograph accents carrying calm editorial warmth.',
+    primaryFamily: 'Newsreader / Source Serif 4 / Songti SC',
+    stack: "'Newsreader', 'Source Serif 4', 'Songti SC', Georgia, serif",
+    defaultSize: 34,
+    defaultLineHeight: 1.28,
+    defaultWeight: 400,
+    defaultTracking: '-0.015em',
+    glyphZh: '温润',
+    glyphEn: 'Ag',
+  },
+  {
+    id: 'body',
+    token: '--miyoo-font-body',
+    nameZh: '正文与界面轨 · Body',
+    nameEn: 'Body',
+    roleZh: '中英文界面正文、规范说明与长读段落，兼顾高清晰度与舒适行高节奏。',
+    roleEn:
+      'UI prose, guidelines copy, and long-form reading tuned for effortless legibility.',
+    primaryFamily: 'Plus Jakarta Sans / Inter / PingFang SC',
+    stack:
+      "'Plus Jakarta Sans', 'Inter', 'PingFang SC', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif",
+    defaultSize: 20,
+    defaultLineHeight: 1.65,
+    defaultWeight: 400,
+    defaultTracking: '0em',
+    glyphZh: '清晰',
+    glyphEn: 'Ab',
+  },
+  {
+    id: 'mono',
+    token: '--miyoo-font-mono',
+    nameZh: '令牌与代码轨 · Mono',
+    nameEn: 'Mono',
+    roleZh:
+      '设计令牌名、色值 HEX、比例参数与 MCP JSON 调用示例，默认等宽对齐。',
+    roleEn:
+      'Design tokens, HEX values, optical metrics, and MCP JSON payloads in tabular rhythm.',
+    primaryFamily: 'Google Sans Code / JetBrains Mono / SF Mono',
+    stack:
+      "'Google Sans Code', 'JetBrains Mono', 'SF Mono', Menlo, Consolas, monospace",
+    defaultSize: 18,
+    defaultLineHeight: 1.6,
+    defaultWeight: 500,
+    defaultTracking: '-0.01em',
+    glyphZh: '01',
+    glyphEn: '{}',
+  },
+];
+
+export interface BrandTypeScaleRow {
+  role: string;
+  trackId: BrandTypeTrackId;
+  sizePx: number;
+  previewPx: number;
+  lineHeight: string;
+  weight: number;
+  tracking: string;
+  sampleZh: string;
+  sampleEn: string;
+  usageZh: string;
+  usageEn: string;
+}
+
+export const BRAND_TYPE_SCALE: readonly BrandTypeScaleRow[] = [
+  {
+    role: 'Display',
+    trackId: 'display',
+    sizePx: 56,
+    previewPx: 42,
+    lineHeight: '1.02',
+    weight: 600,
+    tracking: '-0.04em',
+    sampleZh: '专业而克制的识别',
+    sampleEn: 'Rational in marks',
+    usageZh: '门户与规范页首屏主标题',
+    usageEn: 'Hero masthead & campaign covers',
+  },
+  {
+    role: 'Headline',
+    trackId: 'display',
+    sizePx: 32,
+    previewPx: 28,
+    lineHeight: '1.16',
+    weight: 600,
+    tracking: '-0.025em',
+    sampleZh: '字体与排版构造规范',
+    sampleEn: 'Typography & Construction',
+    usageZh: '一级章节与展板主标题',
+    usageEn: 'Primary chapter headings',
+  },
+  {
+    role: 'Title',
+    trackId: 'editorial',
+    sizePx: 22,
+    previewPx: 22,
+    lineHeight: '1.35',
+    weight: 500,
+    tracking: '-0.012em',
+    sampleZh: '双层刚性造字，让温润自有骨力。',
+    sampleEn: 'Built on discipline, shaped for warmth.',
+    usageZh: '引语、衬线导语与专题小标题',
+    usageEn: 'Editorial pull quotes & lead-ins',
+  },
+  {
+    role: 'Body',
+    trackId: 'body',
+    sizePx: 15,
+    previewPx: 15,
+    lineHeight: '1.68',
+    weight: 400,
+    tracking: '0em',
+    sampleZh:
+      '所有对外官方字标均以纯矢量轮廓交付，严禁使用系统字体拼打冒充；产品组合标统一使用无声标主干。',
+    sampleEn:
+      'Every official wordmark ships as outlined SVG paths. Product lockups always use plain MiYoo without the tone mark.',
+    usageZh: '规范正文、使用说明与界面文案',
+    usageEn: 'Long-form guidelines & UI copy',
+  },
+  {
+    role: 'Label',
+    trackId: 'body',
+    sizePx: 12,
+    previewPx: 12,
+    lineHeight: '1.4',
+    weight: 600,
+    tracking: '0.02em',
+    sampleZh: '光学上提 · 最小字高 16PX',
+    sampleEn: 'OPTICAL LIFT · MIN 16PX',
+    usageZh: '图注、标签、WCAG 徽章与按钮',
+    usageEn: 'Captions, badges, buttons & nav',
+  },
+  {
+    role: 'Code',
+    trackId: 'mono',
+    sizePx: 13,
+    previewPx: 13,
+    lineHeight: '1.6',
+    weight: 500,
+    tracking: '-0.01em',
+    sampleZh: '--miyoo-iris-primary: #764FD1; /* AA 5.51:1 */',
+    sampleEn: '--miyoo-iris-primary: #764FD1; /* AA 5.51:1 */',
+    usageZh: '令牌名、参数标尺与 MCP 载荷',
+    usageEn: 'CSS tokens, specs & MCP payloads',
+  },
+];
+
+export interface CjkMetricItem {
+  index: string;
+  labelZh: string;
+  labelEn: string;
+  value: string;
+  detailZh: string;
+  detailEn: string;
+}
+
+export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
+  {
+    index: '01',
+    labelZh: '字面视觉顶底线',
+    labelEn: 'Optical top & baseline',
+    value: 'y = 4.4–908u',
+    detailZh: '尖顶竖峰 4.4–16.0u，平顶框线下沉至 28–68u，底基线 894–908u。',
+    detailEn:
+      'Pointed stems peak at 4.4–16.0u; flat top frames sit at 28–68u; baseline lands at 894–908u.',
+  },
+  {
+    index: '02',
+    labelZh: '刚性笔重比',
+    labelEn: 'Stem / crossbar ratio',
+    value: '1 : 1.80',
+    detailZh: '主立柱 108–120u，主横梁 66–74u，密集斜笔减重至 84–88u 防糊怀。',
+    detailEn:
+      'Vertical stems 108–120u vs crossbars 66–74u; dense diagonals thin to 84–88u.',
+  },
+  {
+    index: '03',
+    labelZh: '微喇收腰',
+    labelEn: 'Tapered waist',
+    value: '±4.2u',
+    detailZh: '长横长竖中段两侧以三次贝塞尔内收 ±3.8–5.2u，呈石刻张力。',
+    detailEn:
+      'Long strokes bow inward ±3.8–5.2u via cubic Beziers for carved tension.',
+  },
+  {
+    index: '04',
+    labelZh: '斜切起笔柱头',
+    labelEn: 'Beveled stem cap',
+    value: '-4.6°',
+    detailZh: '独立竖笔顶端左低右高（差 9–10u），四角倒 r = 4.0–4.5u 微圆角。',
+    detailEn:
+      'Standalone stems rise left-to-right (9–10u delta) with r = 4.0–4.5u micro-fillets.',
+  },
+  {
+    index: '05',
+    labelZh: '雕版微顿折肩',
+    labelEn: 'Chiseled shoulder',
+    value: '8°',
+    detailZh:
+      '横折右上外角三段式斜切顿肩（dx = 21u, dy = 26u），内角利落直交。',
+    detailEn:
+      'Outer top-right corners cut with an 8° three-segment bevel (dx = 21u, dy = 26u).',
+  },
+  {
+    index: '06',
+    labelZh: '折脚与柱脚模数',
+    labelEn: 'Descending feet',
+    value: '+38u',
+    detailZh:
+      '封闭落地框（由/目）设 +38–42u 双柱脚；己上口折笔设 +38u 封口折脚。',
+    detailEn:
+      'Enclosed lower frames drop +38–42u feet; top closures retain +38u turn-down.',
+  },
+  {
+    index: '07',
+    labelZh: '水滴叶瓣点',
+    labelEn: 'Leaf-drop terminal',
+    value: '44 → 82u',
+    detailZh:
+      '四段三次贝塞尔包络：起笔 44–50u 渐丰至 76–82u，收笔平刀 r = 4u。',
+    detailEn:
+      'Four-segment envelope swells from 44–50u entry to 76–82u belly with r = 4u cut.',
+  },
+  {
+    index: '08',
+    labelZh: '同源单轮廓合并',
+    labelEn: 'Shared contour merge',
+    value: 'nonzero',
+    detailZh: '共用偏旁（讠/水滴点）零偏差复用，交叉布尔合并为零自交单轮廓。',
+    detailEn:
+      'Shared radicals reuse identical subpaths; intersections merge into clean nonzero paths.',
+  },
+];
+
+export const WORDMARK_SPECIMENS_ZH = [
+  {
+    id: 'wordmark-zh-short',
+    labelZh: '米由（母品牌简称）',
+    labelEn: 'Short · Mother Brand',
+    plum: '/brand/kit/logos/wordmark-zh-short-plum.svg',
+    reverse: '/brand/kit/logos/wordmark-zh-short-reverse.svg',
+    meta: '1849 × 911 · min 14px',
+  },
+  {
+    id: 'wordmark-zh-full',
+    labelZh: '米由设计（画布工作台）',
+    labelEn: 'Full · MiYoo Canvas',
+    plum: '/brand/kit/logos/wordmark-zh-full-plum.svg',
+    reverse: '/brand/kit/logos/wordmark-zh-full-reverse.svg',
+    meta: '3899 × 911 · min 16px',
+  },
+  {
+    id: 'wordmark-zh-system',
+    labelZh: '米由设计系统（开源系统）',
+    labelEn: 'System · Design System',
+    plum: '/brand/kit/logos/wordmark-zh-system-plum.svg',
+    reverse: '/brand/kit/logos/wordmark-zh-system-reverse.svg',
+    meta: '5940 × 911 · min 16px',
+  },
+] as const;
+
+export const WORDMARK_SPECIMENS_EN = [
+  {
+    id: 'wordmark-en-studio',
+    labelZh: 'MiYoó（母品牌视觉字标）',
+    labelEn: 'MiYoó · Mother Brand',
+    ruleZh: '尾音保留 40° 声标 · 字距 -0.05em',
+    ruleEn: 'Trailing 40° acute · tracking -0.05em',
+    plum: '/brand/kit/logos/wordmark-en-studio-plum.svg',
+    reverse: '/brand/kit/logos/wordmark-en-studio-reverse.svg',
+    meta: '0.67H · min 15px',
+  },
+  {
+    id: 'wordmark-en-system',
+    labelZh: 'MiYoo Design（系统与产品组合）',
+    labelEn: 'MiYoo Design · Product Suffix',
+    ruleZh: '一律无声标主干 · 后缀字距 -0.045em',
+    ruleEn: 'Plain MiYoo stem · suffix tracking -0.045em',
+    plum: '/brand/kit/logos/wordmark-en-system-plum.svg',
+    reverse: '/brand/kit/logos/wordmark-en-system-reverse.svg',
+    meta: '0.64H · min 15px',
+  },
+] as const;
+
+export const BRAND_COLOR_RAMPS = [
+  {
+    id: 'iris',
+    titleZh: '鸢尾紫阶 · Iris Balanced (S55–59%)',
+    titleEn: 'Iris Balanced Ramp (50–900)',
+    steps: [
+      {step: '50', hex: '#F7F4FD', light: true},
+      {step: '100', hex: '#F1ECFC', light: true},
+      {step: '200', hex: '#DFD3F7', light: true},
+      {step: '300', hex: '#B091E2', light: true},
+      {step: '400', hex: '#926EDA', light: false},
+      {step: '500', hex: '#764FD1', light: false},
+      {step: '600', hex: '#623BB7', light: false},
+      {step: '700', hex: '#522E9E', light: false},
+      {step: '800', hex: '#3E2178', light: false},
+      {step: '900', hex: '#2A1552', light: false},
+    ],
+  },
+  {
+    id: 'neutralPlum',
+    titleZh: '中性灰梅阶 · Neutral Plum (0–950)',
+    titleEn: 'Neutral Plum Ramp (0–950)',
+    steps: [
+      {step: '0', hex: '#FFFFFF', light: true},
+      {step: '50', hex: '#FAF8F5', light: true},
+      {step: '100', hex: '#F7F3EE', light: true},
+      {step: '200', hex: '#EAE4DC', light: true},
+      {step: '300', hex: '#D6CEC5', light: true},
+      {step: '400', hex: '#A398A6', light: true},
+      {step: '500', hex: '#6E6275', light: false},
+      {step: '600', hex: '#55495C', light: false},
+      {step: '700', hex: '#3D3342', light: false},
+      {step: '800', hex: '#302833', light: false},
+      {step: '900', hex: '#221C26', light: false},
+      {step: '950', hex: '#17131A', light: false},
+    ],
+  },
+] as const;
+
+export const BRAND_CONTRAST_AUDIT = [
+  {
+    fg: '#302833',
+    bg: '#F7F3EE',
+    pairZh: '梅墨黑 / 暖宣纸',
+    pairEn: 'Plum Ink / Warm Paper',
+    ratio: '12.87:1',
+    wcag: 'AAA',
+  },
+  {
+    fg: '#522E9E',
+    bg: '#F7F3EE',
+    pairZh: '深鸢尾 / 暖宣纸',
+    pairEn: 'Iris 700 / Warm Paper',
+    ratio: '8.47:1',
+    wcag: 'AAA',
+  },
+  {
+    fg: '#FFFFFF',
+    bg: '#764FD1',
+    pairZh: '纯白 / 鸢尾主紫',
+    pairEn: 'White / Iris 500',
+    ratio: '5.51:1',
+    wcag: 'AA',
+  },
+  {
+    fg: '#302833',
+    bg: '#B091E2',
+    pairZh: '梅墨黑 / 柔雾鸢尾',
+    pairEn: 'Plum Ink / Iris 300',
+    ratio: '5.41:1',
+    wcag: 'AA',
+  },
+  {
+    fg: '#F7F3EE',
+    bg: '#221C26',
+    pairZh: '暖宣纸 / 深梅暗底',
+    pairEn: 'Warm Paper / Dark Plum',
+    ratio: '15.06:1',
+    wcag: 'AAA',
+  },
+  {
+    fg: '#DFD3F7',
+    bg: '#221C26',
+    pairZh: '浅紫灰 / 深梅暗底',
+    pairEn: 'Iris 200 / Dark Plum',
+    ratio: '11.73:1',
+    wcag: 'AAA',
+  },
+  {
+    fg: '#B091E2',
+    bg: '#221C26',
+    pairZh: '柔雾鸢尾 / 深梅暗底',
+    pairEn: 'Iris 300 / Dark Plum',
+    ratio: '6.33:1',
+    wcag: 'AA',
+  },
+] as const;

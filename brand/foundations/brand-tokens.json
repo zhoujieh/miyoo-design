@@ -1,13 +1,14 @@
 {
   "$schema": "https://miyoo.design/schemas/brand-tokens-v1.json",
   "brand": {
-    "nameZh": "米由设计",
+    "nameZh": "米由",
     "nameEn": "MiYoo",
+    "systemNameZh": "米由设计系统",
     "systemName": "MiYoo Design",
     "wordmarkAccentEn": "MiYoó",
     "version": "1.1.0",
     "purpleTier": "Iris Balanced（中间档位饱和度：#B091E2 / #764FD1 / #522E9E）",
-    "boundaryNote": "母品牌视觉令牌仅服务 MiYoo｜米由设计 品牌识别、官网、传播物料与设计系统文档；与业务产品 UI 主题 miyooTheme（微柚相册）及 canvasTheme（MiYoo Canvas）严格解耦，互不覆盖。"
+    "boundaryNote": "母品牌视觉令牌仅服务米由品牌识别、官网、传播物料与米由设计系统文档；与业务产品 UI 主题 miyooTheme（米由相册）及 canvasTheme（米由设计）严格解耦，互不覆盖。"
   },
   "color": {
     "core": {
