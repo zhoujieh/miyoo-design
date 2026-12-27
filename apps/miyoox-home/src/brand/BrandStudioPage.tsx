@@ -12,6 +12,7 @@
 
 import {Button} from '@astryxdesign/core/Button';
 import {CheckCircleIcon, NoSymbolIcon} from '@heroicons/react/20/solid';
+import {springSnappy} from '@zhoujieh/miyoo-design/motion';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {
   useCallback,
@@ -230,7 +231,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
         return;
       }
 
-      const probeY = 188;
+      const probeY = 200;
       let current = ids[0];
       for (const id of ids) {
         const el = document.getElementById(id);
@@ -300,7 +301,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
     (event: MouseEvent<HTMLElement>, id: string, selector: string) => {
       event.preventDefault();
       setActiveSectionId(id);
-      scrollToTarget(selector, -124);
+      scrollToTarget(selector, -144);
     },
     [scrollToTarget],
   );
@@ -325,7 +326,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
         <div className={css.mastheadKickerRow}>
           <span className={css.mastheadKicker}>
             {isZh
-              ? 'MIYOO · 品牌资源中心与视觉规范'
+              ? '米由 · 品牌资源中心与视觉规范'
               : 'MIYOO · BRAND RESOURCE CENTER'}
           </span>
         </div>
@@ -348,7 +349,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             <div className={css.metaRow}>
               <span>{isZh ? '规范版本' : 'Edition'}</span>
               <strong>
-                {isZh ? 'Brand Tokens v1.1 · 定稿' : 'Brand Tokens v1.1'}
+                {isZh ? '品牌令牌 v1.1 · 定稿' : 'Brand Tokens v1.1'}
               </strong>
             </div>
             <div className={css.metaRow}>
@@ -397,11 +398,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   <motion.span
                     layoutId="brand-toc-active"
                     className={css.tocActivePill}
-                    transition={
-                      prefersReduced
-                        ? {duration: 0}
-                        : {type: 'spring', stiffness: 380, damping: 32}
-                    }
+                    transition={prefersReduced ? {duration: 0} : springSnappy}
                   />
                 ) : null}
                 <span>{isZh ? link.zh : link.en}</span>
@@ -710,12 +707,14 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   <span className={css.opticalCrosshair} aria-hidden="true" />
                   <motion.span
                     animate={{y: opticalLifted ? -6.7 : 0}}
-                    transition={{type: 'spring', stiffness: 260, damping: 24}}
+                    transition={prefersReduced ? {duration: 0} : springSnappy}
                     className="miyoo-brand-mark"
                     style={{height: 52, display: 'block'}}
                   />
                 </div>
-                <span className={css.opticalTag}>App Icon</span>
+                <span className={css.opticalTag}>
+                  {isZh ? '应用图标' : 'App Icon'}
+                </span>
               </div>
 
               <div className={css.opticalCell}>
@@ -726,12 +725,14 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                       y: opticalLifted ? -6.7 : 0,
                       x: opticalLifted ? -0.7 : 0,
                     }}
-                    transition={{type: 'spring', stiffness: 260, damping: 24}}
+                    transition={prefersReduced ? {duration: 0} : springSnappy}
                     className="miyoo-brand-mark"
                     style={{height: 50, display: 'block'}}
                   />
                 </div>
-                <span className={css.opticalTag}>Avatar</span>
+                <span className={css.opticalTag}>
+                  {isZh ? '圆形头像' : 'Avatar'}
+                </span>
               </div>
             </div>
           </div>
@@ -740,7 +741,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
           <div className={css.subGroup}>
             <div className={css.subHeaderRow}>
               <h3 className={css.subLabel}>
-                {isZh ? '标识使用边界（Do / Don’t）' : 'Mark Usage Do / Don’t'}
+                {isZh ? '标识使用正误对照' : 'Mark Usage Do / Don’t'}
               </h3>
               <span className={css.subMeta}>
                 {isZh ? '安全净空 ≥ 0.5H' : 'Minimum clearspace ≥ 0.5H'}
@@ -814,7 +815,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
           </h2>
           <p className={css.sectionLead}>
             {isZh
-              ? 'Iris Balanced 与暖纸暗梅色阶专供母品牌官网与传播物料。点击任意色块复制 HEX，全部核心组合通过 WCAG AA/AAA 校验。'
+              ? '鸢尾紫阶与暖宣纸暗梅色阶专供母品牌官网与传播物料。点击任意色块复制 HEX，核心配色组合均通过 WCAG AA/AAA 校验。'
               : 'Iris Balanced and Neutral Plum serve brand touchpoints and collateral. Click any step or swatch to copy its HEX value.'}
           </p>
           <div className={css.railActions}>
@@ -822,12 +823,14 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
               href="/brand/brand-tokens.css"
               download="brand-tokens.css"
               label="tokens.css"
+              size="sm"
             />
             <BrandDownloadButton
               href="/brand/brand-tokens.json"
               download="brand-tokens.json"
               label="tokens.json"
               variant="ghost"
+              size="sm"
             />
           </div>
         </div>
@@ -845,7 +848,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     {isZh ? '点击色阶复制 HEX' : 'Click step to copy HEX'}
                   </span>
                 </div>
-                <div className={css.rampStrip}>
+                <div className={css.rampStrip} data-steps={ramp.steps.length}>
                   {ramp.steps.map(s => {
                     const isCopied = copiedHex === s.hex;
                     return (
@@ -893,7 +896,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                     <div>
                       <div className={css.colorBlockToken}>{sw.token}</div>
                       <span className={css.colorBlockRatio}>
-                        {sw.contrastLabel}
+                        {isZh ? sw.contrastLabelZh : sw.contrastLabelEn}
                       </span>
                     </div>
                   </button>
@@ -954,7 +957,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
           <div className={css.subGroup}>
             <h3 className={css.subLabel}>
               {isZh
-                ? 'App Icon 与社交头像（+7% 光学上提）'
+                ? '应用图标与社交头像（+7% 光学上提）'
                 : 'App Icons & Social Avatars (+7% optical lift)'}
             </h3>
             <div className={css.containerRow}>
@@ -997,7 +1000,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
 
           <div className={css.subGroup}>
             <h3 className={css.subLabel}>
-              {isZh ? 'OpenGraph 社交分享预览' : 'OpenGraph Previews'}
+              {isZh ? '社交分享封面预览' : 'OpenGraph Previews'}
             </h3>
             <div className={css.ogSpread}>
               {COLLATERAL_ASSETS.slice(0, 2).map(item => (
@@ -1181,13 +1184,13 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                       href={item.light}
                       download={basename(item.light)}
                       className={css.compactLink}>
-                      L
+                      {isZh ? '浅色' : 'Light'}
                     </a>
                     <a
                       href={item.dark}
                       download={basename(item.dark)}
                       className={`${css.compactLink} ${css.compactLinkMuted}`}>
-                      D
+                      {isZh ? '深色' : 'Dark'}
                     </a>
                   </span>
                 </figcaption>

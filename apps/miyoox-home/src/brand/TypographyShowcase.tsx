@@ -12,7 +12,14 @@
 import {Button} from '@astryxdesign/core/Button';
 import {CheckCircleIcon, NoSymbolIcon} from '@heroicons/react/20/solid';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
-import {useCallback, useEffect, useMemo, useState} from 'react';
+import {
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'react';
 import {useLocale} from '../i18n/LocaleContext';
 import {
   BRAND_TYPE_SCALE,
@@ -20,6 +27,7 @@ import {
   CJK_CONSTRUCTION_METRICS,
   WORDMARK_SPECIMENS_EN,
   WORDMARK_SPECIMENS_ZH,
+  type BrandTypeScaleRow,
   type BrandTypeTrackId,
 } from './brandAssets';
 import css from './brandStudio.module.css';
@@ -39,10 +47,15 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
 
   const [activeTrackId, setActiveTrackId] =
     useState<BrandTypeTrackId>('display');
-  const [sampleSize, setSampleSize] = useState<number>(40);
+  const [sampleSize, setSampleSize] = useState<number>(
+    BRAND_TYPE_TRACKS[0].defaultSize,
+  );
   const [customText, setCustomText] = useState<string | null>(null);
+  const [activeScaleRole, setActiveScaleRole] = useState<string | null>(null);
   const [showAllMetrics, setShowAllMetrics] = useState(false);
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
+  const testerStageRef = useRef<HTMLDivElement | null>(null);
+  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const defaultSample = isZh ? DEFAULT_SAMPLE_ZH : DEFAULT_SAMPLE_EN;
   const sampleText = customText ?? defaultSample;
@@ -59,14 +72,61 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
     [],
   );
 
-  // When switching font track, smoothly adopt its canonical starting size unless user dragged far.
+  // Auto-size the live specimen textarea so wrapped lines are never clipped at any viewport width.
+  useLayoutEffect(() => {
+    const syncHeight = () => {
+      const el = textareaRef.current;
+      if (!el) {
+        return;
+      }
+      el.style.height = 'auto';
+      el.style.height = `${Math.max(132, el.scrollHeight)}px`;
+    };
+    syncHeight();
+    window.addEventListener('resize', syncHeight, {passive: true});
+    return () => window.removeEventListener('resize', syncHeight);
+  }, [sampleText, sampleSize, activeTrackId, isZh]);
+
   const handleSelectTrack = useCallback((trackId: BrandTypeTrackId) => {
     setActiveTrackId(trackId);
+    setActiveScaleRole(null);
     const next = BRAND_TYPE_TRACKS.find(t => t.id === trackId);
     if (next) {
       setSampleSize(next.defaultSize);
     }
   }, []);
+
+  const handleLoadScaleRow = useCallback(
+    (row: BrandTypeScaleRow) => {
+      setActiveScaleRole(row.role);
+      setActiveTrackId(row.trackId);
+      setSampleSize(Math.min(64, Math.max(12, row.sizePx)));
+      setCustomText(isZh ? row.sampleZh : row.sampleEn);
+      const stage = testerStageRef.current;
+      if (stage) {
+        const rect = stage.getBoundingClientRect();
+        if (rect.top < 140 || rect.bottom > window.innerHeight - 24) {
+          stage.scrollIntoView({
+            behavior: prefersReduced ? 'auto' : 'smooth',
+            block: 'center',
+          });
+        }
+      }
+    },
+    [isZh, prefersReduced],
+  );
+
+  const handleClearTester = useCallback(() => {
+    setCustomText('');
+    setActiveScaleRole(null);
+    textareaRef.current?.focus();
+  }, []);
+
+  const handleResetTester = useCallback(() => {
+    setCustomText(null);
+    setActiveScaleRole(null);
+    setSampleSize(activeTrack.defaultSize);
+  }, [activeTrack.defaultSize]);
 
   const handleCopyToken = useCallback((token: string) => {
     const cssVar = `var(${token})`;
@@ -120,22 +180,22 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
         </h2>
         <p className={css.sectionLead}>
           {isZh
-            ? '定制字标与界面字体栈严格分工。所有数据取自 brand-tokens.json 与 TYPOGRAPHY-CONSTRUCTION-SPEC.md（v1.2），零外部字体请求。'
-            : 'Custom outlined logotypes paired with four local system font stacks. Sourced verbatim from brand-tokens.json and the v1.2 construction spec.'}
+            ? '品牌字标采用定制纯矢量轮廓，界面正文与代码遵循四轨本地字体栈；全部参数与仓内设计令牌保持一致，零外部字体请求。'
+            : 'Custom outlined logotypes paired with four local system font stacks. Every value stays synced with brand tokens, with zero external font requests.'}
         </p>
         <div className={css.railActions}>
           <Button
             href="/brand/brand-tokens.css"
             variant="secondary"
-            size="md"
-            label="brand-tokens.css"
+            size="sm"
+            label="tokens.css"
             {...({download: 'brand-tokens.css'} as Record<string, string>)}
           />
           <Button
             href="/brand/brand-tokens.json"
             variant="ghost"
-            size="md"
-            label="brand-tokens.json"
+            size="sm"
+            label="tokens.json"
             {...({download: 'brand-tokens.json'} as Record<string, string>)}
           />
         </div>
@@ -146,9 +206,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
         <div className={css.subGroup}>
           <div className={css.subHeaderRow}>
             <h3 className={css.subLabel}>
-              {isZh
-                ? '双层定制字标工艺（Display / Custom Logotypes）'
-                : 'Custom Logotype Construction'}
+              {isZh ? '双层定制字标工艺' : 'Custom Logotype Construction'}
             </h3>
             <span className={css.subMeta}>
               {isZh ? '100% 纯矢量轮廓交付' : '100% outlined vector paths'}
@@ -313,7 +371,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
         <div className={css.subGroup}>
           <div className={css.subHeaderRow}>
             <h3 className={css.subLabel}>
-              {isZh ? '实时试排预览（Live Type Tester）' : 'Live Type Tester'}
+              {isZh ? '实时试排预览' : 'Live Type Tester'}
             </h3>
             <span className={css.subMeta}>
               {isZh
@@ -322,7 +380,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
             </span>
           </div>
 
-          <div className={css.typeTesterStage}>
+          <div ref={testerStageRef} className={css.typeTesterStage}>
             <div className={css.typeTesterControls}>
               <div
                 className={css.typeTesterTabs}
@@ -337,7 +395,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
                       aria-selected={active}
                       variant={active ? 'primary' : 'ghost'}
                       size="sm"
-                      label={isZh ? track.nameZh.split(' · ')[1] : track.nameEn}
+                      label={isZh ? track.shortZh : track.nameEn}
                       onClick={() => handleSelectTrack(track.id)}
                     />
                   );
@@ -353,35 +411,52 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
                 <input
                   id="brand-type-size-slider"
                   type="range"
-                  min={16}
+                  min={12}
                   max={64}
                   step={1}
                   value={sampleSize}
-                  onChange={event => setSampleSize(Number(event.target.value))}
+                  onChange={event => {
+                    setActiveScaleRole(null);
+                    setSampleSize(Number(event.target.value));
+                  }}
                   className={css.rangeSlider}
                 />
                 <span className={css.sliderReadout}>{sampleSize}px</span>
-                {isTesterModified ? (
+                {sampleText.length > 0 ? (
                   <Button
                     variant="ghost"
                     size="sm"
+                    label={isZh ? '清空' : 'Clear'}
+                    onClick={handleClearTester}
+                  />
+                ) : null}
+                {isTesterModified ? (
+                  <Button
+                    variant="secondary"
+                    size="sm"
                     label={isZh ? '重置' : 'Reset'}
-                    onClick={() => {
-                      setCustomText(null);
-                      setSampleSize(activeTrack.defaultSize);
-                    }}
+                    onClick={handleResetTester}
                   />
                 ) : null}
               </div>
             </div>
 
             <textarea
+              ref={textareaRef}
               aria-label={isZh ? '实时试排输入区' : 'Live type tester input'}
+              placeholder={
+                isZh
+                  ? '在此输入任意中英文文案试排…'
+                  : 'Type any specimen copy here…'
+              }
               className={css.typeTesterInput}
-              rows={3}
+              rows={2}
               spellCheck={false}
               value={sampleText}
-              onChange={event => setCustomText(event.target.value)}
+              onChange={event => {
+                setActiveScaleRole(null);
+                setCustomText(event.target.value);
+              }}
               style={{
                 fontFamily: activeTrack.stack,
                 fontSize: `${sampleSize}px`,
@@ -466,22 +541,37 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
         <div className={css.subGroup}>
           <div className={css.subHeaderRow}>
             <h3 className={css.subLabel}>
-              {isZh ? '字阶标本表（Type Scale）' : 'Type Scale Specimens'}
+              {isZh ? '字阶标本' : 'Type Scale Specimens'}
             </h3>
             <span className={css.subMeta}>
               {isZh
-                ? '字号 / 行高 / 字重 / 字距'
-                : 'Size / Line-height / Weight / Tracking'}
+                ? '点击任一字阶可代入上方实时试排'
+                : 'Select any scale role to load into the live tester'}
             </span>
           </div>
 
           <div className={css.scaleLedger}>
             {BRAND_TYPE_SCALE.map(row => {
               const track = trackMap.get(row.trackId);
+              const isSelected = activeScaleRole === row.role;
+              const minPreviewPx =
+                row.previewPx > 18
+                  ? Math.max(18, Math.round(row.previewPx * 0.68))
+                  : row.previewPx;
+              const fluidPreviewSize =
+                row.previewPx > 18
+                  ? `clamp(${minPreviewPx}px, ${(row.previewPx / 10).toFixed(2)}vw, ${row.previewPx}px)`
+                  : `${row.previewPx}px`;
               return (
-                <div key={row.role} className={css.scaleRow}>
+                <div
+                  key={row.role}
+                  className={`${css.scaleRow} ${
+                    isSelected ? css.scaleRowActive : ''
+                  }`}>
                   <div className={css.scaleRoleCol}>
-                    <span className={css.scaleRoleName}>{row.role}</span>
+                    <span className={css.scaleRoleName}>
+                      {isZh ? row.roleZh : row.role}
+                    </span>
                     <span className={css.scaleSpecs}>
                       {row.sizePx}px / {row.lineHeight} · w{row.weight} ·{' '}
                       {row.tracking}
@@ -493,7 +583,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
                       className={css.scaleSampleText}
                       style={{
                         fontFamily: track?.stack,
-                        fontSize: `clamp(${Math.min(row.previewPx, 16)}px, ${row.previewPx <= 16 ? row.previewPx : row.previewPx * 0.85}px, ${row.previewPx}px)`,
+                        fontSize: fluidPreviewSize,
                         lineHeight: row.lineHeight,
                         fontWeight: row.weight,
                         letterSpacing: row.tracking,
@@ -503,6 +593,23 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
                     <div className={css.scaleUsage}>
                       {isZh ? row.usageZh : row.usageEn}
                     </div>
+                  </div>
+
+                  <div className={css.scaleAction}>
+                    <Button
+                      variant={isSelected ? 'primary' : 'ghost'}
+                      size="sm"
+                      label={
+                        isSelected
+                          ? isZh
+                            ? '已载入'
+                            : 'Active'
+                          : isZh
+                            ? '试排'
+                            : 'Try'
+                      }
+                      onClick={() => handleLoadScaleRow(row)}
+                    />
                   </div>
                 </div>
               );
@@ -514,9 +621,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
         <div className={css.subGroup}>
           <div className={css.subHeaderRow}>
             <h3 className={css.subLabel}>
-              {isZh
-                ? '排版使用规范对照（Do / Don’t）'
-                : 'Typography Do / Don’t'}
+              {isZh ? '排版正误对照' : 'Typography Do / Don’t'}
             </h3>
             <span className={css.subMeta}>
               {isZh ? '两条强制对外排版红线' : 'Two mandatory brand rules'}
@@ -606,7 +711,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
                 </span>
                 <p className={css.doDontText}>
                   {isZh
-                    ? '严禁在同一标题、组合标或按钮中中英文混锁拼排（如「米由相册 · MiYoo Album」）。'
+                    ? '严禁在同一标题、组合标或按钮中将中英文产品名混排拼锁。'
                     : 'Never combine Chinese and English product names inside one lockup or heading.'}
                 </p>
               </figcaption>
