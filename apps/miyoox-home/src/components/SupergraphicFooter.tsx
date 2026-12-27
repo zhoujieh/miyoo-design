@@ -2,31 +2,91 @@
 
 import {ArrowRightIcon} from '@heroicons/react/20/solid';
 import {motion, useReducedMotion} from 'motion/react';
+import type {WorkId} from '../data/content';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
 import {useRouter, type PortalRoute} from '../router/RouterContext';
 
 interface ClosingLinkItem {
   label: LocalizedText;
-  host: string;
+  host: LocalizedText;
   href: string;
   internalRoute?: PortalRoute;
+  workId?: WorkId;
 }
 
-const HOME_CLOSING_LINKS: ClosingLinkItem[] = [
+const SHARED_PRODUCT_LINKS: ClosingLinkItem[] = [
   {
     label: {
       'zh-CN': '米由设计系统',
       en: 'MiYoo Design System',
     },
-    host: 'design.miyoox.com',
+    host: {
+      'zh-CN': 'design.miyoox.com',
+      en: 'design.miyoox.com',
+    },
     href: 'https://design.miyoox.com',
   },
   {
     label: {
-      'zh-CN': '品牌规范中心',
+      'zh-CN': '米由设计',
+      en: 'MiYoo Canvas',
+    },
+    host: {
+      'zh-CN': 'AI 画布 · #works',
+      en: 'AI Canvas · #works',
+    },
+    href: '/#works',
+    workId: 'canvas',
+  },
+  {
+    label: {
+      'zh-CN': '米由相册',
+      en: 'MiYoo Album',
+    },
+    host: {
+      'zh-CN': '多端产品 · #works',
+      en: 'Multi-device · #works',
+    },
+    href: '/#works',
+    workId: 'album',
+  },
+  {
+    label: {
+      'zh-CN': '米由妙记',
+      en: 'MiYoo Memo',
+    },
+    host: {
+      'zh-CN': '微信小程序 · #works',
+      en: 'Mini-Program · #works',
+    },
+    href: '/#works',
+    workId: 'memo',
+  },
+  {
+    label: {
+      'zh-CN': '米由工具箱',
+      en: 'MiYoo ToolHub',
+    },
+    host: {
+      'zh-CN': 'macOS · #works',
+      en: 'macOS · #works',
+    },
+    href: '/#works',
+    workId: 'toolhub',
+  },
+];
+
+const HOME_CLOSING_LINKS: ClosingLinkItem[] = [
+  ...SHARED_PRODUCT_LINKS,
+  {
+    label: {
+      'zh-CN': '品牌中心',
       en: 'Brand Hub',
     },
-    host: 'miyoox.com/brand',
+    host: {
+      'zh-CN': 'miyoox.com/brand',
+      en: 'miyoox.com/brand',
+    },
     href: '/brand',
     internalRoute: '/brand',
   },
@@ -35,35 +95,37 @@ const HOME_CLOSING_LINKS: ClosingLinkItem[] = [
       'zh-CN': 'GitHub 开源仓',
       en: 'GitHub Open Source',
     },
-    host: 'github.com/zhoujieh',
+    host: {
+      'zh-CN': 'github.com/zhoujieh',
+      en: 'github.com/zhoujieh',
+    },
     href: 'https://github.com/zhoujieh',
   },
 ];
 
 const BRAND_CLOSING_LINKS: ClosingLinkItem[] = [
+  ...SHARED_PRODUCT_LINKS,
   {
     label: {
-      'zh-CN': '米由母品牌门户',
+      'zh-CN': '米由门户首页',
       en: 'MiYoo Portal Home',
     },
-    host: 'miyoox.com',
+    host: {
+      'zh-CN': 'miyoox.com',
+      en: 'miyoox.com',
+    },
     href: '/',
     internalRoute: '/',
-  },
-  {
-    label: {
-      'zh-CN': '米由设计系统',
-      en: 'MiYoo Design System',
-    },
-    host: 'design.miyoox.com',
-    href: 'https://design.miyoox.com',
   },
   {
     label: {
       'zh-CN': 'GitHub 开源仓',
       en: 'GitHub Open Source',
     },
-    host: 'github.com/zhoujieh',
+    host: {
+      'zh-CN': 'github.com/zhoujieh',
+      en: 'github.com/zhoujieh',
+    },
     href: 'https://github.com/zhoujieh',
   },
 ];
@@ -75,7 +137,7 @@ const REVEAL_TRANSITION = {
 
 export function SupergraphicFooter() {
   const prefersReduced = useReducedMotion();
-  const {route, navigate} = useRouter();
+  const {route, navigate, navigateToWork} = useRouter();
   const {isZh, pick} = useLocale();
   const closingLinks =
     route === '/brand' ? BRAND_CLOSING_LINKS : HOME_CLOSING_LINKS;
@@ -111,37 +173,42 @@ export function SupergraphicFooter() {
           transition={REVEAL_TRANSITION}>
           <p className="closing-statement">
             {isZh
-              ? '克制、清晰、可验证。所有开源代码与设计规范均可在以下入口直接查阅。'
-              : 'Restrained, legible, verifiable. Explore all open-source code and design standards directly below.'}
+              ? '克制、清晰、可验证。所有产品、开源代码与设计规范均可在以下入口直接查阅。'
+              : 'Restrained, legible, verifiable. Explore every product, open-source repo, and design standard below.'}
           </p>
 
           <nav
-            className="closing-link-list"
+            className="closing-link-list closing-link-grid"
             aria-label={isZh ? '主要入口' : 'Primary links'}>
             {closingLinks.map(item => {
               const labelText = pick(item.label);
-              const isInternal = Boolean(item.internalRoute);
+              const isInternal = Boolean(item.internalRoute || item.workId);
               return (
                 <a
-                  key={item.href}
+                  key={`${item.href}-${item.workId ?? item.internalRoute ?? 'ext'}`}
                   href={item.href}
                   target={isInternal ? undefined : '_blank'}
                   rel={isInternal ? undefined : 'noopener noreferrer'}
                   className="closing-entry-card closing-big-link"
                   onClick={
-                    item.internalRoute
+                    item.workId
                       ? event => {
                           event.preventDefault();
-                          navigate(item.internalRoute!);
+                          navigateToWork(item.workId!);
                         }
-                      : undefined
+                      : item.internalRoute
+                        ? event => {
+                            event.preventDefault();
+                            navigate(item.internalRoute!);
+                          }
+                        : undefined
                   }>
                   <span className="closing-link-stack">
                     <span className="closing-link-title">{labelText}</span>
-                    <span className="closing-link-host">{item.host}</span>
+                    <span className="closing-link-host">{pick(item.host)}</span>
                   </span>
                   <span className="closing-link-arrow" aria-hidden="true">
-                    <ArrowRightIcon width={18} height={18} />
+                    <ArrowRightIcon width={16} height={16} />
                   </span>
                 </a>
               );

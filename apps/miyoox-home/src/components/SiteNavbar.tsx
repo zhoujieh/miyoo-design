@@ -21,6 +21,7 @@ import {BRAND_SECTION_LINKS} from '../brand/brandAssets';
 import {useLocale} from '../i18n/LocaleContext';
 import {useRouter} from '../router/RouterContext';
 import {portalTheme} from '../themes/portal';
+import {ProductLauncher} from './ProductLauncher';
 import {useScrollNavigator} from './SmoothScrollProvider';
 
 interface SiteNavbarProps {
@@ -53,6 +54,17 @@ function LanguagesIcon() {
 
 const DARK_BAND_SELECTOR = '#works, .closing-band';
 const DARK_PROBE_Y = 36;
+
+const NAVBAR_LOCKUPS = {
+  zh: {
+    light: '/brand/kit/logos/lockup-zh-compact-plum.svg',
+    dark: '/brand/kit/logos/lockup-zh-compact-reverse.svg',
+  },
+  en: {
+    light: '/brand/kit/logos/lockup-en-horizontal-accented-plum.svg',
+    dark: '/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg',
+  },
+} as const;
 
 export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
   const {scrollY} = useScroll();
@@ -233,6 +245,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
       : 'Switch to dark theme';
 
   const navControlsMode = isDark || overDark ? 'dark' : 'light';
+  const navbarLockupSrc = NAVBAR_LOCKUPS[isZh ? 'zh' : 'en'][navControlsMode];
 
   return (
     <header
@@ -256,14 +269,14 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
             className="brand-anchor"
             aria-label={isZh ? '米由首页' : 'MiYoo Home'}
             onClick={handleBrandClick}>
-            <span className="miyoo-brand-mark" aria-hidden="true" />
+            <img
+              src={navbarLockupSrc}
+              alt=""
+              aria-hidden="true"
+              className="navbar-brand-lockup"
+              draggable={false}
+            />
           </a>
-
-          {isBrandRoute ? (
-            <a href="/" className="navbar-back-home" onClick={handleBrandClick}>
-              {isZh ? '返回首页' : 'Home'}
-            </a>
-          ) : null}
         </div>
 
         {isBrandRoute ? (
@@ -329,6 +342,8 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
                 )
               }
             />
+
+            <ProductLauncher surfaceDark={navControlsMode === 'dark'} />
           </div>
         </Theme>
       </motion.div>
