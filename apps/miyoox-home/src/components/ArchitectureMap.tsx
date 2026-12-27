@@ -28,16 +28,17 @@ import {Spotlight} from './oss/Spotlight';
 interface GraphNodePos {
   id: string;
   label: string;
+  sublabel?: string;
   x: number;
   y: number;
 }
 
 const SITE_GRAPH_NODES: GraphNodePos[] = [
-  {id: 'miyoox-home', label: 'miyoox.com', x: 76, y: 92},
-  {id: 'design-site', label: 'design.miyoox.com', x: 244, y: 38},
-  {id: 'brand-center', label: 'miyoox.com/brand', x: 364, y: 92},
-  {id: 'canvas-gateway', label: 'canvas.miyoox.com', x: 244, y: 146},
-  {id: 'github-org', label: 'github/zhoujieh', x: 364, y: 146},
+  {id: 'miyoox-home', label: 'miyoox.com', x: 76, y: 96},
+  {id: 'design-site', label: 'design.miyoox.com', x: 244, y: 42},
+  {id: 'brand-center', label: 'miyoox.com/brand', x: 364, y: 96},
+  {id: 'canvas-gateway', label: 'canvas.miyoox.com', x: 244, y: 150},
+  {id: 'github-org', label: 'github/zhoujieh', x: 364, y: 150},
 ];
 
 const SITE_GRAPH_EDGES: Array<[string, string]> = [
@@ -56,6 +57,7 @@ const LINEAGE_GRAPH_EDGES: Array<[string, string]> = [
   ['design-site', 'miyoox-home'],
   ['design-site', 'canvas-gateway'],
   ['design-site', 'album-downstream'],
+  ['design-site', 'toolhub-downstream'],
   ['github-org', 'design-site'],
   ['github-org', 'canvas-gateway'],
   ['github-org', 'miyoox-home'],
@@ -95,7 +97,7 @@ export function ArchitectureMap() {
     mass: 0.45,
   });
 
-  const basePathLength = useTransform(smoothProgress, [0.04, 0.72], [0, 1]);
+  const basePathLength = useTransform(scrollYProgress, [0.02, 0.3], [0, 1]);
   const tableParallaxY = useTransform(smoothProgress, [0, 1], [20, -16]);
   const graphParallaxY = useTransform(smoothProgress, [0, 1], [-18, 22]);
 
@@ -113,26 +115,33 @@ export function ArchitectureMap() {
   });
 
   const lineageNodes: GraphNodePos[] = [
-    {id: 'brand-center', label: 'Brand Tokens', x: 64, y: 40},
+    {id: 'brand-center', label: 'Brand Tokens', x: 64, y: 38},
     {
       id: 'design-site',
       label: isZh ? '米由设计系统' : 'MiYoo Design System',
-      x: 214,
-      y: 40,
+      x: 220,
+      y: 38,
     },
-    {id: 'github-org', label: 'Apache-2.0', x: 368, y: 40},
-    {id: 'miyoox-home', label: 'miyoox.com', x: 64, y: 142},
+    {id: 'github-org', label: 'Apache-2.0', x: 376, y: 38},
+    {id: 'miyoox-home', label: 'miyoox.com', x: 54, y: 134},
     {
       id: 'canvas-gateway',
       label: isZh ? '米由设计' : 'MiYoo Canvas',
-      x: 214,
-      y: 142,
+      x: 164,
+      y: 134,
     },
     {
       id: 'album-downstream',
       label: isZh ? '米由相册' : 'MiYoo Album',
-      x: 368,
-      y: 142,
+      x: 274,
+      y: 134,
+    },
+    {
+      id: 'toolhub-downstream',
+      label: isZh ? '米由工具箱' : 'ToolHub',
+      sublabel: isZh ? 'macOS · 演进中' : 'macOS · WIP',
+      x: 386,
+      y: 134,
     },
   ];
 
@@ -234,7 +243,7 @@ export function ArchitectureMap() {
               <Spotlight size={260} />
               <svg
                 width="100%"
-                viewBox="0 0 440 184"
+                viewBox="0 0 440 194"
                 role="img"
                 aria-label={
                   view === 'sites'
@@ -266,7 +275,8 @@ export function ArchitectureMap() {
                         strokeOpacity={isLit ? 0.3 : 0.14}
                         strokeWidth="1"
                         style={{
-                          pathLength: prefersReduced ? 1 : basePathLength,
+                          pathLength:
+                            prefersReduced || isCompact ? 1 : basePathLength,
                         }}
                       />
                       {isLit ? (
@@ -348,6 +358,23 @@ export function ArchitectureMap() {
                         }}>
                         {node.label}
                       </text>
+                      {node.sublabel ? (
+                        <text
+                          y={node.y > 110 ? 36 : -26}
+                          textAnchor="middle"
+                          fill={
+                            isLinked
+                              ? 'var(--ink-secondary)'
+                              : 'var(--ink-muted)'
+                          }
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: 9.2,
+                            fontWeight: 400,
+                          }}>
+                          {node.sublabel}
+                        </text>
+                      ) : null}
                     </g>
                   );
                 })}

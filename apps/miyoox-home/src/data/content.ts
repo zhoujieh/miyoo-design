@@ -2,7 +2,7 @@
 
 import type {LocalizedText} from '../i18n/LocaleContext';
 
-export type WorkId = 'canvas' | 'design' | 'album' | 'memo';
+export type WorkId = 'canvas' | 'design' | 'album' | 'memo' | 'toolhub';
 
 export interface WorkLink {
   label: LocalizedText;
@@ -140,6 +140,29 @@ export const WORKS: WorkItem[] = [
     menuBrief: 'Personal family finance & routine agent',
     links: [],
   },
+  {
+    id: 'toolhub',
+    name: {
+      'zh-CN': '米由工具箱',
+      en: 'ToolHub',
+    },
+    tagline: {
+      'zh-CN': 'macOS 一站式桌面工具箱 · 演进中',
+      en: 'All-in-one macOS desktop toolbox · In progress',
+    },
+    valueHeadline: {
+      'zh-CN': '全局快捷键一键呼出，把高频小工具与小插件收进同一入口',
+      en: 'One global shortcut puts everyday desktop tools and plugins in a single launcher',
+    },
+    summary: {
+      'zh-CN':
+        '基于 Electron、React 与本地 SQLite 构建的 macOS 桌面工具箱，整合极速片段快搜、截图 OCR 翻译、AI 文本润色与模块化插件主机，持续演进实现一站式管理。',
+      en: 'A macOS desktop toolbox built with Electron, React, and local SQLite — combining <50ms snippet search, screenshot OCR & translation, AI polish, and modular plugins in one evolving hub.',
+    },
+    menuTitle: 'ToolHub',
+    menuBrief: 'All-in-one macOS desktop toolbox & plugin hub',
+    links: [],
+  },
 ];
 
 export type ArchitectureView = 'sites' | 'lineage';
@@ -195,11 +218,16 @@ export const SITE_NODES: SiteNode[] = [
     },
     lineageSummary: {
       'zh-CN':
-        '直接消费 @zhoujieh/miyoo-design，向上承接品牌色阶规范，向下驱动米由设计与米由相册两套业务主题。',
-      en: 'Consumes @zhoujieh/miyoo-design directly, inheriting master brand standards while powering both MiYoo Canvas and MiYoo Album product themes.',
+        '直接消费 @zhoujieh/miyoo-design，向上承接品牌色阶规范，向下驱动米由设计、米由相册，以及持续演进中的 macOS 桌面端应用米由工具箱。',
+      en: 'Consumes @zhoujieh/miyoo-design directly, inheriting master brand standards while powering MiYoo Canvas, MiYoo Album, and the evolving macOS desktop app ToolHub.',
     },
     siteEdges: ['miyoox-home', 'brand-center', 'github-org'],
-    lineageTargets: ['miyoox-home', 'canvas-gateway', 'album-downstream'],
+    lineageTargets: [
+      'miyoox-home',
+      'canvas-gateway',
+      'album-downstream',
+      'toolhub-downstream',
+    ],
   },
   {
     id: 'brand-center',

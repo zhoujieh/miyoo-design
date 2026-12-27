@@ -23,6 +23,7 @@ import {AlbumLab} from './labs/AlbumLab';
 import {CanvasLab} from './labs/CanvasLab';
 import {DesignLab} from './labs/DesignLab';
 import {MemoLab} from './labs/MemoLab';
+import {ToolHubLab} from './labs/ToolHubLab';
 import {DarkVeil} from './oss/DarkVeil';
 import {Spotlight} from './oss/Spotlight';
 import {TransitionPanel} from './oss/TransitionPanel';
@@ -66,6 +67,8 @@ function renderLab(id: WorkId) {
       return <AlbumLab />;
     case 'memo':
       return <MemoLab />;
+    case 'toolhub':
+      return <ToolHubLab />;
   }
 }
 
