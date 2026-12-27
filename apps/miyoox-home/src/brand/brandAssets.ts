@@ -7,6 +7,34 @@
  * Every file path points to a real, published asset under `public/`.
  */
 
+export interface BrandSectionLink {
+  id: string;
+  href: string;
+  zh: string;
+  en: string;
+}
+
+export const BRAND_SECTION_LINKS: readonly BrandSectionLink[] = [
+  {id: 'story', href: '#story', zh: '背景故事', en: 'Story'},
+  {id: 'marks', href: '#marks', zh: '标识与字标', en: 'Marks'},
+  {id: 'typography', href: '#typography', zh: '字体排版', en: 'Typography'},
+  {id: 'colors', href: '#colors', zh: '色彩系统', en: 'Color'},
+  {
+    id: 'applications',
+    href: '#applications',
+    zh: '应用延展',
+    en: 'Applications',
+  },
+  {id: 'avatar-ip', href: '#avatar-ip', zh: '形象与 3D', en: 'Character'},
+  {
+    id: 'supergraphics',
+    href: '#supergraphics',
+    zh: '辅助图形',
+    en: 'Supergraphics',
+  },
+  {id: 'access', href: '#access', zh: 'MCP 与下载', en: 'MCP & Files'},
+];
+
 export interface BrandSwatch {
   nameZh: string;
   nameEn: string;

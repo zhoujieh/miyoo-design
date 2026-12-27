@@ -15,16 +15,8 @@ import {Button} from '@astryxdesign/core/Button';
 import {CheckCircleIcon, NoSymbolIcon} from '@heroicons/react/20/solid';
 import {springSnappy} from '@zhoujieh/miyoo-design/motion';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
-import {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-  type MouseEvent,
-} from 'react';
+import {useCallback, useMemo, useState} from 'react';
 import {BrandVideoSlot} from '../components/BrandVideoSlot';
-import {useScrollNavigator} from '../components/SmoothScrollProvider';
 import {BRAND_VIDEO_SLOTS} from '../data/brandVideos';
 import {useLocale} from '../i18n/LocaleContext';
 import {MiyooAvatar} from './MiyooAvatar';
@@ -139,32 +131,6 @@ const LOGO_TABS: ReadonlyArray<{
   {id: 'endorsement', zh: '背书与联名', en: 'Endorsements'},
 ];
 
-const SECTION_LINKS: ReadonlyArray<{
-  id: string;
-  href: string;
-  zh: string;
-  en: string;
-}> = [
-  {id: 'story', href: '#story', zh: '背景故事', en: 'Story'},
-  {id: 'marks', href: '#marks', zh: '标识与字标', en: 'Marks'},
-  {id: 'typography', href: '#typography', zh: '字体排版', en: 'Typography'},
-  {id: 'colors', href: '#colors', zh: '色彩系统', en: 'Color'},
-  {
-    id: 'applications',
-    href: '#applications',
-    zh: '应用延展',
-    en: 'Applications',
-  },
-  {id: 'avatar-ip', href: '#avatar-ip', zh: '形象与 3D', en: 'Character'},
-  {
-    id: 'supergraphics',
-    href: '#supergraphics',
-    zh: '辅助图形',
-    en: 'Supergraphics',
-  },
-  {id: 'access', href: '#access', zh: 'MCP 与下载', en: 'MCP & Files'},
-];
-
 const MCP_SNIPPET = `POST https://design.miyoox.com/mcp/brand
 {
   "jsonrpc": "2.0",
@@ -191,7 +157,6 @@ export interface BrandStudioPageProps {
 
 export function BrandStudioPage({isDark}: BrandStudioPageProps) {
   const {isZh} = useLocale();
-  const {scrollToTarget} = useScrollNavigator();
   const prefersReduced = useReducedMotion();
 
   const [logoTab, setLogoTab] = useState<LogoCategory>('horizontal');
@@ -199,85 +164,6 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
   const [copiedHex, setCopiedHex] = useState<string | null>(null);
   const [copiedMcp, setCopiedMcp] = useState(false);
   const [avatarExpr, setAvatarExpr] = useState<MiyooExpression>('idle');
-  const [activeSectionId, setActiveSectionId] = useState<string>('story');
-  const [headerVisible, setHeaderVisible] = useState<boolean>(true);
-  const tocRef = useRef<HTMLElement | null>(null);
-
-  // Sync sticky chapter bar offset with auto-hiding SiteNavbar (`data-hidden`).
-  useEffect(() => {
-    const headerEl = document.querySelector('header.site-header-outer');
-    if (!headerEl) {
-      return;
-    }
-    const syncHeader = () => {
-      setHeaderVisible(headerEl.getAttribute('data-hidden') !== 'true');
-    };
-    syncHeader();
-    const observer = new MutationObserver(syncHeader);
-    observer.observe(headerEl, {
-      attributes: true,
-      attributeFilter: ['data-hidden'],
-    });
-    return () => observer.disconnect();
-  }, []);
-
-  // Reliable Scroll-Spy tracking all 8 chapters.
-  useEffect(() => {
-    const ids = SECTION_LINKS.map(item => item.id);
-    const updateActive = () => {
-      const scrollBottom = window.scrollY + window.innerHeight;
-      const docHeight = document.documentElement.scrollHeight;
-      if (docHeight - scrollBottom < 96) {
-        setActiveSectionId(ids[ids.length - 1]);
-        return;
-      }
-
-      const probeY = 200;
-      let current = ids[0];
-      for (const id of ids) {
-        const el = document.getElementById(id);
-        if (!el) {
-          continue;
-        }
-        const rect = el.getBoundingClientRect();
-        if (rect.top <= probeY) {
-          current = id;
-        }
-      }
-      setActiveSectionId(prev => (prev === current ? prev : current));
-    };
-
-    updateActive();
-    window.addEventListener('scroll', updateActive, {passive: true});
-    window.addEventListener('resize', updateActive, {passive: true});
-    return () => {
-      window.removeEventListener('scroll', updateActive);
-      window.removeEventListener('resize', updateActive);
-    };
-  }, []);
-
-  // Keep active chapter pill comfortably visible on horizontal mobile strips.
-  useEffect(() => {
-    const nav = tocRef.current;
-    if (!nav) {
-      return;
-    }
-    const activeLink = nav.querySelector<HTMLElement>(
-      `[data-toc-id="${activeSectionId}"]`,
-    );
-    if (!activeLink) {
-      return;
-    }
-    const track = activeLink.parentElement;
-    if (!track || track.scrollWidth <= track.clientWidth + 4) {
-      return;
-    }
-    const left =
-      activeLink.offsetLeft -
-      track.clientWidth / 2 +
-      activeLink.offsetWidth / 2;
-    track.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
-  }, [activeSectionId]);
 
   const copyText = useCallback((value: string, onDone: () => void) => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -296,15 +182,6 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
       });
     },
     [copyText],
-  );
-
-  const handleAnchorClick = useCallback(
-    (event: MouseEvent<HTMLElement>, id: string, selector: string) => {
-      event.preventDefault();
-      setActiveSectionId(id);
-      scrollToTarget(selector, -144);
-    },
-    [scrollToTarget],
   );
 
   const visibleLogos = LOGO_LIBRARY.filter(item => item.category === logoTab);
@@ -350,38 +227,6 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             : 'MiYoo master brand identity, typography, color system, and open assets.'}
         </p>
       </header>
-
-      {/* Sticky Horizontal Scroll-Spy Chapter Bar */}
-      <nav
-        ref={tocRef}
-        className={`${css.tocStickyOuter} ${
-          headerVisible ? css.tocStickyShifted : ''
-        }`}
-        aria-label={isZh ? '品牌章节目录' : 'Brand sections'}>
-        <div className={css.tocScrollTrack}>
-          {SECTION_LINKS.map(link => {
-            const active = activeSectionId === link.id;
-            return (
-              <a
-                key={link.id}
-                href={link.href}
-                data-toc-id={link.id}
-                aria-current={active ? 'location' : undefined}
-                className={`${css.tocLink} ${active ? css.tocLinkActive : ''}`}
-                onClick={event => handleAnchorClick(event, link.id, link.href)}>
-                {active ? (
-                  <motion.span
-                    layoutId="brand-toc-active"
-                    className={css.tocActivePill}
-                    transition={prefersReduced ? {duration: 0} : springSnappy}
-                  />
-                ) : null}
-                <span>{isZh ? link.zh : link.en}</span>
-              </a>
-            );
-          })}
-        </div>
-      </nav>
 
       {/* Brand Origin & Story */}
       <section id="story" className={css.gallerySection}>
@@ -814,9 +659,6 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                 <h3 className={css.subLabel}>
                   {isZh ? ramp.titleZh : ramp.titleEn}
                 </h3>
-                <span className={css.subMeta}>
-                  {isZh ? '点击色阶复制 HEX' : 'Click step to copy HEX'}
-                </span>
               </div>
               <div className={css.rampStrip} data-steps={ramp.steps.length}>
                 {ramp.steps.map(s => {

@@ -65,9 +65,32 @@ const LINEAGE_GRAPH_EDGES: Array<[string, string]> = [
 
 export function ArchitectureMap() {
   const archRef = useRef<HTMLElement>(null);
+  const svgHoverTimerRef = useRef<number | null>(null);
   const [view, setView] = useState<ArchitectureView>('sites');
   const [scrollNodeId, setScrollNodeId] = useState<SiteNodeId>('miyoox-home');
   const [selectedNodeId, setSelectedNodeId] = useState<SiteNodeId | null>(null);
+
+  const cancelSvgHoverIntent = () => {
+    if (svgHoverTimerRef.current !== null) {
+      window.clearTimeout(svgHoverTimerRef.current);
+      svgHoverTimerRef.current = null;
+    }
+  };
+
+  const selectNodeImmediate = (id: SiteNodeId) => {
+    cancelSvgHoverIntent();
+    setSelectedNodeId(id);
+  };
+
+  const scheduleSvgNodeHover = (id: SiteNodeId) => {
+    cancelSvgHoverIntent();
+    svgHoverTimerRef.current = window.setTimeout(() => {
+      svgHoverTimerRef.current = null;
+      setSelectedNodeId(id);
+    }, 80);
+  };
+
+  useEffect(() => cancelSvgHoverIntent, []);
   const [isCompact, setIsCompact] = useState<boolean>(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(max-width: 1023px)').matches
@@ -220,9 +243,9 @@ export function ArchitectureMap() {
                   aria-selected={isActive}
                   className="arch-row"
                   data-active={isActive}
-                  onMouseEnter={() => setSelectedNodeId(node.id)}
-                  onFocus={() => setSelectedNodeId(node.id)}
-                  onClick={() => setSelectedNodeId(node.id)}>
+                  onMouseEnter={() => selectNodeImmediate(node.id)}
+                  onFocus={() => selectNodeImmediate(node.id)}
+                  onClick={() => selectNodeImmediate(node.id)}>
                   <span className="arch-host">{node.host}</span>
                   <span className="arch-role">{pick(node.role)}</span>
                   <span className="arch-status">{pick(node.status)}</span>
@@ -299,28 +322,57 @@ export function ArchitectureMap() {
                     <g
                       key={node.id}
                       transform={`translate(${node.x}, ${node.y})`}
-                      style={{cursor: selectableSite ? 'pointer' : 'default'}}
+                      role={selectableSite ? 'button' : undefined}
+                      tabIndex={selectableSite ? 0 : undefined}
+                      aria-label={selectableSite ? node.label : undefined}
+                      aria-pressed={selectableSite ? isSelected : undefined}
+                      style={{
+                        cursor: selectableSite ? 'pointer' : 'default',
+                        outline: 'none',
+                      }}
                       onMouseEnter={() => {
                         if (selectableSite) {
-                          setSelectedNodeId(selectableSite.id);
+                          scheduleSvgNodeHover(selectableSite.id);
+                        }
+                      }}
+                      onMouseLeave={cancelSvgHoverIntent}
+                      onFocus={() => {
+                        if (selectableSite) {
+                          selectNodeImmediate(selectableSite.id);
                         }
                       }}
                       onClick={() => {
                         if (selectableSite) {
-                          setSelectedNodeId(selectableSite.id);
+                          selectNodeImmediate(selectableSite.id);
+                        }
+                      }}
+                      onKeyDown={event => {
+                        if (
+                          selectableSite &&
+                          (event.key === 'Enter' || event.key === ' ')
+                        ) {
+                          event.preventDefault();
+                          selectNodeImmediate(selectableSite.id);
                         }
                       }}>
                       {selectableSite ? (
                         <>
-                          <circle r={24} fill="transparent" />
+                          <circle r={16} fill="transparent" />
                           <rect
-                            x={-54}
-                            y={node.y > 110 ? 6 : -26}
-                            width={108}
-                            height={node.sublabel ? 34 : 20}
+                            x={-48}
+                            y={node.y > 110 ? 8 : -24}
+                            width={96}
+                            height={node.sublabel ? 32 : 18}
                             fill="transparent"
                           />
                         </>
+                      ) : null}
+                      {isSelected ? (
+                        <circle
+                          r={10}
+                          fill="var(--iris-tint)"
+                          pointerEvents="none"
+                        />
                       ) : null}
                       <circle
                         r={isSelected ? 4.8 : 3.2}

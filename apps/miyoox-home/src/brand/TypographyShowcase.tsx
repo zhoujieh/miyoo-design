@@ -248,23 +248,6 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
                 </span>
               ))}
             </div>
-
-            <div className={css.craftFooter}>
-              <Button
-                variant="secondary"
-                size="sm"
-                label={
-                  showAllMetrics
-                    ? isZh
-                      ? '收起 C1 八项母尺'
-                      : 'Hide 8 C1 metrics'
-                    : isZh
-                      ? '展开 C1 八项母尺明细'
-                      : 'Inspect all 8 C1 metrics'
-                }
-                onClick={() => setShowAllMetrics(prev => !prev)}
-              />
-            </div>
           </article>
 
           {/* Latin Plus Jakarta Sans Craft Plate */}
@@ -329,6 +312,23 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
           </article>
         </div>
 
+        <div className={css.craftFooter}>
+          <Button
+            variant="secondary"
+            size="sm"
+            label={
+              showAllMetrics
+                ? isZh
+                  ? '收起 C1 八项母尺'
+                  : 'Hide 8 C1 metrics'
+                : isZh
+                  ? '展开 C1 八项母尺明细'
+                  : 'Inspect all 8 C1 metrics'
+            }
+            onClick={() => setShowAllMetrics(prev => !prev)}
+          />
+        </div>
+
         {/* Expandable 8-row C1 Master Parameter Ledger */}
         <AnimatePresence initial={false}>
           {showAllMetrics ? (
@@ -364,11 +364,6 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
           <h3 className={css.subLabel}>
             {isZh ? '实时试排预览' : 'Live Type Tester'}
           </h3>
-          <span className={css.subMeta}>
-            {isZh
-              ? '编辑文字并调节字号，实时预览四轨字体栈'
-              : 'Type any text and adjust size across all four font stacks'}
-          </span>
         </div>
 
         <div ref={testerStageRef} className={css.typeTesterStage}>
@@ -537,11 +532,6 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
           <h3 className={css.subLabel}>
             {isZh ? '字阶标本' : 'Type Scale Specimens'}
           </h3>
-          <span className={css.subMeta}>
-            {isZh
-              ? '点击试排代入上方预览画布'
-              : 'Load any scale role into the live tester'}
-          </span>
         </div>
 
         <div className={css.scaleLedger}>

@@ -3,7 +3,7 @@
 import {IconButton} from '@astryxdesign/core/IconButton';
 import {Theme} from '@astryxdesign/core/theme';
 import {MoonIcon, SunIcon} from '@heroicons/react/20/solid';
-import {springSheet} from '@zhoujieh/miyoo-design/motion';
+import {springSheet, springSnappy} from '@zhoujieh/miyoo-design/motion';
 import {
   motion,
   useMotionValueEvent,
@@ -17,6 +17,7 @@ import {
   useState,
   type MouseEvent as ReactMouseEvent,
 } from 'react';
+import {BRAND_SECTION_LINKS} from '../brand/brandAssets';
 import {useLocale} from '../i18n/LocaleContext';
 import {useRouter} from '../router/RouterContext';
 import {portalTheme} from '../themes/portal';
@@ -56,7 +57,7 @@ const DARK_PROBE_Y = 36;
 export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
   const {scrollY} = useScroll();
   const prefersReduced = useReducedMotion();
-  const {scrollToTop} = useScrollNavigator();
+  const {scrollToTop, scrollToTarget} = useScrollNavigator();
   const {route, navigate} = useRouter();
   const {isZh, toggleLocale} = useLocale();
   const isBrandRoute = route === '/brand';
@@ -64,12 +65,14 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
   const [visible, setVisible] = useState(true);
   const [frosted, setFrosted] = useState(false);
   const [overDark, setOverDark] = useState(false);
+  const [activeSectionId, setActiveSectionId] = useState<string>('story');
 
   const prevYRef = useRef(0);
   const anchorYRef = useRef(0);
+  const brandNavRef = useRef<HTMLDivElement | null>(null);
 
   const syncOverDark = useCallback(() => {
-    if (isDark || typeof document === 'undefined') {
+    if (isDark || isBrandRoute || typeof document === 'undefined') {
       setOverDark(false);
       return;
     }
@@ -83,22 +86,91 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
       }
     }
     setOverDark(prev => (prev === insideDark ? prev : insideDark));
-  }, [isDark]);
+  }, [isDark, isBrandRoute]);
 
   useEffect(() => {
     prevYRef.current = window.scrollY;
     anchorYRef.current = window.scrollY;
     setVisible(true);
-    setFrosted(window.scrollY >= 48);
+    setFrosted(window.scrollY >= (isBrandRoute ? 16 : 48));
     syncOverDark();
     window.addEventListener('resize', syncOverDark, {passive: true});
     return () => window.removeEventListener('resize', syncOverDark);
-  }, [syncOverDark, route]);
+  }, [syncOverDark, route, isBrandRoute]);
+
+  // Unified Scroll-Spy for /brand chapters directly inside the single top navbar.
+  useEffect(() => {
+    if (!isBrandRoute || typeof window === 'undefined') {
+      return;
+    }
+    const ids = BRAND_SECTION_LINKS.map(item => item.id);
+    const updateActive = () => {
+      const scrollBottom = window.scrollY + window.innerHeight;
+      const docHeight = document.documentElement.scrollHeight;
+      if (docHeight - scrollBottom < 96) {
+        setActiveSectionId(ids[ids.length - 1]);
+        return;
+      }
+
+      const probeY = window.innerWidth < 1080 ? 156 : 136;
+      let current = ids[0];
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) {
+          continue;
+        }
+        if (el.getBoundingClientRect().top <= probeY) {
+          current = id;
+        }
+      }
+      setActiveSectionId(prev => (prev === current ? prev : current));
+    };
+
+    updateActive();
+    window.addEventListener('scroll', updateActive, {passive: true});
+    window.addEventListener('resize', updateActive, {passive: true});
+    return () => {
+      window.removeEventListener('scroll', updateActive);
+      window.removeEventListener('resize', updateActive);
+    };
+  }, [isBrandRoute]);
+
+  // Auto-center active chapter tab on narrow scrollable viewports.
+  useEffect(() => {
+    if (!isBrandRoute) {
+      return;
+    }
+    const track = brandNavRef.current;
+    if (!track || track.scrollWidth <= track.clientWidth + 4) {
+      return;
+    }
+    const activeLink = track.querySelector<HTMLElement>(
+      `[data-toc-id="${activeSectionId}"]`,
+    );
+    if (!activeLink) {
+      return;
+    }
+    const left =
+      activeLink.offsetLeft -
+      track.clientWidth / 2 +
+      activeLink.offsetWidth / 2;
+    track.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
+  }, [activeSectionId, isBrandRoute]);
 
   useMotionValueEvent(scrollY, 'change', latest => {
     const prev = prevYRef.current;
     const step = latest - prev;
     prevYRef.current = latest;
+
+    // On /brand, keep the unified single header steadily pinned (no hide/show jitter).
+    if (isBrandRoute) {
+      const shouldFrost = latest >= 16;
+      setFrosted(prevFrosted =>
+        prevFrosted === shouldFrost ? prevFrosted : shouldFrost,
+      );
+      setVisible(prevVisible => (prevVisible ? prevVisible : true));
+      return;
+    }
 
     // Reset anchor when scroll direction flips so a 4px reversal responds immediately.
     if (
@@ -140,6 +212,17 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
     }
   };
 
+  const handleChapterClick = (
+    event: ReactMouseEvent<HTMLAnchorElement>,
+    id: string,
+    href: string,
+  ) => {
+    event.preventDefault();
+    setActiveSectionId(id);
+    const offset = window.innerWidth < 1080 ? -112 : -84;
+    scrollToTarget(href, offset);
+  };
+
   const langLabel = isZh ? 'Switch to English' : '切换为中文';
   const themeLabel = isZh
     ? isDark
@@ -156,12 +239,13 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
       className="site-header-outer"
       data-frosted={frosted}
       data-hidden={!visible}
-      data-over-dark={overDark}>
+      data-over-dark={overDark}
+      data-brand-route={isBrandRoute}>
       <motion.div
-        className="site-header-bar"
+        className={`site-header-bar${isBrandRoute ? ' site-header-bar-brand' : ''}`}
         initial={false}
         animate={
-          visible
+          visible || isBrandRoute
             ? {y: '0%', opacity: 1}
             : {y: prefersReduced ? '0%' : '-100%', opacity: 0}
         }
@@ -181,6 +265,43 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
             </a>
           ) : null}
         </div>
+
+        {isBrandRoute ? (
+          <nav
+            className="brand-header-nav"
+            aria-label={isZh ? '品牌章节目录' : 'Brand sections'}>
+            <div ref={brandNavRef} className="brand-header-nav-track">
+              {BRAND_SECTION_LINKS.map(link => {
+                const active = activeSectionId === link.id;
+                return (
+                  <a
+                    key={link.id}
+                    href={link.href}
+                    data-toc-id={link.id}
+                    data-active={active}
+                    aria-current={active ? 'location' : undefined}
+                    className="brand-header-nav-link"
+                    onClick={event =>
+                      handleChapterClick(event, link.id, link.href)
+                    }>
+                    {active ? (
+                      <motion.span
+                        layoutId="brand-header-active-pill"
+                        className="brand-header-active-pill"
+                        transition={
+                          prefersReduced ? {duration: 0} : springSnappy
+                        }
+                      />
+                    ) : null}
+                    <span className="brand-header-nav-label">
+                      {isZh ? link.zh : link.en}
+                    </span>
+                  </a>
+                );
+              })}
+            </div>
+          </nav>
+        ) : null}
 
         <Theme theme={portalTheme} mode={navControlsMode}>
           <div className="header-actions">
