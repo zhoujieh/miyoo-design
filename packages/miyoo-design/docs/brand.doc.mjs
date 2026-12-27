@@ -69,7 +69,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: 'Kinetic identity slots follow Google Flat Kinetic Geometry with Expressive Technical Drafting under-ink guides (static 2D orthographic view, draw-on & retract construction grid, corner crosshairs, live +7% lift ruler, elastic baseline ticks, light #EFEAE2 / dark #18141F stages): /brand hero runs a 20.8s seamless 4-product loop direct to 3 dots (米由设计系统 / 米由设计 / 米由相册 / 米由妙记 ↔ MiYoo Design System / MiYoo Canvas / MiYoo Album / MiYoo Memo), while the homepage #brand-showcase runs a 12.0s pure mother-brand horizontal-to-vertical stacked lockup transition (图形 + 米由 / MiYoo → centered vertical axis & clearance band → stacked hold).',
+          text: 'Kinetic identity slots follow Google Flat Kinetic Geometry with Expressive Technical Drafting under-ink guides (static 2D orthographic view, draw-on & retract construction grid, corner crosshairs, live +7% lift ruler, elastic baseline ticks, light #EFEAE2 / dark #18141F stages): /brand hero runs a 22.7s seamless 5-product loop direct to 3 dots (米由设计系统 / 米由设计 / 米由相册 / 米由妙记 / 米由工具箱 ↔ MiYoo Design System / MiYoo Canvas / MiYoo Album / MiYoo Memo / ToolHub), while the homepage #brand-showcase runs a 12.0s pure mother-brand horizontal-to-vertical stacked lockup transition (图形 + 米由 / MiYoo → centered vertical axis & clearance band → stacked hold).',
         },
       ],
     },
