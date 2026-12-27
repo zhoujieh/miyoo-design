@@ -6,7 +6,9 @@ import type {LocalizedText} from '../i18n/LocaleContext';
 
 export interface BrandVideoSlotConfig {
   id: 'home-brand-film' | 'brand-page-film';
-  /** Put a real video path (e.g. '/videos/home-brand.mp4') to auto-render <video>. */
+  /** Built-in real-time theme & locale reactive Flat Kinetic Geometry SVG scene. */
+  kineticScene?: 'home' | 'brand';
+  /** Optional custom video override path (e.g. '/brand/motion/miyoo-brand-loop-zh-light.mp4'). */
   src?: string;
   /** Optional WebM source. */
   webmSrc?: string;
@@ -24,34 +26,36 @@ export const BRAND_VIDEO_SLOTS: Record<
 > = {
   'home-brand-film': {
     id: 'home-brand-film',
+    kineticScene: 'home',
     aspectRatio: '16 / 9',
     title: {
-      'zh-CN': '米由品牌影片',
-      en: 'MiYoo Brand Film',
+      'zh-CN': '米由品牌起源与识别',
+      en: 'MiYoo Geometric Origin',
     },
     subtitle: {
-      'zh-CN': '克制、清晰、温润——从图形母版到真实日常产品',
-      en: 'Restrained, legible, warm — from master mark geometry to everyday products',
+      'zh-CN': '从三点母题、+7% 光学上提到定制雕版字标的几何推演',
+      en: 'From 3-dot motif and +7% optical lift to bespoke logotype geometry',
     },
     statusLabel: {
-      'zh-CN': '品牌影片筹备中',
-      en: 'Brand film in production',
+      'zh-CN': '品牌动态识别',
+      en: 'Kinetic Identity',
     },
   },
   'brand-page-film': {
     id: 'brand-page-film',
+    kineticScene: 'brand',
     aspectRatio: '21 / 9',
     title: {
-      'zh-CN': '米由品牌识别影片',
-      en: 'MiYoo Identity Film',
+      'zh-CN': '米由全生态动态识别系统',
+      en: 'MiYoo Ecosystem Kinetic Identity',
     },
     subtitle: {
-      'zh-CN': '双圆环与 40° 鸢尾声标的光学秩序与动态表达',
-      en: 'Optical order and motion expression of the twin rings & 40° Iris acute',
+      'zh-CN': '母品牌与米由设计、米由相册、米由妙记的同源连续演变',
+      en: 'Continuous flat kinetic evolution across MiYoo Canvas, Album, and Memo',
     },
     statusLabel: {
-      'zh-CN': '品牌影片筹备中',
-      en: 'Brand film in production',
+      'zh-CN': '品牌动态识别',
+      en: 'Kinetic Identity',
     },
   },
 };

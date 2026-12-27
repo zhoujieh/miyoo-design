@@ -10,24 +10,34 @@ export const docs = {
     'logo',
     'wordmark',
     'lockup',
+    'typography',
+    'C1',
     'MiYoo',
+    'MiYoo Canvas',
+    'MiYoo Album',
+    'MiYoo Memo',
+    '米由',
     '米由设计',
+    '米由设计系统',
+    '米由相册',
+    '米由妙记',
     'optical lift',
+    'motion',
     'supergraphic',
     'avatar',
     'sticker',
     'mcp',
   ],
   description:
-    'Rules, asset manifest, and read-only MCP lookup for MiYoo brand marks, wordmarks, Iris Balanced palette, product illustrations, and 3D buddy assets.',
+    'Rules, dual-layer ZH/EN logotype construction specification, kinetic identity slots, asset manifest, and read-only MCP lookup for MiYoo brand marks, ecosystem product lockups, Iris Balanced palette, product illustrations, and 3D buddy assets.',
   sections: [
     {
       id: 'positioning',
-      title: 'Positioning & naming',
+      title: 'Positioning & ecosystem naming (SSOT)',
       content: [
         {
           type: 'prose',
-          text: 'MiYoo (米由设计) is an independent design brand and design-system studio. Visual wordmarks may carry the tone accent on the first "o" (MiYóo) or trailing "ó" (MiYoó) to echo 由 (yóu), while technical identifiers, repository names, packages, and domains remain plain MiYoo. Never place the accent on "i".',
+          text: 'MiYoo (米由) is the master brand spanning MiYoo Canvas (米由设计), MiYoo Design System (米由设计系统 / MiYoo Design), MiYoo Album (米由相册), and MiYoo Memo (米由妙记). Chinese and English titles and lockups must remain strictly separated by locale (never mix ZH + EN in a single title or lockup), and public surfaces never display personal names.',
         },
         {
           type: 'prose',
@@ -36,20 +46,30 @@ export const docs = {
       ],
     },
     {
-      id: 'marks-and-rules',
-      title: 'Mark selection & optical rules',
+      id: 'typography-construction',
+      title: 'Bilingual logotype construction specification (v1.2)',
       content: [
         {
           type: 'prose',
-          text: 'Chinese and English lockups stand independently — never stack or lock ZH + EN together. Use the graphic mark alone in top nav bars and collapsed sidebars (min height 16px), standalone wordmarks in footers (ZH min 16px, EN min 15px), and full lockups in editorial headers and documentation covers.',
+          text: 'Chinese custom logotypes follow the C1 Engraved Humanist system (雕版骨力人文体) governed by a strict two-layer rulebook (brand/logos/TYPOGRAPHY-CONSTRUCTION-SPEC.md): (1) Skeleton layer — every character maps onto the Mainland China GF 0011-2009 / GB 18030 standard skeleton (Source Han Sans SC 1000 UPM) inside a 910x910 master box to enforce correct stroke topology (e.g., hookless upright vertical in 少/妙, left-extended / right-tucked +28u horizontal nib in 女, and 1:2.07 compact-top / spacious-bowl ratio in 记-己); (2) C1 parametric layer — 1:1.80 stroke weight contrast (108–120u pillars, 66–74u beams, 84–88u dense crossing diagonals), +-4.2u concave waists, -4.6 deg slanted pillar caps, 8 deg sculpted 横折 shoulders, +38u seal/pillar feet, verbatim radical reuse, and zero-overlap boolean-unioned single contours.',
         },
         {
           type: 'prose',
-          text: 'Inside enclosed containers (App Icon, circular avatar, favicon), lift the graphic mark by +7% of container height instead of bounding-box centering because 94.15% of ink mass sits in the lower 70% capsule body.',
+          text: 'English logotypes use outlined Plus Jakarta Sans Bold (700) tightened by -0.05em (-0.045em on product suffixes). Only standalone mother-brand wordmarks may carry the tone accent (MiYoó horizontally or MiYóo vertically; never on "i"). Product and system lockups (MiYoo Canvas, MiYoo Design, MiYoo Album, MiYoo Memo) always use plain unaccented MiYoo.',
+        },
+      ],
+    },
+    {
+      id: 'marks-and-rules',
+      title: 'Mark selection, optical lift & kinetic slots',
+      content: [
+        {
+          type: 'prose',
+          text: 'Horizontal lockups align wordmark optical center to capsule mass cy = 132.5 (59.4% of mark height) at 0.67H for Chinese / short English and 0.64H for suffixed English lockups. Inside enclosed containers (App Icon, circular avatar, favicon), lift the graphic mark by +7% of container height instead of bounding-box centering because 94.15% of ink mass sits in the lower 70% capsule body.',
         },
         {
           type: 'prose',
-          text: 'Collateral discipline: prefer zero drop shadows, keep container nesting <= 1 level, use neutral warm paper (#F7F3EE) or obsidian plum (#110E15) surfaces with a single Iris focal accent, and place one focal motif per oó supergraphic plate.',
+          text: 'Kinetic identity slots follow Google Flat Kinetic Geometry (static 2D orthographic view, strictly under-ink construction guides, Motion critically-damped springs, light #EFEAE2 / dark #18141F stages): /brand hero runs a 20.8s seamless loop across ecosystem scenarios, while the homepage #brand-showcase runs a 10.8s viewport-triggered play-once evolution.',
         },
       ],
     },
@@ -59,12 +79,12 @@ export const docs = {
       content: [
         {
           type: 'prose',
-          text: 'Fetch the machine-readable manifest at /brand/manifest.json, or call the read-only Streamable HTTP MCP endpoint at /mcp/brand supporting brand_list and brand_get (with optional inline SVG source for vector assets).',
+          text: 'Fetch the machine-readable manifest at /brand/manifest.json, or call the read-only Streamable HTTP MCP endpoint at /mcp/brand supporting brand_list and brand_get (including mark-primary, lockup-zh-horizontal, lockup-zh-system, lockup-zh-album, lockup-zh-memo, lockup-en-canvas, lockup-en-system, lockup-en-album, lockup-en-memo, and motion-brand-loop).',
         },
         {
           type: 'code',
           lang: 'json',
-          code: '{\n  "jsonrpc": "2.0",\n  "id": 1,\n  "method": "tools/call",\n  "params": {\n    "name": "brand_get",\n    "arguments": { "id": "mark-primary", "variant": "plum", "inlineSvg": true }\n  }\n}',
+          code: '{\n  "jsonrpc": "2.0",\n  "id": 1,\n  "method": "tools/call",\n  "params": {\n    "name": "brand_get",\n    "arguments": { "id": "lockup-zh-memo", "variant": "plum", "inlineSvg": true }\n  }\n}',
         },
       ],
     },

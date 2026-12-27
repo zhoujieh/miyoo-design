@@ -46,7 +46,7 @@ const TOOLS = [
         category: {
           type: 'string',
           description:
-            'Optional category filter: mark, lockup-horizontal, lockup-vertical, wordmark, endorsement, container, favicon, illustration, supergraphic, 3d, collateral.',
+            'Optional category filter: mark, lockup-horizontal, lockup-vertical, wordmark, endorsement, motion, container, favicon, illustration, supergraphic, 3d, collateral.',
         },
         scene: {
           type: 'string',
