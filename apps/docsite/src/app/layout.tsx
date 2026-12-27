@@ -34,8 +34,8 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
     default: SITE_TITLE,
-    // Per-page `title` values render as "<page> · MiYoo Design".
-    template: `%s · ${SITE_NAME}`,
+    // Per-page `title` values render as "<page> · 米由设计系统".
+    template: `%s · ${SITE_TITLE}`,
   },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
@@ -69,7 +69,7 @@ export const metadata: Metadata = {
         url: OG_IMAGE,
         width: 1200,
         height: 630,
-        alt: '米由设计 — 面向真实产品的设计系统',
+        alt: '米由设计系统 — 面向真实产品的设计系统',
       },
     ],
   },

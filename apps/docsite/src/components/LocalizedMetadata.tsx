@@ -23,7 +23,7 @@ export function LocalizedMetadata() {
       const brandedTitle =
         content('miyoo-page-title-root') === 'true'
           ? title
-          : `${title} · ${SITE_NAME}`;
+          : `${title} · ${t(SITE_NAME)}`;
       if (document.title !== brandedTitle) {
         document.title = brandedTitle;
       }

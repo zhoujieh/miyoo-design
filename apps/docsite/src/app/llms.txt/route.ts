@@ -2,7 +2,7 @@
 
 /** Agent-facing guidance for the independently maintained design system. */
 export function GET() {
-  const body = `# MiYoo Design · 米由设计
+  const body = `# MiYoo Design · 米由设计系统
 
 MiYoo Design is a private design system for real product work.
 It provides themes, reusable components, templates, and development guidance.

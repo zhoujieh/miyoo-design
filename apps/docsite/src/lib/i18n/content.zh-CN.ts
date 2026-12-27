@@ -134,7 +134,7 @@ export const contentZhCN: Record<string, string> = {
   'Preview Astryx themes': '预览 Astryx 主题',
   theme: '主题',
   'Built on Astryx, MiYoo Design brings together':
-    'MiYoo Design（米由设计）基于 Astryx，提供',
+    'MiYoo Design（米由设计系统）基于 Astryx，提供',
   'components, theme tools, and complete templates': '组件、主题工具与完整模板',
   'Currently in Beta · Built on': '目前为 Beta 版本 · 基于',
   and: '和',
