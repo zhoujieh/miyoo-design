@@ -15,7 +15,9 @@ import {
   useId,
   useRef,
   useState,
+  type FocusEvent as ReactFocusEvent,
   type KeyboardEvent as ReactKeyboardEvent,
+  type MouseEvent as ReactMouseEvent,
 } from 'react';
 import type {WorkId} from '../data/content';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
@@ -36,7 +38,7 @@ const LAUNCHER_PRODUCTS: LauncherProductItem[] = [
     name: {'zh-CN': '米由设计系统', en: 'MiYoo Design System'},
     description: {
       'zh-CN': '200+ 可换肤组件与物理动效',
-      en: '200+ themeable components & motion',
+      en: '200+ components & motion',
     },
     badge: {'zh-CN': '在线', en: 'Live'},
     externalHref: 'https://design.miyoox.com',
@@ -47,7 +49,7 @@ const LAUNCHER_PRODUCTS: LauncherProductItem[] = [
     name: {'zh-CN': '米由设计', en: 'MiYoo Canvas'},
     description: {
       'zh-CN': 'AI 编程实时设计画布',
-      en: 'Live design canvas for AI coding',
+      en: 'Live canvas for AI coding',
     },
     badge: {'zh-CN': 'AI 画布', en: 'AI Canvas'},
     glyph: 'canvas',
@@ -249,6 +251,8 @@ function BentoGridIcon({active}: {active: boolean}) {
       transition={springSnappy}>
       {coords.map(([x, y], index) => {
         const isAccentDot = index === 2 || index === 4;
+        const dotFill = active && isAccentDot ? 'var(--iris)' : 'currentColor';
+        const dotOpacity = active ? (isAccentDot ? 1 : 0.72) : 0.92;
         return (
           <motion.rect
             key={`${x}-${y}`}
@@ -257,17 +261,14 @@ function BentoGridIcon({active}: {active: boolean}) {
             width="2.8"
             height="2.8"
             rx="0.85"
-            animate={
-              prefersReduced
-                ? undefined
-                : {
-                    fill:
-                      active && isAccentDot ? 'var(--iris)' : 'currentColor',
-                    opacity: active ? (isAccentDot ? 1 : 0.72) : 0.92,
-                  }
-            }
+            fill={dotFill}
+            fillOpacity={dotOpacity}
+            animate={{
+              fill: dotFill,
+              fillOpacity: dotOpacity,
+            }}
             initial={false}
-            transition={{duration: 0.18}}
+            transition={prefersReduced ? {duration: 0} : {duration: 0.18}}
           />
         );
       })}
@@ -278,9 +279,14 @@ function BentoGridIcon({active}: {active: boolean}) {
 interface ProductLauncherProps {
   /** True when the navbar surface is currently dark (dark mode or overDark band). */
   surfaceDark: boolean;
+  /** Optional callback notifying parent navbar when launcher opens/closes. */
+  onOpenChange?: (open: boolean) => void;
 }
 
-export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
+export function ProductLauncher({
+  surfaceDark,
+  onOpenChange,
+}: ProductLauncherProps) {
   const [open, setOpen] = useState(false);
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [isTriggerHovered, setIsTriggerHovered] = useState(false);
@@ -291,15 +297,50 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
   const rootRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
+  const pendingFocusRef = useRef<'first' | 'last' | null>(null);
   const panelId = useId();
 
+  const focusNavItem = useCallback((target: 'first' | 'last') => {
+    const items = panelRef.current?.querySelectorAll<HTMLElement>(
+      '[data-launcher-nav-item="true"]',
+    );
+    if (!items || items.length === 0) {
+      return;
+    }
+    const el = target === 'last' ? items[items.length - 1] : items[0];
+    el?.focus();
+  }, []);
+
   const closePanel = useCallback((restoreFocus = false) => {
+    pendingFocusRef.current = null;
     setOpen(false);
     setHoveredId(null);
     if (restoreFocus) {
       triggerRef.current?.focus();
     }
   }, []);
+
+  useEffect(() => {
+    onOpenChange?.(open);
+  }, [open, onOpenChange]);
+
+  // Close launcher cleanly if route changes externally (e.g. popstate).
+  useEffect(() => {
+    closePanel(false);
+  }, [route, closePanel]);
+
+  // Move focus into the menu when opened via keyboard.
+  useEffect(() => {
+    if (!open || !pendingFocusRef.current) {
+      return;
+    }
+    const target = pendingFocusRef.current;
+    pendingFocusRef.current = null;
+    const rafId = window.requestAnimationFrame(() => {
+      focusNavItem(target);
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [open, focusNavItem]);
 
   // Close on outside click or Escape key.
   useEffect(() => {
@@ -325,8 +366,50 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
     };
   }, [open, closePanel]);
 
+  const handleTriggerClick = (event: ReactMouseEvent<HTMLButtonElement>) => {
+    if (open) {
+      closePanel(false);
+      return;
+    }
+    // Keyboard activation (Enter / Space) fires click with detail === 0.
+    if (event.detail === 0) {
+      pendingFocusRef.current = 'first';
+    }
+    setOpen(true);
+  };
+
+  const handleTriggerKeyDown = (
+    event: ReactKeyboardEvent<HTMLButtonElement>,
+  ) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      const target = event.key === 'ArrowUp' ? 'last' : 'first';
+      if (open) {
+        focusNavItem(target);
+      } else {
+        pendingFocusRef.current = target;
+        setOpen(true);
+      }
+    }
+  };
+
+  const handleRootBlur = (event: ReactFocusEvent<HTMLDivElement>) => {
+    if (
+      open &&
+      event.relatedTarget &&
+      !rootRef.current?.contains(event.relatedTarget as Node)
+    ) {
+      closePanel(false);
+    }
+  };
+
   const handlePanelKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp') {
+    if (
+      event.key !== 'ArrowDown' &&
+      event.key !== 'ArrowUp' &&
+      event.key !== 'Home' &&
+      event.key !== 'End'
+    ) {
       return;
     }
     const items = panelRef.current?.querySelectorAll<HTMLElement>(
@@ -336,6 +419,14 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
       return;
     }
     event.preventDefault();
+    if (event.key === 'Home') {
+      items[0]?.focus();
+      return;
+    }
+    if (event.key === 'End') {
+      items[items.length - 1]?.focus();
+      return;
+    }
     const currentIndex = Array.from(items).indexOf(
       document.activeElement as HTMLElement,
     );
@@ -352,7 +443,7 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
   const triggerLabel = isZh ? '全部产品' : 'All products';
 
   return (
-    <div ref={rootRef} className="launcher-root">
+    <div ref={rootRef} className="launcher-root" onBlur={handleRootBlur}>
       <button
         ref={triggerRef}
         type="button"
@@ -364,7 +455,8 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
         title={triggerLabel}
-        onClick={() => setOpen(prev => !prev)}
+        onClick={handleTriggerClick}
+        onKeyDown={handleTriggerKeyDown}
         onMouseEnter={() => setIsTriggerHovered(true)}
         onMouseLeave={() => setIsTriggerHovered(false)}>
         <BentoGridIcon active={open || isTriggerHovered} />
@@ -382,13 +474,22 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
             onMouseLeave={() => setHoveredId(null)}
             onKeyDown={handlePanelKeyDown}
             initial={
-              prefersReduced ? {opacity: 0} : {opacity: 0, scale: 0.95, y: -6}
+              prefersReduced ? {opacity: 0} : {opacity: 0, scale: 0.96, y: -6}
             }
-            animate={{opacity: 1, scale: 1, y: 0}}
-            exit={
-              prefersReduced ? {opacity: 0} : {opacity: 0, scale: 0.96, y: -4}
-            }
-            transition={prefersReduced ? {duration: 0} : springSheet}
+            animate={{
+              opacity: 1,
+              scale: 1,
+              y: 0,
+              transition: prefersReduced ? {duration: 0} : springSheet,
+            }}
+            exit={{
+              opacity: 0,
+              scale: prefersReduced ? 1 : 0.97,
+              y: prefersReduced ? 0 : -4,
+              transition: prefersReduced
+                ? {duration: 0}
+                : {duration: 0.15, ease: [0.22, 1, 0.36, 1]},
+            }}
             style={{transformOrigin: 'top right'}}>
             <div className="launcher-panel-header">
               <span className="launcher-panel-title">
@@ -412,7 +513,9 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
                         layoutId="launcher-item-hover"
                         className="launcher-item-indicator"
                         borderRadius={10}
-                        transition={springSnappy}
+                        transition={
+                          prefersReduced ? {duration: 0} : springSnappy
+                        }
                       />
                     ) : null}
                     <span className="launcher-item-glyph" aria-hidden="true">
@@ -427,7 +530,9 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
                       </span>
                     </span>
                     <span className="launcher-item-meta">
-                      <span className="launcher-item-badge">
+                      <span
+                        className="launcher-item-badge"
+                        data-live={isExternal ? 'true' : undefined}>
                         {pick(item.badge)}
                       </span>
                       {isExternal ? (
@@ -495,6 +600,7 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
                 data-launcher-nav-item="true"
                 href={route === '/brand' ? '/' : '/brand'}
                 className="launcher-footer-link"
+                onFocus={() => setHoveredId(null)}
                 onClick={event => {
                   event.preventDefault();
                   closePanel(false);
@@ -518,6 +624,7 @@ export function ProductLauncher({surfaceDark}: ProductLauncherProps) {
                 target="_blank"
                 rel="noopener noreferrer"
                 className="launcher-footer-link"
+                onFocus={() => setHoveredId(null)}
                 onClick={() => closePanel(false)}>
                 <span>GitHub</span>
                 <ArrowUpRightIcon

@@ -77,7 +77,9 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
   const [visible, setVisible] = useState(true);
   const [frosted, setFrosted] = useState(false);
   const [overDark, setOverDark] = useState(false);
+  const [launcherOpen, setLauncherOpen] = useState(false);
   const [activeSectionId, setActiveSectionId] = useState<string>('story');
+  const [navFade, setNavFade] = useState({left: false, right: false});
 
   const prevYRef = useRef(0);
   const anchorYRef = useRef(0);
@@ -169,6 +171,41 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
     track.scrollTo({left: Math.max(0, left), behavior: 'smooth'});
   }, [activeSectionId, isBrandRoute]);
 
+  // Track horizontal overflow fade hints on the /brand chapter rail.
+  useEffect(() => {
+    if (!isBrandRoute || typeof window === 'undefined') {
+      setNavFade({left: false, right: false});
+      return;
+    }
+    const track = brandNavRef.current;
+    if (!track) {
+      return;
+    }
+    const updateFade = () => {
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 2) {
+        setNavFade(prev =>
+          prev.left || prev.right ? {left: false, right: false} : prev,
+        );
+        return;
+      }
+      const nextLeft = track.scrollLeft > 4;
+      const nextRight = track.scrollLeft < maxScroll - 4;
+      setNavFade(prev =>
+        prev.left === nextLeft && prev.right === nextRight
+          ? prev
+          : {left: nextLeft, right: nextRight},
+      );
+    };
+    updateFade();
+    track.addEventListener('scroll', updateFade, {passive: true});
+    window.addEventListener('resize', updateFade, {passive: true});
+    return () => {
+      track.removeEventListener('scroll', updateFade);
+      window.removeEventListener('resize', updateFade);
+    };
+  }, [isBrandRoute, isZh]);
+
   useMotionValueEvent(scrollY, 'change', latest => {
     const prev = prevYRef.current;
     const step = latest - prev;
@@ -202,6 +239,12 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
     }
 
     setFrosted(prevFrosted => (prevFrosted ? prevFrosted : true));
+
+    if (launcherOpen) {
+      anchorYRef.current = latest;
+      setVisible(prevVisible => (prevVisible ? prevVisible : true));
+      return;
+    }
 
     const delta = latest - anchorYRef.current;
     if (delta > 4) {
@@ -258,7 +301,7 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
         className={`site-header-bar${isBrandRoute ? ' site-header-bar-brand' : ''}`}
         initial={false}
         animate={
-          visible || isBrandRoute
+          visible || isBrandRoute || launcherOpen
             ? {y: '0%', opacity: 1}
             : {y: prefersReduced ? '0%' : '-100%', opacity: 0}
         }
@@ -282,6 +325,8 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
         {isBrandRoute ? (
           <nav
             className="brand-header-nav"
+            data-fade-left={navFade.left}
+            data-fade-right={navFade.right}
             aria-label={isZh ? '品牌章节目录' : 'Brand sections'}>
             <div ref={brandNavRef} className="brand-header-nav-track">
               {BRAND_SECTION_LINKS.map(link => {
@@ -343,7 +388,10 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
               }
             />
 
-            <ProductLauncher surfaceDark={navControlsMode === 'dark'} />
+            <ProductLauncher
+              surfaceDark={navControlsMode === 'dark'}
+              onOpenChange={setLauncherOpen}
+            />
           </div>
         </Theme>
       </motion.div>

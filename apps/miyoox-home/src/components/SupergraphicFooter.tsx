@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {ArrowRightIcon} from '@heroicons/react/20/solid';
+import {ArrowRightIcon, ArrowUpRightIcon} from '@heroicons/react/20/solid';
 import {motion, useReducedMotion} from 'motion/react';
 import type {WorkId} from '../data/content';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
@@ -12,6 +12,7 @@ interface ClosingLinkItem {
   href: string;
   internalRoute?: PortalRoute;
   workId?: WorkId;
+  featured?: boolean;
 }
 
 const SHARED_PRODUCT_LINKS: ClosingLinkItem[] = [
@@ -25,6 +26,7 @@ const SHARED_PRODUCT_LINKS: ClosingLinkItem[] = [
       en: 'design.miyoox.com',
     },
     href: 'https://design.miyoox.com',
+    featured: true,
   },
   {
     label: {
@@ -189,7 +191,7 @@ export function SupergraphicFooter() {
                   href={item.href}
                   target={isInternal ? undefined : '_blank'}
                   rel={isInternal ? undefined : 'noopener noreferrer'}
-                  className="closing-entry-card closing-big-link"
+                  className={`closing-entry-card closing-big-link${item.featured ? ' closing-entry-card-wide' : ''}`}
                   onClick={
                     item.workId
                       ? event => {
@@ -208,7 +210,11 @@ export function SupergraphicFooter() {
                     <span className="closing-link-host">{pick(item.host)}</span>
                   </span>
                   <span className="closing-link-arrow" aria-hidden="true">
-                    <ArrowRightIcon width={16} height={16} />
+                    {isInternal ? (
+                      <ArrowRightIcon width={16} height={16} />
+                    ) : (
+                      <ArrowUpRightIcon width={16} height={16} />
+                    )}
                   </span>
                 </a>
               );
