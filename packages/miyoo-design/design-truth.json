@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-27",
   "owner": "Mori UED",
   "repository": "zhoujieh/miyoo-design",
   "distribution": "@zhoujieh/miyoo-design (.tgz export; no manual copies across repos)",
@@ -35,11 +35,11 @@
     },
     "miyoo-lockup-en.svg": {
       "path": "apps/docsite/public/miyoo-lockup-en.svg",
-      "sha256": "ddc55e414b381e3ae57956ef64f1e33f604bae5dcea71e3af425c146907cce66"
+      "sha256": "1d7fd7ed4330cd19c43ce6aa376af150d575517299853cdd322ac97e2a5c5f28"
     },
     "miyoo-lockup-zh.svg": {
       "path": "apps/docsite/public/miyoo-lockup-zh.svg",
-      "sha256": "cd57c7c6c8b93bd463a30e481852721d70722b727ae3376454fd81d90625e389"
+      "sha256": "fa736731d02564b9d3a7a12170cc53baac63e2900287c70d639a74cfc4ff20e0"
     },
     "miyoo-social.png": {
       "path": "apps/docsite/public/miyoo-social.png",
@@ -47,15 +47,15 @@
     },
     "wordmark-en-plain-plum.svg": {
       "path": "brand/logos/wordmarks/wordmark-en-plain-plum.svg",
-      "sha256": "dace8e7aabbf0061f2b3d42ec48bf7b9bd08d3647269dc4218efb17955d1c516"
+      "sha256": "d809c43afdd71ac612c0dc3c086d8ee4cc303e1dcf92edd9bcddb596b3a0776b"
     },
     "wordmark-zh-short-plum.svg": {
       "path": "brand/logos/wordmarks/wordmark-zh-short-plum.svg",
-      "sha256": "94bbd0e62ab23575521a1c70302d89a9306544c9b0c383a502b2e6881609caeb"
+      "sha256": "7336489b9dd275b1ba512e1dd2c2e2258d649898f661eae0e1e9218c1e1b0ab0"
     },
     "wordmark-zh-full-plum.svg": {
       "path": "brand/logos/wordmarks/wordmark-zh-full-plum.svg",
-      "sha256": "a8fe8a981042e9e6658134fb9239a8568f90cee43e098d530b03e847ba83c62d"
+      "sha256": "6659daf5b046833d501f4151ef05dec83fbccc13a2be049961d7e33c81b47d57"
     }
   },
   "defaultThemes": {

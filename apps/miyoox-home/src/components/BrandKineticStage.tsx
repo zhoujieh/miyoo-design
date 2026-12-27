@@ -493,9 +493,9 @@ export function BrandKineticStage({
         // Order: 米由设计系统 (0) -> 米由设计 (1) -> 米由相册 (2) -> 米由妙记 (3) -> 米由工具箱 (4)
         const frames = [
           {s: 0.72, cx: DATA.zhSysMaxX / 2},
-          {s: 0.84, cx: 933.0 / 2},
-          {s: 0.84, cx: 933.0 / 2},
-          {s: 0.84, cx: 933.0 / 2},
+          {s: 0.84, cx: DATA.zh4MaxX / 2},
+          {s: 0.84, cx: DATA.zh4MaxX / 2},
+          {s: 0.84, cx: DATA.zh4MaxX / 2},
           {s: 0.77, cx: DATA.zhToolMaxX / 2},
         ];
         const idx = Math.min(3, Math.max(0, Math.floor(rollPos)));
@@ -517,10 +517,14 @@ export function BrandKineticStage({
         if (!isBrand) {
           // Pure mother brand: 3-dot/mark -> Horizontal Lockup -> Vertical Stacked Lockup
           const sB = zhMode ? 1.04 : 0.88;
-          const cxB = zhMode ? 297.46 : 402.91;
+          const cxB = zhMode ? DATA.zhRootMaxX / 2 : DATA.enRootMaxX / 2;
           const sV = zhMode ? 1.04 : 1.08;
           const cxV = 115.399;
-          const cyV = zhMode ? 201.03 : 179.52;
+          const zhVertH = DATA.zhRootSize[1] * 0.81;
+          const enVertH = DATA.enRootSize[1] * 0.56;
+          const cyV = zhMode
+            ? (2.0 + 279.99 + zhVertH) / 2
+            : (2.0 + 279.99 + enVertH) / 2;
 
           const s = lerp(lerp(sA, sB, uRoot), sV, uStack);
           const cx = lerp(lerp(cxA, cxB, uRoot), cxV, uStack);
@@ -534,7 +538,7 @@ export function BrandKineticStage({
           return;
         }
         const sB = zhMode ? 0.98 : 0.86;
-        const cxB = zhMode ? 593.0 / 2 : 803.8 / 2;
+        const cxB = zhMode ? DATA.zhRootMaxX / 2 : DATA.enRootMaxX / 2;
         const enRightEdge = enDynamicMaxX(rollPos);
         const zhFrame = zhDynamicFrame(rollPos);
         const sC = zhMode ? zhFrame.s : enDynamicScale(rollPos);
@@ -564,25 +568,26 @@ export function BrandKineticStage({
         const us = easeSilk(u);
         const arc = Math.sin(u * Math.PI);
 
-        // Exact path-extreme centered vertical lockup proportions:
+        // Exact path-extreme centered vertical lockup proportions (v2.0):
         // MARK: x=[2.00,228.80] w=226.80 cx=115.399 y=[2.00,224.39] h=222.39
-        // Gap:  56.0u (0.252H) -> wmTopY = 280.39
-        // ZH (米由):  scale 0.80  -> w=243.07 (1.072x markW), h=119.67, cy=340.23
-        // EN (MiYoo): scale 0.53  -> w=274.11 (1.209x markW), h=76.65,  cy=318.72
-        const zhCx = lerp(441.003, 115.399, ux);
-        const zhCy = lerp(133.91, 340.225, uy) + arc * 86;
-        const zhSc = lerp(1.0, 0.8, us);
+        // Gap:  55.60u (0.25H) -> wmTopY = 279.99
+        const wmTopY = 279.99;
+        const zhSc = lerp(1.0, 0.81, us);
+        const zhVertCy = wmTopY + (DATA.zhRootSize[1] * 0.81) / 2;
+        const zhCx = lerp(DATA.zhRootCenter[0], 115.399, ux);
+        const zhCy = lerp(DATA.zhRootCenter[1], zhVertCy, uy) + arc * 86;
         zhWrap.setAttribute(
           'transform',
-          `translate(${(zhCx - 441.003 * zhSc).toFixed(3)}, ${(zhCy - 133.91 * zhSc).toFixed(3)}) scale(${zhSc.toFixed(4)})`,
+          `translate(${(zhCx - DATA.zhRootCenter[0] * zhSc).toFixed(3)}, ${(zhCy - DATA.zhRootCenter[1] * zhSc).toFixed(3)}) scale(${zhSc.toFixed(4)})`,
         );
 
-        const enCx = lerp(545.217, 115.399, ux);
-        const enCy = lerp(133.647, 318.715, uy) + arc * 96;
-        const enSc = lerp(1.0, 0.53, us);
+        const enSc = lerp(1.0, 0.56, us);
+        const enVertCy = wmTopY + (DATA.enRootSize[1] * 0.56) / 2;
+        const enCx = lerp(DATA.enRootCenter[0], 115.399, ux);
+        const enCy = lerp(DATA.enRootCenter[1], enVertCy, uy) + arc * 96;
         enWrap.setAttribute(
           'transform',
-          `translate(${(enCx - 545.217 * enSc).toFixed(3)}, ${(enCy - 133.647 * enSc).toFixed(3)}) scale(${enSc.toFixed(4)})`,
+          `translate(${(enCx - DATA.enRootCenter[0] * enSc).toFixed(3)}, ${(enCy - DATA.enRootCenter[1] * enSc).toFixed(3)}) scale(${enSc.toFixed(4)})`,
         );
       };
 
@@ -1318,7 +1323,11 @@ export function BrandKineticStage({
       const enSlotMaxX = enDynamicMaxX(rA);
       const zhRightX = isBrand
         ? lerp(
-            lerp(DATA.zhSysMaxX + 16, 950, seg(t, 12.1, 12.92, easeSilk)),
+            lerp(
+              DATA.zhSysMaxX + 16,
+              DATA.zh4MaxX + 16,
+              seg(t, 12.1, 12.92, easeSilk),
+            ),
             DATA.zhToolMaxX + 16,
             seg(t, 17.8, 18.62, easeSilk),
           )
@@ -1326,10 +1335,10 @@ export function BrandKineticStage({
       const specTargetEndX = zhMode
         ? uFullCamera > 0.05
           ? zhRightX
-          : 606
+          : DATA.zhRootMaxX + 16
         : uFullCamera > 0.05
           ? enSlotMaxX + 16
-          : 818;
+          : DATA.enRootMaxX + 16;
 
       const uSpecDraw =
         seg(t, tRootSlide0 + 0.1, tRootSlide0 + 0.62, easeOutSoft) *
@@ -1369,8 +1378,12 @@ export function BrandKineticStage({
         : 0;
       if (selPulse > 0.01) {
         const selStart = zhMode
-          ? 610
-          : lerp(834, 284, seg(t, swA[3], swA[3] + 0.82, easeSilk));
+          ? DATA.zhSuffixStartX - 4
+          : lerp(
+              DATA.enSuffixStartX - 4,
+              284,
+              seg(t, swA[3], swA[3] + 0.82, easeSilk),
+            );
         const selRight = zhMode ? zhRightX - 16 : enSlotMaxX + 4;
         const selW =
           (selRight - selStart) *
@@ -1398,8 +1411,12 @@ export function BrandKineticStage({
         );
 
         if (stackVis > 0.002) {
-          const halfSpan = zhMode ? 121.5 : 137.1;
-          const wmBotY = zhMode ? 400.06 : 357.04;
+          const halfSpan = zhMode
+            ? (DATA.zhRootSize[0] * 0.81) / 2
+            : (DATA.enRootSize[0] * 0.56) / 2;
+          const wmBotY = zhMode
+            ? 279.99 + DATA.zhRootSize[1] * 0.81
+            : 279.99 + DATA.enRootSize[1] * 0.56;
           const gapMidY = 252.39;
           const bandHalfH = 8; // slim 16u horizontal ribbon, never a chunky block
           const bandTopY = gapMidY - bandHalfH;
@@ -1514,7 +1531,7 @@ export function BrandKineticStage({
       const fullWinOut = seg(t, tFullType0 + 0.92, tFullType0 + 1.28, easeSilk);
 
       if (t < tFullSlide0 + 0.12 || !isBrand) {
-        const rootEnd = zhMode ? 598 : 810;
+        const rootEnd = zhMode ? DATA.zhRootMaxX + 8 : DATA.enRootMaxX + 8;
         cursorX = lerp(
           286,
           rootEnd,
@@ -1522,7 +1539,9 @@ export function BrandKineticStage({
         );
         cursorOp = rootWinIn * (1 - rootWinOut);
       } else if (t < 11.4) {
-        const slotStart = zhMode ? 610 : 834;
+        const slotStart = zhMode
+          ? DATA.zhSuffixStartX - 8
+          : DATA.enSuffixStartX - 8;
         const slotEnd = zhMode
           ? DATA.zhSysMaxX + 8
           : DATA.enDesignSystemMaxX + 8;
@@ -2360,28 +2379,28 @@ export function BrandKineticStage({
                   data-k="zhColA0"
                   d={DATA.zhColA[0]}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
                 <path
                   data-k="zhColA1"
                   d={DATA.zhColA[1]}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
                 <path
                   data-k="zhColA2"
                   d={DATA.zhColA[2]}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
                 <path
                   data-k="zhColA3"
                   d={DATA.zhColA[3]}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
               </g>
@@ -2390,28 +2409,28 @@ export function BrandKineticStage({
                   data-k="zhColB0"
                   d={DATA.zhColB[0]}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
                 <path
                   data-k="zhColB1"
                   d={DATA.zhColB[1]}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
                 <path
                   data-k="zhColB2"
                   d={DATA.zhColB[2]}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
                 <path
                   data-k="zhColB3"
                   d={DATA.zhColB[3]}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
               </g>
@@ -2420,21 +2439,21 @@ export function BrandKineticStage({
                   data-k="zhSys1"
                   d={DATA.zhSysChar1}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
                 <path
                   data-k="zhSys2"
                   d={DATA.zhSysChar2}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
                 <path
                   data-k="zhToolBox"
                   d={DATA.zhToolBox}
                   fillRule="nonzero"
-                  fill="var(--kinetic-ink-primary)"
+                  fill="var(--kinetic-ink-suffix)"
                   opacity="0"
                 />
               </g>
@@ -2445,28 +2464,28 @@ export function BrandKineticStage({
                 data-k="enSlot0"
                 d={DATA.enDesignSystem}
                 fillRule="nonzero"
-                fill="var(--kinetic-ink-primary)"
+                fill="var(--kinetic-ink-suffix)"
                 opacity="0"
               />
               <path
                 data-k="enSlot1"
                 d={DATA.enBrandSlots[0]}
                 fillRule="nonzero"
-                fill="var(--kinetic-ink-primary)"
+                fill="var(--kinetic-ink-suffix)"
                 opacity="0"
               />
               <path
                 data-k="enSlot2"
                 d={DATA.enBrandSlots[1]}
                 fillRule="nonzero"
-                fill="var(--kinetic-ink-primary)"
+                fill="var(--kinetic-ink-suffix)"
                 opacity="0"
               />
               <path
                 data-k="enSlot3"
                 d={DATA.enBrandSlots[2]}
                 fillRule="nonzero"
-                fill="var(--kinetic-ink-primary)"
+                fill="var(--kinetic-ink-suffix)"
                 opacity="0"
               />
               <path

@@ -5,8 +5,8 @@
 /**
  * `#typography` chapter for `/brand` — Full-width Google Brand Resource Center
  * typography showcase. Uses `@astryxdesign/core/Slider` for live size control.
- * Zero external Google Fonts requests; all font stacks, wordmarks, and C1 master
- * metrics derive verbatim from `brand-tokens.json` and
+ * Zero external Google Fonts requests; all font stacks, wordmarks, and v2.0
+ * Google dual-tone metrics derive verbatim from `brand-tokens.json` and
  * `brand/logos/TYPOGRAPHY-CONSTRUCTION-SPEC.md`.
  */
 
@@ -201,7 +201,9 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
       <div className={css.subGroup}>
         <div className={css.subHeaderRow}>
           <h3 className={css.subLabel}>
-            {isZh ? '双层定制字标工艺' : 'Custom Logotype Construction'}
+            {isZh
+              ? 'Google 双阶双色定制字标'
+              : 'Google Dual-Tone Logotypes (v2.0)'}
           </h3>
           <span className={css.subMeta}>
             {isZh ? '纯矢量轮廓交付' : 'Outlined vector paths'}
@@ -209,18 +211,18 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
         </div>
 
         <div className={css.typeCraftGrid}>
-          {/* CJK C1 Craft Plate */}
+          {/* CJK Source Han Sans CN v2.0 Plate */}
           <article className={css.craftPlate}>
             <div className={css.craftPlateTop}>
               <h4 className={css.craftTitle}>
                 {isZh
-                  ? '中文字标 · C1 雕版骨力人文体'
-                  : 'Chinese · C1 Carved Humanist'}
+                  ? '中文字标 · 思源黑体 CN（v2.0）'
+                  : 'Chinese · Source Han Sans CN (v2.0)'}
               </h4>
               <p className={css.craftDesc}>
                 {isZh
-                  ? '第一层：GF 0011-2009 国标骨架（思源黑体简体 Bold 1000 UPM）→ 第二层：C1 八项母尺精雕（910 × 910 网格）。'
-                  : 'Layer 1: GF 0011-2009 skeleton (Source Han Sans SC Bold 1000 UPM) → Layer 2: 8 rigid C1 master metrics on a 910 × 910 grid.'}
+                  ? '母品牌「米由」取 Medium 500 微提墨量至 ~560（锐利直角零圆角、0.95× 轻修身、-22u 紧字距），产品后缀降阶 Regular 400 + 双色区隔（#5E5368 / #B8AEBF），全系削平封闭框突脚。'
+                  : 'Master 米由 lifts Medium 500 to ~560 (sharp miter corners, 0.95× condensed, -22u tracking). Suffix Wtes step down to Regular 400 in dual-tone (#5E5368 / #B8AEBF) with flattened enclosed-frame feet.'}
               </p>
             </div>
 
@@ -260,8 +262,8 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
               </h4>
               <p className={css.craftDesc}>
                 {isZh
-                  ? '独立字标紧缩字距 -0.05em，遵循声标唯一性纪律：仅母品牌视觉字标带尾音 ó，严禁标在 i 上，所有产品与系统组合一律无声标。'
-                  : 'Tight -0.05em tracking (-0.045em on product suffixes). Strict accent uniqueness: only standalone MiYoó carries ó — never on "i", never on product lockups.'}
+                  ? '母品牌与独立产品 ToolHub 锁定 Bold 700（精密字距 i-Y -12u / Y-o -30u / o-o -24u）；仅 MiYoó / MiYóo 保留加厚 40° 平行鸢尾紫声标，后缀降阶 Regular 400 双阶双色。'
+                  : 'Mother MiYoo and standalone ToolHub use Bold 700 (optical kern i-Y -12u / Y-o -30u / o-o -24u). Only MiYoó / MiYóo carry the crisp 40° parallel Iris acute; suffixes drop to Regular 400 dual-tone.'}
               </p>
             </div>
 
@@ -284,15 +286,15 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
             <div className={css.metricChipsRow}>
               <span className={css.metricChip}>
                 <span className={css.metricChipLabel}>
-                  {isZh ? '独立字距' : 'Tracking'}
+                  {isZh ? '双环贴合' : 'oo Kern'}
                 </span>
-                <span className={css.metricChipValue}>-0.05em</span>
+                <span className={css.metricChipValue}>-24u</span>
               </span>
               <span className={css.metricChip}>
                 <span className={css.metricChipLabel}>
-                  {isZh ? '后缀字距' : 'Suffix'}
+                  {isZh ? '后缀字重' : 'Suffix'}
                 </span>
-                <span className={css.metricChipValue}>-0.045em</span>
+                <span className={css.metricChipValue}>Regular 400</span>
               </span>
               <span className={css.metricChip}>
                 <span className={css.metricChipLabel}>
@@ -319,21 +321,21 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
             label={
               showAllMetrics
                 ? isZh
-                  ? '收起 C1 八项母尺'
-                  : 'Hide 8 C1 metrics'
+                  ? '收起 v2.0 定制参数'
+                  : 'Hide v2.0 metrics'
                 : isZh
-                  ? '展开 C1 八项母尺明细'
-                  : 'Inspect all 8 C1 metrics'
+                  ? '展开 v2.0 定制参数明细'
+                  : 'Inspect v2.0 metrics'
             }
             onClick={() => setShowAllMetrics(prev => !prev)}
           />
         </div>
 
-        {/* Expandable 8-row C1 Master Parameter Ledger */}
+        {/* Expandable v2.0 Dual-Tone Parameter Ledger */}
         <AnimatePresence initial={false}>
           {showAllMetrics ? (
             <motion.div
-              key="c1-metrics-ledger"
+              key="v2-metrics-ledger"
               initial={prefersReduced ? false : {opacity: 0, height: 0}}
               animate={{opacity: 1, height: 'auto'}}
               exit={prefersReduced ? undefined : {opacity: 0, height: 0}}

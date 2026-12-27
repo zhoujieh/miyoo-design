@@ -348,7 +348,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                   {isZh ? '母品牌中文横排（米由）' : 'Chinese Master Lockup'}
                 </div>
                 <div className={css.specimenNote}>
-                  {isZh ? 'C1 雕版人文体 · 0.67H' : 'Custom C1 CJK · 0.67H'}
+                  {isZh ? '思源黑体 ~560 · 0.67H' : 'Source Han ~560 · 0.67H'}
                 </div>
               </div>
               <div className={css.variantLinks}>
