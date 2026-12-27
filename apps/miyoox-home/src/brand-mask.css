@@ -25,13 +25,13 @@
 }
 
 .miyoo-brand-lockup-zh {
-  aspect-ratio: 934.572 / 226.387;
+  aspect-ratio: 576.280 / 226.387;
   mask-image: url('/miyoo-lockup-zh.svg');
   -webkit-mask-image: url('/miyoo-lockup-zh.svg');
 }
 
 .miyoo-brand-lockup-en {
-  aspect-ratio: 830.053 / 226.387;
+  aspect-ratio: 859.500 / 226.387;
   mask-image: url('/miyoo-lockup-en.svg');
   -webkit-mask-image: url('/miyoo-lockup-en.svg');
 }
@@ -51,13 +51,13 @@
 }
 
 .miyoo-brand-wordmark-zh {
-  aspect-ratio: 3899.398 / 911.093;
+  aspect-ratio: 3809.215 / 954.100;
   mask-image: url('/miyoo-wordmark-zh.svg');
   -webkit-mask-image: url('/miyoo-wordmark-zh.svg');
 }
 
 .miyoo-brand-wordmark-en {
-  aspect-ratio: 2715 / 833;
+  aspect-ratio: 2873.000 / 850.462;
   mask-image: url('/miyoo-wordmark-en.svg');
   -webkit-mask-image: url('/miyoo-wordmark-en.svg');
 }

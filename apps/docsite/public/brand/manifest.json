@@ -1,12 +1,12 @@
 {
   "name": "miyoo-brand-assets",
-  "version": "1.2.0",
+  "version": "2.0.0",
   "displayName": "MiYoo｜米由 Brand Identity & Ecosystem Assets",
   "license": "Apache-2.0",
-  "updatedAt": "2026-12-26",
+  "updatedAt": "2026-12-27",
   "positioning": {
-    "zh": "独立设计品牌与产品载体，涵盖设计工作台（米由设计）、开源设计系统（米由设计系统）与真实日常产品（米由相册、米由妙记）。整体气质「专业而有趣」。",
-    "en": "Independent design brand and product studio spanning MiYoo Canvas, MiYoo Design System, MiYoo Album, and MiYoo Memo."
+    "zh": "独立设计品牌与产品载体，涵盖设计工作台（米由 设计）、开源设计系统（米由 设计系统）与真实日常产品（米由 相册、米由 妙记、米由 工具箱）。整体气质「专业而有趣」。",
+    "en": "Independent design brand and product studio spanning MiYoo Canvas, MiYoo Design System, MiYoo Album, MiYoo Memo, and ToolHub."
   },
   "naming": {
     "zhBrand": "米由",
@@ -20,27 +20,48 @@
     "enAlbum": "MiYoo Album",
     "enMemo": "MiYoo Memo",
     "enVisualWordmark": "MiYoó",
-    "accentRule": "Visual accent belongs only on standalone mother-brand wordmarks (MiYoó horizontally or MiYóo vertically); never on 'i' and never on suffixed product lockups (MiYoo Canvas / Design / Album / Memo). Technical identifiers stay plain MiYoo."
+    "accentRule": "Visual accent (40° parallel Iris acute: #764FD1 plum / #B091E2 reverse / #000000 mono) belongs only on standalone mother-brand wordmarks (MiYoó horizontally or MiYóo vertically); never on \"i\" and never on suffixed product lockups or ToolHub.",
+    "zhToolHub": "米由工具箱",
+    "enToolHub": "ToolHub"
   },
   "typographySpec": {
     "doc": "brand/logos/TYPOGRAPHY-CONSTRUCTION-SPEC.md",
-    "zhTypeface": "C1 Engraved Humanist (雕版骨力人文体 v1.2)",
-    "zhSkeletonStandard": "Mainland China GF 0011-2009 / GB 18030 standard skeleton (Source Han Sans SC 1000 UPM mapped into 910x910 master box)",
+    "version": "2.0",
+    "zhTypeface": "Source Han Sans CN (SIL OFL 1.1) — Medium 500 interpolated 30% to Bold 700 (~560) for mother brand 米由; Regular 400 dual-tone for suffixes",
     "zhParameters": {
-      "contrastRatio": "1:1.80 (108-120u pillars, 66-74u beams, 84-88u dense crossing diagonals)",
-      "concaveWaist": "+-4.2u cubic-bezier waist pinch",
-      "pillarCap": "-4.6 deg slanted top cap with r=4.2u micro-fillets",
-      "shoulderBevel": "8 deg sculpted three-segment rounded chamfer on 横折 turns",
-      "footModule": "+38u landing twin pillar feet on enclosed frames and GB closing fold on 己",
-      "outlineRule": "100% verbatim shared-radical reuse and boolean-unioned zero-overlap single contours"
+      "motherWeight": "~560 (Medium + 0.30 * (Bold - Medium), razor-sharp miter corners, zero rounding)",
+      "condenseX": "0.95x architectural horizontal condensation",
+      "tracking": "-22u (1000 UPM)",
+      "footFlattening": "Enclosed box twin protruding feet (由 / 相 / 箱) removed flush to horizontal bar underside",
+      "suffixGap": "0.24em (240u) clear breathing gap after mother bbox maxX",
+      "dualToneColors": {
+        "plum": "#5E5368",
+        "reverse": "#B8AEBF",
+        "monoBlack": "#000000"
+      }
     },
-    "enTypeface": "Plus Jakarta Sans Bold (700) outlined paths, -0.05em tracking (-0.045em on product suffixes)",
-    "lockupAlignment": "Capsule optical center cy = 132.5 (59.4% mark height), 0.67H for ZH / short EN, 0.64H for suffixed EN, 0.26H-0.27H clearspace"
+    "enTypeface": "Plus Jakarta Sans (SIL OFL 1.1) — Bold (700) for MiYoo / MiYoó / ToolHub; Regular (400) dual-tone for product suffixes",
+    "enParameters": {
+      "motherWeight": "Bold (700) — never ExtraBold 800",
+      "opticalKernDeltas": {
+        "i-Y": "-12u",
+        "Y-o": "-30u",
+        "o-o": "-24u"
+      },
+      "acuteSlash": "40 deg parallel-sided acute (zero rounding), Iris Primary #764FD1 (plum) / Iris Soft #B091E2 (reverse) / #000000 (mono)",
+      "suffixGap": "0.24em (240u)",
+      "dualToneColors": {
+        "plum": "#5E5368",
+        "reverse": "#B8AEBF",
+        "monoBlack": "#000000"
+      }
+    },
+    "lockupAlignment": "Optical center cy = 132.5 (59.4% mark height), 0.67H ZH / short EN / ToolHub, 0.64H suffixed EN, 0.25H vertical stack clearspace, 0.26H horizontal clearspace"
   },
   "rules": [
     "Chinese and English lockups and UI titles stand strictly independently; never mix or stack ZH + EN into a single locked mark or title.",
     "Never display personal names on public brand, website, or documentation surfaces; always speak as 米由 / MiYoo.",
-    "Every new Chinese logotype character must follow the two-layer C1 construction spec: GF 0011-2009 / GB 18030 skeleton first (e.g. hookless straight vertical in 少/妙, left-extended / right-tucked +28u nib in 女, 1:2.07 upper-to-lower counter ratio in 记-己), then the 8 C1 engraved master parameters.",
+    "Every Chinese logotype uses scripts/generate-brand-wordmarks.swift: Source Han Sans CN (~560 mother / Regular 400 dual-tone suffix), flattened enclosed-frame feet, 0.95x condensation, -22u tracking, zero rounding.",
     "Inside enclosed containers (App Icon, Avatar, Favicon), lift the graphic mark +7% of container height instead of bounding-box centering (94.15% ink mass sits in lower 70%).",
     "Curvature hierarchy: mark slightly rounded, wordmarks crisp and editorial, 3D buddy fuller and approachable.",
     "Decouple mother brand Iris Balanced (#764FD1) from product UI themes miyooTheme (#3E481D / #F0F0E0) and canvasTheme (#18181B / #F2F2F4).",
@@ -55,7 +76,11 @@
       "id": "mark-primary",
       "category": "mark",
       "locale": "neutral",
-      "scenes": ["top-nav", "collapsed-sidebar", "watermark"],
+      "scenes": [
+        "top-nav",
+        "collapsed-sidebar",
+        "watermark"
+      ],
       "titleZh": "图形母版（三层语义）",
       "titleEn": "Graphic Mark Master",
       "minHeightPx": 16,
@@ -72,11 +97,15 @@
       "id": "lockup-zh-horizontal",
       "category": "lockup-horizontal",
       "locale": "zh-CN",
-      "scenes": ["header", "presentation", "miyoo-canvas"],
+      "scenes": [
+        "header",
+        "presentation",
+        "miyoo-canvas"
+      ],
       "titleZh": "米由设计中文横排（画布工作台）",
       "titleEn": "MiYoo Canvas Chinese Horizontal (米由设计)",
       "minHeightPx": 24,
-      "aspectRatio": "934.572 / 226.387",
+      "aspectRatio": "907.930 / 226.387",
       "files": {
         "plum": "/brand/kit/logos/lockup-zh-horizontal-plum.svg",
         "reverse": "/brand/kit/logos/lockup-zh-horizontal-reverse.svg",
@@ -88,11 +117,16 @@
       "id": "lockup-zh-system",
       "category": "lockup-horizontal",
       "locale": "zh-CN",
-      "scenes": ["hero", "docs-cover", "miyoo-design", "presentation"],
+      "scenes": [
+        "hero",
+        "docs-cover",
+        "miyoo-design",
+        "presentation"
+      ],
       "titleZh": "米由设计系统中文横排",
       "titleEn": "MiYoo Design Chinese Horizontal (米由设计系统)",
       "minHeightPx": 24,
-      "aspectRatio": "1269.516 / 226.387",
+      "aspectRatio": "1210.767 / 226.387",
       "files": {
         "plum": "/brand/kit/logos/lockup-zh-system-plum.svg",
         "reverse": "/brand/kit/logos/lockup-zh-system-reverse.svg",
@@ -103,7 +137,11 @@
       "id": "lockup-zh-compact",
       "category": "lockup-horizontal",
       "locale": "zh-CN",
-      "scenes": ["mobile-header", "compact-bar", "portal-nav"],
+      "scenes": [
+        "mobile-header",
+        "compact-bar",
+        "portal-nav"
+      ],
       "titleZh": "母品牌中文紧凑横排（米由）",
       "titleEn": "Chinese Compact Lockup (米由)",
       "minHeightPx": 20,
@@ -111,17 +149,22 @@
         "plum": "/brand/kit/logos/lockup-zh-compact-plum.svg",
         "reverse": "/brand/kit/logos/lockup-zh-compact-reverse.svg",
         "mono": "/brand/kit/logos/lockup-zh-compact-mono-black.svg"
-      }
+      },
+      "aspectRatio": "576.280 / 226.387"
     },
     {
       "id": "lockup-zh-album",
       "category": "lockup-horizontal",
       "locale": "zh-CN",
-      "scenes": ["product-header", "miyoo-album", "presentation"],
+      "scenes": [
+        "product-header",
+        "miyoo-album",
+        "presentation"
+      ],
       "titleZh": "米由相册中文横排",
       "titleEn": "MiYoo Album Chinese Horizontal",
       "minHeightPx": 24,
-      "aspectRatio": "934.572 / 226.387",
+      "aspectRatio": "909.946 / 226.387",
       "files": {
         "plum": "/brand/kit/logos/lockup-zh-album-plum.svg",
         "reverse": "/brand/kit/logos/lockup-zh-album-reverse.svg",
@@ -132,11 +175,15 @@
       "id": "lockup-zh-memo",
       "category": "lockup-horizontal",
       "locale": "zh-CN",
-      "scenes": ["product-header", "miyoo-memo", "presentation"],
+      "scenes": [
+        "product-header",
+        "miyoo-memo",
+        "presentation"
+      ],
       "titleZh": "米由妙记中文横排",
       "titleEn": "MiYoo Memo Chinese Horizontal",
       "minHeightPx": 24,
-      "aspectRatio": "934.572 / 226.387",
+      "aspectRatio": "908.706 / 226.387",
       "files": {
         "plum": "/brand/kit/logos/lockup-zh-memo-plum.svg",
         "reverse": "/brand/kit/logos/lockup-zh-memo-reverse.svg",
@@ -147,11 +194,15 @@
       "id": "lockup-en-horizontal-accented",
       "category": "lockup-horizontal",
       "locale": "en",
-      "scenes": ["header", "portal-nav", "presentation"],
+      "scenes": [
+        "header",
+        "portal-nav",
+        "presentation"
+      ],
       "titleZh": "母品牌英文带声标横排（MiYoó）",
       "titleEn": "English Primary Horizontal (MiYoó)",
       "minHeightPx": 22,
-      "aspectRatio": "830.053 / 226.387",
+      "aspectRatio": "859.500 / 226.387",
       "files": {
         "plum": "/brand/kit/logos/lockup-en-horizontal-accented-plum.svg",
         "reverse": "/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg",
@@ -163,7 +214,10 @@
       "id": "lockup-en-horizontal",
       "category": "lockup-horizontal",
       "locale": "en",
-      "scenes": ["small-header", "restrained"],
+      "scenes": [
+        "small-header",
+        "restrained"
+      ],
       "titleZh": "母品牌英文无声标横排（MiYoo）",
       "titleEn": "English Plain Horizontal (MiYoo)",
       "minHeightPx": 20,
@@ -171,17 +225,22 @@
         "plum": "/brand/kit/logos/lockup-en-horizontal-plum.svg",
         "reverse": "/brand/kit/logos/lockup-en-horizontal-reverse.svg",
         "mono": "/brand/kit/logos/lockup-en-horizontal-mono-black.svg"
-      }
+      },
+      "aspectRatio": "859.500 / 226.387"
     },
     {
       "id": "lockup-en-canvas",
       "category": "lockup-horizontal",
       "locale": "en",
-      "scenes": ["product-header", "miyoo-canvas", "presentation"],
+      "scenes": [
+        "product-header",
+        "miyoo-canvas",
+        "presentation"
+      ],
       "titleZh": "米由设计英文横排（MiYoo Canvas）",
       "titleEn": "MiYoo Canvas Horizontal Lockup",
       "minHeightPx": 22,
-      "aspectRatio": "1470.930 / 226.387",
+      "aspectRatio": "1522.491 / 226.387",
       "files": {
         "plum": "/brand/kit/logos/lockup-en-canvas-plum.svg",
         "reverse": "/brand/kit/logos/lockup-en-canvas-reverse.svg",
@@ -192,11 +251,16 @@
       "id": "lockup-en-system",
       "category": "lockup-horizontal",
       "locale": "en",
-      "scenes": ["hero", "github-social", "docs-cover", "miyoo-design"],
+      "scenes": [
+        "hero",
+        "github-social",
+        "docs-cover",
+        "miyoo-design"
+      ],
       "titleZh": "设计系统英文横排（MiYoo Design）",
       "titleEn": "MiYoo Design Horizontal Lockup",
       "minHeightPx": 22,
-      "aspectRatio": "1413.174 / 247.700",
+      "aspectRatio": "1486.762 / 251.703",
       "files": {
         "plum": "/brand/kit/logos/lockup-en-system-plum.svg",
         "reverse": "/brand/kit/logos/lockup-en-system-reverse.svg",
@@ -207,11 +271,15 @@
       "id": "lockup-en-album",
       "category": "lockup-horizontal",
       "locale": "en",
-      "scenes": ["product-header", "miyoo-album", "presentation"],
+      "scenes": [
+        "product-header",
+        "miyoo-album",
+        "presentation"
+      ],
       "titleZh": "米由相册英文横排（MiYoo Album）",
       "titleEn": "MiYoo Album Horizontal Lockup",
       "minHeightPx": 22,
-      "aspectRatio": "1398.120 / 226.387",
+      "aspectRatio": "1443.965 / 226.387",
       "files": {
         "plum": "/brand/kit/logos/lockup-en-album-plum.svg",
         "reverse": "/brand/kit/logos/lockup-en-album-reverse.svg",
@@ -222,11 +290,15 @@
       "id": "lockup-en-memo",
       "category": "lockup-horizontal",
       "locale": "en",
-      "scenes": ["product-header", "miyoo-memo", "presentation"],
+      "scenes": [
+        "product-header",
+        "miyoo-memo",
+        "presentation"
+      ],
       "titleZh": "米由妙记英文横排（MiYoo Memo）",
       "titleEn": "MiYoo Memo Horizontal Lockup",
       "minHeightPx": 22,
-      "aspectRatio": "1383.620 / 226.387",
+      "aspectRatio": "1428.489 / 226.387",
       "files": {
         "plum": "/brand/kit/logos/lockup-en-memo-plum.svg",
         "reverse": "/brand/kit/logos/lockup-en-memo-reverse.svg",
@@ -237,7 +309,10 @@
       "id": "lockup-zh-vertical",
       "category": "lockup-vertical",
       "locale": "zh-CN",
-      "scenes": ["poster", "square-display"],
+      "scenes": [
+        "poster",
+        "square-display"
+      ],
       "titleZh": "中文中轴竖排",
       "titleEn": "Chinese Vertical Lockup",
       "minHeightPx": 44,
@@ -245,13 +320,17 @@
         "plum": "/brand/kit/logos/lockup-zh-vertical-plum.svg",
         "reverse": "/brand/kit/logos/lockup-zh-vertical-reverse.svg",
         "mono": "/brand/kit/logos/lockup-zh-vertical-mono-black.svg"
-      }
+      },
+      "aspectRatio": "254.428 / 409.705"
     },
     {
       "id": "lockup-en-vertical-accented",
       "category": "lockup-vertical",
       "locale": "en",
-      "scenes": ["poster", "square-display"],
+      "scenes": [
+        "poster",
+        "square-display"
+      ],
       "titleZh": "英文带声标竖排",
       "titleEn": "English Accented Vertical",
       "minHeightPx": 44,
@@ -259,13 +338,16 @@
         "plum": "/brand/kit/logos/lockup-en-vertical-accented-plum.svg",
         "reverse": "/brand/kit/logos/lockup-en-vertical-accented-reverse.svg",
         "mono": "/brand/kit/logos/lockup-en-vertical-accented-mono-black.svg"
-      }
+      },
+      "aspectRatio": "342.192 / 379.655"
     },
     {
       "id": "lockup-en-vertical",
       "category": "lockup-vertical",
       "locale": "en",
-      "scenes": ["compact-square"],
+      "scenes": [
+        "compact-square"
+      ],
       "titleZh": "英文极简竖排",
       "titleEn": "English Plain Vertical",
       "minHeightPx": 44,
@@ -273,17 +355,23 @@
         "plum": "/brand/kit/logos/lockup-en-vertical-plum.svg",
         "reverse": "/brand/kit/logos/lockup-en-vertical-reverse.svg",
         "mono": "/brand/kit/logos/lockup-en-vertical-mono-black.svg"
-      }
+      },
+      "aspectRatio": "342.192 / 372.771"
     },
     {
       "id": "wordmark-zh-full",
       "category": "wordmark",
       "locale": "zh-CN",
-      "scenes": ["footer", "credits", "text-only", "miyoo-canvas"],
+      "scenes": [
+        "footer",
+        "credits",
+        "text-only",
+        "miyoo-canvas"
+      ],
       "titleZh": "米由设计中文独立字标（画布工作台）",
       "titleEn": "MiYoo Canvas Chinese Wordmark (米由设计)",
       "minHeightPx": 16,
-      "aspectRatio": "3899.398 / 911.093",
+      "aspectRatio": "3809.215 / 954.100",
       "files": {
         "plum": "/brand/kit/logos/wordmark-zh-full-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-zh-full-reverse.svg",
@@ -295,11 +383,16 @@
       "id": "wordmark-zh-system",
       "category": "wordmark",
       "locale": "zh-CN",
-      "scenes": ["footer", "docs-cover", "miyoo-design", "text-only"],
+      "scenes": [
+        "footer",
+        "docs-cover",
+        "miyoo-design",
+        "text-only"
+      ],
       "titleZh": "米由设计系统中文独立字标",
       "titleEn": "MiYoo Design Chinese Wordmark (米由设计系统)",
       "minHeightPx": 16,
-      "aspectRatio": "5940.000 / 911.093",
+      "aspectRatio": "5664.265 / 954.100",
       "files": {
         "plum": "/brand/kit/logos/wordmark-zh-system-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-zh-system-reverse.svg",
@@ -310,7 +403,10 @@
       "id": "wordmark-zh-short",
       "category": "wordmark",
       "locale": "zh-CN",
-      "scenes": ["mobile-header", "badge"],
+      "scenes": [
+        "mobile-header",
+        "badge"
+      ],
       "titleZh": "母品牌中文简称独立字标（米由）",
       "titleEn": "Chinese Short Wordmark (米由)",
       "minHeightPx": 14,
@@ -318,17 +414,22 @@
         "plum": "/brand/kit/logos/wordmark-zh-short-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-zh-short-reverse.svg",
         "mono": "/brand/kit/logos/wordmark-zh-short-mono-black.svg"
-      }
+      },
+      "aspectRatio": "1777.665 / 954.100"
     },
     {
       "id": "wordmark-zh-album",
       "category": "wordmark",
       "locale": "zh-CN",
-      "scenes": ["footer", "miyoo-album", "text-only"],
+      "scenes": [
+        "footer",
+        "miyoo-album",
+        "text-only"
+      ],
       "titleZh": "米由相册中文独立字标",
       "titleEn": "MiYoo Album Chinese Wordmark",
       "minHeightPx": 16,
-      "aspectRatio": "3899.398 / 911.093",
+      "aspectRatio": "3821.565 / 955.400",
       "files": {
         "plum": "/brand/kit/logos/wordmark-zh-album-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-zh-album-reverse.svg",
@@ -339,11 +440,15 @@
       "id": "wordmark-zh-memo",
       "category": "wordmark",
       "locale": "zh-CN",
-      "scenes": ["footer", "miyoo-memo", "text-only"],
+      "scenes": [
+        "footer",
+        "miyoo-memo",
+        "text-only"
+      ],
       "titleZh": "米由妙记中文独立字标",
       "titleEn": "MiYoo Memo Chinese Wordmark",
       "minHeightPx": 16,
-      "aspectRatio": "3899.398 / 911.093",
+      "aspectRatio": "3813.965 / 954.100",
       "files": {
         "plum": "/brand/kit/logos/wordmark-zh-memo-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-zh-memo-reverse.svg",
@@ -354,11 +459,15 @@
       "id": "wordmark-en-studio",
       "category": "wordmark",
       "locale": "en",
-      "scenes": ["footer", "credits", "editorial"],
+      "scenes": [
+        "footer",
+        "credits",
+        "editorial"
+      ],
       "titleZh": "母品牌英文视觉主字标（MiYoó）",
       "titleEn": "English Studio Wordmark (MiYoó)",
       "minHeightPx": 15,
-      "aspectRatio": "2715 / 833",
+      "aspectRatio": "2873.000 / 850.462",
       "files": {
         "plum": "/brand/kit/logos/wordmark-en-studio-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-en-studio-reverse.svg",
@@ -370,7 +479,10 @@
       "id": "wordmark-en-plain",
       "category": "wordmark",
       "locale": "en",
-      "scenes": ["small-label", "tech-doc"],
+      "scenes": [
+        "small-label",
+        "tech-doc"
+      ],
       "titleZh": "母品牌英文无声标字标（MiYoo）",
       "titleEn": "English Plain Wordmark (MiYoo)",
       "minHeightPx": 13,
@@ -378,13 +490,18 @@
         "plum": "/brand/kit/logos/wordmark-en-plain-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-en-plain-reverse.svg",
         "mono": "/brand/kit/logos/wordmark-en-plain-mono-black.svg"
-      }
+      },
+      "aspectRatio": "2873.000 / 789.000"
     },
     {
       "id": "wordmark-en-canvas",
       "category": "wordmark",
       "locale": "en",
-      "scenes": ["footer", "miyoo-canvas", "text-only"],
+      "scenes": [
+        "footer",
+        "miyoo-canvas",
+        "text-only"
+      ],
       "titleZh": "米由设计英文独立字标（MiYoo Canvas）",
       "titleEn": "MiYoo Canvas Wordmark",
       "minHeightPx": 15,
@@ -392,13 +509,18 @@
         "plum": "/brand/kit/logos/wordmark-en-canvas-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-en-canvas-reverse.svg",
         "mono": "/brand/kit/logos/wordmark-en-canvas-mono-black.svg"
-      }
+      },
+      "aspectRatio": "6476.000 / 801.000"
     },
     {
       "id": "wordmark-en-system",
       "category": "wordmark",
       "locale": "en",
-      "scenes": ["docs-cover", "release-title", "miyoo-design"],
+      "scenes": [
+        "docs-cover",
+        "release-title",
+        "miyoo-design"
+      ],
       "titleZh": "设计系统英文独立字标（MiYoo Design）",
       "titleEn": "MiYoo Design Wordmark",
       "minHeightPx": 15,
@@ -406,13 +528,18 @@
         "plum": "/brand/kit/logos/wordmark-en-system-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-en-system-reverse.svg",
         "mono": "/brand/kit/logos/wordmark-en-system-mono-black.svg"
-      }
+      },
+      "aspectRatio": "6289.000 / 997.000"
     },
     {
       "id": "wordmark-en-album",
       "category": "wordmark",
       "locale": "en",
-      "scenes": ["footer", "miyoo-album", "text-only"],
+      "scenes": [
+        "footer",
+        "miyoo-album",
+        "text-only"
+      ],
       "titleZh": "米由相册英文独立字标（MiYoo Album）",
       "titleEn": "MiYoo Album Wordmark",
       "minHeightPx": 15,
@@ -420,13 +547,18 @@
         "plum": "/brand/kit/logos/wordmark-en-album-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-en-album-reverse.svg",
         "mono": "/brand/kit/logos/wordmark-en-album-mono-black.svg"
-      }
+      },
+      "aspectRatio": "6065.000 / 801.000"
     },
     {
       "id": "wordmark-en-memo",
       "category": "wordmark",
       "locale": "en",
-      "scenes": ["footer", "miyoo-memo", "text-only"],
+      "scenes": [
+        "footer",
+        "miyoo-memo",
+        "text-only"
+      ],
       "titleZh": "米由妙记英文独立字标（MiYoo Memo）",
       "titleEn": "MiYoo Memo Wordmark",
       "minHeightPx": 15,
@@ -434,13 +566,17 @@
         "plum": "/brand/kit/logos/wordmark-en-memo-plum.svg",
         "reverse": "/brand/kit/logos/wordmark-en-memo-reverse.svg",
         "mono": "/brand/kit/logos/wordmark-en-memo-mono-black.svg"
-      }
+      },
+      "aspectRatio": "5984.000 / 789.000"
     },
     {
       "id": "endorsement-zh-studio",
       "category": "endorsement",
       "locale": "zh-CN",
-      "scenes": ["product-footer", "attribution"],
+      "scenes": [
+        "product-footer",
+        "attribution"
+      ],
       "titleZh": "中文官方出品背书",
       "titleEn": "Chinese Studio Endorsement",
       "minHeightPx": 22,
@@ -448,13 +584,17 @@
         "plum": "/brand/kit/logos/endorsement-zh-studio-plum.svg",
         "reverse": "/brand/kit/logos/endorsement-zh-studio-reverse.svg",
         "mono": "/brand/kit/logos/endorsement-zh-studio-mono-black.svg"
-      }
+      },
+      "aspectRatio": "1189.269 / 226.387"
     },
     {
       "id": "endorsement-en-powered",
       "category": "endorsement",
       "locale": "en",
-      "scenes": ["product-footer", "open-source-badge"],
+      "scenes": [
+        "product-footer",
+        "open-source-badge"
+      ],
       "titleZh": "英文设计系统驱动背书",
       "titleEn": "Powered by MiYoo Design",
       "minHeightPx": 22,
@@ -462,24 +602,33 @@
         "plum": "/brand/kit/logos/endorsement-en-powered-plum.svg",
         "reverse": "/brand/kit/logos/endorsement-en-powered-reverse.svg",
         "mono": "/brand/kit/logos/endorsement-en-powered-mono-black.svg"
-      }
+      },
+      "aspectRatio": "2389.889 / 244.163"
     },
     {
       "id": "cobranding-guide",
       "category": "endorsement",
       "locale": "neutral",
-      "scenes": ["cobranding", "spec"],
+      "scenes": [
+        "cobranding",
+        "spec"
+      ],
       "titleZh": "外部联名并置比例标尺",
       "titleEn": "Co-branding Spacing Guide",
       "files": {
         "plum": "/brand/kit/logos/cobranding-lockup-guide.svg"
-      }
+      },
+      "aspectRatio": "919.078 / 200"
     },
     {
       "id": "motion-brand-loop",
       "category": "motion",
       "locale": "neutral",
-      "scenes": ["brand-hero", "motion", "presentation"],
+      "scenes": [
+        "brand-hero",
+        "motion",
+        "presentation"
+      ],
       "titleZh": "品牌识别全生态无缝循环影片（22.7s · 五产品直归三圆点）",
       "titleEn": "Brand Identity Ecosystem Loop Film (22.7s · 5 Products Direct Loop)",
       "aspectRatio": "16 / 9",
@@ -494,7 +643,10 @@
       "id": "motion-home-origin",
       "category": "motion",
       "locale": "neutral",
-      "scenes": ["home-showcase", "motion"],
+      "scenes": [
+        "home-showcase",
+        "motion"
+      ],
       "titleZh": "首页母品牌横竖排动态识别影片（12.0s · 纯母品牌定格）",
       "titleEn": "Homepage Mother-Brand Stacked Lockup Film (12.0s)",
       "aspectRatio": "16 / 9",
@@ -509,7 +661,10 @@
       "id": "app-icon-dark-plum",
       "category": "container",
       "locale": "neutral",
-      "scenes": ["app-icon", "pwa"],
+      "scenes": [
+        "app-icon",
+        "pwa"
+      ],
       "titleZh": "App Icon · 暗梅",
       "titleEn": "App Icon · Dark Plum",
       "opticalLift": "+7%",
@@ -522,7 +677,10 @@
       "id": "app-icon-lavender",
       "category": "container",
       "locale": "neutral",
-      "scenes": ["app-icon", "pwa"],
+      "scenes": [
+        "app-icon",
+        "pwa"
+      ],
       "titleZh": "App Icon · 柔雾鸢尾",
       "titleEn": "App Icon · Lavender",
       "opticalLift": "+7%",
@@ -535,7 +693,10 @@
       "id": "app-icon-warm-paper",
       "category": "container",
       "locale": "neutral",
-      "scenes": ["app-icon", "light-surface"],
+      "scenes": [
+        "app-icon",
+        "light-surface"
+      ],
       "titleZh": "App Icon · 暖宣纸",
       "titleEn": "App Icon · Warm Paper",
       "opticalLift": "+7%",
@@ -548,7 +709,9 @@
       "id": "avatar-dark-plum",
       "category": "container",
       "locale": "neutral",
-      "scenes": ["social-avatar"],
+      "scenes": [
+        "social-avatar"
+      ],
       "titleZh": "社交头像 · 暗梅",
       "titleEn": "Avatar · Dark Plum",
       "opticalLift": "+7%",
@@ -561,7 +724,9 @@
       "id": "avatar-lavender",
       "category": "container",
       "locale": "neutral",
-      "scenes": ["social-avatar"],
+      "scenes": [
+        "social-avatar"
+      ],
       "titleZh": "社交头像 · 柔雾鸢尾",
       "titleEn": "Avatar · Lavender",
       "opticalLift": "+7%",
@@ -574,7 +739,9 @@
       "id": "avatar-warm-paper",
       "category": "container",
       "locale": "neutral",
-      "scenes": ["social-avatar"],
+      "scenes": [
+        "social-avatar"
+      ],
       "titleZh": "社交头像 · 暖宣纸",
       "titleEn": "Avatar · Warm Paper",
       "opticalLift": "+7%",
@@ -587,7 +754,10 @@
       "id": "favicon-suite",
       "category": "favicon",
       "locale": "neutral",
-      "scenes": ["favicon", "browser-tab"],
+      "scenes": [
+        "favicon",
+        "browser-tab"
+      ],
       "titleZh": "站点 Favicon 套件",
       "titleEn": "Favicon Suite",
       "opticalLift": "+7%",
@@ -603,7 +773,10 @@
       "id": "illus-01-empty-state",
       "category": "illustration",
       "locale": "neutral",
-      "scenes": ["empty-state", "product-ui"],
+      "scenes": [
+        "empty-state",
+        "product-ui"
+      ],
       "titleZh": "空状态微插画",
       "titleEn": "Empty State Illustration",
       "files": {
@@ -615,7 +788,11 @@
       "id": "illus-02-thinking-loading",
       "category": "illustration",
       "locale": "neutral",
-      "scenes": ["loading", "thinking", "product-ui"],
+      "scenes": [
+        "loading",
+        "thinking",
+        "product-ui"
+      ],
       "titleZh": "思考加载微插画",
       "titleEn": "Thinking / Loading Illustration",
       "files": {
@@ -627,7 +804,11 @@
       "id": "illus-03-verified-passed",
       "category": "illustration",
       "locale": "neutral",
-      "scenes": ["success", "verified", "product-ui"],
+      "scenes": [
+        "success",
+        "verified",
+        "product-ui"
+      ],
       "titleZh": "校验通过微插画",
       "titleEn": "Verified / Passed Illustration",
       "files": {
@@ -639,7 +820,10 @@
       "id": "illus-04-gentle-warning",
       "category": "illustration",
       "locale": "neutral",
-      "scenes": ["warning", "product-ui"],
+      "scenes": [
+        "warning",
+        "product-ui"
+      ],
       "titleZh": "轻度提示微插画",
       "titleEn": "Gentle Warning Illustration",
       "files": {
@@ -651,7 +835,11 @@
       "id": "illus-05-release-tag",
       "category": "illustration",
       "locale": "neutral",
-      "scenes": ["release", "changelog", "product-ui"],
+      "scenes": [
+        "release",
+        "changelog",
+        "product-ui"
+      ],
       "titleZh": "版本发布微插画",
       "titleEn": "Release Tag Illustration",
       "files": {
@@ -663,7 +851,10 @@
       "id": "sg-01-bleed",
       "category": "supergraphic",
       "locale": "neutral",
-      "scenes": ["poster", "deck-cover"],
+      "scenes": [
+        "poster",
+        "deck-cover"
+      ],
       "titleZh": "SG-01 巨幅出血",
       "titleEn": "SG-01 Oversized Bleed",
       "files": {
@@ -674,7 +865,10 @@
       "id": "sg-02-anchor",
       "category": "supergraphic",
       "locale": "neutral",
-      "scenes": ["chapter-divider", "card-corner"],
+      "scenes": [
+        "chapter-divider",
+        "card-corner"
+      ],
       "titleZh": "SG-02 单枚声标",
       "titleEn": "SG-02 Single Acute Anchor",
       "files": {
@@ -685,7 +879,10 @@
       "id": "sg-03-window",
       "category": "supergraphic",
       "locale": "neutral",
-      "scenes": ["social-cover", "photo-mask"],
+      "scenes": [
+        "social-cover",
+        "photo-mask"
+      ],
       "titleZh": "SG-03 纯净双视窗",
       "titleEn": "SG-03 Twin Window Mask",
       "files": {
@@ -696,7 +893,11 @@
       "id": "buddy-3d-source",
       "category": "3d",
       "locale": "neutral",
-      "scenes": ["3d", "social", "motion"],
+      "scenes": [
+        "3d",
+        "social",
+        "motion"
+      ],
       "titleZh": "Logo Buddy 3D 源模型",
       "titleEn": "Logo Buddy 3D Source Model",
       "files": {
@@ -707,7 +908,11 @@
       "id": "collateral-posters",
       "category": "collateral",
       "locale": "neutral",
-      "scenes": ["poster", "social", "opengraph"],
+      "scenes": [
+        "poster",
+        "social",
+        "opengraph"
+      ],
       "titleZh": "传播海报、社媒套卡与 OpenGraph",
       "titleEn": "Posters, Social Cards & OpenGraph",
       "files": {
@@ -719,6 +924,82 @@
         "card02": "/brand/kit/posters/card-02-theme-decoupling.png",
         "card03": "/brand/kit/posters/card-03-ecosystem-cta.png"
       }
+    },
+    {
+      "id": "lockup-zh-toolhub",
+      "category": "lockup-horizontal",
+      "locale": "zh-CN",
+      "scenes": [
+        "product-header",
+        "miyoo-toolhub",
+        "presentation"
+      ],
+      "titleZh": "米由工具箱中文横排",
+      "titleEn": "MiYoo ToolHub Chinese Horizontal",
+      "minHeightPx": 24,
+      "files": {
+        "plum": "/brand/kit/logos/lockup-zh-toolhub-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-zh-toolhub-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-zh-toolhub-mono-black.svg"
+      },
+      "aspectRatio": "1056.170 / 226.387"
+    },
+    {
+      "id": "lockup-en-toolhub",
+      "category": "lockup-horizontal",
+      "locale": "en",
+      "scenes": [
+        "product-header",
+        "miyoo-toolhub",
+        "presentation"
+      ],
+      "titleZh": "工具箱英文横排（ToolHub）",
+      "titleEn": "ToolHub Horizontal Lockup",
+      "minHeightPx": 22,
+      "files": {
+        "plum": "/brand/kit/logos/lockup-en-toolhub-plum.svg",
+        "reverse": "/brand/kit/logos/lockup-en-toolhub-reverse.svg",
+        "mono": "/brand/kit/logos/lockup-en-toolhub-mono-black.svg"
+      },
+      "aspectRatio": "1081.700 / 226.387"
+    },
+    {
+      "id": "wordmark-zh-toolhub",
+      "category": "wordmark",
+      "locale": "zh-CN",
+      "scenes": [
+        "footer",
+        "miyoo-toolhub",
+        "text-only"
+      ],
+      "titleZh": "米由工具箱中文独立字标",
+      "titleEn": "MiYoo ToolHub Chinese Wordmark",
+      "minHeightPx": 16,
+      "files": {
+        "plum": "/brand/kit/logos/wordmark-zh-toolhub-plum.svg",
+        "reverse": "/brand/kit/logos/wordmark-zh-toolhub-reverse.svg",
+        "mono": "/brand/kit/logos/wordmark-zh-toolhub-mono-black.svg"
+      },
+      "aspectRatio": "4717.265 / 954.700"
+    },
+    {
+      "id": "wordmark-en-toolhub",
+      "category": "wordmark",
+      "locale": "en",
+      "scenes": [
+        "footer",
+        "miyoo-toolhub",
+        "text-only"
+      ],
+      "titleZh": "工具箱英文独立字标（ToolHub）",
+      "titleEn": "ToolHub Wordmark",
+      "minHeightPx": 15,
+      "files": {
+        "plum": "/brand/kit/logos/wordmark-en-toolhub-plum.svg",
+        "reverse": "/brand/kit/logos/wordmark-en-toolhub-reverse.svg",
+        "mono": "/brand/kit/logos/wordmark-en-toolhub-mono-black.svg"
+      },
+      "aspectRatio": "3984.000 / 801.000"
     }
   ]
 }
