@@ -682,22 +682,22 @@ export const DOWNLOAD_INDEX_GROUPS = [
       {
         label: 'miyoo-brand-loop-zh-light.mp4',
         href: '/brand/motion/miyoo-brand-loop-zh-light.mp4',
-        meta: '22.7s ZH Light',
+        meta: '20.8s ZH Light',
       },
       {
         label: 'miyoo-brand-loop-zh-dark.mp4',
         href: '/brand/motion/miyoo-brand-loop-zh-dark.mp4',
-        meta: '22.7s ZH Dark',
+        meta: '20.8s ZH Dark',
       },
       {
         label: 'miyoo-brand-loop-en-light.mp4',
         href: '/brand/motion/miyoo-brand-loop-en-light.mp4',
-        meta: '22.7s EN Light',
+        meta: '20.8s EN Light',
       },
       {
         label: 'miyoo-brand-loop-en-dark.mp4',
         href: '/brand/motion/miyoo-brand-loop-en-dark.mp4',
-        meta: '22.7s EN Dark',
+        meta: '20.8s EN Dark',
       },
       {
         label: 'miyoo-home-origin-zh-light.mp4',
