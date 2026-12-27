@@ -174,7 +174,7 @@ function DesktopWorksStage() {
   const [direction, setDirection] = useState(1);
   const prefersReduced = useReducedMotion();
   const {scrollToWorkIndex} = useScrollNavigator();
-  const {navigate} = useRouter();
+  const {navigate, pendingWorkTarget, clearPendingWork} = useRouter();
   const {isZh, pick} = useLocale();
 
   /** Single 0 -> 1 progress MotionValue updated on RAF without React per-frame rerenders. */
@@ -335,6 +335,24 @@ function DesktopWorksStage() {
     [rowProgress, scrollToWorkIndex],
   );
 
+  // Handle cross-route or launcher jumps targeting a specific product in #works.
+  useEffect(() => {
+    if (!pendingWorkTarget) {
+      return;
+    }
+    const targetIndex = WORKS.findIndex(
+      work => work.id === pendingWorkTarget.workId,
+    );
+    clearPendingWork();
+    if (targetIndex < 0) {
+      return;
+    }
+    const rafId = window.requestAnimationFrame(() => {
+      handleRowSelect(targetIndex);
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pendingWorkTarget, clearPendingWork, handleRowSelect]);
+
   const handleStageBlur = useCallback((event: FocusEvent<HTMLDivElement>) => {
     if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
       isFocusWithinRef.current = false;
@@ -488,8 +506,26 @@ function DesktopWorksStage() {
 
 function MobileWorksStage() {
   const prefersReduced = useReducedMotion();
-  const {navigate} = useRouter();
+  const {scrollToWorkIndex} = useScrollNavigator();
+  const {navigate, pendingWorkTarget, clearPendingWork} = useRouter();
   const {isZh, pick} = useLocale();
+
+  useEffect(() => {
+    if (!pendingWorkTarget) {
+      return;
+    }
+    const targetIndex = WORKS.findIndex(
+      work => work.id === pendingWorkTarget.workId,
+    );
+    clearPendingWork();
+    if (targetIndex < 0) {
+      return;
+    }
+    const rafId = window.requestAnimationFrame(() => {
+      scrollToWorkIndex(targetIndex);
+    });
+    return () => window.cancelAnimationFrame(rafId);
+  }, [pendingWorkTarget, clearPendingWork, scrollToWorkIndex]);
 
   return (
     <section
