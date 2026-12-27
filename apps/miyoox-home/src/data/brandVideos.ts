@@ -29,12 +29,12 @@ export const BRAND_VIDEO_SLOTS: Record<
     kineticScene: 'home',
     aspectRatio: '16 / 9',
     title: {
-      'zh-CN': '米由品牌起源与识别',
-      en: 'MiYoo Geometric Origin',
+      'zh-CN': '米由母品牌起源与横竖排动态识别',
+      en: 'MiYoo Origin & Stacked Lockup Motion',
     },
     subtitle: {
-      'zh-CN': '从三点母题、+7% 光学上提到定制雕版字标的几何推演',
-      en: 'From 3-dot motif and +7% optical lift to bespoke logotype geometry',
+      'zh-CN': '从三点母题、+7% 光学微提到「米由」横排向竖排组合的几何转场',
+      en: 'From 3-dot motif and +7% optical lift to horizontal-to-vertical MiYoo lockup',
     },
     statusLabel: {
       'zh-CN': '品牌动态识别',

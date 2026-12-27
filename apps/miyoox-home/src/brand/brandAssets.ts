@@ -711,22 +711,22 @@ export const DOWNLOAD_INDEX_GROUPS = [
       {
         label: 'miyoo-home-origin-zh-light.mp4',
         href: '/brand/motion/miyoo-home-origin-zh-light.mp4',
-        meta: '10.8s ZH Light',
+        meta: '12.0s ZH Light',
       },
       {
         label: 'miyoo-home-origin-zh-dark.mp4',
         href: '/brand/motion/miyoo-home-origin-zh-dark.mp4',
-        meta: '10.8s ZH Dark',
+        meta: '12.0s ZH Dark',
       },
       {
         label: 'miyoo-home-origin-en-light.mp4',
         href: '/brand/motion/miyoo-home-origin-en-light.mp4',
-        meta: '10.8s EN Light',
+        meta: '12.0s EN Light',
       },
       {
         label: 'miyoo-home-origin-en-dark.mp4',
         href: '/brand/motion/miyoo-home-origin-en-dark.mp4',
-        meta: '10.8s EN Dark',
+        meta: '12.0s EN Dark',
       },
     ],
   },

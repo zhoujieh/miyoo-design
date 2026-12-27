@@ -5,7 +5,7 @@
 ## 一、 视觉与运动引擎铁律
 
 1. **纯正 2D 正交几何与墨下辅助线（Under-Ink Blueprint）**：固定正中正交机位，零 3D 挤压、零投影、零粒子光效；`1:1` 微网格、灰梅几何构造底稿、左侧极简视轴 `+7%` 光学微提锚点及浅鸢尾净空色带均严格置于墨色图形与字标底层，交代完设计秩序后干净消隐，绝不横穿污染前景笔画。
-2. **定制字标 100% 同源矢量**：中文全程采用按《通用规范汉字表》骨架与 C1 雕版骨力人文体母尺精雕的纯三次贝塞尔轮廓（`米由` → `米由设计系统` → `米由设计` → `米由相册` → `米由妙记` → 直归三点闭环）；英文全程采用 `Plus Jakarta Sans Bold` 纯轮廓（`MiYoo` → `MiYoo Design System` → `MiYoo Canvas` → `MiYoo Album` → `MiYoo Memo` → 直归三点闭环，首页定格 `米由设计系统 ↔ MiYoo Design System` 与官网首位严格 1:1 对齐），中英文严格独立切换、绝不混排。
+2. **定制字标 100% 同源矢量**：中文全程采用按《通用规范汉字表》骨架与 C1 雕版骨力人文体母尺精雕的纯三次贝塞尔轮廓（`/brand` 品牌中心：`米由` → `米由设计系统` → `米由设计` → `米由相册` → `米由妙记` → 直归三点闭环；`/` 首页仅呈现纯母品牌 `米由` 横排 → 竖排组合定格）；英文全程采用 `Plus Jakarta Sans Bold` 纯轮廓（`/brand`：`MiYoo` → `MiYoo Design System` → `MiYoo Canvas` → `MiYoo Album` → `MiYoo Memo` → 直归三点闭环；`/` 首页仅呈现纯母品牌 `MiYoo` 横排 → 竖排组合定格，严格对齐官方竖排母版 `lockup-en-vertical-plum.svg` 比例与垂直净空），中英文严格独立切换、绝不混排。
 3. **Motion 临界阻尼弹簧与 $C^1$ 连续切换**：多产品后缀采用解耦进退场生命周期——退场沿 `-60u` 向上渐隐（`1 - smoothStep01` 零斜率突变无卡帧），进场延迟 `0.17s` 自 `+58u` 以临界阻尼弹簧（`w = 7.6`）配合纵向光学对焦微模糊丝滑落位；收尾从右向左逐字重力收拢，图形双视窗捏合分裂回三枚水平起始圆点，首尾帧 `0.00px` 严丝合缝闭环。
 4. **双主题零色差适配**：
    - **浅色画廊展台**：舞台底色 `#EFEAE2`（置于官网 `#F7F3EE` 暖宣纸页面上形成克制色阶），主墨色 `#302833`，焦点鸢尾紫 `#764FD1`。
@@ -21,9 +21,9 @@
 | **场景 1 · `/brand` 品牌中心首屏** | 中文 · 深色 (`#18141F`) | `miyoo-brand-loop-zh-dark.mp4`   | `20.8s` · 自动静音无限无缝循环                                                                            |
 | **场景 1 · `/brand` 品牌中心首屏** | 英文 · 浅色 (`#EFEAE2`) | `miyoo-brand-loop-en-light.mp4`  | `20.8s` · 自动静音无限无缝循环（3 Dots → Mark → MiYoo → Design System/Canvas/Album/Memo → Loop）          |
 | **场景 1 · `/brand` 品牌中心首屏** | 英文 · 深色 (`#18141F`) | `miyoo-brand-loop-en-dark.mp4`   | `20.8s` · 自动静音无限无缝循环                                                                            |
-| **场景 2 · `/` 首页品牌核心展区**  | 中文 · 浅色 (`#EFEAE2`) | `miyoo-home-origin-zh-light.mp4` | `10.8s` · 滚入视口单次播放并定格（三点 → `+7%` 光学微提 → 米由 → 米由设计系统定格）                       |
-| **场景 2 · `/` 首页品牌核心展区**  | 中文 · 深色 (`#18141F`) | `miyoo-home-origin-zh-dark.mp4`  | `10.8s` · 滚入视口单次播放并定格                                                                          |
-| **场景 2 · `/` 首页品牌核心展区**  | 英文 · 浅色 (`#EFEAE2`) | `miyoo-home-origin-en-light.mp4` | `10.8s` · 滚入视口单次播放并定格（3 Dots → Mark → MiYoo → MiYoo Design System Hold）                      |
-| **场景 2 · `/` 首页品牌核心展区**  | 英文 · 深色 (`#18141F`) | `miyoo-home-origin-en-dark.mp4`  | `10.8s` · 滚入视口单次播放并定格                                                                          |
+| **场景 2 · `/` 首页品牌核心展区**  | 中文 · 浅色 (`#EFEAE2`) | `miyoo-home-origin-zh-light.mp4` | `12.0s` · 滚入视口单次播放并定格（三点 → `+7%` 光学微提 → 横排「米由」→ 上下排版「米由」定格）            |
+| **场景 2 · `/` 首页品牌核心展区**  | 中文 · 深色 (`#18141F`) | `miyoo-home-origin-zh-dark.mp4`  | `12.0s` · 滚入视口单次播放并定格                                                                          |
+| **场景 2 · `/` 首页品牌核心展区**  | 英文 · 浅色 (`#EFEAE2`) | `miyoo-home-origin-en-light.mp4` | `12.0s` · 滚入视口单次播放并定格（3 Dots → Mark → Horizontal MiYoo → Stacked MiYoo Hold）                 |
+| **场景 2 · `/` 首页品牌核心展区**  | 英文 · 深色 (`#18141F`) | `miyoo-home-origin-en-dark.mp4`  | `12.0s` · 滚入视口单次播放并定格                                                                          |
 
 离线交互验收舞台与分镜总览图同步归档于 `../logos/previews/brand-kinetic-identity-spec.html`（及 `-sheet.png`）。

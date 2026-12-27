@@ -3444,6 +3444,14 @@ button,
   .brand-video-subtitle {
     display: none;
   }
+
+  .brand-video-controls {
+    right: 10px;
+    bottom: 10px;
+    gap: 4px;
+    transform: scale(0.82);
+    transform-origin: right bottom;
+  }
 }
 
 /* ==========================================================================
