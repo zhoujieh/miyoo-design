@@ -516,9 +516,9 @@ export function BrandKineticStage({
           // Pure mother brand: 3-dot/mark -> Horizontal Lockup -> Vertical Stacked Lockup
           const sB = zhMode ? 1.04 : 0.88;
           const cxB = zhMode ? 297.46 : 402.91;
-          const sV = 0.98;
-          const cxV = 115.4;
-          const cyV = zhMode ? 203.53 : 204.26;
+          const sV = zhMode ? 1.04 : 1.08;
+          const cxV = 115.399;
+          const cyV = zhMode ? 201.03 : 179.52;
 
           const s = lerp(lerp(sA, sB, uRoot), sV, uStack);
           const cx = lerp(lerp(cxA, cxB, uRoot), cxV, uStack);
@@ -557,28 +557,30 @@ export function BrandKineticStage({
           return;
         }
         const u = clamp01(uRaw);
-        const ux = cubicBezier(u, 0.52, 0.0, 0.22, 1.0);
-        const uy = cubicBezier(u, 0.22, 0.0, 0.14, 1.0);
+        const ux = cubicBezier(u, 0.44, 0.0, 0.2, 1.0);
+        const uy = cubicBezier(u, 0.2, 0.0, 0.14, 1.0);
         const us = easeSilk(u);
         const arc = Math.sin(u * Math.PI);
 
-        // Official vertical master alignment:
-        // ZH (米由): gap 58.0u (0.261H), scale 0.82 (0.552H), centered x=115.40
-        // EN (MiYoo): gap 57.84u (0.260H), scale 0.8594 (0.559H), exact match to lockup-en-vertical-plum.svg
-        const zhCx = lerp(441.0, 115.4, ux);
-        const zhCy = lerp(133.92, 343.72, uy) + arc * 74;
-        const zhSc = lerp(1.0, 0.82, us);
+        // Exact path-extreme centered vertical lockup proportions:
+        // MARK: x=[2.00,228.80] w=226.80 cx=115.399 y=[2.00,224.39] h=222.39
+        // Gap:  56.0u (0.252H) -> wmTopY = 280.39
+        // ZH (米由):  scale 0.80  -> w=243.07 (1.072x markW), h=119.67, cy=340.23
+        // EN (MiYoo): scale 0.53  -> w=274.11 (1.209x markW), h=76.65,  cy=318.72
+        const zhCx = lerp(441.003, 115.399, ux);
+        const zhCy = lerp(133.91, 340.225, uy) + arc * 86;
+        const zhSc = lerp(1.0, 0.8, us);
         zhWrap.setAttribute(
           'transform',
-          `translate(${(zhCx - 441.0 * zhSc).toFixed(2)}, ${(zhCy - 133.92 * zhSc).toFixed(2)}) scale(${zhSc.toFixed(4)})`,
+          `translate(${(zhCx - 441.003 * zhSc).toFixed(3)}, ${(zhCy - 133.91 * zhSc).toFixed(3)}) scale(${zhSc.toFixed(4)})`,
         );
 
-        const enCx = lerp(545.22, 115.4, ux);
-        const enCy = lerp(133.65, 344.37, uy) + arc * 92;
-        const enSc = lerp(1.0, 0.8594, us);
+        const enCx = lerp(545.217, 115.399, ux);
+        const enCy = lerp(133.647, 318.715, uy) + arc * 96;
+        const enSc = lerp(1.0, 0.53, us);
         enWrap.setAttribute(
           'transform',
-          `translate(${(enCx - 545.22 * enSc).toFixed(2)}, ${(enCy - 133.65 * enSc).toFixed(2)}) scale(${enSc.toFixed(4)})`,
+          `translate(${(enCx - 545.217 * enSc).toFixed(3)}, ${(enCy - 133.647 * enSc).toFixed(3)}) scale(${enSc.toFixed(4)})`,
         );
       };
 
@@ -914,7 +916,7 @@ export function BrandKineticStage({
       const uFullCamera = isBrand
         ? seg(t, tFullSlide0, tFullSlide0 + 1.06, easeSilk) * (1 - uResetCamera)
         : 0;
-      const uStackRaw = isBrand ? 0 : clamp01((t - 7.62) / 1.32);
+      const uStackRaw = isBrand ? 0 : clamp01((t - 7.32) / 1.3);
       const uStackCamera = isBrand ? 0 : easeSilk(uStackRaw);
 
       applyCameraFraming(uRootCamera, uFullCamera, rA, uStackCamera);
@@ -1286,7 +1288,7 @@ export function BrandKineticStage({
         seg(t, tRootSlide0 + 0.1, tRootSlide0 + 0.62, easeOutSoft) *
         (isBrand
           ? 1 - seg(t, 17.88, 18.55, easeSilk)
-          : 1 - seg(t, 7.35, 7.9, easeSilk));
+          : 1 - seg(t, 7.05, 7.48, easeSilk));
       const specDrawX2 = lerp(228.5, specTargetEndX, uSpecDraw);
 
       els.specTopHair.setAttribute('x2', specDrawX2.toFixed(1));
@@ -1301,7 +1303,7 @@ export function BrandKineticStage({
         seg(t, tRootSlide0 + 0.18, tRootSlide0 + 0.68, motionSpring) *
         (isBrand
           ? 1 - seg(t, 17.85, 18.5, easeSilk)
-          : 1 - seg(t, 7.32, 7.86, easeSilk));
+          : 1 - seg(t, 7.02, 7.45, easeSilk));
       els.specClearBand.setAttribute(
         'width',
         (59.5 * clamp01(uBandOpen)).toFixed(1),
@@ -1311,7 +1313,7 @@ export function BrandKineticStage({
         ? seg(t, tRootSlide0 + 0.1, tRootSlide0 + 0.5, easeOutSoft) *
           (1 - seg(t, 17.9, 18.6, easeSilk))
         : seg(t, tRootSlide0 + 0.1, tRootSlide0 + 0.5, easeOutSoft) *
-          (1 - seg(t, 7.38, 7.92, easeSilk));
+          (1 - seg(t, 7.08, 7.5, easeSilk));
       els.specUnderlay.setAttribute('opacity', clamp01(specVis).toFixed(3));
 
       const selPulse = isBrand
@@ -1337,98 +1339,105 @@ export function BrandKineticStage({
         els.specSelectionHighlight.setAttribute('opacity', '0');
       }
 
-      // Under-Ink Vertical-Stack Drafting Layer (home Act 3 & Act 4 retract)
+      // Under-Ink Vertical-Stack Drafting Layer (home Act 3; fully retracted before t=10.5s)
       if (!isBrand) {
-        const uStackOut = seg(t, 10.25, 10.95, easeSilk);
-        const stackVis = seg(t, 7.48, 7.72, easeOutSoft) * (1 - uStackOut);
+        const uStackOut = seg(t, 9.75, 10.42, easeSilk);
+        const stackVis = seg(t, 7.55, 7.8, easeOutSoft) * (1 - uStackOut);
         els.stackSpecUnderlay.setAttribute(
           'opacity',
           clamp01(stackVis).toFixed(3),
         );
 
         if (stackVis > 0.002) {
-          const halfSpan = zhMode ? 140 : 238;
-          const wmTopY = zhMode ? 282.39 : 282.22;
-          const wmBotY = zhMode ? 405.05 : 406.51;
-          const gapMidY = (224.39 + wmTopY) / 2;
+          const halfSpan = zhMode ? 121.5 : 137.1;
+          const wmBotY = zhMode ? 400.06 : 357.04;
+          const gapMidY = 252.39;
+          const bandHalfH = 8; // slim 16u horizontal ribbon, never a chunky block
+          const bandTopY = gapMidY - bandHalfH;
+          const bandBotY = gapMidY + bandHalfH;
+          const dotBotY = wmBotY + 38;
 
-          // 1) Centered vertical symmetry axis draws top-to-bottom
+          // 1) Broken vertical symmetry axis segments (never crossing mark or wordmark strokes)
           const uAxis =
-            seg(t, 7.52, 8.18, easeOutSoft) *
-            (1 - seg(t, 10.3, 10.95, easeSilk));
-          els.stackAxisLine.setAttribute(
-            'stroke-dashoffset',
-            ((1 - clamp01(uAxis)) * 100).toFixed(1),
-          );
+            seg(t, 7.65, 8.25, easeOutSoft) *
+            (1 - seg(t, 9.8, 10.42, easeSilk));
+          const axisOffset = ((1 - clamp01(uAxis)) * 100).toFixed(1);
+          els.stackAxisTop.setAttribute('stroke-dashoffset', axisOffset);
+          els.stackAxisGap.setAttribute('stroke-dashoffset', axisOffset);
+          els.stackAxisBot.setAttribute('y1', (wmBotY + 14).toFixed(2));
+          els.stackAxisBot.setAttribute('y2', dotBotY.toFixed(2));
+          els.stackAxisBot.setAttribute('stroke-dashoffset', axisOffset);
+
           const uAxisDots =
-            seg(t, 7.55, 7.9, motionSpring) *
-            (1 - seg(t, 10.25, 10.72, easeSilk));
+            seg(t, 7.7, 8.05, motionSpring) *
+            (1 - seg(t, 9.75, 10.22, easeSilk));
           els.stackAxisDotTop.setAttribute(
             'opacity',
             clamp01(uAxisDots).toFixed(3),
           );
+          els.stackAxisDotBot.setAttribute('cy', dotBotY.toFixed(2));
           els.stackAxisDotBot.setAttribute(
             'opacity',
             clamp01(uAxisDots).toFixed(3),
           );
 
-          // 2) Horizontal clearance band springs open outward from x=115.40
+          // 2) Slim horizontal clearance ribbon matching exact wordmark width
           const uBand =
-            seg(t, 8.26, 8.92, motionSpring) *
-            (1 - seg(t, 10.25, 10.85, easeSilk));
+            seg(t, 8.2, 8.78, motionSpring) *
+            (1 - seg(t, 9.75, 10.32, easeSilk));
           const spanNow = halfSpan * clamp01(uBand);
-          const bandX1 = 115.4 - spanNow;
-          const bandX2 = 115.4 + spanNow;
+          const bandX1 = 115.399 - spanNow;
+          const bandX2 = 115.399 + spanNow;
 
-          els.stackClearBand.setAttribute('x', bandX1.toFixed(1));
-          els.stackClearBand.setAttribute('width', (spanNow * 2).toFixed(1));
-          els.stackClearBand.setAttribute(
-            'height',
-            (wmTopY - 224.39).toFixed(2),
-          );
+          els.stackClearBand.setAttribute('x', bandX1.toFixed(2));
+          els.stackClearBand.setAttribute('y', bandTopY.toFixed(2));
+          els.stackClearBand.setAttribute('width', (spanNow * 2).toFixed(2));
+          els.stackClearBand.setAttribute('height', (bandHalfH * 2).toFixed(2));
 
-          els.stackGapTopHair.setAttribute('x1', bandX1.toFixed(1));
-          els.stackGapTopHair.setAttribute('x2', bandX2.toFixed(1));
-          els.stackGapBotHair.setAttribute('y1', wmTopY.toFixed(2));
-          els.stackGapBotHair.setAttribute('y2', wmTopY.toFixed(2));
-          els.stackGapBotHair.setAttribute('x1', bandX1.toFixed(1));
-          els.stackGapBotHair.setAttribute('x2', bandX2.toFixed(1));
+          els.stackGapTopHair.setAttribute('x1', bandX1.toFixed(2));
+          els.stackGapTopHair.setAttribute('x2', bandX2.toFixed(2));
+          els.stackGapTopHair.setAttribute('y1', bandTopY.toFixed(2));
+          els.stackGapTopHair.setAttribute('y2', bandTopY.toFixed(2));
+          els.stackGapBotHair.setAttribute('x1', bandX1.toFixed(2));
+          els.stackGapBotHair.setAttribute('x2', bandX2.toFixed(2));
+          els.stackGapBotHair.setAttribute('y1', bandBotY.toFixed(2));
+          els.stackGapBotHair.setAttribute('y2', bandBotY.toFixed(2));
 
-          // 3) Left & right micro crosshair anchors (+) at clearance midpoint
+          // 3) Left & right micro crosshair anchors (+) cleanly outside ribbon ends
           const uCross =
-            seg(t, 8.55, 8.98, motionSpring) *
-            (1 - seg(t, 10.22, 10.68, easeSilk));
+            seg(t, 8.45, 8.85, motionSpring) *
+            (1 - seg(t, 9.72, 10.2, easeSilk));
           els.stackCrossL.setAttribute(
             'transform',
-            `translate(${(115.4 - halfSpan).toFixed(1)}, ${gapMidY.toFixed(1)})`,
+            `translate(${(115.399 - halfSpan - 12).toFixed(2)}, ${gapMidY.toFixed(2)})`,
           );
           els.stackCrossR.setAttribute(
             'transform',
-            `translate(${(115.4 + halfSpan).toFixed(1)}, ${gapMidY.toFixed(1)})`,
+            `translate(${(115.399 + halfSpan + 12).toFixed(2)}, ${gapMidY.toFixed(2)})`,
           );
           els.stackCrossL.setAttribute('opacity', clamp01(uCross).toFixed(3));
           els.stackCrossR.setAttribute('opacity', clamp01(uCross).toFixed(3));
 
-          // 4) Bottom wordmark registration hairline & vertical end ticks
-          const wmHalf = zhMode ? 126 : 223;
+          // 4) Bottom wordmark baseline hairline (strictly below baseline) & vertical end ticks
+          const baseRuleY = wmBotY + 5;
           const uWmHair =
-            seg(t, 8.62, 9.15, easeOutSoft) *
-            (1 - seg(t, 10.28, 10.88, easeSilk));
-          const wmSpanNow = wmHalf * clamp01(uWmHair);
-          const wx1 = 115.4 - wmSpanNow;
-          const wx2 = 115.4 + wmSpanNow;
-          els.stackWmBotHair.setAttribute('x1', wx1.toFixed(1));
-          els.stackWmBotHair.setAttribute('x2', wx2.toFixed(1));
-          els.stackWmBotHair.setAttribute('y1', wmBotY.toFixed(2));
-          els.stackWmBotHair.setAttribute('y2', wmBotY.toFixed(2));
-          els.stackWmTickL.setAttribute('x1', wx1.toFixed(1));
-          els.stackWmTickL.setAttribute('x2', wx1.toFixed(1));
-          els.stackWmTickL.setAttribute('y1', (wmBotY - 5).toFixed(2));
-          els.stackWmTickL.setAttribute('y2', (wmBotY + 5).toFixed(2));
-          els.stackWmTickR.setAttribute('x1', wx2.toFixed(1));
-          els.stackWmTickR.setAttribute('x2', wx2.toFixed(1));
-          els.stackWmTickR.setAttribute('y1', (wmBotY - 5).toFixed(2));
-          els.stackWmTickR.setAttribute('y2', (wmBotY + 5).toFixed(2));
+            seg(t, 8.35, 8.85, easeOutSoft) *
+            (1 - seg(t, 9.78, 10.35, easeSilk));
+          const wmSpanNow = halfSpan * clamp01(uWmHair);
+          const wx1 = 115.399 - wmSpanNow;
+          const wx2 = 115.399 + wmSpanNow;
+          els.stackWmBotHair.setAttribute('x1', wx1.toFixed(2));
+          els.stackWmBotHair.setAttribute('x2', wx2.toFixed(2));
+          els.stackWmBotHair.setAttribute('y1', baseRuleY.toFixed(2));
+          els.stackWmBotHair.setAttribute('y2', baseRuleY.toFixed(2));
+          els.stackWmTickL.setAttribute('x1', wx1.toFixed(2));
+          els.stackWmTickL.setAttribute('x2', wx1.toFixed(2));
+          els.stackWmTickL.setAttribute('y1', (baseRuleY - 4.5).toFixed(2));
+          els.stackWmTickL.setAttribute('y2', (baseRuleY + 4.5).toFixed(2));
+          els.stackWmTickR.setAttribute('x1', wx2.toFixed(2));
+          els.stackWmTickR.setAttribute('x2', wx2.toFixed(2));
+          els.stackWmTickR.setAttribute('y1', (baseRuleY - 4.5).toFixed(2));
+          els.stackWmTickR.setAttribute('y2', (baseRuleY + 4.5).toFixed(2));
           els.stackWmBotWrap.setAttribute(
             'opacity',
             clamp01(uWmHair > 0.01 ? 1 : 0).toFixed(3),
@@ -2072,14 +2081,40 @@ export function BrandKineticStage({
             />
           </g>
 
-          {/* Under-Ink Layer D: Vertical Symmetry Axis & Stack Clearance Band (home Act 3) */}
+          {/* Under-Ink Layer D: Broken Vertical Axis & Slim Clearance Ribbon (home Act 3) */}
           <g data-k="stackSpecUnderlay" opacity="0">
             <line
-              data-k="stackAxisLine"
-              x1="115.4"
-              y1="-28"
-              x2="115.4"
-              y2="436"
+              data-k="stackAxisTop"
+              x1="115.399"
+              y1="-34"
+              x2="115.399"
+              y2="-10"
+              stroke="var(--kinetic-spec-line)"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+              pathLength={100}
+              strokeDasharray="100"
+              strokeDashoffset="100"
+            />
+            <line
+              data-k="stackAxisGap"
+              x1="115.399"
+              y1="230"
+              x2="115.399"
+              y2="274"
+              stroke="var(--kinetic-spec-line)"
+              strokeWidth="1"
+              vectorEffect="non-scaling-stroke"
+              pathLength={100}
+              strokeDasharray="100"
+              strokeDashoffset="100"
+            />
+            <line
+              data-k="stackAxisBot"
+              x1="115.399"
+              y1="414"
+              x2="115.399"
+              y2="438"
               stroke="var(--kinetic-spec-line)"
               strokeWidth="1"
               vectorEffect="non-scaling-stroke"
@@ -2089,44 +2124,44 @@ export function BrandKineticStage({
             />
             <circle
               data-k="stackAxisDotTop"
-              cx="115.4"
-              cy="-28"
+              cx="115.399"
+              cy="-34"
               r="2.6"
               fill="var(--kinetic-iris)"
               opacity="0"
             />
             <circle
               data-k="stackAxisDotBot"
-              cx="115.4"
-              cy="436"
+              cx="115.399"
+              cy="438"
               r="2.6"
               fill="var(--kinetic-iris)"
               opacity="0"
             />
             <rect
               data-k="stackClearBand"
-              x="115.4"
-              y="224.39"
+              x="115.399"
+              y="244.39"
               width="0"
-              height="58"
+              height="16"
               fill="var(--kinetic-pastel-band)"
             />
             <line
               data-k="stackGapTopHair"
-              x1="115.4"
-              y1="224.39"
-              x2="115.4"
-              y2="224.39"
+              x1="115.399"
+              y1="244.39"
+              x2="115.399"
+              y2="244.39"
               stroke="var(--kinetic-spec-line)"
               strokeWidth="1"
               vectorEffect="non-scaling-stroke"
             />
             <line
               data-k="stackGapBotHair"
-              x1="115.4"
-              y1="282.39"
-              x2="115.4"
-              y2="282.39"
+              x1="115.399"
+              y1="260.39"
+              x2="115.399"
+              y2="260.39"
               stroke="var(--kinetic-spec-line)"
               strokeWidth="1"
               vectorEffect="non-scaling-stroke"
@@ -2138,7 +2173,7 @@ export function BrandKineticStage({
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
               opacity="0">
-              <path d="M-6,0 L6,0 M0,-6 L0,6" />
+              <path d="M-5,0 L5,0 M0,-5 L0,5" />
             </g>
             <g
               data-k="stackCrossR"
@@ -2147,35 +2182,35 @@ export function BrandKineticStage({
               strokeLinecap="round"
               vectorEffect="non-scaling-stroke"
               opacity="0">
-              <path d="M-6,0 L6,0 M0,-6 L0,6" />
+              <path d="M-5,0 L5,0 M0,-5 L0,5" />
             </g>
             <g data-k="stackWmBotWrap" opacity="0">
               <line
                 data-k="stackWmBotHair"
-                x1="115.4"
-                y1="405.05"
-                x2="115.4"
-                y2="405.05"
+                x1="115.399"
+                y1="405.06"
+                x2="115.399"
+                y2="405.06"
                 stroke="var(--kinetic-spec-line)"
                 strokeWidth="1"
                 vectorEffect="non-scaling-stroke"
               />
               <line
                 data-k="stackWmTickL"
-                x1="115.4"
-                y1="400.05"
-                x2="115.4"
-                y2="410.05"
+                x1="115.399"
+                y1="400.56"
+                x2="115.399"
+                y2="409.56"
                 stroke="var(--kinetic-iris)"
                 strokeWidth="1.2"
                 vectorEffect="non-scaling-stroke"
               />
               <line
                 data-k="stackWmTickR"
-                x1="115.4"
-                y1="400.05"
-                x2="115.4"
-                y2="410.05"
+                x1="115.399"
+                y1="400.56"
+                x2="115.399"
+                y2="409.56"
                 stroke="var(--kinetic-iris)"
                 strokeWidth="1.2"
                 vectorEffect="non-scaling-stroke"
