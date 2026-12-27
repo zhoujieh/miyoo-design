@@ -117,5 +117,32 @@ export const portalTheme = defineTheme({
         },
       },
     },
+    slider: {
+      base: {
+        '--color-accent': 'light-dark(#764FD1, #B091E2)',
+        '--color-on-accent': 'light-dark(#FAF8F5, #14101B)',
+        '--color-track':
+          'light-dark(rgba(34, 28, 38, 0.16), rgba(247, 243, 238, 0.2))',
+      },
+    },
+    switch: {
+      base: {
+        '--color-accent': 'light-dark(#764FD1, #B091E2)',
+        '--color-background-gray':
+          'light-dark(rgba(34, 28, 38, 0.18), rgba(247, 243, 238, 0.22))',
+        '--color-tint-hover': 'light-dark(#FFFFFF, #FFFFFF)',
+      },
+      checked: {
+        backgroundColor: 'light-dark(#764FD1, #B091E2)',
+      },
+    },
+    'switch-thumb': {
+      base: {
+        backgroundColor: '#FAF8F5',
+      },
+      checked: {
+        backgroundColor: 'light-dark(#FFFFFF, #14101B)',
+      },
+    },
   },
 });

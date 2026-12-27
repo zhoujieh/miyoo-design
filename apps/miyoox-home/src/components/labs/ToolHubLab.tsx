@@ -1,13 +1,13 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 import {Button} from '@astryxdesign/core/Button';
+import {Switch} from '@astryxdesign/core/Switch';
 import {Theme} from '@astryxdesign/core/theme';
 import {
   AnimatedNumber,
   FluidContent,
   MorphStatusLabel,
   SharedIndicator,
-  motion,
   springMorph,
   springSnappy,
 } from '@zhoujieh/miyoo-design/motion';
@@ -479,22 +479,17 @@ export function ToolHubLab() {
                               {pick(plugin.meta)}
                             </span>
                           </div>
-                          <button
-                            type="button"
-                            role="switch"
-                            aria-checked={enabled}
-                            aria-label={pick(plugin.name)}
-                            data-checked={enabled}
-                            className="toolhub-switch"
-                            onClick={() => togglePlugin(plugin.id)}>
-                            <motion.span
-                              className="toolhub-switch-thumb"
-                              initial={false}
-                              animate={{x: enabled ? 14 : 0}}
-                              whileTap={{scale: 0.9}}
-                              transition={springSnappy}
-                            />
-                          </button>
+                          <div className="toolhub-plugin-switch">
+                            <Theme theme={portalTheme} mode="dark">
+                              <Switch
+                                label={pick(plugin.name)}
+                                isLabelHidden
+                                size="sm"
+                                value={enabled}
+                                onChange={() => togglePlugin(plugin.id)}
+                              />
+                            </Theme>
+                          </div>
                         </div>
                       );
                     })}

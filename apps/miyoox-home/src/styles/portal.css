@@ -3273,44 +3273,10 @@ button,
   text-overflow: ellipsis;
 }
 
-.toolhub-switch {
-  position: relative;
+.toolhub-plugin-switch {
   flex-shrink: 0;
-  width: 34px;
-  height: 20px;
-  padding: 2px;
-  border: none;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.16);
   display: flex;
   align-items: center;
-  cursor: pointer;
-  transition: background-color 180ms ease;
-}
-
-.toolhub-switch:hover {
-  background-color: rgba(255, 255, 255, 0.24);
-}
-
-.toolhub-switch[data-checked='true'] {
-  background-color: var(--iris);
-}
-
-.toolhub-switch[data-checked='true']:hover {
-  background-color: #be9fec;
-}
-
-.toolhub-switch:focus-visible {
-  outline: 2px solid var(--iris);
-  outline-offset: 2px;
-}
-
-.toolhub-switch-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 999px;
-  background-color: var(--ink-primary);
-  display: block;
 }
 
 .toolhub-footer {

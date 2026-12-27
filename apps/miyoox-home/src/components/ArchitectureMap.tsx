@@ -67,8 +67,7 @@ export function ArchitectureMap() {
   const archRef = useRef<HTMLElement>(null);
   const [view, setView] = useState<ArchitectureView>('sites');
   const [scrollNodeId, setScrollNodeId] = useState<SiteNodeId>('miyoox-home');
-  const [hoveredId, setHoveredId] = useState<SiteNodeId | null>(null);
-  const [pinnedId, setPinnedId] = useState<SiteNodeId | null>(null);
+  const [selectedNodeId, setSelectedNodeId] = useState<SiteNodeId | null>(null);
   const [isCompact, setIsCompact] = useState<boolean>(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(max-width: 1023px)').matches
@@ -102,7 +101,7 @@ export function ArchitectureMap() {
   const graphParallaxY = useTransform(smoothProgress, [0, 1], [-18, 22]);
 
   useMotionValueEvent(scrollYProgress, 'change', latest => {
-    if (pinnedId !== null) {
+    if (selectedNodeId !== null) {
       return;
     }
     const clamped = Math.max(0, Math.min(0.999, (latest - 0.05) / 0.88));
@@ -145,7 +144,7 @@ export function ArchitectureMap() {
     },
   ];
 
-  const activeId = hoveredId ?? pinnedId ?? scrollNodeId;
+  const activeId = selectedNodeId ?? scrollNodeId;
   const activeNode = SITE_NODES.find(n => n.id === activeId) ?? SITE_NODES[0];
   const graphNodes = view === 'sites' ? SITE_GRAPH_NODES : lineageNodes;
   const graphEdges = view === 'sites' ? SITE_GRAPH_EDGES : LINEAGE_GRAPH_EDGES;
@@ -210,8 +209,7 @@ export function ArchitectureMap() {
             aria-label={
               isZh ? '线上站点与工程节点' : 'Live sites and engineering nodes'
             }
-            style={{y: enableParallax ? tableParallaxY : 0}}
-            onMouseLeave={() => setHoveredId(null)}>
+            style={{y: enableParallax ? tableParallaxY : 0}}>
             {SITE_NODES.map(node => {
               const isActive = node.id === activeId;
               return (
@@ -222,12 +220,9 @@ export function ArchitectureMap() {
                   aria-selected={isActive}
                   className="arch-row"
                   data-active={isActive}
-                  onMouseEnter={() => setHoveredId(node.id)}
-                  onFocus={() => setHoveredId(node.id)}
-                  onBlur={() => setHoveredId(null)}
-                  onClick={() =>
-                    setPinnedId(prev => (prev === node.id ? null : node.id))
-                  }>
+                  onMouseEnter={() => setSelectedNodeId(node.id)}
+                  onFocus={() => setSelectedNodeId(node.id)}
+                  onClick={() => setSelectedNodeId(node.id)}>
                   <span className="arch-host">{node.host}</span>
                   <span className="arch-role">{pick(node.role)}</span>
                   <span className="arch-status">{pick(node.status)}</span>
@@ -307,21 +302,25 @@ export function ArchitectureMap() {
                       style={{cursor: selectableSite ? 'pointer' : 'default'}}
                       onMouseEnter={() => {
                         if (selectableSite) {
-                          setHoveredId(selectableSite.id);
+                          setSelectedNodeId(selectableSite.id);
                         }
                       }}
-                      onMouseLeave={() => setHoveredId(null)}
                       onClick={() => {
                         if (selectableSite) {
-                          setPinnedId(prev =>
-                            prev === selectableSite.id
-                              ? null
-                              : selectableSite.id,
-                          );
+                          setSelectedNodeId(selectableSite.id);
                         }
                       }}>
                       {selectableSite ? (
-                        <circle r={16} fill="transparent" />
+                        <>
+                          <circle r={24} fill="transparent" />
+                          <rect
+                            x={-54}
+                            y={node.y > 110 ? 6 : -26}
+                            width={108}
+                            height={node.sublabel ? 34 : 20}
+                            fill="transparent"
+                          />
+                        </>
                       ) : null}
                       <circle
                         r={isSelected ? 4.8 : 3.2}
