@@ -160,7 +160,7 @@ export function ArchitectureMap() {
     },
     {
       id: 'toolhub-downstream',
-      label: isZh ? '米由工具箱' : 'ToolHub',
+      label: isZh ? '米由工具箱' : 'MiYoo ToolHub',
       sublabel: isZh ? 'macOS · 演进中' : 'macOS · WIP',
       x: 386,
       y: 134,

@@ -35,11 +35,11 @@
     },
     "miyoo-lockup-en.svg": {
       "path": "apps/docsite/public/miyoo-lockup-en.svg",
-      "sha256": "1d7fd7ed4330cd19c43ce6aa376af150d575517299853cdd322ac97e2a5c5f28"
+      "sha256": "e0f37346143998c21e69f926fa76d841829f30414928eb990ea671341bd76cb6"
     },
     "miyoo-lockup-zh.svg": {
       "path": "apps/docsite/public/miyoo-lockup-zh.svg",
-      "sha256": "fa736731d02564b9d3a7a12170cc53baac63e2900287c70d639a74cfc4ff20e0"
+      "sha256": "ad7f38934bc9f7707ab8d58784947336e44c7d353c13aebe3e048835758d0f91"
     },
     "miyoo-social.png": {
       "path": "apps/docsite/public/miyoo-social.png",
@@ -51,11 +51,11 @@
     },
     "wordmark-zh-short-plum.svg": {
       "path": "brand/logos/wordmarks/wordmark-zh-short-plum.svg",
-      "sha256": "7336489b9dd275b1ba512e1dd2c2e2258d649898f661eae0e1e9218c1e1b0ab0"
+      "sha256": "48cb3ecfa8f2c9d78bef454c0c96171e763aa69a2ad24073a487b20995d0e82a"
     },
     "wordmark-zh-full-plum.svg": {
       "path": "brand/logos/wordmarks/wordmark-zh-full-plum.svg",
-      "sha256": "6659daf5b046833d501f4151ef05dec83fbccc13a2be049961d7e33c81b47d57"
+      "sha256": "223e3dbe2828891536b7e8a669861e6013d2bc5be342607573d88c95a65753c7"
     }
   },
   "defaultThemes": {

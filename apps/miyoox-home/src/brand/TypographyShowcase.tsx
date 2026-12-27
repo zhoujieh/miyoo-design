@@ -262,8 +262,8 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
               </h4>
               <p className={css.craftDesc}>
                 {isZh
-                  ? '母品牌与独立产品 ToolHub 锁定 Bold 700（精密字距 i-Y -12u / Y-o -30u / o-o -24u）；仅 MiYoó / MiYóo 保留加厚 40° 平行鸢尾紫声标，后缀降阶 Regular 400 双阶双色。'
-                  : 'Mother MiYoo and standalone ToolHub use Bold 700 (optical kern i-Y -12u / Y-o -30u / o-o -24u). Only MiYoó / MiYóo carry the crisp 40° parallel Iris acute; suffixes drop to Regular 400 dual-tone.'}
+                  ? '母品牌 MiYoo 锁定 Bold 700（精密字距 i-Y -12u / Y-o -30u / o-o -24u）；仅 MiYoó / MiYóo 保留 SG-02 上下水平边平行四边形鸢尾紫声标，全系后缀（含 ToolHub）统一 Regular 400 双阶双色。'
+                  : 'Mother MiYoo uses Bold 700 (optical kern i-Y -12u / Y-o -30u / o-o -24u). Only MiYoó / MiYóo carry the SG-02 horizontal-edge parallelogram acute in Iris; all suffixes including ToolHub step down to Regular 400 dual-tone.'}
               </p>
             </div>
 

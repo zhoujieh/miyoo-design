@@ -271,10 +271,10 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-toolhub',
     category: 'horizontal',
-    titleZh: '工具箱英文横排（ToolHub）',
-    titleEn: 'ToolHub Horizontal',
-    descZh: '图形 + 独立产品 ToolHub（Plus Jakarta Sans Bold 700）',
-    descEn: 'Graphic mark + standalone ToolHub in Plus Jakarta Sans Bold 700',
+    titleZh: '米由工具箱英文横排',
+    titleEn: 'MiYoo ToolHub Horizontal',
+    descZh: '无声标 Bold 700 主干 + Regular 400 双阶后缀（0.64H）',
+    descEn: 'Graphic mark + MiYoo ToolHub in Google dual-tone v2.1',
     plum: '/brand/kit/logos/lockup-en-toolhub-plum.svg',
     reverse: '/brand/kit/logos/lockup-en-toolhub-reverse.svg',
     mono: '/brand/kit/logos/lockup-en-toolhub-mono-black.svg',
@@ -447,10 +447,10 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-en-toolhub',
     category: 'wordmark',
-    titleZh: '工具箱英文独立字标（ToolHub）',
-    titleEn: 'ToolHub Wordmark',
-    descZh: 'Plus Jakarta Sans Bold 700，oo 双环贴合 -24u（最小高度 15px）',
-    descEn: 'Standalone ToolHub wordmark in Plus Jakarta Sans Bold 700',
+    titleZh: '米由工具箱英文独立字标',
+    titleEn: 'MiYoo ToolHub Wordmark',
+    descZh: '无声标 Bold 700 主干 + Regular 400 双阶后缀（最小高度 15px）',
+    descEn: 'MiYoo ToolHub wordmark in Google dual-tone v2.1',
     plum: '/brand/kit/logos/wordmark-en-toolhub-plum.svg',
     reverse: '/brand/kit/logos/wordmark-en-toolhub-reverse.svg',
     mono: '/brand/kit/logos/wordmark-en-toolhub-mono-black.svg',
@@ -1148,13 +1148,13 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
   },
   {
     index: '08',
-    labelZh: '40° 平行鸢尾声标',
-    labelEn: '40° Iris acute slash',
+    labelZh: 'SG-02 平行四边形声标',
+    labelEn: 'SG-02 parallelogram acute',
     value: '#764FD1',
     detailZh:
-      '仅母品牌 MiYoó / MiYóo 保留平行边 40° 声标（深色 #B091E2 / 单黑 #000000）。',
+      '仅母品牌 MiYoó / MiYóo 复刻 SG-02 上下水平边平行四边形声标（比例 86:102:116，深色 #B091E2 / 单黑 #000000）。',
     detailEn:
-      'Standalone MiYoó / MiYóo carries a crisp parallel-sided 40° acute in Iris (#764FD1 / #B091E2).',
+      'Standalone MiYoó / MiYóo replicates the SG-02 horizontal-edge parallelogram (86:102:116) in Iris (#764FD1 / #B091E2).',
   },
 ];
 
@@ -1178,7 +1178,7 @@ export const WORDMARK_SPECIMENS_ZH = [
   {
     id: 'wordmark-zh-toolhub',
     labelZh: '米由 工具箱（桌面工具箱）',
-    labelEn: 'ToolHub · Desktop Toolbox',
+    labelEn: 'MiYoo ToolHub · Desktop Toolbox',
     plum: '/brand/kit/logos/wordmark-zh-toolhub-plum.svg',
     reverse: '/brand/kit/logos/wordmark-zh-toolhub-reverse.svg',
     meta: '4717 × 955 · G1 双阶',
@@ -1190,8 +1190,10 @@ export const WORDMARK_SPECIMENS_EN = [
     id: 'wordmark-en-studio',
     labelZh: 'MiYoó（母品牌视觉字标）',
     labelEn: 'MiYoó · Mother Brand',
-    ruleZh: '40° 平行鸢尾紫声标 · i-Y -12u / Y-o -30u / o-o -24u',
-    ruleEn: '40° parallel Iris acute · i-Y -12u / Y-o -30u / o-o -24u',
+    ruleZh:
+      'SG-02 平行四边形声标（86:102:116）· i-Y -12u / Y-o -30u / o-o -24u',
+    ruleEn:
+      'SG-02 parallelogram acute (86:102:116) · i-Y -12u / Y-o -30u / o-o -24u',
     plum: '/brand/kit/logos/wordmark-en-studio-plum.svg',
     reverse: '/brand/kit/logos/wordmark-en-studio-reverse.svg',
     meta: 'Bold 700 · min 15px',
@@ -1208,13 +1210,13 @@ export const WORDMARK_SPECIMENS_EN = [
   },
   {
     id: 'wordmark-en-toolhub',
-    labelZh: 'ToolHub（独立工具箱产品）',
-    labelEn: 'ToolHub · Standalone Product',
-    ruleZh: '独立产品全 Bold 700 · oo 双环贴合 -24u',
-    ruleEn: 'Standalone Bold 700 · oo kern -24u',
+    labelZh: 'MiYoo ToolHub（桌面工具箱）',
+    labelEn: 'MiYoo ToolHub · Desktop Toolbox',
+    ruleZh: '无声标 Bold 700 主干 + Regular 400 双色后缀',
+    ruleEn: 'Plain Bold 700 stem + Regular 400 dual-tone suffix',
     plum: '/brand/kit/logos/wordmark-en-toolhub-plum.svg',
     reverse: '/brand/kit/logos/wordmark-en-toolhub-reverse.svg',
-    meta: 'Bold 700 · min 15px',
+    meta: 'G1 · min 15px',
   },
 ] as const;
 

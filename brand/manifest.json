@@ -6,7 +6,7 @@
   "updatedAt": "2026-12-27",
   "positioning": {
     "zh": "独立设计品牌与产品载体，涵盖设计工作台（米由 设计）、开源设计系统（米由 设计系统）与真实日常产品（米由 相册、米由 妙记、米由 工具箱）。整体气质「专业而有趣」。",
-    "en": "Independent design brand and product studio spanning MiYoo Canvas, MiYoo Design System, MiYoo Album, MiYoo Memo, and ToolHub."
+    "en": "Independent design brand and product studio spanning MiYoo Canvas, MiYoo Design System, MiYoo Album, MiYoo Memo, and MiYoo ToolHub."
   },
   "naming": {
     "zhBrand": "米由",
@@ -20,9 +20,9 @@
     "enAlbum": "MiYoo Album",
     "enMemo": "MiYoo Memo",
     "enVisualWordmark": "MiYoó",
-    "accentRule": "Visual accent (40° parallel Iris acute: #764FD1 plum / #B091E2 reverse / #000000 mono) belongs only on standalone mother-brand wordmarks (MiYoó horizontally or MiYóo vertically); never on \"i\" and never on suffixed product lockups or ToolHub.",
+    "accentRule": "Visual accent (SG-02 horizontal-edge parallelogram, w:h:dx = 86:102:116, #764FD1 plum / #B091E2 reverse / #000000 mono) belongs only on standalone mother-brand wordmarks (MiYoó horizontally or MiYóo vertically); never on \"i\" and never on suffixed product lockups including MiYoo ToolHub.",
     "zhToolHub": "米由工具箱",
-    "enToolHub": "ToolHub"
+    "enToolHub": "MiYoo ToolHub"
   },
   "typographySpec": {
     "doc": "brand/logos/TYPOGRAPHY-CONSTRUCTION-SPEC.md",
@@ -40,7 +40,7 @@
         "monoBlack": "#000000"
       }
     },
-    "enTypeface": "Plus Jakarta Sans (SIL OFL 1.1) — Bold (700) for MiYoo / MiYoó / ToolHub; Regular (400) dual-tone for product suffixes",
+    "enTypeface": "Plus Jakarta Sans (SIL OFL 1.1) — Bold (700) for MiYoo / MiYoó; Regular (400) dual-tone for product suffixes (including ToolHub)",
     "enParameters": {
       "motherWeight": "Bold (700) — never ExtraBold 800",
       "opticalKernDeltas": {
@@ -56,7 +56,7 @@
         "monoBlack": "#000000"
       }
     },
-    "lockupAlignment": "Optical center cy = 132.5 (59.4% mark height), 0.67H ZH / short EN / ToolHub, 0.64H suffixed EN, 0.25H vertical stack clearspace, 0.26H horizontal clearspace"
+    "lockupAlignment": "Optical center cy = 132.5 (59.4% mark height), 0.67H ZH / short EN, 0.64H suffixed EN (including MiYoo ToolHub), 0.25H vertical stack clearspace, 0.26H horizontal clearspace"
   },
   "rules": [
     "Chinese and English lockups and UI titles stand strictly independently; never mix or stack ZH + EN into a single locked mark or title.",
@@ -953,8 +953,8 @@
         "miyoo-toolhub",
         "presentation"
       ],
-      "titleZh": "工具箱英文横排（ToolHub）",
-      "titleEn": "ToolHub Horizontal Lockup",
+      "titleZh": "米由工具箱英文横排（MiYoo ToolHub）",
+      "titleEn": "MiYoo ToolHub Horizontal Lockup",
       "minHeightPx": 22,
       "files": {
         "plum": "/brand/kit/logos/lockup-en-toolhub-plum.svg",
@@ -991,8 +991,8 @@
         "miyoo-toolhub",
         "text-only"
       ],
-      "titleZh": "工具箱英文独立字标（ToolHub）",
-      "titleEn": "ToolHub Wordmark",
+      "titleZh": "米由工具箱英文独立字标（MiYoo ToolHub）",
+      "titleEn": "MiYoo ToolHub Wordmark",
       "minHeightPx": 15,
       "files": {
         "plum": "/brand/kit/logos/wordmark-en-toolhub-plum.svg",

@@ -465,7 +465,7 @@ export function BrandKineticStage({
         if (!isBrand) {
           return DATA.enDesignSystemMaxX;
         }
-        // Order: Design System (0) -> Canvas (1) -> Album (2) -> Memo (3) -> ToolHub (4)
+        // Order: Design System (0) -> Canvas (1) -> Album (2) -> Memo (3) -> MiYoo ToolHub (4)
         const maxXs = [
           DATA.enDesignSystemMaxX,
           DATA.enBrandMaxX[0],
@@ -481,7 +481,7 @@ export function BrandKineticStage({
         if (!isBrand) {
           return 0.47;
         }
-        const scales = [0.47, 0.65, 0.65, 0.65, 0.8];
+        const scales = [0.47, 0.65, 0.65, 0.65, 0.61];
         const idx = Math.min(3, Math.max(0, Math.floor(rollPos)));
         return lerp(scales[idx], scales[idx + 1], clamp01(rollPos - idx));
       };
@@ -969,13 +969,13 @@ export function BrandKineticStage({
         );
       } else {
         for (let i = 0; i < 5; i++) {
-          // On /brand slot 4 (ToolHub), MiYoo exits together with Memo so standalone ToolHub enters cleanly
+          // Keep MiYoo Bold 700 anchored across all 5 slots including MiYoo ToolHub, collapsing right-to-left in finale
           const mEn = evalMotionLifecycle(
             t,
             tRootType0 + i * 0.048,
             'initial',
-            isBrand ? 17.8 + (4 - i) * 0.012 : 17.88 + (4 - i) * 0.038,
-            isBrand ? 'switch' : 'none',
+            isBrand ? 19.76 + (4 - i) * 0.032 : 17.88 + (4 - i) * 0.038,
+            isBrand ? 'finale' : 'none',
           );
           applyMotionGlyph(
             `pathEnL${i}`,
@@ -996,7 +996,7 @@ export function BrandKineticStage({
       // 1: 米由设计 ↔ MiYoo Canvas (12.10 -> 14.00)
       // 2: 米由相册 ↔ MiYoo Album (14.00 -> 15.90)
       // 3: 米由妙记 ↔ MiYoo Memo (15.90 -> 17.80)
-      // 4: 米由工具箱 ↔ ToolHub (17.80 -> 19.70 -> direct finale to 3 dots!)
+      // 4: 米由工具箱 ↔ MiYoo ToolHub (17.80 -> 19.70 -> direct finale to 3 dots!)
       const swA = [12.1, 14.0, 15.9, 17.8] as const;
       const swB = [12.18, 14.08, 15.98, 17.88] as const;
       const overlapDelay = 0.17;
@@ -1285,7 +1285,7 @@ export function BrandKineticStage({
               mE.blur,
             );
           }
-          // Standalone ToolHub enters at Slot 4 right beside mark (x=286.624, NO MiYoo prefix!)
+          // Dual-tone Regular 400 ToolHub suffix enters at Slot 4 keeping MiYoo anchored
           const mToolHub = evalMotionLifecycle(
             t,
             swA[3] + overlapDelay,
@@ -1379,11 +1379,7 @@ export function BrandKineticStage({
       if (selPulse > 0.01) {
         const selStart = zhMode
           ? DATA.zhSuffixStartX - 4
-          : lerp(
-              DATA.enSuffixStartX - 4,
-              284,
-              seg(t, swA[3], swA[3] + 0.82, easeSilk),
-            );
+          : DATA.enSuffixStartX - 4;
         const selRight = zhMode ? zhRightX - 16 : enSlotMaxX + 4;
         const selW =
           (selRight - selStart) *
@@ -2492,7 +2488,7 @@ export function BrandKineticStage({
                 data-k="enToolHub"
                 d={DATA.enToolHub}
                 fillRule="nonzero"
-                fill="var(--kinetic-ink-primary)"
+                fill="var(--kinetic-ink-suffix)"
                 opacity="0"
               />
             </g>

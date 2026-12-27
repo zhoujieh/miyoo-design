@@ -52,7 +52,7 @@ export const BRAND_VIDEO_SLOTS: Record<
     subtitle: {
       'zh-CN':
         '母品牌与米由设计系统、米由设计、米由相册、米由妙记、米由工具箱的同源连续演变',
-      en: 'Continuous flat kinetic evolution across Design System, Canvas, Album, Memo, and ToolHub',
+      en: 'Continuous flat kinetic evolution across Design System, Canvas, Album, Memo, and MiYoo ToolHub',
     },
     statusLabel: {
       'zh-CN': '品牌动态识别',

@@ -233,7 +233,9 @@ export function ToolHubLab() {
       <div
         className="toolhub-mode-row"
         role="tablist"
-        aria-label={isZh ? '米由工具箱桌面模式切换' : 'ToolHub mode switch'}>
+        aria-label={
+          isZh ? '米由工具箱桌面模式切换' : 'MiYoo ToolHub mode switch'
+        }>
         {MODE_OPTIONS.map((item, idx) => {
           const isActive = item.id === mode;
           return (
@@ -298,7 +300,9 @@ export function ToolHubLab() {
               }
             }}
             placeholder={pick(activeMode.placeholder)}
-            aria-label={isZh ? '米由工具箱快捷搜索' : 'ToolHub quick search'}
+            aria-label={
+              isZh ? '米由工具箱快捷搜索' : 'MiYoo ToolHub quick search'
+            }
           />
           {query ? (
             <button
