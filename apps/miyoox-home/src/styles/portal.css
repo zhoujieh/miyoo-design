@@ -439,9 +439,9 @@ body {
   opacity: 0;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--nav-veil-bg) 82%, transparent) 0%,
-    color-mix(in srgb, var(--nav-veil-bg) 62%, transparent) 58%,
-    color-mix(in srgb, var(--nav-veil-bg) 22%, transparent) 82%,
+    color-mix(in srgb, var(--nav-veil-bg) 94%, transparent) 0%,
+    color-mix(in srgb, var(--nav-veil-bg) 80%, transparent) 58%,
+    color-mix(in srgb, var(--nav-veil-bg) 28%, transparent) 84%,
     transparent 100%
   );
   backdrop-filter: blur(20px) saturate(160%);
@@ -534,6 +534,142 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
+  flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Unified Single-Surface Header on /brand (Zero Double-Bar Fracture)
+   ========================================================================== */
+
+.site-header-outer[data-brand-route='true'] {
+  background: transparent;
+  border-bottom: 1px solid transparent;
+  transition:
+    background-color 220ms var(--ease-editorial),
+    border-color 220ms var(--ease-editorial);
+}
+
+.site-header-outer[data-brand-route='true']::before {
+  display: none;
+}
+
+.site-header-outer[data-brand-route='true'][data-frosted='true'] {
+  background: color-mix(in srgb, var(--surface-base) 88%, transparent);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-bottom-color: var(--hairline);
+}
+
+.site-header-bar-brand {
+  gap: 20px;
+}
+
+.site-header-bar-brand .navbar-brand-group {
+  flex-shrink: 0;
+}
+
+.brand-header-nav {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  justify-content: center;
+}
+
+.brand-header-nav-track {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 100%;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+  padding: 2px 0;
+}
+
+.brand-header-nav-track::-webkit-scrollbar {
+  display: none;
+}
+
+.brand-header-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 6px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--ink-secondary);
+  text-decoration: none;
+  transition: color 180ms ease;
+}
+
+.brand-header-nav-link:hover {
+  color: var(--ink-primary);
+}
+
+.brand-header-nav-link:focus-visible {
+  outline: 2px solid var(--iris);
+  outline-offset: 2px;
+}
+
+.brand-header-nav-link[data-active='true'] {
+  color: var(--iris-text);
+  font-weight: 600;
+}
+
+.brand-header-active-pill {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--iris-tint);
+  z-index: 0;
+}
+
+.brand-header-nav-label {
+  position: relative;
+  z-index: 1;
+}
+
+@media (max-width: 1079px) {
+  .site-header-bar-brand {
+    height: auto;
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-top: 8px;
+    padding-bottom: 6px;
+  }
+
+  .site-header-bar-brand .navbar-brand-group {
+    order: 1;
+    height: 40px;
+  }
+
+  .site-header-bar-brand .header-actions {
+    order: 2;
+    height: 40px;
+  }
+
+  .site-header-bar-brand .brand-header-nav {
+    order: 3;
+    flex: 1 0 100%;
+    justify-content: flex-start;
+    padding-top: 4px;
+    padding-bottom: 2px;
+  }
+
+  .site-header-bar-brand .brand-header-nav-track {
+    gap: 4px;
+    margin-inline: -4px;
+    padding-inline: 4px;
+  }
+
+  .site-header-bar-brand .brand-header-nav-link {
+    padding: 6px 12px;
+    font-size: 13px;
+  }
 }
 
 /* ==========================================================================
@@ -3273,44 +3409,10 @@ button,
   text-overflow: ellipsis;
 }
 
-.toolhub-switch {
-  position: relative;
+.toolhub-plugin-switch {
   flex-shrink: 0;
-  width: 34px;
-  height: 20px;
-  padding: 2px;
-  border: none;
-  border-radius: 999px;
-  background-color: rgba(255, 255, 255, 0.16);
   display: flex;
   align-items: center;
-  cursor: pointer;
-  transition: background-color 180ms ease;
-}
-
-.toolhub-switch:hover {
-  background-color: rgba(255, 255, 255, 0.24);
-}
-
-.toolhub-switch[data-checked='true'] {
-  background-color: var(--iris);
-}
-
-.toolhub-switch[data-checked='true']:hover {
-  background-color: #be9fec;
-}
-
-.toolhub-switch:focus-visible {
-  outline: 2px solid var(--iris);
-  outline-offset: 2px;
-}
-
-.toolhub-switch-thumb {
-  width: 16px;
-  height: 16px;
-  border-radius: 999px;
-  background-color: var(--ink-primary);
-  display: block;
 }
 
 .toolhub-footer {

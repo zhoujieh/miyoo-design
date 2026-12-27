@@ -65,10 +65,32 @@ const LINEAGE_GRAPH_EDGES: Array<[string, string]> = [
 
 export function ArchitectureMap() {
   const archRef = useRef<HTMLElement>(null);
+  const svgHoverTimerRef = useRef<number | null>(null);
   const [view, setView] = useState<ArchitectureView>('sites');
   const [scrollNodeId, setScrollNodeId] = useState<SiteNodeId>('miyoox-home');
-  const [hoveredId, setHoveredId] = useState<SiteNodeId | null>(null);
-  const [pinnedId, setPinnedId] = useState<SiteNodeId | null>(null);
+  const [selectedNodeId, setSelectedNodeId] = useState<SiteNodeId | null>(null);
+
+  const cancelSvgHoverIntent = () => {
+    if (svgHoverTimerRef.current !== null) {
+      window.clearTimeout(svgHoverTimerRef.current);
+      svgHoverTimerRef.current = null;
+    }
+  };
+
+  const selectNodeImmediate = (id: SiteNodeId) => {
+    cancelSvgHoverIntent();
+    setSelectedNodeId(id);
+  };
+
+  const scheduleSvgNodeHover = (id: SiteNodeId) => {
+    cancelSvgHoverIntent();
+    svgHoverTimerRef.current = window.setTimeout(() => {
+      svgHoverTimerRef.current = null;
+      setSelectedNodeId(id);
+    }, 80);
+  };
+
+  useEffect(() => cancelSvgHoverIntent, []);
   const [isCompact, setIsCompact] = useState<boolean>(() =>
     typeof window !== 'undefined'
       ? window.matchMedia('(max-width: 1023px)').matches
@@ -102,7 +124,7 @@ export function ArchitectureMap() {
   const graphParallaxY = useTransform(smoothProgress, [0, 1], [-18, 22]);
 
   useMotionValueEvent(scrollYProgress, 'change', latest => {
-    if (pinnedId !== null) {
+    if (selectedNodeId !== null) {
       return;
     }
     const clamped = Math.max(0, Math.min(0.999, (latest - 0.05) / 0.88));
@@ -145,7 +167,7 @@ export function ArchitectureMap() {
     },
   ];
 
-  const activeId = hoveredId ?? pinnedId ?? scrollNodeId;
+  const activeId = selectedNodeId ?? scrollNodeId;
   const activeNode = SITE_NODES.find(n => n.id === activeId) ?? SITE_NODES[0];
   const graphNodes = view === 'sites' ? SITE_GRAPH_NODES : lineageNodes;
   const graphEdges = view === 'sites' ? SITE_GRAPH_EDGES : LINEAGE_GRAPH_EDGES;
@@ -210,8 +232,7 @@ export function ArchitectureMap() {
             aria-label={
               isZh ? '线上站点与工程节点' : 'Live sites and engineering nodes'
             }
-            style={{y: enableParallax ? tableParallaxY : 0}}
-            onMouseLeave={() => setHoveredId(null)}>
+            style={{y: enableParallax ? tableParallaxY : 0}}>
             {SITE_NODES.map(node => {
               const isActive = node.id === activeId;
               return (
@@ -222,12 +243,9 @@ export function ArchitectureMap() {
                   aria-selected={isActive}
                   className="arch-row"
                   data-active={isActive}
-                  onMouseEnter={() => setHoveredId(node.id)}
-                  onFocus={() => setHoveredId(node.id)}
-                  onBlur={() => setHoveredId(null)}
-                  onClick={() =>
-                    setPinnedId(prev => (prev === node.id ? null : node.id))
-                  }>
+                  onMouseEnter={() => selectNodeImmediate(node.id)}
+                  onFocus={() => selectNodeImmediate(node.id)}
+                  onClick={() => selectNodeImmediate(node.id)}>
                   <span className="arch-host">{node.host}</span>
                   <span className="arch-role">{pick(node.role)}</span>
                   <span className="arch-status">{pick(node.status)}</span>
@@ -304,24 +322,57 @@ export function ArchitectureMap() {
                     <g
                       key={node.id}
                       transform={`translate(${node.x}, ${node.y})`}
-                      style={{cursor: selectableSite ? 'pointer' : 'default'}}
+                      role={selectableSite ? 'button' : undefined}
+                      tabIndex={selectableSite ? 0 : undefined}
+                      aria-label={selectableSite ? node.label : undefined}
+                      aria-pressed={selectableSite ? isSelected : undefined}
+                      style={{
+                        cursor: selectableSite ? 'pointer' : 'default',
+                        outline: 'none',
+                      }}
                       onMouseEnter={() => {
                         if (selectableSite) {
-                          setHoveredId(selectableSite.id);
+                          scheduleSvgNodeHover(selectableSite.id);
                         }
                       }}
-                      onMouseLeave={() => setHoveredId(null)}
+                      onMouseLeave={cancelSvgHoverIntent}
+                      onFocus={() => {
+                        if (selectableSite) {
+                          selectNodeImmediate(selectableSite.id);
+                        }
+                      }}
                       onClick={() => {
                         if (selectableSite) {
-                          setPinnedId(prev =>
-                            prev === selectableSite.id
-                              ? null
-                              : selectableSite.id,
-                          );
+                          selectNodeImmediate(selectableSite.id);
+                        }
+                      }}
+                      onKeyDown={event => {
+                        if (
+                          selectableSite &&
+                          (event.key === 'Enter' || event.key === ' ')
+                        ) {
+                          event.preventDefault();
+                          selectNodeImmediate(selectableSite.id);
                         }
                       }}>
                       {selectableSite ? (
-                        <circle r={16} fill="transparent" />
+                        <>
+                          <circle r={16} fill="transparent" />
+                          <rect
+                            x={-48}
+                            y={node.y > 110 ? 8 : -24}
+                            width={96}
+                            height={node.sublabel ? 32 : 18}
+                            fill="transparent"
+                          />
+                        </>
+                      ) : null}
+                      {isSelected ? (
+                        <circle
+                          r={10}
+                          fill="var(--iris-tint)"
+                          pointerEvents="none"
+                        />
                       ) : null}
                       <circle
                         r={isSelected ? 4.8 : 3.2}

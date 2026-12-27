@@ -39,6 +39,7 @@ export const portalTheme = defineTheme({
     '--color-overlay-pressed':
       'light-dark(rgba(34, 28, 38, 0.13), rgba(247, 243, 238, 0.18))',
     '--color-border': 'light-dark(#D4CBC0, rgba(247, 243, 238, 0.16))',
+    '--focus-outline-color': 'light-dark(#764FD1, #B091E2)',
 
     '--color-background-body': 'light-dark(#F7F3EE, #0B090F)',
     '--color-background-surface': 'light-dark(#FFFFFF, #1C1725)',
@@ -115,6 +116,33 @@ export const portalTheme = defineTheme({
         ':not(:has(> span > span:only-child > svg))': {
           paddingInline: '13px',
         },
+      },
+    },
+    slider: {
+      base: {
+        '--color-accent': 'light-dark(#764FD1, #B091E2)',
+        '--color-on-accent': 'light-dark(#FAF8F5, #14101B)',
+        '--color-track':
+          'light-dark(rgba(34, 28, 38, 0.16), rgba(247, 243, 238, 0.22))',
+        '--color-tint-hover': 'light-dark(#14101B, #FFFFFF)',
+        '--focus-outline-color': 'light-dark(#764FD1, #B091E2)',
+      },
+    },
+    switch: {
+      base: {
+        '--color-accent': 'light-dark(#764FD1, #B091E2)',
+        '--color-background-gray':
+          'light-dark(rgba(34, 28, 38, 0.2), rgba(247, 243, 238, 0.24))',
+        '--color-tint-hover': 'light-dark(#14101B, #FFFFFF)',
+        '--focus-outline-color': 'light-dark(#764FD1, #B091E2)',
+      },
+    },
+    'switch-thumb': {
+      base: {
+        backgroundColor: '#FAF8F5',
+      },
+      checked: {
+        backgroundColor: 'light-dark(#FFFFFF, #14101B)',
       },
     },
   },
