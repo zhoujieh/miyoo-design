@@ -93,9 +93,8 @@ function ScrollNavigatorBridge({children}: {children: ReactNode}) {
       const trackTop = track.getBoundingClientRect().top + window.scrollY;
       const scrollable = Math.max(0, track.offsetHeight - window.innerHeight);
 
-      // Map each of the 4 work segments cleanly into its scroll-driven sticky slot.
-      const segmentTargets = [0.04, 0.34, 0.62, 0.92];
-      const ratio = segmentTargets[clampedIndex] ?? 0;
+      // Map each work segment to the center of its scroll-driven sticky slot.
+      const ratio = WORKS.length <= 1 ? 0 : (clampedIndex + 0.5) / WORKS.length;
       const targetY = trackTop + scrollable * ratio;
       scrollToY(targetY, 1.05);
     },

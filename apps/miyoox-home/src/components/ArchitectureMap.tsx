@@ -28,6 +28,7 @@ import {Spotlight} from './oss/Spotlight';
 interface GraphNodePos {
   id: string;
   label: string;
+  sublabel?: string;
   x: number;
   y: number;
 }
@@ -56,6 +57,7 @@ const LINEAGE_GRAPH_EDGES: Array<[string, string]> = [
   ['design-site', 'miyoox-home'],
   ['design-site', 'canvas-gateway'],
   ['design-site', 'album-downstream'],
+  ['design-site', 'toolhub-downstream'],
   ['github-org', 'design-site'],
   ['github-org', 'canvas-gateway'],
   ['github-org', 'miyoox-home'],
@@ -117,21 +119,28 @@ export function ArchitectureMap() {
     {
       id: 'design-site',
       label: isZh ? '米由设计系统' : 'MiYoo Design System',
-      x: 214,
+      x: 220,
       y: 40,
     },
-    {id: 'github-org', label: 'Apache-2.0', x: 368, y: 40},
-    {id: 'miyoox-home', label: 'miyoox.com', x: 64, y: 142},
+    {id: 'github-org', label: 'Apache-2.0', x: 376, y: 40},
+    {id: 'miyoox-home', label: 'miyoox.com', x: 56, y: 142},
     {
       id: 'canvas-gateway',
       label: isZh ? '米由设计' : 'MiYoo Canvas',
-      x: 214,
+      x: 166,
       y: 142,
     },
     {
       id: 'album-downstream',
       label: isZh ? '米由相册' : 'MiYoo Album',
-      x: 368,
+      x: 276,
+      y: 142,
+    },
+    {
+      id: 'toolhub-downstream',
+      label: isZh ? '米由工具箱' : 'ToolHub',
+      sublabel: isZh ? 'macOS · 演进中' : 'macOS · WIP',
+      x: 384,
       y: 142,
     },
   ];
@@ -348,6 +357,19 @@ export function ArchitectureMap() {
                         }}>
                         {node.label}
                       </text>
+                      {node.sublabel ? (
+                        <text
+                          y={node.y > 110 ? 32 : -24}
+                          textAnchor="middle"
+                          fill="var(--ink-muted)"
+                          style={{
+                            fontFamily: 'var(--font-mono)',
+                            fontSize: 8.5,
+                            fontWeight: 400,
+                          }}>
+                          {node.sublabel}
+                        </text>
+                      ) : null}
                     </g>
                   );
                 })}

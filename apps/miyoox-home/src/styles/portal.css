@@ -781,7 +781,7 @@ body {
 
 .works-track-section {
   position: relative;
-  min-height: 360vh;
+  min-height: 440vh;
   border-bottom: 1px solid var(--hairline);
 }
 
@@ -2807,6 +2807,352 @@ button,
   font-size: 11px;
   font-weight: 600;
   flex-shrink: 0;
+}
+
+/* ==========================================================================
+   Lab 5: ToolHub — macOS Command Palette / One-Stop Desktop Toolbox
+   ========================================================================== */
+
+.toolhub-lab-root {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.toolhub-mode-row {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.toolhub-mode-row::-webkit-scrollbar {
+  display: none;
+}
+
+.toolhub-mode-btn {
+  position: relative;
+  flex: none;
+  flex-shrink: 0;
+  white-space: nowrap;
+  padding: 7px 14px;
+  border: none;
+  box-shadow: none;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  background-color: rgba(255, 255, 255, 0.06);
+  color: var(--ink-secondary);
+  isolation: isolate;
+  transition: color 180ms ease;
+}
+
+.toolhub-mode-btn:hover {
+  color: var(--ink-primary);
+}
+
+.toolhub-mode-btn[data-active='true'] {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.toolhub-mode-indicator {
+  border: none;
+  box-shadow: none;
+  border-radius: 999px;
+  background-color: rgba(176, 145, 226, 0.24);
+}
+
+.toolhub-mode-label {
+  position: relative;
+  z-index: 1;
+}
+
+.toolhub-launcher {
+  background-color: #181320;
+  border: none;
+  box-shadow: none;
+  border-radius: 18px;
+  padding: 15px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.toolhub-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: #261f33;
+}
+
+.toolhub-search-icon {
+  color: var(--ink-muted);
+  flex-shrink: 0;
+}
+
+.toolhub-search-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #f7f3ee;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.toolhub-search-input::placeholder {
+  color: rgba(247, 243, 238, 0.42);
+}
+
+.toolhub-latency-badge {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #dfd3f7;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background-color: rgba(176, 145, 226, 0.18);
+}
+
+.toolhub-hotkey-kbd {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: rgba(247, 243, 238, 0.68);
+  padding: 2px 7px;
+  border-radius: 6px;
+  background-color: rgba(255, 255, 255, 0.08);
+  white-space: nowrap;
+}
+
+.toolhub-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toolhub-snippet-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background-color: #261f33;
+}
+
+.toolhub-snippet-copy {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.toolhub-snippet-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.toolhub-snippet-title {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f7f3ee;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolhub-snippet-alias {
+  flex-shrink: 0;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  color: #dfd3f7;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background-color: rgba(176, 145, 226, 0.16);
+}
+
+.toolhub-snippet-code {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(247, 243, 238, 0.62);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.toolhub-capture-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.toolhub-capture-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.toolhub-capture-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 13px;
+  border-radius: 12px;
+  background-color: #261f33;
+}
+
+.toolhub-capture-result {
+  background-color: #2e263d;
+}
+
+.toolhub-capture-tag {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 600;
+  color: #dfd3f7;
+}
+
+.toolhub-capture-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #f7f3ee;
+}
+
+.toolhub-capture-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolhub-capture-meta {
+  font-size: 11.5px;
+  color: var(--ink-muted);
+}
+
+.toolhub-plugins-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.toolhub-plugins-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 0 2px;
+}
+
+.toolhub-plugins-label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(247, 243, 238, 0.72);
+}
+
+.toolhub-plugins-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #dfd3f7;
+}
+
+.toolhub-plugin-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  border-radius: 12px;
+  background-color: #261f33;
+}
+
+.toolhub-plugin-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.toolhub-plugin-name {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: #f7f3ee;
+}
+
+.toolhub-plugin-meta {
+  font-size: 11px;
+  color: var(--ink-muted);
+}
+
+.toolhub-switch {
+  position: relative;
+  flex-shrink: 0;
+  width: 34px;
+  height: 20px;
+  padding: 2px;
+  border: none;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.16);
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+
+.toolhub-switch[data-checked='true'] {
+  background-color: #b091e2;
+}
+
+.toolhub-switch-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background-color: #f7f3ee;
+  display: block;
+}
+
+.toolhub-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding-top: 2px;
+  font-size: 11px;
+}
+
+.toolhub-footer-tech {
+  font-family: var(--font-mono);
+  color: rgba(247, 243, 238, 0.48);
+}
+
+.toolhub-footer-status {
+  color: #dfd3f7;
+  font-weight: 500;
+}
+
+@media (max-width: 640px) {
+  .toolhub-capture-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .toolhub-hotkey-kbd {
+    display: none;
+  }
 }
 
 /* ==========================================================================
