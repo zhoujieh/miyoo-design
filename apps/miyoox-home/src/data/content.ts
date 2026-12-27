@@ -144,7 +144,7 @@ export const WORKS: WorkItem[] = [
     id: 'toolhub',
     name: {
       'zh-CN': '米由工具箱',
-      en: 'ToolHub',
+      en: 'MiYoo ToolHub',
     },
     tagline: {
       'zh-CN': 'macOS 一站式桌面工具箱 · 演进中',
@@ -157,9 +157,9 @@ export const WORKS: WorkItem[] = [
     summary: {
       'zh-CN':
         '基于 Electron、React 与本地 SQLite 构建的 macOS 桌面工具箱，整合极速片段快搜、截图 OCR 翻译、AI 文本润色与模块化插件主机，持续演进实现一站式管理。',
-      en: 'A macOS desktop toolbox built with Electron, React, and local SQLite — combining <50ms snippet search, screenshot OCR & translation, AI polish, and modular plugins in one evolving hub.',
+      en: 'MiYoo ToolHub is a macOS desktop toolbox built with Electron, React, and local SQLite — combining <50ms snippet search, screenshot OCR & translation, AI polish, and modular plugins in one evolving hub.',
     },
-    menuTitle: 'ToolHub',
+    menuTitle: 'MiYoo ToolHub',
     menuBrief: 'All-in-one macOS desktop toolbox & plugin hub',
     links: [],
   },
@@ -219,7 +219,7 @@ export const SITE_NODES: SiteNode[] = [
     lineageSummary: {
       'zh-CN':
         '直接消费 @zhoujieh/miyoo-design，向上承接品牌色阶规范，向下驱动米由设计、米由相册，以及持续演进中的 macOS 桌面端应用米由工具箱。',
-      en: 'Consumes @zhoujieh/miyoo-design directly, inheriting master brand standards while powering MiYoo Canvas, MiYoo Album, and the evolving macOS desktop app ToolHub.',
+      en: 'Consumes @zhoujieh/miyoo-design directly, inheriting master brand standards while powering MiYoo Canvas, MiYoo Album, and the evolving macOS desktop app MiYoo ToolHub.',
     },
     siteEdges: ['miyoox-home', 'brand-center', 'github-org'],
     lineageTargets: [

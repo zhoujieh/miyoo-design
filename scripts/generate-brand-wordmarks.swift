@@ -1,20 +1,23 @@
 #!/usr/bin/env swift
 // Copyright (c) MiYoo.
 //
-// Canonical v2.0 pure-vector brand wordmark, lockup, and kinetic payload generator.
+// Canonical v2.1 pure-vector brand wordmark, lockup, and kinetic payload generator.
 // Typography system:
 //   - Chinese: Source Han Sans CN (SIL OFL 1.1)
 //       * Mother brand "米由": Medium (500) interpolated 30% toward Bold (700) (~560),
-//         razor-sharp native corners (zero rounding/bevel), enclosed frame feet flattened,
-//         0.95x architectural horizontal condensation, -22u optical tracking.
-//       * Product suffixes: Regular (400), enclosed frame feet flattened, 0.95x condensation,
-//         -22u internal tracking, 0.24em breathing gap from "米由", Google G1 dual-tone color.
+//         razor-sharp native corners (zero rounding/bevel), enclosed frame feet flattened
+//         AND grounded flush with "米" bottom baseline (miMinY = -81.7u) with invariant
+//         stroke thickness & balanced 田 counters, 0.95x horizontal condensation, -22u tracking.
+//       * Product suffixes: Regular (400), enclosed frame feet flattened & grounded (相/箱/目),
+//         0.95x condensation, -22u internal tracking, 0.24em breathing gap from "米由", Google G1 dual-tone.
 //   - English: Plus Jakarta Sans (SIL OFL 1.1)
-//       * Mother brand "MiYoo" / "MiYoó" / "MiYóo" & standalone "ToolHub": Bold (700),
+//       * Mother brand "MiYoo" / "MiYoó" / "MiYóo": Bold (700),
 //         optical kerning deltas on top of GPOS: i-Y (-12u), Y-o (-30u), o-o (-24u).
-//       * Standalone accent "ó": crisp 40° parallel-sided acute slash (zero rounding),
+//       * Standalone accent "ó": exact SG-02 parallelogram (w:h:dx = 86:102:116, horizontal
+//         top/bottom edges, ~41.3° lean, aligned to i-dot / cap height 605..745),
 //         Iris Primary (#764FD1) on plum, Iris Soft (#B091E2) on reverse, #000000 on mono.
-//       * Product suffixes: Regular (400), GPOS kerning, ~0.24em breathing gap, G1 dual-tone.
+//       * Product suffixes (Design / Design System / Canvas / Album / Memo / ToolHub):
+//         Regular (400), GPOS kerning, ~0.24em breathing gap, G1 dual-tone.
 //   - Graphic mark: extracted verbatim from brand/logos/source/miyoo-mark.svg (never mutated).
 //
 // Usage:
@@ -166,37 +169,44 @@ func interpolateSubpaths(_ a: [Subpath], _ b: [Subpath], t: CGFloat) -> [Subpath
     }
 }
 
-/// Flattens the twin protruding bottom feet of enclosed Chinese frames (由, 相-目, 箱-目)
-/// by detecting the exact axis-aligned U-shaped notch pattern on the bottom edge of a subpath:
-///   L(xL, yDrop1) -> L(xL2, yDrop1) -> L(xL2, yBar) -> L(xR2, yBar) -> L(xR2, yDrop2) -> L(xR, yDrop2)
-/// and collapsing it to a crisp straight baseline segment at y = yBar.
-func flattenEnclosedFeet(_ subpaths: [Subpath], for char: Character) -> [Subpath] {
+/// Flattens the twin protruding bottom feet of enclosed Chinese frames (由, 相-目, 箱-目, 目)
+/// AND grounds the flattened bottom edge down to `targetBottomY` (defaulting to the frame's
+/// original foot floor) while keeping ALL horizontal & vertical stroke thicknesses 100% invariant
+/// by distributing the added vertical height evenly across all inner counter rows.
+func flattenEnclosedFeet(_ subpaths: [Subpath], for char: Character, targetBottomY: CGFloat? = nil) -> [Subpath] {
     guard char == "由" || char == "相" || char == "箱" || char == "目" else {
         return subpaths
     }
-    return subpaths.map { sp in
-        // Collect vertices only if subpath is purely M/L/Z (all Source Han Sans SC boxes are)
+    var updated = subpaths
+    var outerIdx: Int? = nil
+    var outerMinX: CGFloat = 0
+    var outerMaxX: CGFloat = 0
+    var origMinY: CGFloat = 0
+    var oldBarY: CGFloat = 0
+    var outerTopY: CGFloat = 0
+    var flatOuterVerts: [CGPoint] = []
+    var bottomVertIndices: [Int] = []
+
+    for (spIdx, sp) in subpaths.enumerated() {
         var verts: [CGPoint] = []
+        var purePoly = true
         for cmd in sp {
             switch cmd {
             case .move(let p), .line(let p): verts.append(p)
             case .close: continue
-            default: return sp // keep curved contours (e.g. 木/竹 radicals) untouched
+            default: purePoly = false
             }
         }
-        guard verts.count >= 6 else { return sp }
-        let n = verts.count
-        var minY = verts.map(\.y).min()!
-        // Only operate on outer contours whose bottom sits near the descender floor (y < -40)
-        guard minY < -40 else { return sp }
+        guard purePoly, verts.count >= 6 else { continue }
+        let minY = verts.map(\.y).min()!
+        guard minY < -40 else { continue }
 
-        // Find the bottom horizontal inner bar segment (yBar in [-48, -4], wide span > 180u)
+        let n = verts.count
         var bestBarIdx: Int? = nil
         for i in 0..<n {
             let pA = verts[i]
             let pB = verts[(i + 1) % n]
             if abs(pA.y - pB.y) < 1.5 && pA.y > -50 && pA.y < 5 && abs(pB.x - pA.x) > 180 {
-                // Verify both neighbors drop downward below pA.y by at least 25u
                 let pPrev = verts[(i - 1 + n) % n]
                 let pNext = verts[(i + 2) % n]
                 if pPrev.y < pA.y - 25 && pNext.y < pB.y - 25 &&
@@ -206,9 +216,8 @@ func flattenEnclosedFeet(_ subpaths: [Subpath], for char: Character) -> [Subpath
                 }
             }
         }
-        guard let i = bestBarIdx else { return sp }
+        guard let i = bestBarIdx else { continue }
         let yBar = (verts[i].y + verts[(i + 1) % n].y) * 0.5
-        // Check outer corners adjacent to feet
         let iPrev2 = (i - 2 + n) % n
         let iPrev1 = (i - 1 + n) % n
         let iNext1 = (i + 2) % n
@@ -217,29 +226,110 @@ func flattenEnclosedFeet(_ subpaths: [Subpath], for char: Character) -> [Subpath
         let pPrev1 = verts[iPrev1]
         let pNext1 = verts[iNext1]
         let pNext2 = verts[iNext2]
-        guard abs(pPrev2.y - pPrev1.y) < 2.0 && abs(pNext1.y - pNext2.y) < 2.0 else {
-            return sp
-        }
-        // Replace pPrev2, pPrev1, pA, pB, pNext1, pNext2 with just (pPrev2.x, yBar) and (pNext2.x, yBar)
-        var newVerts: [CGPoint] = []
+        guard abs(pPrev2.y - pPrev1.y) < 2.0 && abs(pNext1.y - pNext2.y) < 2.0 else { continue }
+
         let skip = Set([iPrev1, i, (i + 1) % n, iNext1])
+        var newVerts: [CGPoint] = []
+        var bIdxs: [Int] = []
         for k in 0..<n {
             if skip.contains(k) { continue }
             if k == iPrev2 {
+                bIdxs.append(newVerts.count)
                 newVerts.append(CGPoint(x: pPrev2.x, y: yBar))
             } else if k == iNext2 {
+                bIdxs.append(newVerts.count)
                 newVerts.append(CGPoint(x: pNext2.x, y: yBar))
             } else {
                 newVerts.append(verts[k])
             }
         }
-        minY = newVerts.map(\.y).min()!
-        _ = minY
-        var out: Subpath = [.move(newVerts[0])]
-        for k in 1..<newVerts.count { out.append(.line(newVerts[k])) }
-        out.append(.close)
-        return out
+        outerIdx = spIdx
+        outerMinX = verts.map(\.x).min()!
+        outerMaxX = verts.map(\.x).max()!
+        outerTopY = verts.map(\.y).max()!
+        origMinY = minY
+        oldBarY = yBar
+        flatOuterVerts = newVerts
+        bottomVertIndices = bIdxs
+        break
     }
+
+    guard let oIdx = outerIdx else { return subpaths }
+
+    let newBottomY = targetBottomY ?? origMinY
+    let shiftDown = oldBarY - newBottomY
+
+    if shiftDown > 0.01 {
+        for bi in bottomVertIndices {
+            flatOuterVerts[bi].y = newBottomY
+        }
+    }
+    var outOuter: Subpath = [.move(flatOuterVerts[0])]
+    for k in 1..<flatOuterVerts.count { outOuter.append(.line(flatOuterVerts[k])) }
+    outOuter.append(.close)
+    updated[oIdx] = outOuter
+
+    // Redistribute shiftDown evenly across all inner rectangular counter rows so every
+    // horizontal bar keeps its exact original thickness and top stem stays fixed.
+    if shiftDown > 0.01 {
+        struct CounterBox {
+            let spIdx: Int
+            let verts: [CGPoint]
+            let minY: CGFloat
+            let maxY: CGFloat
+        }
+        var counters: [CounterBox] = []
+        for (spIdx, sp) in subpaths.enumerated() {
+            if spIdx == oIdx { continue }
+            var verts: [CGPoint] = []
+            var purePoly = true
+            for cmd in sp {
+                switch cmd {
+                case .move(let p), .line(let p): verts.append(p)
+                case .close: continue
+                default: purePoly = false
+                }
+            }
+            guard purePoly, verts.count == 4 else { continue }
+            let xs = verts.map(\.x)
+            let ys = verts.map(\.y)
+            let cMinX = xs.min()!, cMaxX = xs.max()!
+            let cMinY = ys.min()!, cMaxY = ys.max()!
+            guard cMinX > outerMinX && cMaxX < outerMaxX && cMinY > oldBarY && cMaxY < outerTopY else {
+                continue
+            }
+            counters.append(CounterBox(spIdx: spIdx, verts: verts, minY: cMinY, maxY: cMaxY))
+        }
+
+        // Group counters into horizontal rows (sorted bottom-to-top).
+        var rows: [[CounterBox]] = []
+        for c in counters.sorted(by: { $0.minY < $1.minY }) {
+            if let lastRow = rows.last, abs(lastRow[0].minY - c.minY) < 10.0 {
+                rows[rows.count - 1].append(c)
+            } else {
+                rows.append([c])
+            }
+        }
+        let K = rows.count
+        if K > 0 {
+            for (r, row) in rows.enumerated() {
+                let dBot = shiftDown * CGFloat(K - r) / CGFloat(K)
+                let dTop = shiftDown * CGFloat(K - r - 1) / CGFloat(K)
+                for box in row {
+                    let midY = (box.minY + box.maxY) * 0.5
+                    let moved = box.verts.map { pt -> CGPoint in
+                        let dy = pt.y < midY ? -dBot : -dTop
+                        return CGPoint(x: pt.x, y: pt.y + dy)
+                    }
+                    var spOut: Subpath = [.move(moved[0])]
+                    for k in 1..<moved.count { spOut.append(.line(moved[k])) }
+                    spOut.append(.close)
+                    updated[box.spIdx] = spOut
+                }
+            }
+        }
+    }
+    return updated
 }
 
 struct BBox {
@@ -364,22 +454,22 @@ func svgBBoxOf(
     return bb
 }
 
-/// Exact crisp 40° parallel-sided acute slash centered above an 'o' glyph in font coordinates (+Y up).
-/// Zero rounded corners, parallel long edges matching the graphic mark's 40° rhythm.
-func makeAcuteSlash(centerX: CGFloat, bottomY: CGFloat, length: CGFloat = 200, thickness: CGFloat = 94, angleDeg: CGFloat = 40.0) -> [Subpath] {
-    let rad = angleDeg * .pi / 180.0
-    let ux = cos(rad), uy = sin(rad)
-    let nx = -uy, ny = ux
-    let halfL = length * 0.5
-    let halfW = thickness * 0.5
-    // Bounding box half-height of rotated rectangle:
-    let halfH = halfL * abs(uy) + halfW * abs(ny)
-    let cy = bottomY + halfH
-    let c0 = CGPoint(x: centerX - ux * halfL - nx * halfW, y: cy - uy * halfL - ny * halfW)
-    let c1 = CGPoint(x: centerX + ux * halfL - nx * halfW, y: cy + uy * halfL - ny * halfW)
-    let c2 = CGPoint(x: centerX + ux * halfL + nx * halfW, y: cy + uy * halfL + ny * halfW)
-    let c3 = CGPoint(x: centerX - ux * halfL + nx * halfW, y: cy - uy * halfL + ny * halfW)
-    return [[.move(c0), .line(c1), .line(c2), .line(c3), .close]]
+/// Exact SG-02 parallelogram acute slash centered above an 'o' glyph in font coordinates (+Y up).
+/// Replicates brand/foundations/supergraphics/supergraphic-02-slash-anchors.svg line 5:
+///   M402 276 L316 276 L432 174 L518 174 Z
+/// Ratios: horizontal width w = 86, vertical height h = 102, top-right shift dx = 116 (lean 41.33°).
+/// Both bottom and top edges are strictly horizontal.
+func makeAcuteSlash(centerX: CGFloat, bottomY: CGFloat, height: CGFloat = 140.0) -> [Subpath] {
+    let scale = height / 102.0
+    let w = 86.0 * scale
+    let dx = 116.0 * scale
+    let totalW = w + dx
+    let x0 = centerX - totalW * 0.5
+    let bl = CGPoint(x: x0, y: bottomY)
+    let br = CGPoint(x: x0 + w, y: bottomY)
+    let tr = CGPoint(x: x0 + dx + w, y: bottomY + height)
+    let tl = CGPoint(x: x0 + dx, y: bottomY + height)
+    return [[.move(bl), .line(br), .line(tr), .line(tl), .close]]
 }
 
 // MARK: - Extract Canonical Graphic Mark from brand/logos/source/miyoo-mark.svg
@@ -481,6 +571,12 @@ struct PlacedGlyph {
     let bbox: BBox
 }
 
+// Measure interpolated mother-weight "米" vertical bounds so "由" grounds flush with "米" (err < 0.01u)
+let miMotherMed = glyphInfo(font: shMedFont, char: "米")
+let miMotherBold = glyphInfo(font: shBoldFont, char: "米")
+let miMotherBB = bboxOf(interpolateSubpaths(miMotherMed.subpaths, miMotherBold.subpaths, t: zhMotherWeightT))
+let miBottomY = miMotherBB.minY
+
 func layoutChineseRun(text: String, motherWeight: Bool, startX: CGFloat = 0) -> (glyphs: [PlacedGlyph], endX: CGFloat, bbox: BBox) {
     var x = startX
     var placed: [PlacedGlyph] = []
@@ -499,7 +595,14 @@ func layoutChineseRun(text: String, motherWeight: Bool, startX: CGFloat = 0) -> 
             sp = r.subpaths
             adv = r.advance
         }
-        sp = flattenEnclosedFeet(sp, for: ch)
+        let targetBottom: CGFloat? = {
+            if motherWeight && ch == "由" { return miBottomY }
+            if !motherWeight && ch == "相" { return -71.0 } // flush with 相's own 木 stem
+            if !motherWeight && ch == "箱" { return -76.0 } // original left foot, flush with 具
+            if !motherWeight && ch == "目" { return -71.0 } // original feet floor
+            return nil
+        }()
+        sp = flattenEnclosedFeet(sp, for: ch, targetBottomY: targetBottom)
         let scaled = transformSubpaths(sp, sx: zhCondenseX, sy: 1.0, tx: x, ty: 0)
         let bb = bboxOf(scaled)
         totalBB.include(bb)
@@ -598,7 +701,8 @@ func layoutEnglishComposite(
     let baseBB = m.bbox
     if let ai = accentCharIndex, ai >= 0, ai < m.glyphs.count {
         let g = m.glyphs[ai]
-        acuteSP = makeAcuteSlash(centerX: g.bbox.cx, bottomY: g.bbox.maxY + 54.0, length: 196.0, thickness: 92.0, angleDeg: 40.0)
+        // Align SG-02 parallelogram with Plus Jakarta Sans Bold i-dot vertical band [605..745]
+        acuteSP = makeAcuteSlash(centerX: g.bbox.cx, bottomY: g.bbox.maxY + 49.0, height: 140.0)
         totalBB.include(bboxOf(acuteSP!))
     }
     guard let sfx = suffix, !sfx.isEmpty else {
@@ -718,7 +822,7 @@ let enSpecs: [EnSpec] = [
     EnSpec(lockupName: "lockup-en-canvas", wordmarkName: "wordmark-en-canvas", mother: "MiYoo", suffix: "Canvas", accentIndex: nil, isShort: false, title: "MiYoo Canvas English"),
     EnSpec(lockupName: "lockup-en-album", wordmarkName: "wordmark-en-album", mother: "MiYoo", suffix: "Album", accentIndex: nil, isShort: false, title: "MiYoo Album English"),
     EnSpec(lockupName: "lockup-en-memo", wordmarkName: "wordmark-en-memo", mother: "MiYoo", suffix: "Memo", accentIndex: nil, isShort: false, title: "MiYoo Memo English"),
-    EnSpec(lockupName: "lockup-en-toolhub", wordmarkName: "wordmark-en-toolhub", mother: "ToolHub", suffix: nil, accentIndex: nil, isShort: true, title: "ToolHub English"),
+    EnSpec(lockupName: "lockup-en-toolhub", wordmarkName: "wordmark-en-toolhub", mother: "MiYoo", suffix: "ToolHub", accentIndex: nil, isShort: false, title: "MiYoo ToolHub English"),
 ]
 
 let outHoriz = "\(cfg.outRoot)/brand/logos/lockups-horizontal"
@@ -1118,14 +1222,7 @@ let enDS = enSuffixSlot("Design System")
 let enCv = enSuffixSlot("Canvas")
 let enAl = enSuffixSlot("Album")
 let enMm = enSuffixSlot("Memo")
-
-// Standalone ToolHub at enMarkLeftX (same scale as short lockups or harmonized with kinetic stage)
-let enTHComp = layoutEnglishComposite(mother: "ToolHub", suffix: nil, accentCharIndex: nil)
-let enTHTx = enMarkLeftX - enTHComp.motherBB.minX * enShortScale
-let enTHTy = baseLockupCy + enCapCenterFont * enShortScale
-let enTHSP = enTHComp.mother.flatMap(\.subpaths)
-let enTHBB = svgBBoxOf(enTHSP, scaleX: enShortScale, scaleY: enShortScale, tx: enTHTx, ty: enTHTy)
-let enTH = (d: toSvgD(enTHSP, scaleX: enShortScale, scaleY: enShortScale, tx: enTHTx, ty: enTHTy), center: CGPoint(x: enTHBB.cx, y: enTHBB.cy), maxX: enTHBB.maxX)
+let enTH = enSuffixSlot("ToolHub")
 
 // Also compute enHomeSlot (MiYoo Design) just for interface completeness
 let enHome = enSuffixSlot("Design")
@@ -1134,7 +1231,7 @@ let payloadTS = """
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
 // Copyright (c) MiYoo.
-// Auto-generated by scripts/generate-brand-wordmarks.swift (v2.0).
+// Auto-generated by scripts/generate-brand-wordmarks.swift (v2.1).
 // Typography: Source Han Sans CN (~560 mother / Regular 400 suffix) × Plus Jakarta Sans Bold 700 / Regular 400.
 
 export interface BrandKineticPayload {
@@ -1262,7 +1359,8 @@ export const BRAND_KINETIC_DATA: BrandKineticPayload = {
 
 writeFile("\(cfg.outRoot)/apps/miyoox-home/src/components/brandKineticPayload.ts", payloadTS)
 
-print("✓ Generated v2.0 wordmarks, lockups, runtime SVGs, masks & brandKineticPayload.ts")
+print("✓ Generated v2.1 wordmarks, lockups, runtime SVGs, masks & brandKineticPayload.ts")
+print(String(format: "  miBottomY (mother): %.3fu, miTopY: %.3fu", miMotherBB.minY, miMotherBB.maxY))
 print("  Aspect ratios:")
 for (k, ar) in aspectSummary {
     print("    \(k): \(ar)")

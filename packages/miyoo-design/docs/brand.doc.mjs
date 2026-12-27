@@ -18,7 +18,7 @@ export const docs = {
     'MiYoo Canvas',
     'MiYoo Album',
     'MiYoo Memo',
-    'ToolHub',
+    'MiYoo ToolHub',
     '米由',
     '米由设计',
     '米由设计系统',
@@ -51,15 +51,15 @@ export const docs = {
     },
     {
       id: 'typography-construction',
-      title: 'Bilingual logotype specification (v2.0 · Google Dual-Tone)',
+      title: 'Bilingual logotype specification (v2.1 · Google Dual-Tone)',
       content: [
         {
           type: 'prose',
-          text: 'Generated deterministically by scripts/generate-brand-wordmarks.swift using macOS CoreText pure-vector <path> output (zero rounding/bevels, zero runtime font dependency). Chinese uses Source Han Sans CN (SIL OFL 1.1): mother brand 米由 interpolates Medium 500 30% toward Bold 700 (~560) with razor-sharp native corners, flattened enclosed-frame feet (由 / 相 / 箱), 0.95x architectural horizontal condensation, and -22u tracking; product suffixes (设计系统 / 设计 / 相册 / 妙记 / 工具箱) step down to Regular 400 with a 0.24em gap and dual-tone colors (#5E5368 plum / #B8AEBF reverse / #000000 mono).',
+          text: 'Generated deterministically by scripts/generate-brand-wordmarks.swift using macOS CoreText pure-vector <path> output (zero rounding/bevels, zero runtime font dependency). Chinese uses Source Han Sans CN (SIL OFL 1.1): mother brand 米由 interpolates Medium 500 30% toward Bold 700 (~560) with razor-sharp native corners, flattened and baseline-grounded enclosed frames (由 flush with 米 at miBottomY = -81.7u; 相 / 箱 / 目 grounded with invariant stroke thickness), 0.95x architectural horizontal condensation, and -22u tracking; product suffixes (设计系统 / 设计 / 相册 / 妙记 / 工具箱) step down to Regular 400 with a 0.24em gap and dual-tone colors (#5E5368 plum / #B8AEBF reverse / #000000 mono).',
         },
         {
           type: 'prose',
-          text: 'English uses Plus Jakarta Sans (SIL OFL 1.1): mother brand MiYoo / MiYoó and standalone ToolHub use Bold (700) with optical kerning deltas over GPOS (i-Y -12u, Y-o -30u, o-o -24u); only standalone MiYoó / MiYóo carry the crisp 40° parallel Iris acute slash (#764FD1 plum / #B091E2 reverse / #000000 mono). Suffixed product lockups (MiYoo Design, MiYoo Canvas, MiYoo Album, MiYoo Memo) use plain unaccented MiYoo plus Regular 400 dual-tone suffixes.',
+          text: 'English uses Plus Jakarta Sans (SIL OFL 1.1): mother brand MiYoo / MiYoó uses Bold (700) with optical kerning deltas over GPOS (i-Y -12u, Y-o -30u, o-o -24u); only standalone MiYoó / MiYóo carry the exact SG-02 horizontal-edge parallelogram Iris acute slash (w:h:dx = 86:102:116, #764FD1 plum / #B091E2 reverse / #000000 mono). All suffixed product lockups (MiYoo Design, MiYoo Canvas, MiYoo Album, MiYoo Memo, MiYoo ToolHub) use plain unaccented MiYoo plus Regular 400 dual-tone suffixes.',
         },
       ],
     },
@@ -73,7 +73,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: 'Kinetic identity slots follow Google Flat Kinetic Geometry with Expressive Technical Drafting under-ink guides (static 2D orthographic view, draw-on & retract construction grid, corner crosshairs, live +7% lift ruler, elastic baseline ticks, light #EFEAE2 / dark #18141F stages): /brand hero runs a 22.7s seamless 5-product loop direct to 3 dots (米由设计系统 / 米由设计 / 米由相册 / 米由妙记 / 米由工具箱 ↔ MiYoo Design System / MiYoo Canvas / MiYoo Album / MiYoo Memo / ToolHub), while the homepage #brand-showcase runs a 12.0s pure mother-brand horizontal-to-vertical stacked lockup transition (图形 + 米由 / MiYoo → centered vertical axis & clearance band → stacked hold).',
+          text: 'Kinetic identity slots follow Google Flat Kinetic Geometry with Expressive Technical Drafting under-ink guides (static 2D orthographic view, draw-on & retract construction grid, corner crosshairs, live +7% lift ruler, elastic baseline ticks, light #EFEAE2 / dark #18141F stages): /brand hero runs a 22.7s seamless 5-product loop direct to 3 dots (米由设计系统 / 米由设计 / 米由相册 / 米由妙记 / 米由工具箱 ↔ MiYoo Design System / MiYoo Canvas / MiYoo Album / MiYoo Memo / MiYoo ToolHub), while the homepage #brand-showcase runs a 12.0s pure mother-brand horizontal-to-vertical stacked lockup transition (图形 + 米由 / MiYoo → centered vertical axis & clearance band → stacked hold).',
         },
       ],
     },
