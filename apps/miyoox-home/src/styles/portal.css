@@ -2208,10 +2208,24 @@ html[lang='zh-CN'] .work-mobile-summary {
 }
 
 .install-strip-code {
+  min-width: 0;
+  flex: 1 1 auto;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
   color: var(--ink-primary);
+}
+
+.install-strip button,
+.install-strip a {
+  flex-shrink: 0;
+}
+
+/* Global anti-squash floor: never truncate interactive buttons in flex rows */
+button,
+[role='button'],
+[role='tab'] {
+  flex-shrink: 0;
 }
 
 /* ==========================================================================

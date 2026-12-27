@@ -283,7 +283,7 @@ export function BrandKineticStage({
   const {isZh} = useLocale();
 
   const isBrand = scene === 'brand';
-  const duration = isBrand ? 20.8 : 10.8;
+  const duration = isBrand ? 22.7 : 10.8;
 
   const rootRef = useRef<HTMLDivElement>(null);
   const svgRef = useRef<SVGSVGElement>(null);
@@ -465,14 +465,36 @@ export function BrandKineticStage({
         if (!isBrand) {
           return DATA.enBrandMaxX[0];
         }
-        const [m0, m1, m2] = DATA.enBrandMaxX;
-        if (rollPos <= 1) {
-          return lerp(m0, m1, clamp01(rollPos));
+        // Order: Canvas (0) -> Design (1) -> Album (2) -> Memo (3) -> Canvas (4)
+        const maxXs = [
+          DATA.enBrandMaxX[0],
+          DATA.enHomeMaxX,
+          DATA.enBrandMaxX[1],
+          DATA.enBrandMaxX[2],
+          DATA.enBrandMaxX[0],
+        ];
+        const idx = Math.min(3, Math.max(0, Math.floor(rollPos)));
+        return lerp(maxXs[idx], maxXs[idx + 1], clamp01(rollPos - idx));
+      };
+
+      const zhDynamicFrame = (rollPos: number): {s: number; cx: number} => {
+        if (!isBrand) {
+          return {s: 0.84, cx: 933.0 / 2};
         }
-        if (rollPos <= 2) {
-          return lerp(m1, m2, clamp01(rollPos - 1));
-        }
-        return lerp(m2, m0, clamp01(rollPos - 2));
+        // Order: 米由设计 (0) -> 米由设计系统 (1) -> 米由相册 (2) -> 米由妙记 (3) -> 米由设计 (4)
+        const frames = [
+          {s: 0.84, cx: 933.0 / 2},
+          {s: 0.72, cx: DATA.zhSysMaxX / 2},
+          {s: 0.84, cx: 933.0 / 2},
+          {s: 0.84, cx: 933.0 / 2},
+          {s: 0.84, cx: 933.0 / 2},
+        ];
+        const idx = Math.min(3, Math.max(0, Math.floor(rollPos)));
+        const u = clamp01(rollPos - idx);
+        return {
+          s: lerp(frames[idx].s, frames[idx + 1].s, u),
+          cx: lerp(frames[idx].cx, frames[idx + 1].cx, u),
+        };
       };
 
       const applyCameraFraming = (
@@ -485,8 +507,9 @@ export function BrandKineticStage({
         const sB = zhMode ? 0.98 : 0.86;
         const cxB = zhMode ? 593.0 / 2 : 803.8 / 2;
         const enRightEdge = enDynamicMaxX(rollPos);
-        const sC = zhMode ? 0.84 : 0.65;
-        const cxC = zhMode ? 933.0 / 2 : enRightEdge / 2;
+        const zhFrame = zhDynamicFrame(rollPos);
+        const sC = zhMode ? zhFrame.s : 0.65;
+        const cxC = zhMode ? zhFrame.cx : enRightEdge / 2;
 
         const s = lerp(lerp(sA, sB, uRoot), sC, uFull);
         const cx = lerp(lerp(cxA, cxB, uRoot), cxC, uFull);
@@ -576,6 +599,9 @@ export function BrandKineticStage({
           applyMotionGlyph(`zhColB${k}`, -1, op, 0, 0, 1, cB, 0);
           applyMotionGlyph(`enSlot${k}`, -1, op, 0, 0, 1, cE, 0);
         }
+        applyMotionGlyph('zhSys1', -1, 0, 0, 0, 1, DATA.zhSysChar1Center, 0);
+        applyMotionGlyph('zhSys2', -1, 0, 0, 0, 1, DATA.zhSysChar2Center, 0);
+        applyMotionGlyph('enSlot4', -1, 0, 0, 0, 1, DATA.enBrandCenters[0], 0);
         return;
       }
 
@@ -588,7 +614,7 @@ export function BrandKineticStage({
 
       // Phase 1 & 2: 3-Dot Origin -> Blueprint -> Radial Ink -> +7% Optical Lift
       const uLift = seg(t, 4.18, 5.12, easeSilk);
-      const uFinaleLiftBack = isBrand ? seg(t, 18.85, 19.55, easeSilk) : 0;
+      const uFinaleLiftBack = isBrand ? seg(t, 20.75, 21.45, easeSilk) : 0;
       const markYOffset = lerp(15.5, 0.0, uLift * (1 - uFinaleLiftBack));
       els.inkMarkGroup.setAttribute(
         'transform',
@@ -599,7 +625,7 @@ export function BrandKineticStage({
         `translate(0, ${markYOffset.toFixed(2)})`,
       );
 
-      const inFinaleSplit = isBrand && t >= 18.88;
+      const inFinaleSplit = isBrand && t >= 20.78;
 
       if (!inFinaleSplit) {
         const w1 = evalCalmWave(t, 0.14, 0.72, 19);
@@ -736,10 +762,11 @@ export function BrandKineticStage({
         rA =
           seg(t, 12.1, 12.92, easeSilk) +
           seg(t, 14.0, 14.82, easeSilk) +
-          seg(t, 15.9, 16.72, easeSilk);
+          seg(t, 15.9, 16.72, easeSilk) +
+          seg(t, 17.8, 18.62, easeSilk);
       }
 
-      const uResetCamera = isBrand ? seg(t, 17.95, 19.0, easeSilk) : 0;
+      const uResetCamera = isBrand ? seg(t, 19.85, 20.9, easeSilk) : 0;
       const uRootCamera =
         seg(t, tRootSlide0, tRootSlide0 + 1.1, easeSilk) * (1 - uResetCamera);
       const uFullCamera =
@@ -751,14 +778,14 @@ export function BrandKineticStage({
           t,
           tRootType0,
           'initial',
-          17.99,
+          19.89,
           isBrand ? 'finale' : 'none',
         );
         const mZh2 = evalMotionLifecycle(
           t,
           tRootType0 + 0.11,
           'initial',
-          17.91,
+          19.81,
           isBrand ? 'finale' : 'none',
         );
         applyMotionGlyph(
@@ -787,7 +814,7 @@ export function BrandKineticStage({
             t,
             tRootType0 + i * 0.048,
             'initial',
-            17.88 + (4 - i) * 0.038,
+            19.78 + (4 - i) * 0.038,
             isBrand ? 'finale' : 'none',
           );
           applyMotionGlyph(
@@ -804,37 +831,44 @@ export function BrandKineticStage({
       }
       fireCue('c-root', tRootType0 + 0.08, () => playTone(523.25, 0.038, 0.6));
 
-      const swA = [12.1, 14.0, 15.9] as const;
-      const swB = [12.18, 14.08, 15.98] as const;
+      // 4-product 1:1 cycle:
+      // 0: 米由设计 ↔ MiYoo Canvas (9.18 -> 12.10)
+      // 1: 米由设计系统 ↔ MiYoo Design (12.10 -> 14.00)
+      // 2: 米由相册 ↔ MiYoo Album (14.00 -> 15.90)
+      // 3: 米由妙记 ↔ MiYoo Memo (15.90 -> 17.80)
+      // 4: 米由设计 ↔ MiYoo Canvas (17.80 -> 19.70 -> finale)
+      const swA = [12.1, 14.0, 15.9, 17.8] as const;
+      const swB = [12.18, 14.08, 15.98, 17.88] as const;
       const overlapDelay = 0.17;
 
       const specsA = isBrand
         ? ([
             {
+              // 设计 stays anchored across 0 (米由设计) -> 1 (米由设计系统)
               tIn: tFullType0,
               inK: 'initial',
-              tOut: swA[0],
-              outK: 'switch',
-              c: DATA.zhColACenters[0],
-            },
-            {
-              tIn: swA[0] + overlapDelay,
-              inK: 'switch',
               tOut: swA[1],
               outK: 'switch',
-              c: DATA.zhColACenters[1],
+              c: DATA.zhColACenters[0],
             },
             {
               tIn: swA[1] + overlapDelay,
               inK: 'switch',
               tOut: swA[2],
               outK: 'switch',
-              c: DATA.zhColACenters[2],
+              c: DATA.zhColACenters[1],
             },
             {
               tIn: swA[2] + overlapDelay,
               inK: 'switch',
-              tOut: 17.83,
+              tOut: swA[3],
+              outK: 'switch',
+              c: DATA.zhColACenters[2],
+            },
+            {
+              tIn: swA[3] + overlapDelay,
+              inK: 'switch',
+              tOut: 19.73,
               outK: 'finale',
               c: DATA.zhColACenters[0],
             },
@@ -873,30 +907,31 @@ export function BrandKineticStage({
       const specsB = isBrand
         ? ([
             {
+              // 计 stays anchored across 0 (米由设计) -> 1 (米由设计系统)
               tIn: tFullType0 + 0.1,
               inK: 'initial',
-              tOut: swB[0],
-              outK: 'switch',
-              c: DATA.zhColBCenters[0],
-            },
-            {
-              tIn: swB[0] + overlapDelay,
-              inK: 'switch',
               tOut: swB[1],
               outK: 'switch',
-              c: DATA.zhColBCenters[1],
+              c: DATA.zhColBCenters[0],
             },
             {
               tIn: swB[1] + overlapDelay,
               inK: 'switch',
               tOut: swB[2],
               outK: 'switch',
-              c: DATA.zhColBCenters[2],
+              c: DATA.zhColBCenters[1],
             },
             {
               tIn: swB[2] + overlapDelay,
               inK: 'switch',
-              tOut: 17.75,
+              tOut: swB[3],
+              outK: 'switch',
+              c: DATA.zhColBCenters[2],
+            },
+            {
+              tIn: swB[3] + overlapDelay,
+              inK: 'switch',
+              tOut: 19.65,
               outK: 'finale',
               c: DATA.zhColBCenters[0],
             },
@@ -946,19 +981,26 @@ export function BrandKineticStage({
               inK: 'switch',
               tOut: swA[1],
               outK: 'switch',
-              c: DATA.enBrandCenters[1],
+              c: DATA.enHomeCenter,
             },
             {
               tIn: swA[1] + overlapDelay,
               inK: 'switch',
               tOut: swA[2],
               outK: 'switch',
-              c: DATA.enBrandCenters[2],
+              c: DATA.enBrandCenters[1],
             },
             {
               tIn: swA[2] + overlapDelay,
               inK: 'switch',
-              tOut: 17.78,
+              tOut: swA[3],
+              outK: 'switch',
+              c: DATA.enBrandCenters[2],
+            },
+            {
+              tIn: swA[3] + overlapDelay,
+              inK: 'switch',
+              tOut: 19.68,
               outK: 'finale',
               c: DATA.enBrandCenters[0],
             },
@@ -967,6 +1009,13 @@ export function BrandKineticStage({
             {
               tIn: tFullType0,
               inK: 'initial',
+              tOut: 99,
+              outK: 'none',
+              c: DATA.enBrandCenters[0],
+            },
+            {
+              tIn: 99,
+              inK: 'switch',
               tOut: 99,
               outK: 'none',
               c: DATA.enBrandCenters[0],
@@ -1021,8 +1070,47 @@ export function BrandKineticStage({
             mB.blur,
           );
         }
+        if (isBrand) {
+          const mSys1 = evalMotionLifecycle(
+            t,
+            swA[0] + 0.08,
+            'switch',
+            swA[1],
+            'switch',
+          );
+          const mSys2 = evalMotionLifecycle(
+            t,
+            swB[0] + 0.08,
+            'switch',
+            swB[1],
+            'switch',
+          );
+          applyMotionGlyph(
+            'zhSys1',
+            9,
+            mSys1.op,
+            mSys1.dx,
+            mSys1.dy,
+            mSys1.sc,
+            DATA.zhSysChar1Center,
+            mSys1.blur,
+          );
+          applyMotionGlyph(
+            'zhSys2',
+            10,
+            mSys2.op,
+            mSys2.dx,
+            mSys2.dy,
+            mSys2.sc,
+            DATA.zhSysChar2Center,
+            mSys2.blur,
+          );
+        } else {
+          applyMotionGlyph('zhSys1', -1, 0, 0, 0, 1, DATA.zhSysChar1Center, 0);
+          applyMotionGlyph('zhSys2', -1, 0, 0, 0, 1, DATA.zhSysChar2Center, 0);
+        }
       } else {
-        for (let k = 0; k < 4; k++) {
+        for (let k = 0; k < 5; k++) {
           const sE = specsE[k];
           const mE = evalMotionLifecycle(t, sE.tIn, sE.inK, sE.tOut, sE.outK);
           applyMotionGlyph(
@@ -1042,17 +1130,27 @@ export function BrandKineticStage({
       if (isBrand) {
         fireCue('c-roll1', 12.14, () => playTone(587.33, 0.035, 0.55));
         fireCue('c-roll2', 14.04, () => playTone(659.25, 0.035, 0.55));
-        fireCue('c-roll3', 15.94, () => {
+        fireCue('c-roll3', 15.94, () => playTone(587.33, 0.035, 0.55));
+        fireCue('c-roll4', 17.84, () => {
           playTone(293.66, 0.044, 1.05);
           window.setTimeout(() => playTone(440.0, 0.038, 0.95), 25);
           window.setTimeout(() => playTone(739.99, 0.032, 0.85), 50);
         });
       }
 
-      const enSlot0MaxX = DATA.enBrandMaxX[0];
+      const enSlot0MaxX = enDynamicMaxX(rA);
+      const zhRightX =
+        isBrand && rA > 0.02 && rA < 1.98
+          ? lerp(
+              950,
+              DATA.zhSysMaxX + 16,
+              seg(t, 12.1, 12.92, easeSilk) *
+                (1 - seg(t, 14.0, 14.82, easeSilk)),
+            )
+          : 950;
       const specEndX = zhMode
         ? uFullCamera > 0.05
-          ? 950
+          ? zhRightX
           : 606
         : uFullCamera > 0.05
           ? enSlot0MaxX + 16
@@ -1128,21 +1226,21 @@ export function BrandKineticStage({
       els.typingCursor.setAttribute('x2', cursorX.toFixed(1));
       els.typingCursor.setAttribute('opacity', cursorOp.toFixed(3));
 
-      // Phase 5: Scene 1 Seamless 3-Dot Loop Closure (18.88s -> 20.80s)
+      // Phase 5: Scene 1 Seamless 3-Dot Loop Closure (20.78s -> 22.70s)
       if (inFinaleSplit) {
         els.inkRadialCircle.setAttribute('r', '330');
-        const vpOpen = 1 - seg(t, 18.88, 19.28, easeSilk);
+        const vpOpen = 1 - seg(t, 20.78, 21.18, easeSilk);
         setHoleScale('maskHoleLWrap', DATA.vplCenter, vpOpen);
         setHoleScale('maskHoleRWrap', DATA.vprCenter, vpOpen);
 
-        const uCapFade = seg(t, 19.12, 19.44, easeSilk);
+        const uCapFade = seg(t, 21.02, 21.34, easeSilk);
         els.inkCapsule.setAttribute('opacity', (1 - uCapFade).toFixed(3));
 
-        const uSplit1 = seg(t, 19.14, 20.0, easeSilk);
-        const uSplit2 = seg(t, 19.22, 20.06, easeSilk);
-        const uSplit3 = seg(t, 19.28, 20.12, easeSilk);
+        const uSplit1 = seg(t, 21.04, 21.9, easeSilk);
+        const uSplit2 = seg(t, 21.12, 21.96, easeSilk);
+        const uSplit3 = seg(t, 21.18, 22.02, easeSilk);
 
-        const gooOut = Math.sin(seg(t, 19.08, 19.62, x => x) * Math.PI) * 7.5;
+        const gooOut = Math.sin(seg(t, 20.98, 21.52, x => x) * Math.PI) * 7.5;
         if (gooOut > 0.2) {
           els.inkSplitBlur.setAttribute('stdDeviation', gooOut.toFixed(2));
           els.inkCapsuleSplitWrap.setAttribute(
@@ -1151,8 +1249,8 @@ export function BrandKineticStage({
           );
         }
 
-        const handoff = seg(t, 19.36, 19.58, easeSilk);
-        const lobeVis = seg(t, 19.06, 19.24, easeOutSoft) * (1 - handoff);
+        const handoff = seg(t, 21.26, 21.48, easeSilk);
+        const lobeVis = seg(t, 20.96, 21.14, easeOutSoft) * (1 - handoff);
 
         const d1LocalHomeY = DOT_HOME[0][1] - markYOffset;
         const d2LocalHomeY = DOT_HOME[1][1] - markYOffset;
@@ -1192,7 +1290,7 @@ export function BrandKineticStage({
         els.originDot1.setAttribute('opacity', handoff.toFixed(3));
         els.originDot2.setAttribute('opacity', handoff.toFixed(3));
 
-        const uSlashToDot = seg(t, 19.06, 19.72, easeSilk);
+        const uSlashToDot = seg(t, 20.96, 21.62, easeSilk);
         const d3LocalHomeY = DOT_HOME[2][1] - markYOffset;
         const slCx = lerp(DATA.slashCenter[0], DOT_HOME[2][0], uSplit3);
         const slCy =
@@ -1202,13 +1300,13 @@ export function BrandKineticStage({
           'd',
           buildMorphSlashD(1 - uSlashToDot, slCx, slCy, 1.0),
         );
-        const uSlashBackIris = seg(t, 19.06, 19.56, easeSilk);
+        const uSlashBackIris = seg(t, 20.96, 21.46, easeSilk);
         els.liveToneSlash.setAttribute(
           'fill',
           mixIrisToInk(1 - uSlashBackIris),
         );
         els.liveToneSlash.setAttribute('opacity', '1');
-        fireCue('c-loop', 19.25, () => playTone(523.25, 0.032, 0.6));
+        fireCue('c-loop', 21.15, () => playTone(523.25, 0.032, 0.6));
       }
     },
     [isBrand, playTone, slotId],
@@ -1412,7 +1510,7 @@ export function BrandKineticStage({
             </g>
           </mask>
 
-          {[0, 1, 2, 3, 4, 5, 6, 7, 8].map(idx => (
+          {[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map(idx => (
             <filter
               key={idx}
               id={`mbG${idx}-${slotId}`}
@@ -1785,6 +1883,22 @@ export function BrandKineticStage({
                   opacity="0"
                 />
               </g>
+              <g>
+                <path
+                  data-k="zhSys1"
+                  d={DATA.zhSysChar1}
+                  fillRule="nonzero"
+                  fill="var(--kinetic-ink-primary)"
+                  opacity="0"
+                />
+                <path
+                  data-k="zhSys2"
+                  d={DATA.zhSysChar2}
+                  fillRule="nonzero"
+                  fill="var(--kinetic-ink-primary)"
+                  opacity="0"
+                />
+              </g>
             </g>
 
             <g data-k="enDrumGroup" style={{display: 'none'}}>
@@ -1797,20 +1911,27 @@ export function BrandKineticStage({
               />
               <path
                 data-k="enSlot1"
-                d={DATA.enBrandSlots[1]}
+                d={DATA.enHomeSlot}
                 fillRule="nonzero"
                 fill="var(--kinetic-ink-primary)"
                 opacity="0"
               />
               <path
                 data-k="enSlot2"
-                d={DATA.enBrandSlots[2]}
+                d={DATA.enBrandSlots[1]}
                 fillRule="nonzero"
                 fill="var(--kinetic-ink-primary)"
                 opacity="0"
               />
               <path
                 data-k="enSlot3"
+                d={DATA.enBrandSlots[2]}
+                fillRule="nonzero"
+                fill="var(--kinetic-ink-primary)"
+                opacity="0"
+              />
+              <path
+                data-k="enSlot4"
                 d={enSlot0D}
                 fillRule="nonzero"
                 fill="var(--kinetic-ink-primary)"

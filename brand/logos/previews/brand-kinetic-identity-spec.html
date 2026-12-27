@@ -519,7 +519,7 @@
       <div class="progress-row">
         <span class="mono-time" id="lblTimeCur">00.0s</span>
         <input type="range" id="timelineRange" class="range-input" min="0" max="1000" value="0" aria-label="动画时间轴" />
-        <span class="mono-time" id="lblTimeMax">20.8s</span>
+        <span class="mono-time" id="lblTimeMax">22.7s</span>
       </div>
       <div class="state-chips" id="stateChips"></div>
     </section>
@@ -677,17 +677,18 @@
 
     const SCENES = {
       brand: {
-        duration: 20.8,
+        duration: 22.7,
         loop: true,
         chapters: [
           { start: 0.0,  end: 3.9,  zh: '01 · 三点起源与几何构造', en: '01 · 3-Dot Origin & Blueprint' },
           { start: 3.9,  end: 6.1,  zh: '02 · +7% 光学微提定标',   en: '02 · +7% Optical Refinement' },
           { start: 6.1,  end: 9.0,  zh: '03 · 展开「米由」',       en: '03 · Root "MiYoo"' },
           { start: 9.0,  end: 12.1, zh: '04 · 延展「米由设计」',   en: '04 · "MiYoo Canvas"' },
-          { start: 12.1, end: 14.0, zh: '05 · 切换「米由相册」',   en: '05 · Roll to "Album"' },
-          { start: 14.0, end: 15.9, zh: '06 · 切换「米由妙记」',   en: '06 · Roll to "Memo"' },
-          { start: 15.9, end: 17.8, zh: '07 · 滚回「米由设计」',   en: '07 · Return to "Canvas"' },
-          { start: 17.8, end: 20.8, zh: '08 · 逐字收拢归点闭环',   en: '08 · Fold to 3-Dot Loop' }
+          { start: 12.1, end: 14.0, zh: '05 · 切换「米由设计系统」', en: '05 · Roll to "Design"' },
+          { start: 14.0, end: 15.9, zh: '06 · 切换「米由相册」',   en: '06 · Roll to "Album"' },
+          { start: 15.9, end: 17.8, zh: '07 · 切换「米由妙记」',   en: '07 · Roll to "Memo"' },
+          { start: 17.8, end: 19.7, zh: '08 · 滚回「米由设计」',   en: '08 · Return to "Canvas"' },
+          { start: 19.7, end: 22.7, zh: '09 · 逐字收拢归点闭环',   en: '09 · Fold to 3-Dot Loop' }
         ]
       },
       home: {
@@ -697,7 +698,7 @@
           { start: 0.0,  end: 3.9,  zh: '01 · 三点起源与几何构造', en: '01 · 3-Dot Origin & Blueprint' },
           { start: 3.9,  end: 6.0,  zh: '02 · +7% 光学微提定标',   en: '02 · +7% Optical Refinement' },
           { start: 6.0,  end: 8.4,  zh: '03 · 展开「米由」',       en: '03 · Root "MiYoo"' },
-          { start: 8.4,  end: 10.8, zh: '04 · 定格「米由设计」',   en: '04 · Master "MiYoo Design"' }
+          { start: 8.4,  end: 10.8, zh: '04 · 定格「米由设计」',   en: '04 · Master "MiYoo Canvas"' }
         ]
       }
     };

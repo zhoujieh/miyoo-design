@@ -653,9 +653,18 @@
 
 .plateCaption {
   display: flex;
-  align-items: baseline;
+  align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: 12px;
+}
+
+.plateCaption > :first-child {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.plateCaption > :last-child:not(:first-child) {
+  flex-shrink: 0;
 }
 
 /* --- Character System (UI Avatar & 3D Buddy, follows global mode) --- */
