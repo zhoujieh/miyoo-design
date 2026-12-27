@@ -8,7 +8,7 @@ test('public navigation, legal copy, metadata and WeChat help follow the selecte
   const errors: string[] = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto('/');
-  await expect(page).toHaveTitle('米由设计');
+  await expect(page).toHaveTitle('米由设计系统');
   await expect(
     page
       .getByRole('navigation', {name: 'MiYoo Design 导航'})
@@ -41,7 +41,7 @@ test('public navigation, legal copy, metadata and WeChat help follow the selecte
     'Copyright & third-party licenses · MiYoo Design',
   );
   await page.locator('[data-language-switcher]:visible').first().click();
-  await expect(page).toHaveTitle('版权与第三方许可 · MiYoo Design');
+  await expect(page).toHaveTitle('版权与第三方许可 · 米由设计系统');
   await expect(page.locator('meta[name="description"]')).toHaveAttribute(
     'content',
     'MiYoo Design 的版权、许可证及内容归属说明。',
@@ -77,7 +77,7 @@ test('phone navigation and page titles remain localized in dark mode', async ({
     drawer.getByRole('link', {name: '模板', exact: true}),
   ).toBeVisible();
   await drawer.getByRole('link', {name: '模板', exact: true}).click();
-  await expect(page).toHaveTitle('模板 · MiYoo Design');
+  await expect(page).toHaveTitle('模板 · 米由设计系统');
   await page.getByRole('button', {name: '切换到深色模式', exact: true}).click();
   await page.screenshot({path: info.outputPath('phone-navigation-dark.png')});
 });

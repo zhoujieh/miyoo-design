@@ -3,9 +3,9 @@
 /** Chinese translations for shared site chrome and common generated titles. */
 export const chromeZhCN: Record<string, string> = {
   'Dismiss notification': '关闭通知',
-  'MiYoo Design': '米由设计',
+  'MiYoo Design': '米由设计系统',
   'MiYoo Design brings shared themes, reusable components, page templates, and development guidance to real product work.':
-    '米由设计以真实产品实践为基础，提供统一的主题、可复用组件、页面模板与开发规范。',
+    '米由设计系统以真实产品实践为基础，提供统一的主题、可复用组件、页面模板与开发规范。',
   'Copyright & third-party licenses': '版权与第三方许可',
   'Copyright, licenses, and attribution for MiYoo Design.':
     'MiYoo Design 的版权、许可证及内容归属说明。',
