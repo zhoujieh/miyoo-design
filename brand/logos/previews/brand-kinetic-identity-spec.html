@@ -429,6 +429,25 @@
             <rect id="specSelectionHighlight" x="610" y="54" width="0" height="160" rx="5" fill="var(--pastel-select)" opacity="0" />
           </g>
 
+          <!-- Under-Ink Layer D: Broken Vertical Axis & Slim Clearance Ribbon (home Act 3) -->
+          <g id="stackSpecUnderlay" opacity="0">
+            <line id="stackAxisTop" x1="115.399" y1="-34" x2="115.399" y2="-10" stroke="var(--spec-line)" stroke-width="1" class="non-scale" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+            <line id="stackAxisGap" x1="115.399" y1="230" x2="115.399" y2="274" stroke="var(--spec-line)" stroke-width="1" class="non-scale" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+            <line id="stackAxisBot" x1="115.399" y1="414" x2="115.399" y2="438" stroke="var(--spec-line)" stroke-width="1" class="non-scale" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100" />
+            <circle id="stackAxisDotTop" cx="115.399" cy="-34" r="2.6" fill="var(--iris-primary)" opacity="0" />
+            <circle id="stackAxisDotBot" cx="115.399" cy="438" r="2.6" fill="var(--iris-primary)" opacity="0" />
+            <rect id="stackClearBand" x="115.399" y="244.39" width="0" height="16" fill="var(--pastel-band)" />
+            <line id="stackGapTopHair" x1="115.399" y1="244.39" x2="115.399" y2="244.39" stroke="var(--spec-line)" stroke-width="1" class="non-scale" />
+            <line id="stackGapBotHair" x1="115.399" y1="260.39" x2="115.399" y2="260.39" stroke="var(--spec-line)" stroke-width="1" class="non-scale" />
+            <g id="stackCrossL" stroke="var(--iris-primary)" stroke-width="1.15" stroke-linecap="round" class="non-scale" opacity="0"><path d="M-5,0 L5,0 M0,-5 L0,5" /></g>
+            <g id="stackCrossR" stroke="var(--iris-primary)" stroke-width="1.15" stroke-linecap="round" class="non-scale" opacity="0"><path d="M-5,0 L5,0 M0,-5 L0,5" /></g>
+            <g id="stackWmBotWrap" opacity="0">
+              <line id="stackWmBotHair" x1="115.399" y1="405.06" x2="115.399" y2="405.06" stroke="var(--spec-line)" stroke-width="1" class="non-scale" />
+              <line id="stackWmTickL" x1="115.399" y1="400.56" x2="115.399" y2="409.56" stroke="var(--iris-primary)" stroke-width="1.2" class="non-scale" />
+              <line id="stackWmTickR" x1="115.399" y1="400.56" x2="115.399" y2="409.56" stroke="var(--iris-primary)" stroke-width="1.2" class="non-scale" />
+            </g>
+          </g>
+
           <!-- =================================================================
                FOREGROUND LAYER 0: 3-Dot Origin & Loop Closure Layer (o · o · ó)
                Fuses the 3-dot identity motif seamlessly into the blueprint opening & loop finale!
@@ -691,13 +710,13 @@
         ]
       },
       home: {
-        duration: 10.8,
+        duration: 12.0,
         loop: false,
         chapters: [
-          { start: 0.0,  end: 3.9,  zh: '01 · 三点起源与动态蓝图', en: '01 · 3-Dot Origin & Drafting Grid' },
-          { start: 3.9,  end: 6.0,  zh: '02 · +7% 光学微提标尺',   en: '02 · +7% Lift Ruler' },
-          { start: 6.0,  end: 8.4,  zh: '03 · 展开「米由」',       en: '03 · Root "MiYoo"' },
-          { start: 8.4,  end: 10.8, zh: '04 · 定格「米由设计系统」', en: '04 · Master "MiYoo Design System"' }
+          { start: 0.0,  end: 4.95, zh: '01 · 三点起源与 +7% 微提', en: '01 · Origin & +7% Lift' },
+          { start: 4.95, end: 7.55, zh: '02 · 横排母品牌锁排',      en: '02 · Horizontal Lockup' },
+          { start: 7.55, end: 10.35, zh: '03 · 横竖排动态转场',     en: '03 · Stacked Transition' },
+          { start: 10.35, end: 12.0, zh: '04 · 竖排母品牌定格',     en: '04 · Stacked Lockup Hold' }
         ]
       }
     };
@@ -892,9 +911,23 @@
       return lerp(m2, m0, clamp01(rollPos - 2));
     }
 
-    function applyCameraFraming(uRoot, uFull, rollPos) {
+    function applyCameraFraming(uRoot, uFull, rollPos, uStack = 0) {
       const isZh = state.locale === 'zh';
       const sA = 1.38, cxA = 115.28;
+      if (state.scene !== 'brand') {
+        const sB = isZh ? 1.04 : 0.88, cxB = isZh ? 297.46 : 402.91;
+        const sV = isZh ? 1.04 : 1.08, cxV = 115.399, cyV = isZh ? 201.03 : 179.52;
+        const s = lerp(lerp(sA, sB, uRoot), sV, uStack);
+        const cx = lerp(lerp(cxA, cxB, uRoot), cxV, uStack);
+        const cy = lerp(132.5, cyV, uStack);
+        const tx = 640 - cx * s;
+        const ty = 360 - cy * s;
+        document.getElementById('cameraRig').setAttribute(
+          'transform',
+          `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${s.toFixed(4)})`
+        );
+        return;
+      }
       const sB = isZh ? 0.98 : 0.86, cxB = isZh ? (593.0 / 2) : (803.8 / 2);
       const enRightEdge = enDynamicMaxX(rollPos || 0);
       const sC = isZh ? 0.84 : 0.65, cxC = isZh ? (933.0 / 2) : (enRightEdge / 2);
@@ -907,6 +940,29 @@
         'transform',
         `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${s.toFixed(4)})`
       );
+    }
+
+    function applyHomeStackTransform(uRaw) {
+      const zhWrap = document.getElementById('zhRootWrap');
+      const enWrap = document.getElementById('enRootWrap');
+      if (state.scene === 'brand' || uRaw <= 0.0005) {
+        zhWrap.removeAttribute('transform');
+        enWrap.removeAttribute('transform');
+        return;
+      }
+      const u = clamp01(uRaw);
+      const ux = cubicBezier(u, 0.44, 0.0, 0.2, 1.0);
+      const uy = cubicBezier(u, 0.2, 0.0, 0.14, 1.0);
+      const us = easeSilk(u);
+      const arc = Math.sin(u * Math.PI);
+      const zhCx = lerp(441.003, 115.399, ux);
+      const zhCy = lerp(133.91, 340.225, uy) + arc * 86;
+      const zhSc = lerp(1.0, 0.8, us);
+      zhWrap.setAttribute('transform', `translate(${(zhCx - 441.003 * zhSc).toFixed(3)}, ${(zhCy - 133.91 * zhSc).toFixed(3)}) scale(${zhSc.toFixed(4)})`);
+      const enCx = lerp(545.217, 115.399, ux);
+      const enCy = lerp(133.647, 318.715, uy) + arc * 96;
+      const enSc = lerp(1.0, 0.53, us);
+      enWrap.setAttribute('transform', `translate(${(enCx - 545.217 * enSc).toFixed(3)}, ${(enCy - 133.647 * enSc).toFixed(3)}) scale(${enSc.toFixed(4)})`);
     }
 
     function setHoleScale(wrapId, center, sc) {
@@ -1001,6 +1057,7 @@
         bpLayer.setAttribute('opacity', '0');
         optCue.setAttribute('opacity', '0');
         specUnder.setAttribute('opacity', '0');
+        document.getElementById('stackSpecUnderlay').setAttribute('opacity', '0');
         cursorEl.setAttribute('opacity', '0');
         dot1.setAttribute('opacity', '0');
         dot2.setAttribute('opacity', '0');
@@ -1008,7 +1065,10 @@
         splitR.setAttribute('opacity', '0');
         inkSplitWrap.removeAttribute('filter');
 
-        applyCameraFraming(1, 1, 0);
+        document.getElementById('zhDrumGroup').style.display = isBrand && isZh ? '' : 'none';
+        document.getElementById('enDrumGroup').style.display = isBrand && !isZh ? '' : 'none';
+        applyCameraFraming(1, isBrand ? 1 : 0, 0, isBrand ? 0 : 1);
+        applyHomeStackTransform(isBrand ? 0 : 1);
         inkMarkG.setAttribute('transform', 'translate(0, 0)');
         inkCap.setAttribute('opacity', '1');
         inkClipC.setAttribute('r', '340');
@@ -1049,7 +1109,7 @@
       // =====================================================================
       // PHASE 1: 3-Dot Origin Wave -> Curved Arc Migration -> Google Tonal Blueprint & Radial Ink Fill
       // =====================================================================
-      const uLift = seg(t, 4.18, 5.12, easeSilk);
+      const uLift = isBrand ? seg(t, 4.18, 5.12, easeSilk) : seg(t, 3.88, 4.78, easeSilk);
       const uFinaleLiftBack = isBrand ? seg(t, 18.85, 19.55, easeSilk) : 0;
       const markYOffset = lerp(15.5, 0.0, uLift * (1 - uFinaleLiftBack));
       inkMarkG.setAttribute('transform', `translate(0, ${markYOffset.toFixed(2)})`);
@@ -1142,18 +1202,20 @@
         fireCue('c-ink', t, 2.44, () => playTone(440.0, 0.038, 0.75));
       }
 
-      // PHASE 2: Minimalist Sight-Eye +7% Optical Lift (3.88s - 5.65s)
-      const uOptCueIn  = seg(t, 3.88, 4.36, easeOutSoft);
-      const uOptCueOut = seg(t, 5.10, 5.68, easeSilk);
+      // PHASE 2: Minimalist Sight-Eye +7% Optical Lift
+      const uOptCueIn  = isBrand ? seg(t, 3.88, 4.36, easeOutSoft) : seg(t, 3.62, 4.02, easeOutSoft);
+      const uOptCueOut = isBrand ? seg(t, 5.10, 5.68, easeSilk) : seg(t, 4.82, 5.28, easeSilk);
       optCue.setAttribute('opacity', (uOptCueIn * (1 - uOptCueOut)).toFixed(3));
-      fireCue('c-lift', t, 4.25, () => playTone(587.33, 0.04, 0.65));
+      fireCue('c-lift', t, isBrand ? 4.25 : 3.95, () => playTone(587.33, 0.04, 0.65));
+
+      document.getElementById('zhDrumGroup').style.display = isBrand && isZh ? '' : 'none';
+      document.getElementById('enDrumGroup').style.display = isBrand && !isZh ? '' : 'none';
 
       // =====================================================================
-      // PHASE 3 & 4: Whole-Glyph Wordmark Emergence & Multi-Scenario Vertical Drum
-      // ZERO horizontal mask slicing -> NEVER shows half-cut characters!
+      // PHASE 3 & 4: Brand 4-Product Loop / Home Mother-Brand Stacked Transition
       // =====================================================================
-      const tRootSlide0 = isBrand ? 6.10 : 5.95;
-      const tRootType0  = isBrand ? 6.28 : 6.12;
+      const tRootSlide0 = isBrand ? 6.10 : 4.95;
+      const tRootType0  = isBrand ? 6.28 : 5.12;
       const tFullSlide0 = isBrand ? 9.00 : 8.35;
       const tFullType0  = isBrand ? 9.18 : 8.52;
 
@@ -1164,9 +1226,12 @@
       }
 
       const uResetCamera = isBrand ? seg(t, 17.95, 19.00, easeSilk) : 0;
-      const uRootCamera = seg(t, tRootSlide0, tRootSlide0 + 1.10, easeSilk) * (1 - uResetCamera);
-      const uFullCamera = seg(t, tFullSlide0, tFullSlide0 + 1.06, easeSilk) * (1 - uResetCamera);
-      applyCameraFraming(uRootCamera, uFullCamera, rA);
+      const uRootCamera = seg(t, tRootSlide0, tRootSlide0 + (isBrand ? 1.10 : 1.00), easeSilk) * (1 - uResetCamera);
+      const uFullCamera = isBrand ? seg(t, tFullSlide0, tFullSlide0 + 1.06, easeSilk) * (1 - uResetCamera) : 0;
+      const uStackRaw = isBrand ? 0 : clamp01((t - 7.32) / 1.3);
+      const uStackCamera = isBrand ? 0 : easeSilk(uStackRaw);
+      applyCameraFraming(uRootCamera, uFullCamera, rA, uStackCamera);
+      applyHomeStackTransform(uStackRaw);
 
       // 3A. Motion Spring Reveal & Finale Gravity Fold for Root Characters
       if (isZh) {
@@ -1240,26 +1305,24 @@
         { tIn: 99, inK: 'switch', tOut: 99, outK: 'none', c: DATA.enHomeCenter }
       ];
 
-      if (isZh) {
-        for (let k = 0; k < 4; k++) {
-          const sA = specsA[k];
-          const sB = specsB[k];
-          const mA = evalMotionLifecycle(t, sA.tIn, sA.inK, sA.tOut, sA.outK);
-          const mB = evalMotionLifecycle(t, sB.tIn, sB.inK, sB.tOut, sB.outK);
-          // Alternate dedicated blur filters (5/6 for ColA even/odd, 7/8 for ColB even/odd) so outgoing & incoming never share!
-          applyMotionGlyph(document.getElementById('zhColA' + k), 5 + (k % 2), mA.op, mA.dx, mA.dy, mA.sc, sA.c, mA.blur);
-          applyMotionGlyph(document.getElementById('zhColB' + k), 7 + (k % 2), mB.op, mB.dx, mB.dy, mB.sc, sB.c, mB.blur);
-        }
-      } else {
-        for (let k = 0; k < 4; k++) {
-          const sE = specsE[k];
-          const mE = evalMotionLifecycle(t, sE.tIn, sE.inK, sE.tOut, sE.outK);
-          applyMotionGlyph(document.getElementById('enSlot' + k), 5 + (k % 2), mE.op, mE.dx, mE.dy, mE.sc, sE.c, mE.blur);
-        }
-      }
-
-      fireCue('c-full', t, tFullType0 + 0.08, () => playTone(659.25, 0.042, 0.8));
       if (isBrand) {
+        if (isZh) {
+          for (let k = 0; k < 4; k++) {
+            const sA = specsA[k];
+            const sB = specsB[k];
+            const mA = evalMotionLifecycle(t, sA.tIn, sA.inK, sA.tOut, sA.outK);
+            const mB = evalMotionLifecycle(t, sB.tIn, sB.inK, sB.tOut, sB.outK);
+            applyMotionGlyph(document.getElementById('zhColA' + k), 5 + (k % 2), mA.op, mA.dx, mA.dy, mA.sc, sA.c, mA.blur);
+            applyMotionGlyph(document.getElementById('zhColB' + k), 7 + (k % 2), mB.op, mB.dx, mB.dy, mB.sc, sB.c, mB.blur);
+          }
+        } else {
+          for (let k = 0; k < 4; k++) {
+            const sE = specsE[k];
+            const mE = evalMotionLifecycle(t, sE.tIn, sE.inK, sE.tOut, sE.outK);
+            applyMotionGlyph(document.getElementById('enSlot' + k), 5 + (k % 2), mE.op, mE.dx, mE.dy, mE.sc, sE.c, mE.blur);
+          }
+        }
+        fireCue('c-full', t, tFullType0 + 0.08, () => playTone(659.25, 0.042, 0.8));
         fireCue('c-roll1', t, 12.14, () => playTone(587.33, 0.038, 0.55));
         fireCue('c-roll2', t, 14.04, () => playTone(659.25, 0.038, 0.55));
         fireCue('c-roll3', t, 15.94, () => {
@@ -1269,14 +1332,16 @@
         });
       }
 
-      // Under-ink soft pastel clear-space & selection band (strictly underneath ink, dissolves cleanly)
+      // Under-ink soft pastel clear-space & selection band
       const enSlot0MaxX = isBrand ? DATA.enBrandMaxX[0] : DATA.enHomeMaxX;
       const specEndX = isZh ? (uFullCamera > 0.05 ? 950 : 606) : (uFullCamera > 0.05 ? (enSlot0MaxX + 16) : 818);
       specTop.setAttribute('x2', String(specEndX));
       specBot.setAttribute('x2', String(specEndX));
 
-      const specPulse1 = seg(t, tRootSlide0 + 0.15, tRootSlide0 + 0.65, easeOutSoft) * (1 - seg(t, tRootType0 + 1.05, tRootType0 + 1.55, easeSilk));
-      const specPulse2 = seg(t, tFullSlide0 + 0.15, tFullSlide0 + 0.65, easeOutSoft) * (1 - seg(t, tFullType0 + 1.00, tFullType0 + 1.50, easeSilk));
+      const specPulse1 = isBrand
+        ? seg(t, tRootSlide0 + 0.15, tRootSlide0 + 0.65, easeOutSoft) * (1 - seg(t, tRootType0 + 1.05, tRootType0 + 1.55, easeSilk))
+        : seg(t, tRootSlide0 + 0.10, tRootSlide0 + 0.50, easeOutSoft) * (1 - seg(t, 7.08, 7.5, easeSilk));
+      const specPulse2 = isBrand ? seg(t, tFullSlide0 + 0.15, tFullSlide0 + 0.65, easeOutSoft) * (1 - seg(t, tFullType0 + 1.00, tFullType0 + 1.50, easeSilk)) : 0;
       specUnder.setAttribute('opacity', Math.max(specPulse1, specPulse2).toFixed(3));
 
       if (specPulse2 > 0.01) {
@@ -1289,6 +1354,70 @@
         specSel.setAttribute('opacity', '0');
       }
 
+      // Under-Ink Vertical-Stack Drafting Layer (home Act 3; fully retracted before t=10.5s)
+      const stackUnder = document.getElementById('stackSpecUnderlay');
+      if (!isBrand) {
+        const stackVis = seg(t, 7.55, 7.8, easeOutSoft) * (1 - seg(t, 9.75, 10.42, easeSilk));
+        stackUnder.setAttribute('opacity', clamp01(stackVis).toFixed(3));
+        if (stackVis > 0.002) {
+          const halfSpan = isZh ? 121.5 : 137.1;
+          const wmBotY = isZh ? 400.06 : 357.04;
+          const gapMidY = 252.39;
+          const bandHalfH = 8;
+          const bandTopY = gapMidY - bandHalfH;
+          const bandBotY = gapMidY + bandHalfH;
+          const dotBotY = wmBotY + 38;
+          const uAxis = seg(t, 7.65, 8.25, easeOutSoft) * (1 - seg(t, 9.8, 10.42, easeSilk));
+          const axisOffset = ((1 - clamp01(uAxis)) * 100).toFixed(1);
+          document.getElementById('stackAxisTop').setAttribute('stroke-dashoffset', axisOffset);
+          document.getElementById('stackAxisGap').setAttribute('stroke-dashoffset', axisOffset);
+          const axBot = document.getElementById('stackAxisBot');
+          axBot.setAttribute('y1', (wmBotY + 14).toFixed(2));
+          axBot.setAttribute('y2', dotBotY.toFixed(2));
+          axBot.setAttribute('stroke-dashoffset', axisOffset);
+          const uAxisDots = seg(t, 7.7, 8.05, motionSpring) * (1 - seg(t, 9.75, 10.22, easeSilk));
+          document.getElementById('stackAxisDotTop').setAttribute('opacity', clamp01(uAxisDots).toFixed(3));
+          const dotBot = document.getElementById('stackAxisDotBot');
+          dotBot.setAttribute('cy', dotBotY.toFixed(2));
+          dotBot.setAttribute('opacity', clamp01(uAxisDots).toFixed(3));
+          const uBand = seg(t, 8.2, 8.78, motionSpring) * (1 - seg(t, 9.75, 10.32, easeSilk));
+          const spanNow = halfSpan * clamp01(uBand);
+          const bx1 = 115.399 - spanNow, bx2 = 115.399 + spanNow;
+          const bandEl = document.getElementById('stackClearBand');
+          bandEl.setAttribute('x', bx1.toFixed(2));
+          bandEl.setAttribute('y', bandTopY.toFixed(2));
+          bandEl.setAttribute('width', (spanNow * 2).toFixed(2));
+          bandEl.setAttribute('height', (bandHalfH * 2).toFixed(2));
+          const gTop = document.getElementById('stackGapTopHair');
+          gTop.setAttribute('x1', bx1.toFixed(2)); gTop.setAttribute('x2', bx2.toFixed(2));
+          gTop.setAttribute('y1', bandTopY.toFixed(2)); gTop.setAttribute('y2', bandTopY.toFixed(2));
+          const gBot = document.getElementById('stackGapBotHair');
+          gBot.setAttribute('x1', bx1.toFixed(2)); gBot.setAttribute('x2', bx2.toFixed(2));
+          gBot.setAttribute('y1', bandBotY.toFixed(2)); gBot.setAttribute('y2', bandBotY.toFixed(2));
+          const uCross = seg(t, 8.45, 8.85, motionSpring) * (1 - seg(t, 9.72, 10.2, easeSilk));
+          const cL = document.getElementById('stackCrossL'), cR = document.getElementById('stackCrossR');
+          cL.setAttribute('transform', `translate(${(115.399 - halfSpan - 12).toFixed(2)}, ${gapMidY.toFixed(2)})`);
+          cR.setAttribute('transform', `translate(${(115.399 + halfSpan + 12).toFixed(2)}, ${gapMidY.toFixed(2)})`);
+          cL.setAttribute('opacity', clamp01(uCross).toFixed(3));
+          cR.setAttribute('opacity', clamp01(uCross).toFixed(3));
+          const baseRuleY = wmBotY + 5;
+          const uWmHair = seg(t, 8.35, 8.85, easeOutSoft) * (1 - seg(t, 9.78, 10.35, easeSilk));
+          const ws = halfSpan * clamp01(uWmHair);
+          const wx1 = 115.399 - ws, wx2 = 115.399 + ws;
+          const wbh = document.getElementById('stackWmBotHair');
+          wbh.setAttribute('x1', wx1.toFixed(2)); wbh.setAttribute('x2', wx2.toFixed(2));
+          wbh.setAttribute('y1', baseRuleY.toFixed(2)); wbh.setAttribute('y2', baseRuleY.toFixed(2));
+          const tL = document.getElementById('stackWmTickL'), tR = document.getElementById('stackWmTickR');
+          tL.setAttribute('x1', wx1.toFixed(2)); tL.setAttribute('x2', wx1.toFixed(2));
+          tL.setAttribute('y1', (baseRuleY - 4.5).toFixed(2)); tL.setAttribute('y2', (baseRuleY + 4.5).toFixed(2));
+          tR.setAttribute('x1', wx2.toFixed(2)); tR.setAttribute('x2', wx2.toFixed(2));
+          tR.setAttribute('y1', (baseRuleY - 4.5).toFixed(2)); tR.setAttribute('y2', (baseRuleY + 4.5).toFixed(2));
+          document.getElementById('stackWmBotWrap').setAttribute('opacity', uWmHair > 0.01 ? '1' : '0');
+        }
+      } else {
+        stackUnder.setAttribute('opacity', '0');
+      }
+
       // Vertical typing cursor (|) leading whole-glyph emergence smoothly
       let cursorX = 286;
       let cursorOp = 0;
@@ -1297,11 +1426,11 @@
       const fullWinIn  = seg(t, tFullSlide0 + 0.15, tFullSlide0 + 0.42, easeOutSoft);
       const fullWinOut = seg(t, tFullType0 + 0.92,  tFullType0 + 1.28, easeSilk);
 
-      if (t < tFullSlide0 + 0.12) {
+      if (t < tFullSlide0 + 0.12 || !isBrand) {
         const rootEnd = isZh ? 598 : 810;
         cursorX = lerp(286, rootEnd, seg(t, tRootType0, tRootType0 + 0.86, easeOutSoft));
         cursorOp = rootWinIn * (1 - rootWinOut);
-      } else if (!isBrand || t < 11.4) {
+      } else if (t < 11.4) {
         const slotStart = isZh ? 610 : 834;
         const slotEnd   = isZh ? 938 : (enSlot0MaxX + 8);
         cursorX = lerp(slotStart, slotEnd, seg(t, tFullType0, tFullType0 + 0.84, easeOutSoft));
