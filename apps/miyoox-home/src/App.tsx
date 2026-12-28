@@ -112,7 +112,7 @@ function HomeView({isDark}: {isDark: boolean}) {
 
             <p className="hero-lead">
               {isZh
-                ? '专注设计工具、开源设计系统与轻量日常产品，在真实使用中持续演进。'
+                ? '专注设计工具、开源设计系统与轻量日常产品，在真实使用中持续演进'
                 : 'Crafting design tools, an open-source design system, and everyday products refined through real use.'}
             </p>
 

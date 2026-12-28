@@ -17,4 +17,4 @@ export const SITE_URL =
 export const SITE_NAME = 'MiYoo Design';
 export const SITE_TITLE = '米由设计系统';
 export const SITE_DESCRIPTION =
-  '米由设计系统以真实产品实践为基础，提供统一的主题、可复用组件、页面模板与开发规范。';
+  '米由设计系统以真实产品实践为基础，提供统一的主题、可复用组件、页面模板与开发规范';

@@ -5,16 +5,16 @@ export const chromeZhCN: Record<string, string> = {
   'Dismiss notification': '关闭通知',
   'MiYoo Design': '米由设计系统',
   'MiYoo Design brings shared themes, reusable components, page templates, and development guidance to real product work.':
-    '米由设计系统以真实产品实践为基础，提供统一的主题、可复用组件、页面模板与开发规范。',
+    '米由设计系统以真实产品实践为基础，提供统一的主题、可复用组件、页面模板与开发规范',
   'Copyright & third-party licenses': '版权与第三方许可',
   'Copyright, licenses, and attribution for MiYoo Design.':
-    'MiYoo Design 的版权、许可证及内容归属说明。',
+    'MiYoo Design 的版权、许可证及内容归属说明',
   'Browse every Astryx component with copy-ready examples for each variant, state, and pattern.':
-    '浏览全部组件，获取涵盖不同样式、状态和用法的可复制示例。',
+    '浏览全部组件，获取涵盖不同样式、状态和用法的可复制示例',
   'Ready-to-use page templates to kickstart your project: dashboards, settings, forms, AI chat, and more.':
-    '提供仪表盘、设置、表单、AI 聊天等可直接使用的页面模板，帮助你快速启动项目。',
+    '提供仪表盘、设置、表单、AI 聊天等可直接使用的页面模板，帮助你快速启动项目',
   'Interactive playground for MiYoo Design components and themes':
-    '交互式体验 MiYoo Design 的组件与主题。',
+    '交互式体验 MiYoo Design 的组件与主题',
   'WeChat official account': '微信公众号',
   'WeChat account QR code': '微信公众号二维码',
   'Scan in WeChat to follow the account': '微信扫一扫，关注公众号',
@@ -57,14 +57,14 @@ export const chromeZhCN: Record<string, string> = {
   "You're viewing Canary docs": '你正在查看预览版文档',
   'Working on Meta internal tools?': '正在开发 Meta 内部工具？',
   'Meta internal docs include Meta-specific components and guidance.':
-    'Meta 内部文档包含 Meta 专用组件和使用指南。',
+    'Meta 内部文档包含 Meta 专用组件和使用指南',
   'These docs may include unreleased components and props. View production docs for the latest stable release.':
-    '这些文档可能包含尚未发布的组件和属性。查看正式版文档以获取最新稳定版本。',
+    '这些文档可能包含尚未发布的组件和属性。查看正式版文档以获取最新稳定版本',
   'Meta internal docs': 'Meta 内部文档',
   'View production': '查看正式版',
   'Release notes and changelog for all packages.':
-    '所有软件包的发行说明和更新日志。',
-  'Changelogs could not be loaded.': '无法加载更新日志。',
+    '所有软件包的发行说明和更新日志',
+  'Changelogs could not be loaded.': '无法加载更新日志',
   'Based on Astryx · Meta MIT': '基于 Astryx · Meta MIT',
   'Meta Open Source': 'Meta 开源项目',
   'Source and license': '来源与许可',
