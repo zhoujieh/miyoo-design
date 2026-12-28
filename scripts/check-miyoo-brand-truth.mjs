@@ -383,9 +383,16 @@ export function checkBrandIntegrity({repoRoot = ROOT} = {}) {
 export function checkNoTrailingCnPeriod({repoRoot = ROOT} = {}) {
   const violations = [];
   const homeSrc = join(repoRoot, 'apps/miyoox-home/src');
+  const landingDir = join(
+    repoRoot,
+    'apps/docsite/src/app/(site)/_landing/miyoo',
+  );
   const targets = [
     ...(existsSync(homeSrc)
       ? walkFiles(homeSrc).filter(f => /\.(ts|tsx|js|jsx|mjs)$/.test(f))
+      : []),
+    ...(existsSync(landingDir)
+      ? walkFiles(landingDir).filter(f => /\.(ts|tsx|js|jsx|mjs)$/.test(f))
       : []),
     join(repoRoot, 'apps/docsite/src/lib/siteConfig.ts'),
     join(repoRoot, 'apps/docsite/src/lib/i18n/chrome.zh-CN.ts'),
@@ -454,7 +461,7 @@ function main() {
     '✓ MiYoo brand integrity: OK (v2.1 endorsement signatures, runtime SVG parity, LOGO_LIBRARY zh/en completeness).',
   );
   console.log(
-    '✓ MiYoo copy rule: OK (no trailing Chinese period `。` in miyoox-home/src and core docsite zh-CN files).',
+    '✓ MiYoo copy rule: OK (no trailing Chinese period `。` in miyoox-home/src, docsite landing, and core docsite zh-CN files).',
   );
 }
 

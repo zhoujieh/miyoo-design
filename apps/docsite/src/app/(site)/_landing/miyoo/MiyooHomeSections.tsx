@@ -119,7 +119,7 @@ function ManifestoAndCapabilities({
       titleZh: '双业务主题与语义令牌',
       titleEn: 'Two Product Themes, One Token API',
       descZh:
-        '米由相册（miyooTheme）与米由设计（canvasTheme）各维护单一 TS 源，编译输出 light-dark() CSS。',
+        '米由相册（miyooTheme）与米由设计（canvasTheme）各维护单一 TS 源，编译输出 light-dark() CSS',
       descEn:
         'Single-source miyooTheme (MiYoo Album) and canvasTheme (MiYoo Canvas), compiled to zero-runtime light-dark() CSS.',
       variant: 'themes' as const,
@@ -131,7 +131,7 @@ function ManifestoAndCapabilities({
       titleZh: '保留上游完整组件库',
       titleEn: 'Full Upstream Component Core',
       descZh:
-        '基于 @astryxdesign/core 0.7.28 与 React 19，保留完整交互状态、键盘导航与无障碍语义。',
+        '基于 @astryxdesign/core 0.7.28 与 React 19，保留完整交互状态、键盘导航与无障碍语义',
       descEn:
         'Built on @astryxdesign/core 0.7.28 & React 19 with complete states, keyboard navigation, and ARIA semantics.',
       variant: 'components' as const,
@@ -143,7 +143,7 @@ function ManifestoAndCapabilities({
       titleZh: '高密度工作台装配原语',
       titleEn: 'Workbench Primitives',
       descZh:
-        '沉淀 PanelShell、ToolCapsule、Segmented 等 8 个面板原语，直接用于画布与工具界面。',
+        '沉淀 PanelShell、ToolCapsule、Segmented 等 8 个面板原语，直接用于画布与工具界面',
       descEn:
         'PanelShell, ToolCapsule, Segmented, and 5 more compact panel primitives built for canvas and tool UIs.',
       variant: 'templates' as const,
@@ -156,7 +156,7 @@ function ManifestoAndCapabilities({
       titleZh: '字标、色盘与品牌资产',
       titleEn: 'Wordmarks, Palette & Assets',
       descZh:
-        '中英文独立字标轮廓、Iris Balanced 色阶、产品微插画与 3D 精灵全套归档于 miyoox.com/brand。',
+        '中英文独立字标轮廓、Iris Balanced 色阶、产品微插画与 3D 精灵全套归档于 miyoox.com/brand',
       descEn:
         'Independent CJK & Latin wordmarks, Iris Balanced tokens, product illustrations, and 3D buddy assets at miyoox.com/brand.',
       variant: 'brand' as const,
@@ -230,7 +230,7 @@ function ManifestoAndCapabilities({
 
         <p className={css.manifestoSubcopy}>
           {isZh
-            ? `基于 @astryxdesign/core 0.7.28 与 React 19 · ${coreComponentCount}+ 可换肤组件 · 8 个工作台原语 · Apache-2.0 开源。`
+            ? `基于 @astryxdesign/core 0.7.28 与 React 19 · ${coreComponentCount}+ 可换肤组件 · 8 个工作台原语 · Apache-2.0 开源`
             : `Powered by @astryxdesign/core 0.7.28 & React 19 · ${coreComponentCount}+ themeable components · 8 workbench primitives · Apache-2.0.`}
         </p>
       </div>
@@ -515,11 +515,12 @@ function ManifestoAndCapabilities({
                     <div className={css.capBrandSpecimen}>
                       <div className={css.capBrandWordmarkSlot}>
                         <span
-                          className={`miyoo-brand-wordmark ${
+                          className={`${css.capBrandWordmarkMask} ${
                             isZh
-                              ? 'miyoo-brand-wordmark-zh'
-                              : 'miyoo-brand-wordmark-en'
-                          } ${css.capBrandWordmarkMask}`}
+                              ? css.capBrandWordmarkZh
+                              : css.capBrandWordmarkEn
+                          }`}
+                          aria-label={isZh ? '米由' : 'MiYoo'}
                         />
                       </div>
                       <div className={css.capBrandDivider} />
@@ -533,12 +534,12 @@ function ManifestoAndCapabilities({
                           <em>Olive</em>
                         </span>
                         <span className={css.capBrandChip}>
-                          <i style={{background: '#302833'}} />
-                          <em>Plum</em>
+                          <i style={{background: '#141318'}} />
+                          <em>Ink</em>
                         </span>
                         <span className={css.capBrandChip}>
-                          <i style={{background: '#F7F3EE'}} />
-                          <em>Paper</em>
+                          <i style={{background: '#FFFFFF'}} />
+                          <em>White</em>
                         </span>
                       </div>
                     </div>
@@ -1169,7 +1170,7 @@ function StickyFocusWorkflow({
       titleZh: '编写与构建主题',
       titleEn: 'Author & build theme',
       descZh:
-        '在唯一 TypeScript 源码维护主题令牌，通过 CLI 编译为 light-dark() CSS 与类型声明。',
+        '在唯一 TypeScript 源码维护主题令牌，通过 CLI 编译为 light-dark() CSS 与类型声明',
       descEn:
         'Maintain tokens in one TypeScript source and compile light-dark() CSS with full types via CLI.',
       cmd: 'astryx theme build src/themes/miyooTheme.ts',
@@ -1178,7 +1179,7 @@ function StickyFocusWorkflow({
       num: '02',
       titleZh: '挂载 MiYooProvider',
       titleEn: 'Wrap with MiYooProvider',
-      descZh: `在应用根节点接入 miyooTheme 或 canvasTheme，${coreComponentCount}+ 组件自动响应明暗与主题切换。`,
+      descZh: `在应用根节点接入 miyooTheme 或 canvasTheme，${coreComponentCount}+ 组件自动响应明暗与主题切换`,
       descEn: `Pass miyooTheme or canvasTheme at the root so all ${coreComponentCount}+ components follow mode and theme.`,
       cmd: '<MiYooProvider theme={miyooTheme}>',
     },
@@ -1187,7 +1188,7 @@ function StickyFocusWorkflow({
       titleZh: '装配 8 个工作台原语',
       titleEn: 'Compose 8 workbench primitives',
       descZh:
-        '按需引入 PanelShell、ToolCapsule、Segmented 等 8 个导出原语，直接拼装工作台界面。',
+        '按需引入 PanelShell、ToolCapsule、Segmented 等 8 个导出原语，直接拼装工作台界面',
       descEn:
         'Import PanelShell, ToolCapsule, Segmented, and 5 more exported primitives straight into product panels.',
       cmd: "import { PanelShell, ToolCapsule, Segmented } from '@zhoujieh/miyoo-design'",
@@ -1292,22 +1293,22 @@ function StickyFocusWorkflow({
                 <div className={css.tunerRow}>
                   <span
                     className={css.tunerDot}
-                    style={{background: '#6D4CF6'}}
+                    style={{background: '#764FD1'}}
                   />
                   <span className={css.tunerKey}>brand.iris</span>
                   <div className={css.tunerBar}>
-                    <i style={{width: '86%', background: '#6D4CF6'}} />
+                    <i style={{width: '86%', background: '#764FD1'}} />
                   </div>
-                  <code>#6D4CF6</code>
+                  <code>#764FD1</code>
                 </div>
                 <div className={css.tunerRow}>
                   <span
                     className={css.tunerDot}
-                    style={{background: '#ECE6DF'}}
+                    style={{background: '#EFEFF3'}}
                   />
                   <span className={css.tunerKey}>radius.scale</span>
                   <div className={css.tunerBar}>
-                    <i style={{width: '62%', background: '#A994FF'}} />
+                    <i style={{width: '62%', background: '#767480'}} />
                   </div>
                   <code>36 / 26 / 18px</code>
                 </div>
@@ -1481,7 +1482,7 @@ function EditorialCollageSection() {
             </div>
             <div className={css.specimenWordmarkRow}>
               <span className={isZh ? css.specimenCjk : css.specimenLatin}>
-                {isZh ? '米由设计' : 'MiYoó'}
+                {isZh ? '米由' : 'MiYoó'}
               </span>
             </div>
             <div className={css.collageMetaFooter}>
@@ -1500,7 +1501,7 @@ function EditorialCollageSection() {
             </h3>
             <p>
               {isZh
-                ? '中英文独立字标、+7% 光学上提规则与 Iris Balanced 色盘统一归档在 miyoox.com/brand，与业务 UI 主题严格解耦。'
+                ? '中英文独立字标、+7% 光学上提规则与 Iris Balanced 色盘统一归档在 miyoox.com/brand，与业务 UI 主题严格解耦'
                 : 'Independent CJK & Latin wordmarks, +7% optical lift rules, and Iris Balanced tokens live at miyoox.com/brand — separate from product UI themes.'}
             </p>
           </div>
@@ -1549,7 +1550,7 @@ function EditorialCollageSection() {
             </h3>
             <p>
               {isZh
-                ? '同时支撑米由相册与米由设计，8 个高频面板原语与双业务主题同源打包、按版本交付。'
+                ? '同时支撑米由相册与米由设计，8 个高频面板原语与双业务主题同源打包、按版本交付'
                 : 'Shared across MiYoo Album and MiYoo Canvas with 8 compact primitives and dual themes shipped as versioned packages.'}
             </p>
           </div>
@@ -1576,9 +1577,9 @@ function EditorialCollageSection() {
                   x2="340"
                   y2="70"
                   gradientUnits="userSpaceOnUse">
-                  <stop offset="0%" stopColor="#6D4CF6" stopOpacity="0.45" />
-                  <stop offset="50%" stopColor="#6D4CF6" stopOpacity="1" />
-                  <stop offset="100%" stopColor="#3E481D" stopOpacity="0.85" />
+                  <stop offset="0%" stopColor="#767480" stopOpacity="0.4" />
+                  <stop offset="55%" stopColor="#52505A" stopOpacity="0.95" />
+                  <stop offset="100%" stopColor="#141318" stopOpacity="0.85" />
                 </linearGradient>
               </defs>
               {/* Concentric optical depth rings */}
@@ -1586,7 +1587,7 @@ function EditorialCollageSection() {
                 cx="236"
                 cy="92"
                 r="74"
-                stroke="#6D4CF6"
+                stroke="#767480"
                 strokeOpacity="0.16"
                 strokeWidth="1"
               />
@@ -1594,16 +1595,16 @@ function EditorialCollageSection() {
                 cx="236"
                 cy="92"
                 r="48"
-                stroke="#6D4CF6"
-                strokeOpacity="0.24"
+                stroke="#767480"
+                strokeOpacity="0.22"
                 strokeWidth="1"
               />
               <circle
                 cx="236"
                 cy="92"
                 r="22"
-                stroke="#3E481D"
-                strokeOpacity="0.32"
+                stroke="#141318"
+                strokeOpacity="0.28"
                 strokeWidth="1.2"
               />
               {/* Rest baseline */}
@@ -1624,17 +1625,17 @@ function EditorialCollageSection() {
                 strokeLinecap="round"
               />
               {/* Keyframe anchor nodes */}
-              <circle cx="20" cy="168" r="4" fill="#6D4CF6" />
-              <circle cx="138" cy="56" r="4.5" fill="#8F78F8" />
-              <circle cx="236" cy="92" r="5" fill="#6D4CF6" />
+              <circle cx="20" cy="168" r="4" fill="#767480" />
+              <circle cx="138" cy="56" r="4.5" fill="#52505A" />
+              <circle cx="236" cy="92" r="5" fill="#764FD1" />
             </svg>
 
             <div className={css.collageMetaFooter}>
               <div className={css.metaSwatchDots} aria-hidden="true">
-                <span style={{background: '#6D4CF6'}} />
+                <span style={{background: '#764FD1'}} />
                 <span style={{background: '#3E481D'}} />
-                <span style={{background: '#18181B'}} />
-                <span style={{background: '#ECE6DF'}} />
+                <span style={{background: '#141318'}} />
+                <span style={{background: '#EFEFF3'}} />
               </div>
               <span className={css.collageMetaValue}>
                 {isZh ? '品牌与主题色盘' : 'Brand & theme ramp'}
@@ -1650,7 +1651,7 @@ function EditorialCollageSection() {
             </h3>
             <p>
               {isZh
-                ? '统一使用弹簧阻尼与平滑状态过渡，在减弱动态偏好下自动切换为静态呈现。'
+                ? '统一使用弹簧阻尼与平滑状态过渡，在减弱动态偏好下自动切换为静态呈现'
                 : 'Spring damping and smooth state transitions throughout, automatically respecting reduced-motion preferences.'}
             </p>
           </div>
@@ -1688,7 +1689,7 @@ function ClosingFocusStage() {
 
         <p className={css.closingSubcopy}>
           {isZh
-            ? '通过 @zhoujieh/miyoo-design v0.2.0 接入经过验证的主题、组件与品牌资产。'
+            ? '通过 @zhoujieh/miyoo-design v0.2.0 接入经过验证的主题、组件与品牌资产'
             : 'Install @zhoujieh/miyoo-design v0.2.0 for production themes, components, and shared brand assets.'}
         </p>
 

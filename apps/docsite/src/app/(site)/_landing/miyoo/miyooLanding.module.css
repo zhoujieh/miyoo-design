@@ -35,8 +35,8 @@
   overflow: hidden;
   pointer-events: none;
   background: light-dark(
-    linear-gradient(135deg, #f7f3ee 0%, #efeae2 52%, #ebe5ee 100%),
-    linear-gradient(135deg, #110e15 0%, #171222 52%, #120e19 100%)
+    linear-gradient(135deg, #ffffff 0%, #f5f5f8 55%, #efeff4 100%),
+    linear-gradient(135deg, #0b0b0f 0%, #13131a 55%, #0e0e14 100%)
   );
 }
 
@@ -48,15 +48,8 @@
   display: block;
   pointer-events: none;
   background: light-dark(
-    linear-gradient(
-      128deg,
-      #faf7f2 0%,
-      #f4efe8 42%,
-      #e6e2f8 68%,
-      #dce4fa 84%,
-      #ebe3d2 100%
-    ),
-    linear-gradient(128deg, #100d16 0%, #191329 52%, #251a40 82%, #13101d 100%)
+    linear-gradient(128deg, #ffffff 0%, #f5f5f8 52%, #efeff4 100%),
+    linear-gradient(128deg, #0b0b0f 0%, #13131a 54%, #0e0e14 100%)
   );
 }
 
@@ -76,7 +69,7 @@
   user-select: none;
 }
 
-/* 2D Canvas Marching-Squares Blueprint Wordmark (`MiYoó Design`) */
+/* 2D Canvas Marching-Squares Blueprint Wordmark (`MiYoo Design`) */
 .techWordmarkWrap {
   position: relative;
   width: 100%;
@@ -99,7 +92,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: light-dark(#726a7d, #9e95ab);
+  color: light-dark(#767480, #a3a2ac);
   opacity: 0.72;
 }
 
@@ -127,7 +120,7 @@
   line-height: 1.03;
   letter-spacing: -0.042em;
   font-weight: 600;
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .heroHeadlineLine {
@@ -141,7 +134,7 @@
 }
 
 .heroDisplayMuted {
-  color: light-dark(#726a7d, #9e95ab);
+  color: light-dark(#767480, #a3a2ac);
 }
 
 .heroSubtitle {
@@ -149,7 +142,7 @@
   font-size: clamp(16px, 1.25vw, 19px);
   line-height: 1.55;
   max-width: 44ch;
-  color: light-dark(#564e62, #b5acc2);
+  color: light-dark(#52505a, #a3a2ac);
 }
 
 .heroActionRow {
@@ -170,9 +163,9 @@
   padding: 6px 22px 6px 6px;
   box-sizing: border-box;
   border-radius: 999px;
-  border: 1px solid light-dark(rgba(24, 19, 32, 0.92), rgba(247, 243, 238, 0.92));
-  background: light-dark(#181320, #f7f3ee);
-  color: light-dark(#faf7f2, #181320);
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.92), rgba(245, 245, 247, 0.92));
+  background: light-dark(#141318, #f5f5f7);
+  color: light-dark(#ffffff, #141318);
   text-decoration: none;
   font-size: 14.5px;
   font-weight: 600;
@@ -182,11 +175,11 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.65)
   ),
     light-dark(
-      0 1px 2px rgba(24, 19, 32, 0.14),
+      0 1px 2px rgba(20, 19, 24, 0.14),
       0 1px 2px rgba(0, 0, 0, 0.24)
     ),
     light-dark(
-      0 4px 10px -6px rgba(24, 19, 32, 0.26),
+      0 4px 10px -6px rgba(20, 19, 24, 0.26),
       0 4px 12px -6px rgba(0, 0, 0, 0.36)
     );
   transition:
@@ -197,17 +190,17 @@
 
 .softfocusCtaPill:hover {
   transform: translateY(-1px);
-  background: light-dark(#241d30, #ffffff);
+  background: light-dark(#1c1c24, #ffffff);
   box-shadow: light-dark(
     inset 0 1px 0 rgba(255, 255, 255, 0.18),
     inset 0 1px 0 rgba(255, 255, 255, 0.85)
   ),
     light-dark(
-      0 2px 4px rgba(24, 19, 32, 0.16),
+      0 2px 4px rgba(20, 19, 24, 0.16),
       0 2px 4px rgba(0, 0, 0, 0.28)
     ),
     light-dark(
-      0 8px 16px -8px rgba(24, 19, 32, 0.32),
+      0 8px 16px -8px rgba(20, 19, 24, 0.32),
       0 8px 18px -8px rgba(0, 0, 0, 0.44)
     );
 }
@@ -219,7 +212,7 @@
   width: 42px;
   height: 34px;
   border-radius: 999px;
-  background: light-dark(rgba(255, 255, 255, 0.14), rgba(24, 19, 32, 0.09));
+  background: light-dark(rgba(255, 255, 255, 0.14), rgba(20, 19, 24, 0.09));
   color: inherit;
   font-size: 15px;
   font-weight: 700;
@@ -253,11 +246,11 @@
   height: 48px;
   padding: 6px 6px 6px 16px;
   box-sizing: border-box;
-  border: 1px solid light-dark(rgba(24, 19, 32, 0.13), rgba(247, 243, 238, 0.15));
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.13), rgba(245, 245, 247, 0.15));
   border-radius: 999px;
   background: light-dark(rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.06));
   backdrop-filter: blur(8px);
-  color: light-dark(#2b2436, #e8e2f0);
+  color: light-dark(#1e1d24, #e5e5ec);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12.5px;
   cursor: pointer;
@@ -266,11 +259,11 @@
     inset 0 1px 0 rgba(255, 255, 255, 0.08)
   ),
     light-dark(
-      0 1px 2px rgba(24, 19, 32, 0.06),
+      0 1px 2px rgba(20, 19, 24, 0.06),
       0 1px 2px rgba(0, 0, 0, 0.22)
     ),
     light-dark(
-      0 4px 10px -6px rgba(24, 19, 32, 0.14),
+      0 4px 10px -6px rgba(20, 19, 24, 0.14),
       0 4px 12px -6px rgba(0, 0, 0, 0.32)
     );
   transition:
@@ -283,23 +276,23 @@
 .heroQuietCopyBtn:hover {
   transform: translateY(-1px);
   background: light-dark(rgba(255, 255, 255, 0.82), rgba(255, 255, 255, 0.1));
-  border-color: light-dark(rgba(24, 19, 32, 0.22), rgba(247, 243, 238, 0.26));
+  border-color: light-dark(rgba(20, 19, 24, 0.22), rgba(245, 245, 247, 0.26));
   box-shadow: light-dark(
     inset 0 1px 0 rgba(255, 255, 255, 0.9),
     inset 0 1px 0 rgba(255, 255, 255, 0.12)
   ),
     light-dark(
-      0 2px 4px rgba(24, 19, 32, 0.08),
+      0 2px 4px rgba(20, 19, 24, 0.08),
       0 2px 4px rgba(0, 0, 0, 0.26)
     ),
     light-dark(
-      0 8px 16px -8px rgba(24, 19, 32, 0.18),
+      0 8px 16px -8px rgba(20, 19, 24, 0.18),
       0 8px 18px -8px rgba(0, 0, 0, 0.4)
     );
 }
 
 .heroQuietCopyPrompt {
-  color: light-dark(rgba(24, 19, 32, 0.36), rgba(247, 243, 238, 0.38));
+  color: light-dark(rgba(20, 19, 24, 0.36), rgba(245, 245, 247, 0.38));
   user-select: none;
   flex-shrink: 0;
 }
@@ -320,11 +313,11 @@
   min-width: 68px;
   overflow: hidden;
   border-radius: 999px;
-  background: light-dark(rgba(109, 76, 246, 0.09), rgba(169, 148, 255, 0.14));
+  background: light-dark(rgba(20, 19, 24, 0.06), rgba(245, 245, 247, 0.1));
   font-family: inherit;
   font-size: 11.5px;
   font-weight: 600;
-  color: light-dark(#5c3ce6, #c4b5ff);
+  color: light-dark(#141318, #f5f5f7);
   white-space: nowrap;
   flex-shrink: 0;
   transition:
@@ -338,7 +331,7 @@
 }
 
 .heroQuietCopyBtn:hover .heroQuietCopyState {
-  background: light-dark(rgba(109, 76, 246, 0.15), rgba(169, 148, 255, 0.22));
+  background: light-dark(rgba(20, 19, 24, 0.11), rgba(245, 245, 247, 0.16));
 }
 
 .heroQuietCopyBtn:hover .heroQuietCopyState[data-copied='true'] {
@@ -406,19 +399,19 @@
   bottom: 0;
   height: 28px;
   border-radius: 26px;
-  background: light-dark(rgba(255, 255, 255, 0.78), rgba(247, 243, 238, 0.12));
-  box-shadow: 0 12px 28px -12px rgba(24, 19, 32, 0.25);
+  background: light-dark(rgba(255, 255, 255, 0.78), rgba(245, 245, 247, 0.12));
+  box-shadow: 0 12px 28px -12px rgba(20, 19, 24, 0.25);
 }
 
 .heroDarkCard {
   position: relative;
   border-radius: 26px;
   padding: 16px;
-  border: 1px solid light-dark(rgba(24, 19, 32, 0.08), rgba(247, 243, 238, 0.18));
-  background: light-dark(rgba(255, 255, 255, 0.92), #151021);
-  color: light-dark(#181320, #f7f3ee);
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.18));
+  background: light-dark(rgba(255, 255, 255, 0.92), #111116);
+  color: light-dark(#141318, #f5f5f7);
   box-shadow: light-dark(
-    0 22px 44px -20px rgba(24, 19, 32, 0.14),
+    0 22px 44px -20px rgba(20, 19, 24, 0.14),
     0 24px 50px -20px rgba(17, 14, 21, 0.5)
   );
   display: flex;
@@ -437,8 +430,8 @@
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  background: light-dark(#f2ede6, rgba(247, 243, 238, 0.12));
-  color: light-dark(#4e4659, #f7f3ee);
+  background: light-dark(#f2f2f6, rgba(245, 245, 247, 0.12));
+  color: light-dark(#4e4d56, #f5f5f7);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11px;
   font-weight: 600;
@@ -448,8 +441,8 @@
   border: none;
   border-radius: 999px;
   padding: 4px 10px;
-  background: light-dark(#f2ede6, rgba(247, 243, 238, 0.1));
-  color: light-dark(#181320, #f7f3ee);
+  background: light-dark(#f2f2f6, rgba(245, 245, 247, 0.1));
+  color: light-dark(#141318, #f5f5f7);
   font-size: 11.5px;
   font-weight: 500;
   cursor: pointer;
@@ -457,7 +450,7 @@
 }
 
 .heroCardModeBtn:hover {
-  background: light-dark(#e6dfd5, rgba(247, 243, 238, 0.2));
+  background: light-dark(#e8e8ef, rgba(245, 245, 247, 0.2));
 }
 
 .heroCardSegment {
@@ -465,14 +458,14 @@
   grid-template-columns: 1fr 1fr;
   padding: 3px;
   border-radius: 999px;
-  background: light-dark(#efeae3, rgba(255, 255, 255, 0.08));
+  background: light-dark(#f2f2f6, rgba(255, 255, 255, 0.08));
 }
 
 .heroCardSegmentBtn {
   position: relative;
   border: none;
   background: transparent;
-  color: light-dark(#6e667a, rgba(247, 243, 238, 0.72));
+  color: light-dark(#767480, rgba(245, 245, 247, 0.72));
   font-size: 12px;
   font-weight: 600;
   padding: 6px 10px;
@@ -481,15 +474,15 @@
 }
 
 .heroCardSegmentBtn[data-active='true'] {
-  color: #181320;
+  color: #141318;
 }
 
 .heroCardSegmentBg {
   position: absolute;
   inset: 0;
   border-radius: 999px;
-  background: light-dark(#ffffff, #f7f3ee);
-  box-shadow: light-dark(0 2px 6px rgba(24, 19, 32, 0.08), none);
+  background: light-dark(#ffffff, #f5f5f7);
+  box-shadow: light-dark(0 2px 6px rgba(20, 19, 24, 0.08), none);
   z-index: 0;
 }
 
@@ -574,13 +567,13 @@
 
 .heroCardFooterName {
   font-weight: 600;
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .heroCardFooterPath {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11px;
-  color: light-dark(#6e667a, rgba(247, 243, 238, 0.65));
+  color: light-dark(#767480, rgba(245, 245, 247, 0.65));
 }
 
 /* ============================================================================
@@ -636,11 +629,11 @@
 }
 
 .manifestoInk {
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .manifestoMuted {
-  color: light-dark(#726a7d, #9e95ab);
+  color: light-dark(#767480, #a3a2ac);
 }
 
 .inlineVisualPill {
@@ -658,7 +651,7 @@
     inset 0 1px 2px rgba(255, 255, 255, 0.55)
   ),
     light-dark(
-      0 6px 16px -8px rgba(24, 19, 32, 0.22),
+      0 6px 16px -8px rgba(20, 19, 24, 0.22),
       0 8px 22px -8px rgba(0, 0, 0, 0.6)
     );
 }
@@ -680,8 +673,8 @@
 
 .inlinePillIris {
   background: light-dark(
-    radial-gradient(90% 90% at 70% 25%, #f5f2ff 0%, #e4ddfc 62%, #d4c9f8 100%),
-    radial-gradient(92% 92% at 68% 24%, #f0ebff 0%, #d8cdfa 62%, #bfb0f2 100%)
+    radial-gradient(90% 90% at 70% 25%, #f6f6f9 0%, #e4ddfc 62%, #d4c9f8 100%),
+    radial-gradient(92% 92% at 68% 24%, #f2f2f6 0%, #d8cdfa 62%, #bfb0f2 100%)
   );
 }
 
@@ -691,7 +684,7 @@
   font-size: 15px;
   line-height: 1.6;
   text-wrap: balance;
-  color: light-dark(#726a7d, #9e95ab);
+  color: light-dark(#767480, #a3a2ac);
 }
 
 /* 2x2 Capability Cards with Top-Right Seamless Inverted-Fillet Notch */
@@ -714,8 +707,8 @@
   padding: 26px;
   box-sizing: border-box;
   text-decoration: none;
-  color: light-dark(#302833, #f7f3ee);
-  background: light-dark(#efeae2, #1a1620);
+  color: light-dark(#141318, #f5f5f7);
+  background: light-dark(#f2f2f6, #14141a);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -727,7 +720,7 @@
 
 .capabilityCard:hover {
   transform: translateY(-3px);
-  background: light-dark(#ebe5dc, #1e1a25);
+  background: light-dark(#ebebf0, #18181f);
 }
 
 /* Unified calm neutral surface family — color lives strictly inside each illustration */
@@ -735,15 +728,15 @@
 .capabilityCard_components,
 .capabilityCard_templates,
 .capabilityCard_brand {
-  background: light-dark(#efeae2, #1a1620);
+  background: light-dark(#f2f2f6, #14141a);
 }
 
 /* Top-right inverted-fillet concave notch matching page background */
 .capabilityNotch {
-  --miyoo-notch-bg: var(--color-background-body, light-dark(#f7f3ee, #110e15));
+  --miyoo-notch-bg: var(--color-background-body, light-dark(#f5f5f7, #0a0a0d));
   --miyoo-notch-clear: light-dark(
-    rgba(247, 243, 238, 0),
-    rgba(17, 14, 21, 0)
+    rgba(245, 245, 247, 0),
+    rgba(10, 10, 13, 0)
   );
   position: absolute;
   top: -1px;
@@ -791,8 +784,8 @@
   width: 48px;
   height: 48px;
   border-radius: 999px;
-  background: light-dark(#e3dcd2, #25202e);
-  color: light-dark(#302833, #d4cde0);
+  background: light-dark(#e5e5ec, #22222b);
+  color: light-dark(#141318, #f5f5f7);
   font-size: 18px;
   font-weight: 600;
   transition:
@@ -802,8 +795,8 @@
 }
 
 .capabilityCard:hover .capabilityCircleBtn {
-  background: light-dark(#302833, #f7f3ee);
-  color: light-dark(#f7f3ee, #181320);
+  background: light-dark(#141318, #f5f5f7);
+  color: light-dark(#f5f5f7, #141318);
   transform: scale(1.04) translate(1px, -1px);
 }
 
@@ -816,8 +809,8 @@
   display: inline-flex;
   padding: 5px 12px;
   border-radius: 999px;
-  background: light-dark(rgba(48, 40, 51, 0.06), rgba(247, 243, 238, 0.07));
-  color: light-dark(#55495c, rgba(247, 243, 238, 0.72));
+  background: light-dark(rgba(20, 19, 24, 0.06), rgba(245, 245, 247, 0.07));
+  color: light-dark(#52505a, rgba(245, 245, 247, 0.72));
   font-size: 12px;
   font-weight: 600;
   letter-spacing: -0.005em;
@@ -970,8 +963,8 @@
   gap: 7px;
   padding: 5px 12px;
   border-radius: 999px;
-  background: light-dark(#e5dfd6, #241f2d);
-  color: light-dark(#55495c, rgba(247, 243, 238, 0.72));
+  background: light-dark(#e5e5ec, #1c1c24);
+  color: light-dark(#52505a, rgba(245, 245, 247, 0.72));
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 10.5px;
   font-weight: 500;
@@ -989,7 +982,7 @@
   width: 100%;
   border-radius: 18px;
   padding: 14px;
-  background: light-dark(#f8f5f0, #221d2b);
+  background: light-dark(#f6f6f9, #1a1a22);
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1007,8 +1000,8 @@
   gap: 8px;
   padding: 8px 10px;
   border-radius: 10px;
-  background: light-dark(#ffffff, #16121d);
-  color: light-dark(#6e6275, rgba(247, 243, 238, 0.56));
+  background: light-dark(#ffffff, #121218);
+  color: light-dark(#767480, rgba(245, 245, 247, 0.56));
   font-size: 11.5px;
 }
 
@@ -1021,8 +1014,8 @@
   font-size: 10px;
   padding: 2px 5px;
   border-radius: 5px;
-  background: light-dark(#f2ede6, rgba(255, 255, 255, 0.08));
-  color: light-dark(#55495c, rgba(247, 243, 238, 0.72));
+  background: light-dark(#f2f2f6, rgba(255, 255, 255, 0.08));
+  color: light-dark(#52505a, rgba(245, 245, 247, 0.72));
 }
 
 .capCompSegmented {
@@ -1031,7 +1024,7 @@
   gap: 3px;
   padding: 3px;
   border-radius: 10px;
-  background: light-dark(#eee9e1, rgba(255, 255, 255, 0.06));
+  background: light-dark(#f0f0f5, rgba(255, 255, 255, 0.06));
 }
 
 .capCompSegmented span {
@@ -1040,12 +1033,12 @@
   border-radius: 7px;
   font-size: 11.5px;
   font-weight: 500;
-  color: light-dark(#6e6275, rgba(247, 243, 238, 0.6));
+  color: light-dark(#767480, rgba(245, 245, 247, 0.6));
 }
 
 .capCompSegmented span[data-active='true'] {
-  background: light-dark(#ffffff, #312a3d);
-  color: light-dark(#302833, #f7f3ee);
+  background: light-dark(#ffffff, #262630);
+  color: light-dark(#141318, #f5f5f7);
   font-weight: 600;
 }
 
@@ -1068,8 +1061,8 @@
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 600;
-  background: light-dark(#764fd1, #b091e2);
-  color: light-dark(#ffffff, #1d1629);
+  background: light-dark(#141318, #f5f5f7);
+  color: light-dark(#ffffff, #0a0a0d);
 }
 
 .capCompBtnGhost {
@@ -1077,8 +1070,8 @@
   border-radius: 999px;
   font-size: 11.5px;
   font-weight: 500;
-  background: light-dark(#eae4dc, rgba(247, 243, 238, 0.08));
-  color: light-dark(#302833, rgba(247, 243, 238, 0.84));
+  background: light-dark(#ebebf0, rgba(245, 245, 247, 0.08));
+  color: light-dark(#141318, rgba(245, 245, 247, 0.84));
 }
 
 .capCompToggles {
@@ -1094,8 +1087,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: light-dark(#302833, #f7f3ee);
-  color: light-dark(#f7f3ee, #181320);
+  background: light-dark(#141318, #f5f5f7);
+  color: light-dark(#f5f5f7, #141318);
 }
 
 .capCompSwitch {
@@ -1115,7 +1108,7 @@
   width: 14px;
   height: 14px;
   border-radius: 999px;
-  background: light-dark(#ffffff, #1d1629);
+  background: light-dark(#ffffff, #14141a);
 }
 
 /* --- Card 3: Workbench UI Primitives --- */
@@ -1129,7 +1122,7 @@
 .capWbShell {
   width: 100%;
   border-radius: 18px;
-  background: light-dark(#f8f5f0, #221d2b);
+  background: light-dark(#f6f6f9, #1a1a22);
   overflow: hidden;
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -1144,7 +1137,7 @@
   justify-content: space-between;
   gap: 8px;
   padding: 9px 12px;
-  background: light-dark(#f2ede6, #1c1824);
+  background: light-dark(#f2f2f6, #16161d);
 }
 
 .capWbDots {
@@ -1156,21 +1149,21 @@
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background: light-dark(rgba(48, 40, 51, 0.2), rgba(247, 243, 238, 0.22));
+  background: light-dark(rgba(20, 19, 24, 0.2), rgba(245, 245, 247, 0.22));
 }
 
 .capWbTitle {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 10.5px;
   font-weight: 600;
-  color: light-dark(#55495c, rgba(247, 243, 238, 0.72));
+  color: light-dark(#52505a, rgba(245, 245, 247, 0.72));
 }
 
 .capWbSeg {
   display: inline-flex;
   padding: 2px;
   border-radius: 6px;
-  background: light-dark(#eee9e1, rgba(255, 255, 255, 0.07));
+  background: light-dark(#f0f0f5, rgba(255, 255, 255, 0.07));
   font-size: 9.5px;
 }
 
@@ -1180,12 +1173,12 @@
   font-weight: 600;
   padding: 2px 6px;
   border-radius: 4px;
-  color: light-dark(#6e6275, rgba(247, 243, 238, 0.56));
+  color: light-dark(#767480, rgba(245, 245, 247, 0.56));
 }
 
 .capWbSeg b[data-active='true'] {
-  background: light-dark(#ffffff, #332c3d);
-  color: light-dark(#302833, #f7f3ee);
+  background: light-dark(#ffffff, #282832);
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .capWbBody {
@@ -1199,7 +1192,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
-  background: light-dark(#f4f0ea, #1c1824);
+  background: light-dark(#f4f4f8, #16161d);
 }
 
 .capWbSectionLabel {
@@ -1207,7 +1200,7 @@
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: light-dark(#8b8091, rgba(247, 243, 238, 0.42));
+  color: light-dark(#767480, rgba(245, 245, 247, 0.42));
   margin-bottom: 2px;
 }
 
@@ -1227,7 +1220,7 @@
   width: 6px;
   height: 6px;
   border-radius: 2px;
-  background: light-dark(rgba(48, 40, 51, 0.2), rgba(247, 243, 238, 0.22));
+  background: light-dark(rgba(20, 19, 24, 0.2), rgba(245, 245, 247, 0.22));
   flex: none;
 }
 
@@ -1239,11 +1232,11 @@
   height: 5px;
   flex: 1 1 auto;
   border-radius: 999px;
-  background: light-dark(rgba(48, 40, 51, 0.14), rgba(247, 243, 238, 0.18));
+  background: light-dark(rgba(20, 19, 24, 0.14), rgba(245, 245, 247, 0.18));
 }
 
 .capWbListRow[data-active='true'] b {
-  background: light-dark(#302833, #f7f3ee);
+  background: light-dark(#141318, #f5f5f7);
   opacity: 0.65;
 }
 
@@ -1255,14 +1248,14 @@
   justify-content: center;
   gap: 10px;
   padding: 12px;
-  background-color: light-dark(#ffffff, #14101a);
+  background-color: light-dark(#ffffff, #121218);
 }
 
 .capWbArtboard {
   width: 112px;
   height: 44px;
   border-radius: 10px;
-  background: light-dark(#f4f0ea, #231d2d);
+  background: light-dark(#f4f4f8, #1b1b24);
   padding: 9px 11px;
   display: flex;
   flex-direction: column;
@@ -1275,7 +1268,7 @@
   width: 64%;
   height: 5px;
   border-radius: 999px;
-  background: light-dark(#302833, #f7f3ee);
+  background: light-dark(#141318, #f5f5f7);
   opacity: 0.72;
 }
 
@@ -1283,7 +1276,7 @@
   width: 42%;
   height: 4px;
   border-radius: 999px;
-  background: light-dark(rgba(48, 40, 51, 0.2), rgba(247, 243, 238, 0.24));
+  background: light-dark(rgba(20, 19, 24, 0.2), rgba(245, 245, 247, 0.24));
 }
 
 .capWbCapsule {
@@ -1292,7 +1285,7 @@
   gap: 2px;
   padding: 3px;
   border-radius: 999px;
-  background: light-dark(#f2ede6, #241e2e);
+  background: light-dark(#f2f2f6, #1c1c26);
 }
 
 .capWbCapsule span {
@@ -1302,12 +1295,12 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: light-dark(#6e6275, rgba(247, 243, 238, 0.6));
+  color: light-dark(#767480, rgba(245, 245, 247, 0.6));
 }
 
 .capWbCapsule span[data-active='true'] {
-  background: light-dark(#764fd1, #b091e2);
-  color: light-dark(#ffffff, #1d1629);
+  background: light-dark(#141318, #f5f5f7);
+  color: light-dark(#ffffff, #0a0a0d);
 }
 
 /* --- Card 4: Brand Studio (Wordmark + Palette + 3D Buddy) --- */
@@ -1323,7 +1316,7 @@
 .capBrandSpecimen {
   border-radius: 18px;
   padding: 16px 18px;
-  background: light-dark(#f8f5f0, #221d2b);
+  background: light-dark(#f6f6f9, #1a1a22);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
@@ -1340,12 +1333,34 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  color: light-dark(#302833, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
   padding: 8px 0;
 }
 
 .capBrandWordmarkMask {
-  height: 28px;
+  display: inline-block;
+  flex: none;
+  height: 30px;
+  vertical-align: middle;
+  background-color: currentColor;
+  mask-position: center;
+  mask-size: contain;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: center;
+  -webkit-mask-size: contain;
+  -webkit-mask-repeat: no-repeat;
+}
+
+.capBrandWordmarkZh {
+  aspect-ratio: 1777.665 / 954.1;
+  mask-image: url('/brand/kit/logos/wordmark-zh-short-mono-black.svg');
+  -webkit-mask-image: url('/brand/kit/logos/wordmark-zh-short-mono-black.svg');
+}
+
+.capBrandWordmarkEn {
+  aspect-ratio: 2873 / 789;
+  mask-image: url('/brand/kit/logos/wordmark-en-plain-mono-black.svg');
+  -webkit-mask-image: url('/brand/kit/logos/wordmark-en-plain-mono-black.svg');
 }
 
 .capBrandDivider {
@@ -1376,13 +1391,13 @@
   font-style: normal;
   font-size: 9.5px;
   font-weight: 500;
-  color: light-dark(#6e6275, rgba(247, 243, 238, 0.56));
+  color: light-dark(#767480, rgba(245, 245, 247, 0.56));
 }
 
 .capBrandBuddyTile {
   position: relative;
   border-radius: 18px;
-  background: light-dark(#e6dfd5, #251f30);
+  background: light-dark(#e8e8ef, #1d1d26);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1402,7 +1417,7 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -56%);
-  background: light-dark(rgba(255, 255, 255, 0.52), #d7d1e4);
+  background: light-dark(rgba(255, 255, 255, 0.52), #e5e5ec);
   pointer-events: none;
 }
 
@@ -1428,7 +1443,7 @@
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 9.5px;
   font-weight: 600;
-  color: light-dark(#55495c, rgba(247, 243, 238, 0.58));
+  color: light-dark(#52505a, rgba(245, 245, 247, 0.58));
 }
 
 @media (max-width: 480px) {
@@ -1485,14 +1500,14 @@
   line-height: 1.2;
   letter-spacing: -0.025em;
   font-weight: 600;
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .capabilityDesc {
   margin: 0;
   font-size: 14px;
   line-height: 1.55;
-  color: light-dark(#5c5368, rgba(247, 243, 238, 0.72));
+  color: light-dark(#52505a, rgba(245, 245, 247, 0.72));
   max-width: 44ch;
 }
 
@@ -1504,20 +1519,7 @@
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding: clamp(24px, 4.8vw, 60px);
-  border-radius: clamp(24px, 3.2vw, 36px);
-  background:
-    radial-gradient(
-      76% 44% at 50% 0%,
-      light-dark(rgba(176, 145, 226, 0.12), rgba(176, 145, 226, 0.16)),
-      transparent 72%
-    ),
-    light-dark(#17131d, #1c1628);
   contain: layout style;
-}
-
-.deckStageSection > * {
-  color-scheme: dark;
 }
 
 .deckBadgesRow {
@@ -1532,7 +1534,8 @@
   width: 152px;
   height: 152px;
   border-radius: 999px;
-  background: #251e32;
+  background: light-dark(#f4f4f8, #16161d);
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.1));
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1548,19 +1551,19 @@
   font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #f7f3ee;
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .circleDataLabel {
   font-size: 12px;
   font-weight: 600;
-  color: #f7f3ee;
+  color: light-dark(#141318, #f5f5f7);
   margin-top: 4px;
 }
 
 .circleDataSub {
   font-size: 11px;
-  color: #b4abbf;
+  color: light-dark(#767480, #a3a2ac);
 }
 
 /* Stepped notched data card */
@@ -1573,7 +1576,7 @@
 
 .steppedDataTopTab {
   position: relative;
-  background: #251e32;
+  background: light-dark(#f4f4f8, #16161d);
   padding: 12px 24px 10px;
   border-top-left-radius: 22px;
   border-top-right-radius: 22px;
@@ -1589,7 +1592,7 @@
   background: radial-gradient(
     circle 20px at 0 0,
     transparent 19.75px,
-    #251e32 20.5px
+    light-dark(#f4f4f8, #16161d) 20.5px
   );
   pointer-events: none;
 }
@@ -1599,11 +1602,11 @@
   font-weight: 700;
   letter-spacing: -0.04em;
   line-height: 1;
-  color: #f7f3ee;
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .steppedDataBody {
-  background: #251e32;
+  background: light-dark(#f4f4f8, #16161d);
   padding: 18px 24px;
   border-radius: 26px 0 26px 26px;
   display: flex;
@@ -1615,12 +1618,12 @@
 .steppedDataTitle {
   font-size: 14px;
   font-weight: 600;
-  color: #f7f3ee;
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .steppedDataMeta {
   font-size: 12.5px;
-  color: #b4abbf;
+  color: light-dark(#767480, #a3a2ac);
 }
 
 .deckArena {
@@ -1675,11 +1678,11 @@
 }
 
 .giantTextMuted {
-  color: rgba(196, 186, 214, 0.28);
+  color: light-dark(rgba(118, 116, 128, 0.36), rgba(163, 162, 172, 0.3));
 }
 
 .giantTextInk {
-  color: rgba(247, 243, 238, 0.92);
+  color: light-dark(rgba(20, 19, 24, 0.9), rgba(245, 245, 247, 0.9));
 }
 
 .rotatedDeckStack {
@@ -1706,8 +1709,8 @@
 }
 
 .rotatedThemeCardLight {
-  border: 1px solid rgba(24, 19, 32, 0.07);
-  box-shadow: 0 26px 54px -22px rgba(24, 19, 32, 0.18);
+  border: 1px solid rgba(20, 19, 24, 0.07);
+  box-shadow: 0 26px 54px -22px rgba(20, 19, 24, 0.18);
 }
 
 .rotatedThemeCardDark {
@@ -1849,7 +1852,7 @@
   flex: 1 1 auto;
   border-radius: 18px;
   background: #ffffff;
-  border: 1px solid rgba(24, 19, 32, 0.07);
+  border: 1px solid rgba(20, 19, 24, 0.07);
   padding: 14px;
   display: flex;
   flex-direction: column;
@@ -2156,14 +2159,14 @@
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  border: 1px solid rgba(24, 19, 32, 0.12);
+  border: 1px solid rgba(20, 19, 24, 0.12);
 }
 
 /* Harmonious Light / Dark frosted bottom caption bars */
 .themeCardCaptionLight {
   background: rgba(255, 255, 255, 0.84);
-  border-top: 1px solid rgba(24, 19, 32, 0.07);
-  color: #181320;
+  border-top: 1px solid rgba(20, 19, 24, 0.07);
+  color: #141318;
   padding: 13px 18px;
   display: flex;
   align-items: center;
@@ -2174,7 +2177,7 @@
 .themeCardCaptionDark {
   background: rgba(14, 14, 18, 0.76);
   border-top: 1px solid rgba(255, 255, 255, 0.08);
-  color: #f7f3ee;
+  color: #f5f5f7;
   padding: 13px 18px;
   display: flex;
   align-items: center;
@@ -2229,7 +2232,7 @@
 
 .deckDragHint {
   font-size: 12px;
-  color: #b4abbf;
+  color: light-dark(#767480, #a3a2ac);
   letter-spacing: -0.01em;
 }
 
@@ -2237,9 +2240,9 @@
   width: 44px;
   height: 44px;
   border-radius: 999px;
-  border: none;
-  background: #282136;
-  color: #f7f3ee;
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.1));
+  background: light-dark(#f4f4f8, #16161d);
+  color: light-dark(#141318, #f5f5f7);
   font-size: 16px;
   cursor: pointer;
   display: inline-flex;
@@ -2251,14 +2254,14 @@
 }
 
 .circleControlBtn:hover {
-  background: #352c47;
+  background: light-dark(#e9e9f0, #22222b);
   transform: scale(1.06);
 }
 
 .deckNavIndicator {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12.5px;
-  color: #b4abbf;
+  color: light-dark(#767480, #a3a2ac);
 }
 
 /* ============================================================================
@@ -2310,11 +2313,11 @@
 }
 
 .workflowHeadingInk {
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .workflowHeadingMuted {
-  color: light-dark(#726a7d, #9e95ab);
+  color: light-dark(#767480, #a3a2ac);
 }
 
 .workflowStepList {
@@ -2342,15 +2345,15 @@
 }
 
 .workflowStepCardActive {
-  background: light-dark(#ece6df, #1c1722);
-  color: light-dark(#181320, #f7f3ee);
+  background: light-dark(#efeff3, #14141a);
+  color: light-dark(#141318, #f5f5f7);
   opacity: 1;
   filter: blur(0px);
 }
 
 .workflowStepCardInactive {
   background: transparent;
-  color: light-dark(#726a7d, #9e95ab);
+  color: light-dark(#767480, #a3a2ac);
   opacity: 0.44;
   filter: blur(1.2px);
 }
@@ -2396,7 +2399,7 @@
   margin: 8px 0 0;
   font-size: 14px;
   line-height: 1.55;
-  color: light-dark(#564e62, #b5acc2);
+  color: light-dark(#52505a, #a3a2ac);
 }
 
 /* Right visual focus stage */
@@ -2411,21 +2414,18 @@
   align-items: center;
   justify-content: center;
   background: light-dark(
-    linear-gradient(145deg, #f3efe9 0%, #efebe5 54%, #eae6f2 100%),
-    radial-gradient(
-      90% 80% at 30% 25%,
-      rgba(109, 76, 246, 0.28) 0%,
-      #14101d 60%
-    )
+    linear-gradient(145deg, #f6f6f9 0%, #f1f1f5 100%),
+    linear-gradient(145deg, #121218 0%, #18181f 100%)
   );
-  color: light-dark(#181320, #f7f3ee);
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.1));
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .workflowStageDots {
   position: absolute;
   inset: 0;
   background-image: radial-gradient(
-    light-dark(rgba(24, 19, 32, 0.08), rgba(247, 243, 238, 0.14)) 1px,
+    light-dark(rgba(20, 19, 24, 0.07), rgba(245, 245, 247, 0.1)) 1px,
     transparent 1px
   );
   background-size: 20px 20px;
@@ -2440,15 +2440,13 @@
   background: light-dark(
     radial-gradient(
       circle,
-      rgba(109, 76, 246, 0.14) 0%,
-      rgba(62, 72, 29, 0.08) 44%,
-      transparent 72%
+      rgba(20, 19, 24, 0.04) 0%,
+      transparent 70%
     ),
     radial-gradient(
       circle,
-      rgba(169, 148, 255, 0.34) 0%,
-      rgba(192, 203, 169, 0.14) 44%,
-      transparent 72%
+      rgba(245, 245, 247, 0.06) 0%,
+      transparent 70%
     )
   );
   transition:
@@ -2505,8 +2503,8 @@
   padding: 22px;
   background: light-dark(rgba(255, 255, 255, 0.92), rgba(28, 23, 34, 0.92));
   border: 1px solid
-    light-dark(rgba(24, 19, 32, 0.08), rgba(247, 243, 238, 0.12));
-  box-shadow: light-dark(0 18px 38px -18px rgba(24, 19, 32, 0.12), none);
+    light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.12));
+  box-shadow: light-dark(0 18px 38px -18px rgba(20, 19, 24, 0.12), none);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -2523,7 +2521,7 @@
 .tunerHeader code {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11.5px;
-  color: light-dark(#6d4cf6, #a994ff);
+  color: light-dark(#52505a, #a3a2ac);
 }
 
 .tunerRow {
@@ -2542,13 +2540,13 @@
 
 .tunerKey {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
-  color: light-dark(#3b3347, rgba(247, 243, 238, 0.82));
+  color: light-dark(#2d2d38, rgba(245, 245, 247, 0.82));
 }
 
 .tunerBar {
   height: 6px;
   border-radius: 999px;
-  background: light-dark(rgba(24, 19, 32, 0.08), rgba(255, 255, 255, 0.12));
+  background: light-dark(rgba(20, 19, 24, 0.08), rgba(255, 255, 255, 0.12));
   overflow: hidden;
 }
 
@@ -2561,7 +2559,7 @@
 .tunerRow code {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11px;
-  color: light-dark(#6e667a, rgba(247, 243, 238, 0.7));
+  color: light-dark(#767480, rgba(245, 245, 247, 0.7));
 }
 
 /* Step 2: Dual-Theme Mount Preview */
@@ -2577,7 +2575,7 @@
   display: flex;
   flex-direction: column;
   gap: 10px;
-  box-shadow: 0 18px 36px -18px rgba(24, 19, 32, 0.24);
+  box-shadow: 0 18px 36px -18px rgba(20, 19, 24, 0.24);
 }
 
 .providerTag {
@@ -2604,15 +2602,15 @@
   border-radius: 26px;
   background: light-dark(rgba(255, 255, 255, 0.94), rgba(24, 24, 27, 0.92));
   border: 1px solid
-    light-dark(rgba(24, 19, 32, 0.08), rgba(247, 243, 238, 0.14));
-  box-shadow: light-dark(0 18px 38px -18px rgba(24, 19, 32, 0.12), none);
+    light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.14));
+  box-shadow: light-dark(0 18px 38px -18px rgba(20, 19, 24, 0.12), none);
   overflow: hidden;
 }
 
 .assemblyHeader {
   padding: 14px 18px;
   border-bottom: 1px solid
-    light-dark(rgba(24, 19, 32, 0.08), rgba(247, 243, 238, 0.1));
+    light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.1));
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -2623,7 +2621,7 @@
 .assemblyCloseBtn {
   padding: 3px 9px;
   border-radius: 999px;
-  background: light-dark(#f2ede6, rgba(247, 243, 238, 0.1));
+  background: light-dark(#f2f2f6, rgba(245, 245, 247, 0.1));
   font-size: 11px;
 }
 
@@ -2640,8 +2638,8 @@
 .assemblyPrimitivePill {
   padding: 7px 12px;
   border-radius: 999px;
-  background: light-dark(#f0ecfa, rgba(169, 148, 255, 0.16));
-  color: light-dark(#4e32c9, #e6dcff);
+  background: light-dark(#f2f2f6, rgba(169, 148, 255, 0.16));
+  color: light-dark(#52505a, #ececf2);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
   font-weight: 600;
@@ -2661,12 +2659,12 @@
   border-radius: 999px;
   background: light-dark(rgba(255, 255, 255, 0.9), rgba(17, 14, 21, 0.9));
   border: 1px solid
-    light-dark(rgba(24, 19, 32, 0.08), rgba(247, 243, 238, 0.12));
+    light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.12));
   overflow: hidden;
 }
 
 .workflowCmdPrompt {
-  color: light-dark(#6d4cf6, #a994ff);
+  color: light-dark(#52505a, #a3a2ac);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
   font-weight: 700;
@@ -2686,7 +2684,7 @@
 .workflowCmdCode {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
-  color: light-dark(#181320, rgba(247, 243, 238, 0.88));
+  color: light-dark(#141318, rgba(245, 245, 247, 0.88));
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -2695,9 +2693,9 @@
 
 /* Bottom-right seamless inverted-fillet concave notch */
 .workflowNotch {
-  --miyoo-notch-bg: var(--color-background-body, light-dark(#f7f3ee, #110e15));
+  --miyoo-notch-bg: var(--color-background-body, light-dark(#f5f5f7, #0a0a0d));
   --miyoo-notch-clear: light-dark(
-    rgba(247, 243, 238, 0),
+    rgba(245, 245, 247, 0),
     rgba(17, 14, 21, 0)
   );
   position: absolute;
@@ -2746,7 +2744,7 @@
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12px;
   font-weight: 600;
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
   white-space: nowrap;
 }
 
@@ -2754,31 +2752,25 @@
   width: 62px;
   height: 4px;
   border-radius: 999px;
-  background: light-dark(rgba(24, 19, 32, 0.14), rgba(247, 243, 238, 0.16));
+  background: light-dark(rgba(20, 19, 24, 0.14), rgba(245, 245, 247, 0.16));
   overflow: hidden;
 }
 
 .workflowProgressFill {
   height: 100%;
   border-radius: 999px;
-  background: light-dark(#6d4cf6, #a994ff);
+  background: light-dark(#52505a, #a3a2ac);
   transition: width 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 /* ============================================================================
  * Screen 5: 3-Column Strictly Aligned Editorial Showcase
- * Soft Iris Mist / Deep Plum 36px Stage
+ * Open neutral white / dark charcoal layout
  * ========================================================================== */
 .collageSection {
   display: flex;
   flex-direction: column;
   gap: 32px;
-  padding: clamp(24px, 4.8vw, 60px);
-  border-radius: clamp(24px, 3.2vw, 36px);
-  background: light-dark(
-    linear-gradient(180deg, #f2eef9 0%, #ece6f6 100%),
-    linear-gradient(180deg, #161121 0%, #1c162b 100%)
-  );
   contain: layout style;
 }
 
@@ -2803,8 +2795,8 @@
   letter-spacing: -0.04em;
   font-weight: 700;
   background: light-dark(
-    linear-gradient(180deg, #181320 0%, rgba(114, 106, 125, 0.62) 100%),
-    linear-gradient(180deg, #f7f3ee 0%, rgba(158, 149, 171, 0.5) 100%)
+    linear-gradient(180deg, #141318 0%, rgba(114, 106, 125, 0.62) 100%),
+    linear-gradient(180deg, #f5f5f7 0%, rgba(158, 149, 171, 0.5) 100%)
   );
   -webkit-background-clip: text;
   background-clip: text;
@@ -2847,12 +2839,13 @@
 /* Column 1: Brand Editorial Specimen Card */
 .collageBrandStage {
   background: light-dark(
-    radial-gradient(rgba(24, 19, 32, 0.06) 1px, transparent 1px),
-    radial-gradient(rgba(247, 243, 238, 0.08) 1px, transparent 1px)
+    radial-gradient(rgba(20, 19, 24, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(245, 245, 247, 0.08) 1px, transparent 1px)
   ),
-    light-dark(#faf7f2, #241d35);
+    light-dark(#f6f6f9, #14141a);
   background-size: 18px 18px, auto;
-  color: light-dark(#181320, #f7f3ee);
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.1));
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .specimenGuideLines {
@@ -2862,13 +2855,13 @@
   justify-content: space-between;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11px;
-  color: light-dark(#726a7d, #9e95ab);
-  border-bottom: 1px dashed light-dark(rgba(24, 19, 32, 0.16), rgba(247, 243, 238, 0.16));
+  color: light-dark(#767480, #a3a2ac);
+  border-bottom: 1px dashed light-dark(rgba(20, 19, 24, 0.16), rgba(245, 245, 247, 0.16));
   padding-bottom: 8px;
 }
 
 .specimenRuleTop {
-  color: light-dark(#6d4cf6, #a994ff);
+  color: light-dark(#52505a, #a3a2ac);
   font-weight: 600;
 }
 
@@ -2904,23 +2897,23 @@
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid
-    light-dark(rgba(24, 19, 32, 0.09), rgba(247, 243, 238, 0.1));
+    light-dark(rgba(20, 19, 24, 0.09), rgba(245, 245, 247, 0.1));
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11.5px;
-  color: light-dark(#564e62, rgba(247, 243, 238, 0.74));
+  color: light-dark(#52505a, rgba(245, 245, 247, 0.74));
 }
 
 .collageMetaLead {
   font-weight: 600;
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .collageMetaValue {
-  color: light-dark(#6e667a, rgba(247, 243, 238, 0.72));
+  color: light-dark(#767480, rgba(245, 245, 247, 0.72));
 }
 
 .collageMetaTokenPair {
@@ -2928,7 +2921,7 @@
   align-items: center;
   gap: 6px;
   font-weight: 500;
-  color: light-dark(#3b3347, rgba(244, 244, 245, 0.82));
+  color: light-dark(#2d2d38, rgba(244, 244, 245, 0.82));
 }
 
 .metaDot8 {
@@ -2953,20 +2946,17 @@
   width: 9px;
   height: 9px;
   border-radius: 999px;
-  border: 1px solid rgba(24, 19, 32, 0.12);
+  border: 1px solid rgba(20, 19, 24, 0.12);
 }
 
 /* Column 2: Product Dual-Theme Workbench Card */
 .collageProductStage {
   background: light-dark(
-    linear-gradient(145deg, #ffffff 0%, #f7f5fb 100%),
-    radial-gradient(
-      90% 80% at 85% 15%,
-      rgba(61, 176, 255, 0.14) 0%,
-      #110e19 64%
-    )
+    linear-gradient(145deg, #f6f6f9 0%, #f1f1f5 100%),
+    linear-gradient(145deg, #14141a 0%, #1a1a22 100%)
   );
-  color: light-dark(#181320, #f4f4f5);
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.1));
+  color: light-dark(#141318, #f5f5f7);
   gap: 14px;
 }
 
@@ -2984,7 +2974,7 @@
   align-items: center;
   padding: 2px;
   border-radius: 999px;
-  background: light-dark(rgba(24, 19, 32, 0.06), rgba(255, 255, 255, 0.08));
+  background: light-dark(rgba(20, 19, 24, 0.06), rgba(255, 255, 255, 0.08));
   font-size: 10.5px;
   font-style: normal;
 }
@@ -2998,7 +2988,7 @@
 }
 
 .workbenchMiniSeg i {
-  color: light-dark(#6e667a, rgba(244, 244, 245, 0.56));
+  color: light-dark(#767480, rgba(244, 244, 245, 0.56));
 }
 
 .workbenchMiniSeg b[data-active='true'] {
@@ -3017,8 +3007,8 @@
   padding: 6px 10px;
   border-radius: 999px;
   background: light-dark(rgba(255, 255, 255, 0.88), rgba(244, 244, 245, 0.09));
-  color: light-dark(#2c2635, #f4f4f5);
-  border: 1px solid light-dark(rgba(24, 19, 32, 0.06), transparent);
+  color: light-dark(#24232c, #f4f4f5);
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.06), transparent);
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 11px;
   font-weight: 500;
@@ -3031,14 +3021,11 @@
 /* Column 3: Motion Optical Spring Physics Card */
 .collageMotionStage {
   background: light-dark(
-    linear-gradient(145deg, #ffffff 0%, #f8f6fd 100%),
-    radial-gradient(
-      95% 85% at 72% 32%,
-      rgba(118, 79, 209, 0.34) 0%,
-      #110d1c 64%
-    )
+    linear-gradient(145deg, #f6f6f9 0%, #f1f1f5 100%),
+    linear-gradient(145deg, #14141a 0%, #1a1a22 100%)
   );
-  color: light-dark(#181320, #f7f3ee);
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.1));
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .motionPhysicsSvg {
@@ -3061,14 +3048,14 @@
   line-height: 1.3;
   font-weight: 600;
   letter-spacing: -0.02em;
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .collageEditorialCopy p {
   margin: 0;
   font-size: 14px;
   line-height: 1.6;
-  color: light-dark(#55495c, #b4abbf);
+  color: light-dark(#52505a, #a3a2ac);
 }
 
 /* ============================================================================
@@ -3083,9 +3070,10 @@
   display: flex;
   align-items: center;
   contain: layout style;
+  border: 1px solid light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.1));
   background: light-dark(
-    linear-gradient(128deg, #faf7f2 0%, #f4efe8 46%, #e7e2f8 82%, #ebe3d2 100%),
-    linear-gradient(128deg, #100d16 0%, #191329 55%, #120e19 100%)
+    linear-gradient(128deg, #ffffff 0%, #f5f5f8 52%, #efeff4 100%),
+    linear-gradient(128deg, #0b0b0f 0%, #13131a 55%, #0e0e14 100%)
   );
 }
 
@@ -3098,8 +3086,8 @@
   pointer-events: none;
   z-index: 0;
   background: light-dark(
-    linear-gradient(128deg, #faf7f2 0%, #f4efe8 46%, #e7e2f8 82%, #ebe3d2 100%),
-    linear-gradient(128deg, #100d16 0%, #191329 55%, #120e19 100%)
+    linear-gradient(128deg, #ffffff 0%, #f5f5f8 52%, #efeff4 100%),
+    linear-gradient(128deg, #0b0b0f 0%, #13131a 55%, #0e0e14 100%)
   );
 }
 
@@ -3122,12 +3110,12 @@
 
 .closingHeadlineInk {
   display: block;
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
 }
 
 .closingHeadlineMuted {
   display: block;
-  color: light-dark(#726a7d, #9e95ab);
+  color: light-dark(#767480, #a3a2ac);
 }
 
 @media (min-width: 640px) {
@@ -3142,7 +3130,7 @@
   font-size: 15px;
   line-height: 1.6;
   max-width: 44ch;
-  color: light-dark(#564e62, #b5acc2);
+  color: light-dark(#52505a, #a3a2ac);
 }
 
 .closingActions {
@@ -3156,7 +3144,7 @@
 .closingBrandLink {
   font-size: 14px;
   font-weight: 600;
-  color: light-dark(#181320, #f7f3ee);
+  color: light-dark(#141318, #f5f5f7);
   text-decoration: none;
   transition: opacity 180ms ease;
 }
