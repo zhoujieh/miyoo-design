@@ -123,9 +123,12 @@ export const BRAND_SWATCHES: readonly BrandSwatch[] = [
 export type LogoCategory =
   'horizontal' | 'vertical' | 'wordmark' | 'endorsement';
 
+export type BrandAssetLocale = 'zh' | 'en' | 'all';
+
 export interface LogoVariantItem {
   id: string;
   category: LogoCategory;
+  locale: BrandAssetLocale;
   titleZh: string;
   titleEn: string;
   descZh: string;
@@ -139,8 +142,9 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-zh-compact',
     category: 'horizontal',
-    titleZh: '母品牌中文横排（米由）',
-    titleEn: 'Chinese Master Lockup',
+    locale: 'zh',
+    titleZh: '母品牌横排（米由）',
+    titleEn: 'Master Lockup',
     descZh: '图形 + 米由，母品牌标准识别与顶栏导航首选',
     descEn: 'Master-brand lockup for primary identity and headers',
     plum: '/brand/kit/logos/lockup-zh-compact-plum.svg',
@@ -150,10 +154,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-horizontal-accented',
     category: 'horizontal',
-    titleZh: '母品牌英文带声标横排',
+    locale: 'en',
+    titleZh: '母品牌带声标横排',
     titleEn: 'MiYoó Primary Horizontal',
     descZh: '保留尾音二声斜切声标，呼应图形右上韵律',
-    descEn: 'Graphic mark + MiYoó with tone-mark rhythm',
+    descEn: 'Graphic mark + MiYoó with SG-02 acute accent rhythm',
     plum: '/brand/kit/logos/lockup-en-horizontal-accented-plum.svg',
     reverse: '/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg',
     mono: '/brand/kit/logos/lockup-en-horizontal-accented-mono-black.svg',
@@ -161,7 +166,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-horizontal',
     category: 'horizontal',
-    titleZh: '母品牌英文无声标横排',
+    locale: 'en',
+    titleZh: '母品牌无声标横排',
     titleEn: 'MiYoo Plain Horizontal',
     descZh: '适合极小尺寸或单焦点克制场景',
     descEn: 'Minimal mark + MiYoo for small or restrained placements',
@@ -172,10 +178,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-zh-system',
     category: 'horizontal',
-    titleZh: '米由设计系统中文横排',
-    titleEn: 'Chinese Design System Horizontal',
-    descZh: '图形 + 米由 设计系统，Google 双阶双色定制轮廓',
-    descEn: 'Graphic mark + Chinese Design System in Google dual-tone v2.0',
+    locale: 'zh',
+    titleZh: '米由设计系统横排',
+    titleEn: 'Design System Horizontal',
+    descZh: '图形 + 米由 设计系统，双阶双色定制轮廓（v2.1）',
+    descEn: 'Graphic mark + Design System in dual-tone v2.1',
     plum: '/brand/kit/logos/lockup-zh-system-plum.svg',
     reverse: '/brand/kit/logos/lockup-zh-system-reverse.svg',
     mono: '/brand/kit/logos/lockup-zh-system-mono-black.svg',
@@ -183,7 +190,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-system',
     category: 'horizontal',
-    titleZh: '设计系统英文横排',
+    locale: 'en',
+    titleZh: '设计系统横排',
     titleEn: 'MiYoo Design Horizontal',
     descZh: '适合开源设计系统封面与技术文档扉页',
     descEn: 'Graphic mark + MiYoo Design for repository and docs covers',
@@ -194,10 +202,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-zh-horizontal',
     category: 'horizontal',
-    titleZh: '米由设计中文横排（画布工作台）',
-    titleEn: 'Chinese Canvas Horizontal',
-    descZh: '图形 + 米由 设计，Google 双阶双色（~560 + Regular 400）',
-    descEn: 'Graphic mark + Chinese Canvas in Google dual-tone v2.0',
+    locale: 'zh',
+    titleZh: '米由设计横排（画布工作台）',
+    titleEn: 'Canvas Horizontal',
+    descZh: '图形 + 米由 设计，双阶双色（~560 + Regular 400）',
+    descEn: 'Graphic mark + Canvas in dual-tone v2.1',
     plum: '/brand/kit/logos/lockup-zh-horizontal-plum.svg',
     reverse: '/brand/kit/logos/lockup-zh-horizontal-reverse.svg',
     mono: '/brand/kit/logos/lockup-zh-horizontal-mono-black.svg',
@@ -205,7 +214,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-canvas',
     category: 'horizontal',
-    titleZh: '画布工作台英文横排',
+    locale: 'en',
+    titleZh: '画布工作台横排',
     titleEn: 'MiYoo Canvas Horizontal',
     descZh: 'Bold 700 主干 + Regular 400 双阶后缀（0.64H）',
     descEn: 'Graphic mark + MiYoo Canvas for workbench and product headers',
@@ -216,10 +226,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-zh-album',
     category: 'horizontal',
-    titleZh: '米由相册中文横排',
-    titleEn: 'Chinese Album Horizontal',
-    descZh: '图形 + 米由 相册，削平「相/目」底突脚 · Google 双阶双色',
-    descEn: 'Graphic mark + Chinese Album in Google dual-tone v2.0',
+    locale: 'zh',
+    titleZh: '米由相册横排',
+    titleEn: 'Album Horizontal',
+    descZh: '图形 + 米由 相册，削平「相/目」底突脚 · 双阶双色',
+    descEn: 'Graphic mark + Album in dual-tone v2.1',
     plum: '/brand/kit/logos/lockup-zh-album-plum.svg',
     reverse: '/brand/kit/logos/lockup-zh-album-reverse.svg',
     mono: '/brand/kit/logos/lockup-zh-album-mono-black.svg',
@@ -227,7 +238,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-album',
     category: 'horizontal',
-    titleZh: '相册产品英文横排',
+    locale: 'en',
+    titleZh: '相册产品横排',
     titleEn: 'MiYoo Album Horizontal',
     descZh: '无声标 Bold 700 主干 + Regular 400 双阶后缀（0.64H）',
     descEn: 'Graphic mark + MiYoo Album in outlined Plus Jakarta Sans Bold',
@@ -238,10 +250,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-zh-memo',
     category: 'horizontal',
-    titleZh: '米由妙记中文横排',
-    titleEn: 'Chinese Memo Horizontal',
+    locale: 'zh',
+    titleZh: '米由妙记横排',
+    titleEn: 'Memo Horizontal',
     descZh: '图形 + 米由 妙记，思源黑体 CN 双阶双色（~560 + Regular 400）',
-    descEn: 'Graphic mark + Chinese Memo in Google dual-tone v2.0',
+    descEn: 'Graphic mark + Memo in dual-tone v2.1',
     plum: '/brand/kit/logos/lockup-zh-memo-plum.svg',
     reverse: '/brand/kit/logos/lockup-zh-memo-reverse.svg',
     mono: '/brand/kit/logos/lockup-zh-memo-mono-black.svg',
@@ -249,7 +262,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-memo',
     category: 'horizontal',
-    titleZh: '米由妙记英文横排',
+    locale: 'en',
+    titleZh: '妙记产品横排',
     titleEn: 'MiYoo Memo Horizontal',
     descZh: '无声标 Bold 700 主干 + Regular 400 双阶后缀（0.64H）',
     descEn: 'Graphic mark + MiYoo Memo in outlined Plus Jakarta Sans Bold',
@@ -260,10 +274,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-zh-toolhub',
     category: 'horizontal',
-    titleZh: '米由工具箱中文横排',
-    titleEn: 'Chinese ToolHub Horizontal',
-    descZh: '图形 + 米由 工具箱，Google 双阶双色（~560 + Regular 400）',
-    descEn: 'Graphic mark + Chinese ToolHub in Google dual-tone v2.0',
+    locale: 'zh',
+    titleZh: '米由工具箱横排',
+    titleEn: 'ToolHub Horizontal',
+    descZh: '图形 + 米由 工具箱，双阶双色（~560 + Regular 400）',
+    descEn: 'Graphic mark + ToolHub in dual-tone v2.1',
     plum: '/brand/kit/logos/lockup-zh-toolhub-plum.svg',
     reverse: '/brand/kit/logos/lockup-zh-toolhub-reverse.svg',
     mono: '/brand/kit/logos/lockup-zh-toolhub-mono-black.svg',
@@ -271,10 +286,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-toolhub',
     category: 'horizontal',
-    titleZh: '米由工具箱英文横排',
+    locale: 'en',
+    titleZh: '工具箱产品横排',
     titleEn: 'MiYoo ToolHub Horizontal',
     descZh: '无声标 Bold 700 主干 + Regular 400 双阶后缀（0.64H）',
-    descEn: 'Graphic mark + MiYoo ToolHub in Google dual-tone v2.1',
+    descEn: 'Graphic mark + MiYoo ToolHub in dual-tone v2.1',
     plum: '/brand/kit/logos/lockup-en-toolhub-plum.svg',
     reverse: '/brand/kit/logos/lockup-en-toolhub-reverse.svg',
     mono: '/brand/kit/logos/lockup-en-toolhub-mono-black.svg',
@@ -282,8 +298,9 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-zh-vertical',
     category: 'vertical',
-    titleZh: '中文中轴竖排',
-    titleEn: 'Chinese Vertical Lockup',
+    locale: 'zh',
+    titleZh: '母品牌中轴竖排（米由）',
+    titleEn: 'Vertical Master Lockup',
     descZh: '图形居中在上 + 纯母品牌「米由」居中在下（0.25H 净空）',
     descEn: 'Centered mark above pure mother brand (0.25H clearspace)',
     plum: '/brand/kit/logos/lockup-zh-vertical-plum.svg',
@@ -293,8 +310,9 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-vertical-accented',
     category: 'vertical',
-    titleZh: '英文带声标竖排',
-    titleEn: 'English Accented Vertical',
+    locale: 'en',
+    titleZh: '带声标竖排',
+    titleEn: 'MiYóo Accented Vertical',
     descZh: '适合海报封面、展板与方形陈列',
     descEn: 'Balanced stacked lockup for posters and square displays',
     plum: '/brand/kit/logos/lockup-en-vertical-accented-plum.svg',
@@ -304,8 +322,9 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'lockup-en-vertical',
     category: 'vertical',
-    titleZh: '英文极简竖排',
-    titleEn: 'English Plain Vertical',
+    locale: 'en',
+    titleZh: '极简竖排',
+    titleEn: 'MiYoo Plain Vertical',
     descZh: '去声标精简版，适配紧凑方幅物料',
     descEn: 'Plain stacked lockup for compact square applications',
     plum: '/brand/kit/logos/lockup-en-vertical-plum.svg',
@@ -315,8 +334,9 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-zh-short',
     category: 'wordmark',
-    titleZh: '母品牌中文独立字标（米由）',
-    titleEn: 'Chinese Master Wordmark',
+    locale: 'zh',
+    titleZh: '母品牌独立字标（米由）',
+    titleEn: 'Master Wordmark',
     descZh: '母品牌纯文字识别触点、移动端窄顶栏与紧凑印记（最小高度 14px）',
     descEn: 'Master-brand wordmark for mobile bars and badges (min 14px)',
     plum: '/brand/kit/logos/wordmark-zh-short-plum.svg',
@@ -326,7 +346,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-en-studio',
     category: 'wordmark',
-    titleZh: '母品牌英文视觉主字标',
+    locale: 'en',
+    titleZh: '母品牌视觉主字标',
     titleEn: 'MiYoó Studio Wordmark',
     descZh: 'Plus Jakarta Sans Bold 矢量轮廓（最小高度 15px）',
     descEn: 'MiYoó set in Plus Jakarta Sans Bold outlined paths',
@@ -337,7 +358,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-en-plain',
     category: 'wordmark',
-    titleZh: '母品牌英文无声标字标',
+    locale: 'en',
+    titleZh: '母品牌无声标字标',
     titleEn: 'MiYoo Plain Wordmark',
     descZh: '适合技术文档与极小尺寸铭牌（最小高度 13px）',
     descEn: 'Plain MiYoo for technical docs and small plates',
@@ -348,10 +370,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-zh-system',
     category: 'wordmark',
-    titleZh: '米由设计系统中文独立字标',
-    titleEn: 'Chinese Design System Wordmark',
+    locale: 'zh',
+    titleZh: '米由设计系统独立字标',
+    titleEn: 'Design System Wordmark',
     descZh: '思源黑体 CN 双阶双色独立字标（最小高度 16px）',
-    descEn: 'Standalone Chinese Design System in Source Han Sans CN v2.0',
+    descEn: 'Standalone Design System in Source Han Sans CN v2.1',
     plum: '/brand/kit/logos/wordmark-zh-system-plum.svg',
     reverse: '/brand/kit/logos/wordmark-zh-system-reverse.svg',
     mono: '/brand/kit/logos/wordmark-zh-system-mono-black.svg',
@@ -359,7 +382,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-en-system',
     category: 'wordmark',
-    titleZh: '设计系统英文独立字标',
+    locale: 'en',
+    titleZh: '设计系统独立字标',
     titleEn: 'MiYoo Design Wordmark',
     descZh: '开源文档与发布页标题（最小高度 15px）',
     descEn: 'MiYoo Design for documentation and release titles',
@@ -370,8 +394,9 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-zh-full',
     category: 'wordmark',
-    titleZh: '米由设计中文独立字标（画布工作台）',
-    titleEn: 'Chinese Canvas Wordmark',
+    locale: 'zh',
+    titleZh: '米由设计独立字标（画布工作台）',
+    titleEn: 'Canvas Wordmark',
     descZh: '画布工作台纯文字识别触点（最小高度 16px）',
     descEn: 'Canvas wordmark for footers, credits, and text-only touchpoints',
     plum: '/brand/kit/logos/wordmark-zh-full-plum.svg',
@@ -381,7 +406,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-en-canvas',
     category: 'wordmark',
-    titleZh: '画布工作台英文独立字标',
+    locale: 'en',
+    titleZh: '画布工作台独立字标',
     titleEn: 'MiYoo Canvas Wordmark',
     descZh: 'Bold 700 主干 + Regular 400 双阶后缀（最小高度 15px）',
     descEn: 'MiYoo Canvas standalone wordmark for product headers',
@@ -392,10 +418,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-zh-album',
     category: 'wordmark',
-    titleZh: '米由相册中文独立字标',
-    titleEn: 'Chinese Album Wordmark',
+    locale: 'zh',
+    titleZh: '米由相册独立字标',
+    titleEn: 'Album Wordmark',
     descZh: '思源黑体 CN 双阶双色轮廓（最小高度 16px）',
-    descEn: 'Standalone Chinese Album in Source Han Sans CN v2.0',
+    descEn: 'Standalone Album in Source Han Sans CN v2.1',
     plum: '/brand/kit/logos/wordmark-zh-album-plum.svg',
     reverse: '/brand/kit/logos/wordmark-zh-album-reverse.svg',
     mono: '/brand/kit/logos/wordmark-zh-album-mono-black.svg',
@@ -403,7 +430,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-en-album',
     category: 'wordmark',
-    titleZh: '相册产品英文独立字标',
+    locale: 'en',
+    titleZh: '相册产品独立字标',
     titleEn: 'MiYoo Album Wordmark',
     descZh: 'Bold 700 主干 + Regular 400 双阶后缀（最小高度 15px）',
     descEn: 'MiYoo Album standalone wordmark in outlined vector paths',
@@ -414,10 +442,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-zh-memo',
     category: 'wordmark',
-    titleZh: '米由妙记中文独立字标',
-    titleEn: 'Chinese Memo Wordmark',
+    locale: 'zh',
+    titleZh: '米由妙记独立字标',
+    titleEn: 'Memo Wordmark',
     descZh: '思源黑体 CN 双阶双色轮廓（最小高度 16px）',
-    descEn: 'Standalone Chinese Memo in Source Han Sans CN v2.0',
+    descEn: 'Standalone Memo in Source Han Sans CN v2.1',
     plum: '/brand/kit/logos/wordmark-zh-memo-plum.svg',
     reverse: '/brand/kit/logos/wordmark-zh-memo-reverse.svg',
     mono: '/brand/kit/logos/wordmark-zh-memo-mono-black.svg',
@@ -425,7 +454,8 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-en-memo',
     category: 'wordmark',
-    titleZh: '米由妙记英文独立字标',
+    locale: 'en',
+    titleZh: '妙记产品独立字标',
     titleEn: 'MiYoo Memo Wordmark',
     descZh: 'Bold 700 主干 + Regular 400 双阶后缀（最小高度 15px）',
     descEn: 'MiYoo Memo standalone wordmark in outlined vector paths',
@@ -436,10 +466,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-zh-toolhub',
     category: 'wordmark',
-    titleZh: '米由工具箱中文独立字标',
-    titleEn: 'Chinese ToolHub Wordmark',
+    locale: 'zh',
+    titleZh: '米由工具箱独立字标',
+    titleEn: 'ToolHub Wordmark',
     descZh: '思源黑体 CN 双阶双色轮廓，削平「箱」底突脚（最小高度 16px）',
-    descEn: 'Standalone Chinese ToolHub wordmark in Source Han Sans CN v2.0',
+    descEn: 'Standalone ToolHub wordmark in Source Han Sans CN v2.1',
     plum: '/brand/kit/logos/wordmark-zh-toolhub-plum.svg',
     reverse: '/brand/kit/logos/wordmark-zh-toolhub-reverse.svg',
     mono: '/brand/kit/logos/wordmark-zh-toolhub-mono-black.svg',
@@ -447,10 +478,11 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'wordmark-en-toolhub',
     category: 'wordmark',
-    titleZh: '米由工具箱英文独立字标',
+    locale: 'en',
+    titleZh: '工具箱产品独立字标',
     titleEn: 'MiYoo ToolHub Wordmark',
     descZh: '无声标 Bold 700 主干 + Regular 400 双阶后缀（最小高度 15px）',
-    descEn: 'MiYoo ToolHub wordmark in Google dual-tone v2.1',
+    descEn: 'MiYoo ToolHub wordmark in dual-tone v2.1',
     plum: '/brand/kit/logos/wordmark-en-toolhub-plum.svg',
     reverse: '/brand/kit/logos/wordmark-en-toolhub-reverse.svg',
     mono: '/brand/kit/logos/wordmark-en-toolhub-mono-black.svg',
@@ -458,33 +490,72 @@ export const LOGO_LIBRARY: readonly LogoVariantItem[] = [
   {
     id: 'endorsement-zh-studio',
     category: 'endorsement',
-    titleZh: '中文官方出品背书',
-    titleEn: 'Chinese Studio Endorsement',
-    descZh: '用于米由相册、米由设计等下游产品页脚署名',
-    descEn: 'Footer attribution for downstream MiYoo products',
+    locale: 'zh',
+    titleZh: '官方出品背书',
+    titleEn: 'Studio Endorsement',
+    descZh: '图形 + 米由 · 出品，用于下游产品页脚署名（v2.1 纯矢量）',
+    descEn: 'Mark + studio attribution for downstream product footers',
     plum: '/brand/kit/logos/endorsement-zh-studio-plum.svg',
     reverse: '/brand/kit/logos/endorsement-zh-studio-reverse.svg',
     mono: '/brand/kit/logos/endorsement-zh-studio-mono-black.svg',
   },
   {
+    id: 'endorsement-zh-powered',
+    category: 'endorsement',
+    locale: 'zh',
+    titleZh: '设计系统驱动背书',
+    titleEn: 'Powered by Design System',
+    descZh: '图形 + 米由设计系统 · 驱动，双阶双色技术署名（v2.1 纯矢量）',
+    descEn: 'Technical endorsement badge for apps built on MiYoo Design',
+    plum: '/brand/kit/logos/endorsement-zh-powered-plum.svg',
+    reverse: '/brand/kit/logos/endorsement-zh-powered-reverse.svg',
+    mono: '/brand/kit/logos/endorsement-zh-powered-mono-black.svg',
+  },
+  {
+    id: 'cobranding-guide-zh',
+    category: 'endorsement',
+    locale: 'zh',
+    titleZh: '外部联名并置比例标尺',
+    titleEn: 'Co-branding Spacing Guide',
+    descZh: '规定主标、细竖线与合作方标识的 0.5H 安全净空（深浅双底）',
+    descEn: 'Clearspace rules between MiYoo and partner marks (0.5H)',
+    plum: '/brand/kit/logos/cobranding-lockup-guide-zh-plum.svg',
+    reverse: '/brand/kit/logos/cobranding-lockup-guide-zh-reverse.svg',
+  },
+  {
+    id: 'endorsement-en-studio',
+    category: 'endorsement',
+    locale: 'en',
+    titleZh: 'Crafted by MiYoo',
+    titleEn: 'Crafted by MiYoo',
+    descZh: 'Mark + Crafted by MiYoo, Plus Jakarta Sans v2.1 dual-tone',
+    descEn: 'Footer attribution badge for downstream MiYoo products',
+    plum: '/brand/kit/logos/endorsement-en-studio-plum.svg',
+    reverse: '/brand/kit/logos/endorsement-en-studio-reverse.svg',
+    mono: '/brand/kit/logos/endorsement-en-studio-mono-black.svg',
+  },
+  {
     id: 'endorsement-en-powered',
     category: 'endorsement',
-    titleZh: '英文设计系统驱动背书',
+    locale: 'en',
+    titleZh: 'Powered by MiYoo Design',
     titleEn: 'Powered by MiYoo Design',
-    descZh: '对外开源或英文业务底部技术背书',
-    descEn: 'Technical endorsement badge for open-source and English apps',
+    descZh: 'Mark + Powered by MiYoo Design, Plus Jakarta Sans v2.1 dual-tone',
+    descEn: 'Technical endorsement badge for open-source and web apps',
     plum: '/brand/kit/logos/endorsement-en-powered-plum.svg',
     reverse: '/brand/kit/logos/endorsement-en-powered-reverse.svg',
     mono: '/brand/kit/logos/endorsement-en-powered-mono-black.svg',
   },
   {
-    id: 'cobranding-guide',
+    id: 'cobranding-guide-en',
     category: 'endorsement',
-    titleZh: '外部联名并置比例标尺',
+    locale: 'en',
+    titleZh: 'Co-branding Spacing Guide',
     titleEn: 'Co-branding Spacing Guide',
-    descZh: '规定主标、细竖线与合作方标识的安全净空',
-    descEn: 'Clearspace rules between MiYoo and partner marks',
-    plum: '/brand/kit/logos/cobranding-lockup-guide.svg',
+    descZh: 'Clearspace rules between MiYoo and partner marks (0.5H)',
+    descEn: 'Clearspace rules between MiYoo and partner marks (0.5H)',
+    plum: '/brand/kit/logos/cobranding-lockup-guide-en-plum.svg',
+    reverse: '/brand/kit/logos/cobranding-lockup-guide-en-reverse.svg',
   },
 ];
 
@@ -542,19 +613,21 @@ export const CONTAINER_ASSETS = [
 export const COLLATERAL_ASSETS = [
   {
     id: 'og-zh',
+    locale: 'zh' as BrandAssetLocale,
     src: '/brand/kit/posters/miyoo-social-zh.png',
     filename: 'miyoo-social-zh.png',
-    titleZh: '社交分享封面（中文）',
-    titleEn: 'OpenGraph Preview (ZH)',
+    titleZh: '社交分享封面',
+    titleEn: 'OpenGraph Preview',
     meta: '1200 × 630 PNG',
     aspect: '1200 / 630',
   },
   {
     id: 'og-en',
+    locale: 'en' as BrandAssetLocale,
     src: '/brand/miyoo-social-en.png',
     filename: 'miyoo-social-en.png',
-    titleZh: '社交分享封面（英文）',
-    titleEn: 'OpenGraph Preview (EN)',
+    titleZh: '社交分享封面',
+    titleEn: 'OpenGraph Preview',
     meta: '1200 × 630 PNG',
     aspect: '1200 / 630',
   },
@@ -727,7 +800,21 @@ export const SUPERGRAPHIC_ITEMS = [
   },
 ] as const;
 
-export const DOWNLOAD_INDEX_GROUPS = [
+export interface DownloadIndexItem {
+  label: string;
+  href: string;
+  meta: string;
+  locale?: BrandAssetLocale;
+}
+
+export interface DownloadIndexGroup {
+  id: string;
+  titleZh: string;
+  titleEn: string;
+  items: readonly DownloadIndexItem[];
+}
+
+export const DOWNLOAD_INDEX_GROUPS: readonly DownloadIndexGroup[] = [
   {
     id: 'masters',
     titleZh: '图形母版与分层源文件',
@@ -737,21 +824,25 @@ export const DOWNLOAD_INDEX_GROUPS = [
         label: 'miyoo-mark-layered.svg',
         href: '/brand/kit/logos/miyoo-mark-layered.svg',
         meta: '3-layer SVG',
+        locale: 'all',
       },
       {
         label: 'miyoo-mark-plum.svg',
         href: '/brand/kit/logos/miyoo-mark-plum.svg',
         meta: '#302833 SVG',
+        locale: 'all',
       },
       {
         label: 'miyoo-mark-reverse.svg',
         href: '/brand/kit/logos/miyoo-mark-reverse.svg',
         meta: 'White SVG',
+        locale: 'all',
       },
       {
         label: 'miyoo-mark-mono-black.svg',
         href: '/brand/kit/logos/miyoo-mark-mono-black.svg',
         meta: 'Mono SVG',
+        locale: 'all',
       },
     ],
   },
@@ -763,42 +854,50 @@ export const DOWNLOAD_INDEX_GROUPS = [
       {
         label: 'miyoo-brand-loop-zh-light.mp4',
         href: '/brand/motion/miyoo-brand-loop-zh-light.mp4',
-        meta: '22.7s ZH Light',
+        meta: '22.7s Light',
+        locale: 'zh',
       },
       {
         label: 'miyoo-brand-loop-zh-dark.mp4',
         href: '/brand/motion/miyoo-brand-loop-zh-dark.mp4',
-        meta: '22.7s ZH Dark',
+        meta: '22.7s Dark',
+        locale: 'zh',
       },
       {
         label: 'miyoo-brand-loop-en-light.mp4',
         href: '/brand/motion/miyoo-brand-loop-en-light.mp4',
-        meta: '22.7s EN Light',
+        meta: '22.7s Light',
+        locale: 'en',
       },
       {
         label: 'miyoo-brand-loop-en-dark.mp4',
         href: '/brand/motion/miyoo-brand-loop-en-dark.mp4',
-        meta: '22.7s EN Dark',
+        meta: '22.7s Dark',
+        locale: 'en',
       },
       {
         label: 'miyoo-home-origin-zh-light.mp4',
         href: '/brand/motion/miyoo-home-origin-zh-light.mp4',
-        meta: '12.0s ZH Light',
+        meta: '12.0s Light',
+        locale: 'zh',
       },
       {
         label: 'miyoo-home-origin-zh-dark.mp4',
         href: '/brand/motion/miyoo-home-origin-zh-dark.mp4',
-        meta: '12.0s ZH Dark',
+        meta: '12.0s Dark',
+        locale: 'zh',
       },
       {
         label: 'miyoo-home-origin-en-light.mp4',
         href: '/brand/motion/miyoo-home-origin-en-light.mp4',
-        meta: '12.0s EN Light',
+        meta: '12.0s Light',
+        locale: 'en',
       },
       {
         label: 'miyoo-home-origin-en-dark.mp4',
         href: '/brand/motion/miyoo-home-origin-en-dark.mp4',
-        meta: '12.0s EN Dark',
+        meta: '12.0s Dark',
+        locale: 'en',
       },
     ],
   },
@@ -811,26 +910,31 @@ export const DOWNLOAD_INDEX_GROUPS = [
         label: 'favicon-adaptive-mark.svg',
         href: '/brand/kit/containers/favicon-adaptive-mark.svg',
         meta: 'Adaptive SVG',
+        locale: 'all',
       },
       {
         label: 'favicon-badge-lavender.svg',
         href: '/brand/kit/containers/favicon-badge-lavender.svg',
         meta: 'Badge SVG',
+        locale: 'all',
       },
       {
         label: 'favicon.ico',
         href: '/brand/kit/containers/favicon.ico',
         meta: 'Multi-size ICO',
+        locale: 'all',
       },
       {
         label: 'favicon-64.png',
         href: '/brand/kit/containers/favicon-64.png',
         meta: '64px PNG',
+        locale: 'all',
       },
       {
         label: 'favicon-32.png',
         href: '/brand/kit/containers/favicon-32.png',
         meta: '32px PNG',
+        locale: 'all',
       },
     ],
   },
@@ -843,27 +947,30 @@ export const DOWNLOAD_INDEX_GROUPS = [
         label: 'brand-tokens.css',
         href: '/brand/brand-tokens.css',
         meta: 'CSS Variables',
+        locale: 'all',
       },
       {
         label: 'brand-tokens.json',
         href: '/brand/brand-tokens.json',
         meta: 'JSON Tokens',
+        locale: 'all',
       },
       {
         label: 'miyoo-logo-buddy.glb',
         href: '/brand/3d/miyoo-logo-buddy.glb',
         meta: '3D Model GLB',
+        locale: 'all',
       },
     ],
   },
-] as const;
+];
 
 /* ============================================================================
  * Structured Typography & Color Ramp Data
  * Single source of truth synced verbatim from:
  * - brand/foundations/brand-tokens.json (v1.1.0)
  * - brand/foundations/brand-tokens.css
- * - brand/logos/TYPOGRAPHY-CONSTRUCTION-SPEC.md (v2.0)
+ * - brand/logos/TYPOGRAPHY-CONSTRUCTION-SPEC.md (v2.1)
  * ========================================================================== */
 
 export type BrandTypeTrackId = 'display' | 'editorial' | 'body' | 'mono';

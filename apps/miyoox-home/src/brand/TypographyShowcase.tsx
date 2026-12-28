@@ -4,25 +4,18 @@
 
 /**
  * `#typography` chapter for `/brand` — Full-width Google Brand Resource Center
- * typography showcase. Uses `@astryxdesign/core/Slider` for live size control.
- * Zero external Google Fonts requests; all font stacks, wordmarks, and v2.0
- * Google dual-tone metrics derive verbatim from `brand-tokens.json` and
- * `brand/logos/TYPOGRAPHY-CONSTRUCTION-SPEC.md`.
+ * typography showcase. Strictly locale-isolated: Chinese mode renders only the
+ * Source Han Sans CN v2.1 custom logotype plate; English mode renders only the
+ * Plus Jakarta Sans v2.1 + SG-02 acute plate.
+ * Zero external Google Fonts requests.
  */
 
 import {Button} from '@astryxdesign/core/Button';
-import {Slider} from '@astryxdesign/core/Slider';
 import {CheckCircleIcon, NoSymbolIcon} from '@heroicons/react/20/solid';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
-import {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState,
-} from 'react';
+import {useCallback, useEffect, useMemo, useRef, useState} from 'react';
 import {useLocale} from '../i18n/LocaleContext';
+import {LiveTypeTester, type LiveTypePreset} from './LiveTypeTester';
 import {
   BRAND_TYPE_SCALE,
   BRAND_TYPE_TRACKS,
@@ -30,14 +23,8 @@ import {
   WORDMARK_SPECIMENS_EN,
   WORDMARK_SPECIMENS_ZH,
   type BrandTypeScaleRow,
-  type BrandTypeTrackId,
 } from './brandAssets';
 import css from './brandStudio.module.css';
-
-const DEFAULT_SAMPLE_ZH =
-  '专业而克制的识别，温润而灵动的表达。\n米由设计系统与产品矩阵 · 2026';
-const DEFAULT_SAMPLE_EN =
-  'Rational in marks, warm in character.\nMiYoo Design System & Products · 2026';
 
 export interface TypographyShowcaseProps {
   isDark: boolean;
@@ -47,88 +34,34 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
   const {isZh} = useLocale();
   const prefersReduced = useReducedMotion();
 
-  const [activeTrackId, setActiveTrackId] =
-    useState<BrandTypeTrackId>('display');
-  const [sampleSize, setSampleSize] = useState<number>(
-    BRAND_TYPE_TRACKS[0].defaultSize,
-  );
-  const [customText, setCustomText] = useState<string | null>(null);
   const [activeScaleRole, setActiveScaleRole] = useState<string | null>(null);
+  const [preset, setPreset] = useState<LiveTypePreset | null>(null);
+  const presetSeqRef = useRef(0);
   const [showAllMetrics, setShowAllMetrics] = useState(false);
   const [copiedToken, setCopiedToken] = useState<string | null>(null);
-  const testerStageRef = useRef<HTMLDivElement | null>(null);
-  const textareaRef = useRef<HTMLTextAreaElement | null>(null);
-
-  const defaultSample = isZh ? DEFAULT_SAMPLE_ZH : DEFAULT_SAMPLE_EN;
-  const sampleText = customText ?? defaultSample;
-
-  const activeTrack = useMemo(
-    () =>
-      BRAND_TYPE_TRACKS.find(t => t.id === activeTrackId) ??
-      BRAND_TYPE_TRACKS[0],
-    [activeTrackId],
-  );
 
   const trackMap = useMemo(
     () => new Map(BRAND_TYPE_TRACKS.map(t => [t.id, t])),
     [],
   );
 
-  // Auto-size the live specimen textarea so wrapped lines are never clipped at any viewport width.
-  useLayoutEffect(() => {
-    const syncHeight = () => {
-      const el = textareaRef.current;
-      if (!el) {
-        return;
-      }
-      el.style.height = 'auto';
-      el.style.height = `${Math.max(148, el.scrollHeight)}px`;
-    };
-    syncHeight();
-    window.addEventListener('resize', syncHeight, {passive: true});
-    return () => window.removeEventListener('resize', syncHeight);
-  }, [sampleText, sampleSize, activeTrackId, isZh]);
-
-  const handleSelectTrack = useCallback((trackId: BrandTypeTrackId) => {
-    setActiveTrackId(trackId);
-    setActiveScaleRole(null);
-    const next = BRAND_TYPE_TRACKS.find(t => t.id === trackId);
-    if (next) {
-      setSampleSize(next.defaultSize);
-    }
-  }, []);
-
   const handleLoadScaleRow = useCallback(
     (row: BrandTypeScaleRow) => {
+      presetSeqRef.current += 1;
       setActiveScaleRole(row.role);
-      setActiveTrackId(row.trackId);
-      setSampleSize(Math.min(64, Math.max(12, row.sizePx)));
-      setCustomText(isZh ? row.sampleZh : row.sampleEn);
-      const stage = testerStageRef.current;
-      if (stage) {
-        const rect = stage.getBoundingClientRect();
-        if (rect.top < 140 || rect.bottom > window.innerHeight - 24) {
-          stage.scrollIntoView({
-            behavior: prefersReduced ? 'auto' : 'smooth',
-            block: 'center',
-          });
-        }
-      }
+      setPreset({
+        seq: presetSeqRef.current,
+        trackId: row.trackId,
+        sizePx: row.sizePx,
+        text: isZh ? row.sampleZh : row.sampleEn,
+      });
     },
-    [isZh, prefersReduced],
+    [isZh],
   );
 
-  const handleClearTester = useCallback(() => {
-    setCustomText('');
-    setActiveScaleRole(null);
-    textareaRef.current?.focus();
+  const handleClearActiveRole = useCallback(() => {
+    setActiveScaleRole(prev => (prev === null ? prev : null));
   }, []);
-
-  const handleResetTester = useCallback(() => {
-    setCustomText(null);
-    setActiveScaleRole(null);
-    setSampleSize(activeTrack.defaultSize);
-  }, [activeTrack.defaultSize]);
 
   const handleCopyToken = useCallback((token: string) => {
     const cssVar = `var(${token})`;
@@ -146,9 +79,6 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
     return () => window.clearTimeout(timer);
   }, [copiedToken]);
 
-  const isTesterModified =
-    customText !== null || sampleSize !== activeTrack.defaultSize;
-
   const zhFullSrc = isDark
     ? WORDMARK_SPECIMENS_ZH[1].reverse
     : WORDMARK_SPECIMENS_ZH[1].plum;
@@ -162,15 +92,26 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
     ? '/brand/kit/logos/lockup-en-album-reverse.svg'
     : '/brand/kit/logos/lockup-en-album-plum.svg';
 
-  const highlightMetrics = useMemo(
+  const zhHighlightMetrics = useMemo(
     () => [
-      {label: isZh ? '笔重比' : 'Ratio', value: '1:1.80'},
-      {label: isZh ? '微喇收腰' : 'Waist', value: '±4.2u'},
-      {label: isZh ? '斜切柱头' : 'Stem cap', value: '-4.6°'},
-      {label: isZh ? '顿肩' : 'Shoulder', value: '8°'},
-      {label: isZh ? '柱脚' : 'Feet', value: '+38u'},
+      {label: '字重', value: 'w560'},
+      {label: '轻修身', value: '0.95×'},
+      {label: '紧字距', value: '-22u'},
+      {label: '底突脚', value: '齐平'},
+      {label: '后缀', value: 'Regular 400'},
     ],
-    [isZh],
+    [],
+  );
+
+  const enHighlightMetrics = useMemo(
+    () => [
+      {label: 'Weight', value: 'Bold 700'},
+      {label: 'oo Kern', value: '-24u'},
+      {label: 'Suffix', value: 'Regular 400'},
+      {label: 'Optical cy', value: '132.5u'},
+      {label: 'Accent', value: 'SG-02 ó'},
+    ],
+    [],
   );
 
   return (
@@ -197,45 +138,41 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
         </div>
       </div>
 
-      {/* 1. Dual Custom Logotype Craft Plates */}
+      {/* 1. Locale-Matched Custom Logotype Craft Plate (Single Full-Width) */}
       <div className={css.subGroup}>
         <div className={css.subHeaderRow}>
           <h3 className={css.subLabel}>
             {isZh
-              ? 'Google 双阶双色定制字标'
-              : 'Google Dual-Tone Logotypes (v2.0)'}
+              ? '双阶双色定制字标（v2.1）'
+              : 'Dual-Tone Logotype System (v2.1)'}
           </h3>
           <span className={css.subMeta}>
             {isZh ? '纯矢量轮廓交付' : 'Outlined vector paths'}
           </span>
         </div>
 
-        <div className={css.typeCraftGrid}>
-          {/* CJK Source Han Sans CN v2.0 Plate */}
-          <article className={css.craftPlate}>
+        {isZh ? (
+          <article className={`${css.craftPlate} ${css.craftPlateFull}`}>
             <div className={css.craftPlateTop}>
-              <h4 className={css.craftTitle}>
-                {isZh
-                  ? '中文字标 · 思源黑体 CN（v2.0）'
-                  : 'Chinese · Source Han Sans CN (v2.0)'}
-              </h4>
+              <h4 className={css.craftTitle}>思源黑体 CN · 定制字标（v2.1）</h4>
               <p className={css.craftDesc}>
-                {isZh
-                  ? '母品牌「米由」取 Medium 500 微提墨量至 ~560（锐利直角零圆角、0.95× 轻修身、-22u 紧字距），产品后缀降阶 Regular 400 + 双色区隔（#5E5368 / #B8AEBF），全系削平封闭框突脚。'
-                  : 'Master 米由 lifts Medium 500 to ~560 (sharp miter corners, 0.95× condensed, -22u tracking). Suffix Wtes step down to Regular 400 in dual-tone (#5E5368 / #B8AEBF) with flattened enclosed-frame feet.'}
+                母品牌「米由」取 Medium 500 微提墨量至 ~560（锐利直角零圆角、
+                0.95× 轻修身、-22u 紧字距），产品后缀降阶 Regular 400 +
+                双色区隔（#5E5368 /
+                #B8AEBF），全系削平封闭框突脚并齐平「米」字底基线。
               </p>
             </div>
 
-            <div className={css.wordmarkSpecimenStack}>
+            <div className={css.wordmarkSpecimenGrid}>
               {WORDMARK_SPECIMENS_ZH.map(item => (
-                <div key={item.id} className={css.wordmarkSpecimenRow}>
+                <div key={item.id} className={css.wordmarkSpecimenCard}>
                   <img
                     src={isDark ? item.reverse : item.plum}
-                    alt={isZh ? item.labelZh : item.labelEn}
+                    alt={item.labelZh}
                     className={css.wordmarkSpecimenImg}
                   />
                   <div className={css.wordmarkSpecimenMeta}>
-                    <span>{isZh ? item.labelZh : item.labelEn}</span>
+                    <span>{item.labelZh}</span>
                     <span className={css.monoInline}>{item.meta}</span>
                   </div>
                 </div>
@@ -243,7 +180,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
             </div>
 
             <div className={css.metricChipsRow}>
-              {highlightMetrics.map(m => (
+              {zhHighlightMetrics.map(m => (
                 <span key={m.label} className={css.metricChip}>
                   <span className={css.metricChipLabel}>{m.label}</span>
                   <span className={css.metricChipValue}>{m.value}</span>
@@ -251,32 +188,30 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
               ))}
             </div>
           </article>
-
-          {/* Latin Plus Jakarta Sans Craft Plate */}
-          <article className={css.craftPlate}>
+        ) : (
+          <article className={`${css.craftPlate} ${css.craftPlateFull}`}>
             <div className={css.craftPlateTop}>
               <h4 className={css.craftTitle}>
-                {isZh
-                  ? '英文字标 · Plus Jakarta Sans Bold (700)'
-                  : 'English · Plus Jakarta Sans Bold (700)'}
+                Plus Jakarta Sans Bold · Custom Logotype (v2.1)
               </h4>
               <p className={css.craftDesc}>
-                {isZh
-                  ? '母品牌 MiYoo 锁定 Bold 700（精密字距 i-Y -12u / Y-o -30u / o-o -24u）；仅 MiYoó / MiYóo 保留 SG-02 上下水平边平行四边形鸢尾紫声标，全系后缀（含 ToolHub）统一 Regular 400 双阶双色。'
-                  : 'Mother MiYoo uses Bold 700 (optical kern i-Y -12u / Y-o -30u / o-o -24u). Only MiYoó / MiYóo carry the SG-02 horizontal-edge parallelogram acute in Iris; all suffixes including ToolHub step down to Regular 400 dual-tone.'}
+                Mother MiYoo uses Bold 700 (optical kern i-Y -12u / Y-o -30u /
+                o-o -24u). Only MiYoó / MiYóo carry the SG-02 horizontal-edge
+                parallelogram acute in Iris; all suffixes including ToolHub step
+                down to Regular 400 dual-tone.
               </p>
             </div>
 
-            <div className={css.wordmarkSpecimenStack}>
+            <div className={css.wordmarkSpecimenGrid}>
               {WORDMARK_SPECIMENS_EN.map(item => (
-                <div key={item.id} className={css.wordmarkSpecimenRow}>
+                <div key={item.id} className={css.wordmarkSpecimenCard}>
                   <img
                     src={isDark ? item.reverse : item.plum}
-                    alt={isZh ? item.labelZh : item.labelEn}
+                    alt={item.labelEn}
                     className={css.wordmarkSpecimenImg}
                   />
                   <div className={css.wordmarkSpecimenMeta}>
-                    <span>{isZh ? item.ruleZh : item.ruleEn}</span>
+                    <span>{item.ruleEn}</span>
                     <span className={css.monoInline}>{item.meta}</span>
                   </div>
                 </div>
@@ -284,35 +219,15 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
             </div>
 
             <div className={css.metricChipsRow}>
-              <span className={css.metricChip}>
-                <span className={css.metricChipLabel}>
-                  {isZh ? '双环贴合' : 'oo Kern'}
+              {enHighlightMetrics.map(m => (
+                <span key={m.label} className={css.metricChip}>
+                  <span className={css.metricChipLabel}>{m.label}</span>
+                  <span className={css.metricChipValue}>{m.value}</span>
                 </span>
-                <span className={css.metricChipValue}>-24u</span>
-              </span>
-              <span className={css.metricChip}>
-                <span className={css.metricChipLabel}>
-                  {isZh ? '后缀字重' : 'Suffix'}
-                </span>
-                <span className={css.metricChipValue}>Regular 400</span>
-              </span>
-              <span className={css.metricChip}>
-                <span className={css.metricChipLabel}>
-                  {isZh ? '光学中线' : 'Optical cy'}
-                </span>
-                <span className={css.metricChipValue}>132.5u</span>
-              </span>
-              <span className={css.metricChip}>
-                <span className={css.metricChipLabel}>
-                  {isZh ? '声标规则' : 'Accent'}
-                </span>
-                <span className={css.metricChipValue}>
-                  {isZh ? '仅尾音 ó' : 'Trailing ó only'}
-                </span>
-              </span>
+              ))}
             </div>
           </article>
-        </div>
+        )}
 
         <div className={css.craftFooter}>
           <Button
@@ -321,21 +236,21 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
             label={
               showAllMetrics
                 ? isZh
-                  ? '收起 v2.0 定制参数'
-                  : 'Hide v2.0 metrics'
+                  ? '收起 v2.1 定制参数'
+                  : 'Hide v2.1 metrics'
                 : isZh
-                  ? '展开 v2.0 定制参数明细'
-                  : 'Inspect v2.0 metrics'
+                  ? '展开 v2.1 定制参数明细'
+                  : 'Inspect v2.1 metrics'
             }
             onClick={() => setShowAllMetrics(prev => !prev)}
           />
         </div>
 
-        {/* Expandable v2.0 Dual-Tone Parameter Ledger */}
+        {/* Expandable v2.1 Dual-Tone Parameter Ledger */}
         <AnimatePresence initial={false}>
           {showAllMetrics ? (
             <motion.div
-              key="v2-metrics-ledger"
+              key="v21-metrics-ledger"
               initial={prefersReduced ? false : {opacity: 0, height: 0}}
               animate={{opacity: 1, height: 'auto'}}
               exit={prefersReduced ? undefined : {opacity: 0, height: 0}}
@@ -344,11 +259,11 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
               <div className={css.metricsLedger}>
                 {CJK_CONSTRUCTION_METRICS.map(row => (
                   <div key={row.index} className={css.metricsLedgerRow}>
-                    <span className={css.metricsIndex}>{row.index}</span>
-                    <span className={css.metricsLabel}>
+                    <span className={css.metricsIdx}>{row.index}</span>
+                    <span className={css.metricsName}>
                       {isZh ? row.labelZh : row.labelEn}
                     </span>
-                    <span className={css.metricsValue}>{row.value}</span>
+                    <span className={css.metricsVal}>{row.value}</span>
                     <span className={css.metricsDetail}>
                       {isZh ? row.detailZh : row.detailEn}
                     </span>
@@ -360,7 +275,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
         </AnimatePresence>
       </div>
 
-      {/* 2. Interactive Live Type Tester */}
+      {/* 2. Isolated Zero-Jitter Live Type Tester */}
       <div className={css.subGroup}>
         <div className={css.subHeaderRow}>
           <h3 className={css.subLabel}>
@@ -368,103 +283,11 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
           </h3>
         </div>
 
-        <div ref={testerStageRef} className={css.typeTesterStage}>
-          <div className={css.typeTesterControls}>
-            <div
-              className={css.typeTesterTabs}
-              role="tablist"
-              aria-label={isZh ? '字体栈轨道' : 'Font stack tracks'}>
-              {BRAND_TYPE_TRACKS.map(track => {
-                const active = track.id === activeTrackId;
-                return (
-                  <Button
-                    key={track.id}
-                    role="tab"
-                    aria-selected={active}
-                    variant={active ? 'primary' : 'ghost'}
-                    size="sm"
-                    label={isZh ? track.shortZh : track.nameEn}
-                    onClick={() => handleSelectTrack(track.id)}
-                  />
-                );
-              })}
-            </div>
-
-            <div className={css.sliderGroup}>
-              <div className={css.sliderControlWrap}>
-                <span className={css.sliderLabel} aria-hidden="true">
-                  {isZh ? '字号' : 'Size'}
-                </span>
-                <Slider
-                  label={isZh ? '试排字号' : 'Specimen font size'}
-                  isLabelHidden
-                  min={12}
-                  max={64}
-                  step={1}
-                  value={sampleSize}
-                  valueDisplay="none"
-                  formatValue={val => `${val}px`}
-                  width={156}
-                  onChange={(nextValue: number) => {
-                    setActiveScaleRole(null);
-                    setSampleSize(nextValue);
-                  }}
-                />
-                <span className={css.sliderReadout}>{sampleSize}px</span>
-              </div>
-
-              {sampleText.length > 0 ? (
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  label={isZh ? '清空' : 'Clear'}
-                  onClick={handleClearTester}
-                />
-              ) : null}
-              {isTesterModified ? (
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  label={isZh ? '重置' : 'Reset'}
-                  onClick={handleResetTester}
-                />
-              ) : null}
-            </div>
-          </div>
-
-          <textarea
-            ref={textareaRef}
-            aria-label={isZh ? '实时试排输入区' : 'Live type tester input'}
-            placeholder={
-              isZh
-                ? '在此输入任意中英文文案试排…'
-                : 'Type any specimen copy here…'
-            }
-            className={css.typeTesterInput}
-            rows={2}
-            spellCheck={false}
-            value={sampleText}
-            onChange={event => {
-              setActiveScaleRole(null);
-              setCustomText(event.target.value);
-            }}
-            style={{
-              fontFamily: activeTrack.stack,
-              fontSize: `${sampleSize}px`,
-              lineHeight: activeTrack.defaultLineHeight,
-              fontWeight: activeTrack.defaultWeight,
-              letterSpacing: activeTrack.defaultTracking,
-            }}
-          />
-
-          <div className={css.typeTesterFooter}>
-            <span className={css.monoInline}>{activeTrack.token}</span>
-            <span className={css.typeTesterMeta}>
-              {activeTrack.primaryFamily} · w{activeTrack.defaultWeight} · lh{' '}
-              {activeTrack.defaultLineHeight} · ls {activeTrack.defaultTracking}
-            </span>
-          </div>
-        </div>
+        <LiveTypeTester
+          isZh={isZh}
+          preset={preset}
+          onActiveChange={handleClearActiveRole}
+        />
       </div>
 
       {/* 3. Four-Track Font Stacks (Full-Width 2x2 Gallery Grid) */}

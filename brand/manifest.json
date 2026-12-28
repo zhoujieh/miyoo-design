@@ -577,7 +577,7 @@
         "product-footer",
         "attribution"
       ],
-      "titleZh": "中文官方出品背书",
+      "titleZh": "官方出品背书",
       "titleEn": "Chinese Studio Endorsement",
       "minHeightPx": 22,
       "files": {
@@ -585,7 +585,59 @@
         "reverse": "/brand/kit/logos/endorsement-zh-studio-reverse.svg",
         "mono": "/brand/kit/logos/endorsement-zh-studio-mono-black.svg"
       },
-      "aspectRatio": "1189.269 / 226.387"
+      "aspectRatio": "925.707 / 226.387"
+    },
+    {
+      "id": "endorsement-zh-powered",
+      "category": "endorsement",
+      "locale": "zh-CN",
+      "scenes": [
+        "product-footer",
+        "open-source-badge"
+      ],
+      "titleZh": "设计系统驱动背书",
+      "titleEn": "Chinese Powered Endorsement",
+      "minHeightPx": 22,
+      "files": {
+        "plum": "/brand/kit/logos/endorsement-zh-powered-plum.svg",
+        "reverse": "/brand/kit/logos/endorsement-zh-powered-reverse.svg",
+        "mono": "/brand/kit/logos/endorsement-zh-powered-mono-black.svg"
+      },
+      "aspectRatio": "1575.083 / 226.387"
+    },
+    {
+      "id": "cobranding-guide-zh",
+      "category": "endorsement",
+      "locale": "zh-CN",
+      "scenes": [
+        "cobranding",
+        "spec"
+      ],
+      "titleZh": "外部联名并置比例标尺",
+      "titleEn": "Chinese Co-branding Spacing Guide",
+      "files": {
+        "plum": "/brand/kit/logos/cobranding-lockup-guide-zh-plum.svg",
+        "reverse": "/brand/kit/logos/cobranding-lockup-guide-zh-reverse.svg"
+      },
+      "aspectRatio": "1379.299 / 426.538"
+    },
+    {
+      "id": "endorsement-en-studio",
+      "category": "endorsement",
+      "locale": "en",
+      "scenes": [
+        "product-footer",
+        "attribution"
+      ],
+      "titleZh": "Crafted by MiYoo",
+      "titleEn": "Crafted by MiYoo",
+      "minHeightPx": 22,
+      "files": {
+        "plum": "/brand/kit/logos/endorsement-en-studio-plum.svg",
+        "reverse": "/brand/kit/logos/endorsement-en-studio-reverse.svg",
+        "mono": "/brand/kit/logos/endorsement-en-studio-mono-black.svg"
+      },
+      "aspectRatio": "1844.988 / 252.557"
     },
     {
       "id": "endorsement-en-powered",
@@ -595,7 +647,7 @@
         "product-footer",
         "open-source-badge"
       ],
-      "titleZh": "英文设计系统驱动背书",
+      "titleZh": "Powered by MiYoo Design",
       "titleEn": "Powered by MiYoo Design",
       "minHeightPx": 22,
       "files": {
@@ -603,22 +655,23 @@
         "reverse": "/brand/kit/logos/endorsement-en-powered-reverse.svg",
         "mono": "/brand/kit/logos/endorsement-en-powered-mono-black.svg"
       },
-      "aspectRatio": "2389.889 / 244.163"
+      "aspectRatio": "2597.764 / 252.557"
     },
     {
-      "id": "cobranding-guide",
+      "id": "cobranding-guide-en",
       "category": "endorsement",
-      "locale": "neutral",
+      "locale": "en",
       "scenes": [
         "cobranding",
         "spec"
       ],
-      "titleZh": "外部联名并置比例标尺",
+      "titleZh": "Co-branding Spacing Guide",
       "titleEn": "Co-branding Spacing Guide",
       "files": {
-        "plum": "/brand/kit/logos/cobranding-lockup-guide.svg"
+        "plum": "/brand/kit/logos/cobranding-lockup-guide-en-plum.svg",
+        "reverse": "/brand/kit/logos/cobranding-lockup-guide-en-reverse.svg"
       },
-      "aspectRatio": "919.078 / 200"
+      "aspectRatio": "1662.519 / 426.538"
     },
     {
       "id": "motion-brand-loop",

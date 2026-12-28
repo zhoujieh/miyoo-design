@@ -184,20 +184,72 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
     [copyText],
   );
 
-  const visibleLogos = LOGO_LIBRARY.filter(item => item.category === logoTab);
+  const activeLocale = isZh ? 'zh' : 'en';
+  const visibleLogos = LOGO_LIBRARY.filter(
+    item =>
+      item.category === logoTab &&
+      (item.locale === 'all' || item.locale === activeLocale),
+  );
   const flatDownloads = DOWNLOAD_INDEX_GROUPS.flatMap(group =>
-    group.items.map(item => ({
-      ...item,
-      category: isZh ? group.titleZh : group.titleEn,
-    })),
+    group.items
+      .filter(
+        item =>
+          !item.locale || item.locale === 'all' || item.locale === activeLocale,
+      )
+      .map(item => ({
+        ...item,
+        category: isZh ? group.titleZh : group.titleEn,
+      })),
   );
 
-  const primaryZhLockupSrc = isDark
-    ? '/brand/kit/logos/lockup-zh-compact-reverse.svg'
-    : '/brand/kit/logos/lockup-zh-compact-plum.svg';
-  const primaryEnLockupSrc = isDark
-    ? '/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg'
-    : '/brand/kit/logos/lockup-en-horizontal-accented-plum.svg';
+  const primaryHorizLockup = isZh
+    ? {
+        src: isDark
+          ? '/brand/kit/logos/lockup-zh-compact-reverse.svg'
+          : '/brand/kit/logos/lockup-zh-compact-plum.svg',
+        alt: '母品牌横排（米由）',
+        title: '母品牌横排（米由）',
+        note: '思源黑体 ~560 · 0.67H',
+        plumHref: '/brand/kit/logos/lockup-zh-compact-plum.svg',
+        reverseHref: '/brand/kit/logos/lockup-zh-compact-reverse.svg',
+      }
+    : {
+        src: isDark
+          ? '/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg'
+          : '/brand/kit/logos/lockup-en-horizontal-accented-plum.svg',
+        alt: 'MiYoó Primary Horizontal Lockup',
+        title: 'Master Horizontal (MiYoó)',
+        note: 'Plus Jakarta Sans Bold · -0.05em',
+        plumHref: '/brand/kit/logos/lockup-en-horizontal-accented-plum.svg',
+        reverseHref:
+          '/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg',
+      };
+
+  const primaryVertLockup = isZh
+    ? {
+        src: isDark
+          ? '/brand/kit/logos/lockup-zh-vertical-reverse.svg'
+          : '/brand/kit/logos/lockup-zh-vertical-plum.svg',
+        alt: '母品牌竖排（米由）',
+        title: '母品牌竖排（米由）',
+        note: '上图形下文字 · 0.25H 净空',
+        plumHref: '/brand/kit/logos/lockup-zh-vertical-plum.svg',
+        reverseHref: '/brand/kit/logos/lockup-zh-vertical-reverse.svg',
+      }
+    : {
+        src: isDark
+          ? '/brand/kit/logos/lockup-en-vertical-accented-reverse.svg'
+          : '/brand/kit/logos/lockup-en-vertical-accented-plum.svg',
+        alt: 'MiYóo Vertical Lockup',
+        title: 'Master Vertical (MiYóo)',
+        note: 'Stacked mark · 0.25H clearspace',
+        plumHref: '/brand/kit/logos/lockup-en-vertical-accented-plum.svg',
+        reverseHref: '/brand/kit/logos/lockup-en-vertical-accented-reverse.svg',
+      };
+
+  const activeOgAsset = COLLATERAL_ASSETS.find(
+    item => (item.id === 'og-zh' && isZh) || (item.id === 'og-en' && !isZh),
+  );
 
   return (
     <div className={css.pageWrap}>
@@ -337,30 +389,30 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
           <figure className={css.specimenTile}>
             <div className={css.specimenStage}>
               <img
-                src={primaryZhLockupSrc}
-                alt={isZh ? '母品牌中文横排（米由）' : 'MiYoo Chinese Lockup'}
+                src={primaryHorizLockup.src}
+                alt={primaryHorizLockup.alt}
                 className={css.primarySpecimenImg}
               />
             </div>
             <figcaption className={css.specimenCaption}>
               <div>
                 <div className={css.specimenTitle}>
-                  {isZh ? '母品牌中文横排（米由）' : 'Chinese Master Lockup'}
+                  {primaryHorizLockup.title}
                 </div>
                 <div className={css.specimenNote}>
-                  {isZh ? '思源黑体 ~560 · 0.67H' : 'Source Han ~560 · 0.67H'}
+                  {primaryHorizLockup.note}
                 </div>
               </div>
               <div className={css.variantLinks}>
                 <a
-                  href="/brand/kit/logos/lockup-zh-compact-plum.svg"
-                  download="lockup-zh-compact-plum.svg"
+                  href={primaryHorizLockup.plumHref}
+                  download={basename(primaryHorizLockup.plumHref)}
                   className={css.compactLink}>
                   {isZh ? '梅墨' : 'Plum'}
                 </a>
                 <a
-                  href="/brand/kit/logos/lockup-zh-compact-reverse.svg"
-                  download="lockup-zh-compact-reverse.svg"
+                  href={primaryHorizLockup.reverseHref}
+                  download={basename(primaryHorizLockup.reverseHref)}
                   className={`${css.compactLink} ${css.compactLinkMuted}`}>
                   {isZh ? '反白' : 'White'}
                 </a>
@@ -371,34 +423,29 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
           <figure className={css.specimenTile}>
             <div className={css.specimenStage}>
               <img
-                src={primaryEnLockupSrc}
-                alt={
-                  isZh
-                    ? '母品牌英文横排（MiYoó）'
-                    : 'MiYoó English Master Lockup'
-                }
+                src={primaryVertLockup.src}
+                alt={primaryVertLockup.alt}
                 className={css.primarySpecimenImg}
+                style={{maxHeight: 112, width: 'auto'}}
               />
             </div>
             <figcaption className={css.specimenCaption}>
               <div>
                 <div className={css.specimenTitle}>
-                  {isZh ? '母品牌英文横排（MiYoó）' : 'English Master Lockup'}
+                  {primaryVertLockup.title}
                 </div>
-                <div className={css.specimenNote}>
-                  Plus Jakarta Sans Bold · -0.05em
-                </div>
+                <div className={css.specimenNote}>{primaryVertLockup.note}</div>
               </div>
               <div className={css.variantLinks}>
                 <a
-                  href="/brand/kit/logos/lockup-en-horizontal-accented-plum.svg"
-                  download="lockup-en-horizontal-accented-plum.svg"
+                  href={primaryVertLockup.plumHref}
+                  download={basename(primaryVertLockup.plumHref)}
                   className={css.compactLink}>
                   {isZh ? '梅墨' : 'Plum'}
                 </a>
                 <a
-                  href="/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg"
-                  download="lockup-en-horizontal-accented-reverse.svg"
+                  href={primaryVertLockup.reverseHref}
+                  download={basename(primaryVertLockup.reverseHref)}
                   className={`${css.compactLink} ${css.compactLinkMuted}`}>
                   {isZh ? '反白' : 'White'}
                 </a>
@@ -802,17 +849,17 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
 
         <div className={css.subGroup}>
           <h3 className={css.subLabel}>
-            {isZh ? '社交分享封面预览' : 'OpenGraph Previews'}
+            {isZh ? '社交分享封面预览' : 'OpenGraph Preview'}
           </h3>
-          <div className={css.ogSpread}>
-            {COLLATERAL_ASSETS.slice(0, 2).map(item => (
-              <figure key={item.id} className={css.plateFigure}>
+          {activeOgAsset ? (
+            <div className={css.ogSpreadSingle}>
+              <figure key={activeOgAsset.id} className={css.plateFigure}>
                 <div
                   className={css.plateImgWrap}
-                  style={{aspectRatio: item.aspect}}>
+                  style={{aspectRatio: activeOgAsset.aspect}}>
                   <img
-                    src={item.src}
-                    alt={isZh ? item.titleZh : item.titleEn}
+                    src={activeOgAsset.src}
+                    alt={isZh ? activeOgAsset.titleZh : activeOgAsset.titleEn}
                     loading="lazy"
                     className={css.plateImg}
                   />
@@ -820,19 +867,19 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                 <figcaption className={css.plateCaption}>
                   <div>
                     <div className={css.specimenTitle}>
-                      {isZh ? item.titleZh : item.titleEn}
+                      {isZh ? activeOgAsset.titleZh : activeOgAsset.titleEn}
                     </div>
-                    <div className={css.specimenNote}>{item.meta}</div>
+                    <div className={css.specimenNote}>{activeOgAsset.meta}</div>
                   </div>
                   <BrandDownloadButton
-                    href={item.src}
-                    download={item.filename}
+                    href={activeOgAsset.src}
+                    download={activeOgAsset.filename}
                     label="PNG"
                   />
                 </figcaption>
               </figure>
-            ))}
-          </div>
+            </div>
+          ) : null}
         </div>
 
         <div className={css.subGroup}>
