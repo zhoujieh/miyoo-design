@@ -61,6 +61,36 @@ export const docs = {
       description:
         'Optional reduced-motion override forwarded to MiYooProvider.',
     },
+    {
+      name: 'locale',
+      type: 'Locale',
+      description:
+        'Optional locale override; inherits the nearest MiYooProvider locale (defaults to zh-CN).',
+    },
+    {
+      name: 'messages',
+      type: 'ProviderMessagesByLocale',
+      description:
+        'Optional message catalogs override; inherits the nearest MiYooProvider messages.',
+    },
+    {
+      name: 'overrides',
+      type: 'Overrides',
+      description:
+        'Optional per-locale message overrides; inherits the nearest MiYooProvider overrides.',
+    },
+    {
+      name: 'dir',
+      type: "'ltr' | 'rtl'",
+      description:
+        'Optional explicit text direction override; inherits the nearest MiYooProvider dir.',
+    },
+    {
+      name: 'calendar',
+      type: 'CalendarSystem',
+      description:
+        'Optional calendar system override; inherits the nearest MiYooProvider calendar.',
+    },
   ],
 };
 
@@ -70,7 +100,7 @@ export const docsZh = {
   displayName: 'OverlayPortal 主题保真浮层挂载点',
   usage: {
     description:
-      '基于 FloatingPortal 的主题保真浮层挂载容器，默认挂载到 document.body 并自动包裹 MiYooProvider，避免 Portal 节点丢失主题令牌或暗色模式。',
+      '基于 FloatingPortal 的主题保真浮层挂载容器，默认挂载到 document.body 并自动包裹 MiYooProvider，避免 Portal 节点丢失主题令牌、暗色模式或国际化上下文。',
     bestPractices: [
       {
         guidance: true,
@@ -80,7 +110,7 @@ export const docsZh = {
       {
         guidance: true,
         description:
-          '位于 MiYooProvider 内时省略 mode 即可自动继承；位于 Provider 外时会自动读取并监听 document.documentElement.dataset.theme。',
+          '位于 MiYooProvider 内时省略 mode 与 locale 即可自动继承；位于 Provider 外时会自动读取并监听 document.documentElement.dataset.theme。',
       },
     ],
   },
@@ -91,5 +121,10 @@ export const docsZh = {
     theme: '可选主题覆盖，默认继承最近的 MiYooProvider。',
     mode: '可选明暗模式覆盖，默认继承 Provider 或跟随根节点 data-theme。',
     reducedMotion: '可选减弱动态效果策略覆盖。',
+    locale: '可选语言区域覆盖，默认继承最近的 MiYooProvider（缺省为 zh-CN）。',
+    messages: '可选消息字典覆盖，默认继承最近的 MiYooProvider。',
+    overrides: '可选按语言区域稀疏文案覆盖，默认继承最近的 MiYooProvider。',
+    dir: '可选显式文字方向覆盖，默认继承最近的 MiYooProvider。',
+    calendar: '可选日历体系覆盖，默认继承最近的 MiYooProvider。',
   },
 };

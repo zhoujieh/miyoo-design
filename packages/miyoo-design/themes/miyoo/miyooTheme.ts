@@ -120,7 +120,8 @@ export const miyooTheme = defineTheme({
     '--radius-page': '16px',
     '--radius-chat': '16px',
     '--font-family-body': '"Source Sans 3", -apple-system, sans-serif',
-    '--font-family-code': '"JetBrains Mono", "SF Mono", Monaco, Consolas, monospace',
+    '--font-family-code':
+      '"JetBrains Mono", "SF Mono", Monaco, Consolas, monospace',
     '--font-family-heading': '"Source Sans 3", -apple-system, sans-serif',
     '--text-display-3-leading': miyooDisplay3Leading,
     '--shadow-low': '0 2px 4px #3e481d0d, 0 4px 8px #3e481d1a',
@@ -162,114 +163,136 @@ export const miyooTheme = defineTheme({
   components: {
     // Semantic radius tokens own the shape. Blanket borderRadius declarations
     // at theme priority override connected edges and conditional corner rules.
-    'heading': {
+    heading: {
       'level:1': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-heading-1-size)',
-        'fontWeight': 'var(--text-heading-1-weight)',
-        'lineHeight': 'var(--text-heading-1-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-heading-1-size)',
+        fontWeight: 'var(--text-heading-1-weight)',
+        lineHeight: 'var(--text-heading-1-leading)',
       },
       'level:2': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-heading-2-size)',
-        'fontWeight': 'var(--text-heading-2-weight)',
-        'lineHeight': 'var(--text-heading-2-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-heading-2-size)',
+        fontWeight: 'var(--text-heading-2-weight)',
+        lineHeight: 'var(--text-heading-2-leading)',
       },
       'level:3': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-heading-3-size)',
-        'fontWeight': 'var(--text-heading-3-weight)',
-        'lineHeight': 'var(--text-heading-3-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-heading-3-size)',
+        fontWeight: 'var(--text-heading-3-weight)',
+        lineHeight: 'var(--text-heading-3-leading)',
       },
       'level:4': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-heading-4-size)',
-        'fontWeight': 'var(--text-heading-4-weight)',
-        'lineHeight': 'var(--text-heading-4-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-heading-4-size)',
+        fontWeight: 'var(--text-heading-4-weight)',
+        lineHeight: 'var(--text-heading-4-leading)',
       },
       'level:5': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-heading-5-size)',
-        'fontWeight': 'var(--text-heading-5-weight)',
-        'lineHeight': 'var(--text-heading-5-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-heading-5-size)',
+        fontWeight: 'var(--text-heading-5-weight)',
+        lineHeight: 'var(--text-heading-5-leading)',
       },
       'level:6': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-heading-6-size)',
-        'fontWeight': 'var(--text-heading-6-weight)',
-        'lineHeight': 'var(--text-heading-6-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-heading-6-size)',
+        fontWeight: 'var(--text-heading-6-weight)',
+        lineHeight: 'var(--text-heading-6-leading)',
       },
       'type:display-1': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-display-1-size)',
-        'lineHeight': 'var(--text-display-1-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-display-1-size)',
+        lineHeight: 'var(--text-display-1-leading)',
       },
       'type:display-2': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-display-2-size)',
-        'lineHeight': 'var(--text-display-2-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-display-2-size)',
+        lineHeight: 'var(--text-display-2-leading)',
       },
       'type:display-3': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-display-3-size)',
-        'lineHeight': 'var(--text-display-3-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-display-3-size)',
+        lineHeight: 'var(--text-display-3-leading)',
       },
     },
-    'text': {
+    text: {
       'type:body': {
-        'fontFamily': 'var(--font-family-body)',
-        'fontSize': 'var(--text-body-size)',
-        'lineHeight': 'var(--text-body-leading)',
+        fontFamily: 'var(--font-family-body)',
+        fontSize: 'var(--text-body-size)',
+        lineHeight: 'var(--text-body-leading)',
       },
       'type:large': {
-        'fontFamily': 'var(--font-family-body)',
-        'fontSize': 'var(--text-large-size)',
-        'lineHeight': 'var(--text-large-leading)',
+        fontFamily: 'var(--font-family-body)',
+        fontSize: 'var(--text-large-size)',
+        lineHeight: 'var(--text-large-leading)',
       },
       'type:label': {
-        'fontFamily': 'var(--font-family-body)',
-        'fontSize': 'var(--text-label-size)',
-        'lineHeight': 'var(--text-label-leading)',
+        fontFamily: 'var(--font-family-body)',
+        fontSize: 'var(--text-label-size)',
+        lineHeight: 'var(--text-label-leading)',
       },
       'type:code': {
-        'fontFamily': 'var(--font-family-code)',
-        'fontSize': 'var(--text-code-size)',
-        'lineHeight': 'var(--text-code-leading)',
+        fontFamily: 'var(--font-family-code)',
+        fontSize: 'var(--text-code-size)',
+        lineHeight: 'var(--text-code-leading)',
       },
       'type:supporting': {
-        'fontFamily': 'var(--font-family-body)',
-        'fontSize': 'var(--text-supporting-size)',
-        'lineHeight': 'var(--text-supporting-leading)',
+        fontFamily: 'var(--font-family-body)',
+        fontSize: 'var(--text-supporting-size)',
+        lineHeight: 'var(--text-supporting-leading)',
       },
       'type:display-1': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-display-1-size)',
-        'lineHeight': 'var(--text-display-1-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-display-1-size)',
+        lineHeight: 'var(--text-display-1-leading)',
       },
       'type:display-2': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-display-2-size)',
-        'lineHeight': 'var(--text-display-2-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-display-2-size)',
+        lineHeight: 'var(--text-display-2-leading)',
       },
       'type:display-3': {
-        'fontFamily': 'var(--font-family-heading)',
-        'fontSize': 'var(--text-display-3-size)',
-        'lineHeight': 'var(--text-display-3-leading)',
+        fontFamily: 'var(--font-family-heading)',
+        fontSize: 'var(--text-display-3-size)',
+        lineHeight: 'var(--text-display-3-leading)',
       },
     },
-    'card': {
-      'base': {
-        'padding': 'var(--spacing-3)',
+    badge: {
+      'variant:soft': {
+        backgroundColor: 'var(--color-neutral)',
+        color: 'var(--color-text-primary)',
+      },
+      'variant:soft-info': {
+        backgroundColor: 'var(--color-info-muted)',
+        color: 'var(--color-on-info-muted)',
+      },
+      'variant:soft-success': {
+        backgroundColor: 'var(--color-success-muted)',
+        color: 'var(--color-on-success-muted)',
+      },
+      'variant:soft-warning': {
+        backgroundColor: 'var(--color-warning-muted)',
+        color: 'var(--color-on-warning-muted)',
+      },
+      'variant:soft-error': {
+        backgroundColor: 'var(--color-error-muted)',
+        color: 'var(--color-on-error-muted)',
       },
     },
-    'section': {
-      'base': {
-        'padding': 'var(--spacing-3)',
+    card: {
+      base: {
+        padding: 'var(--spacing-3)',
       },
     },
-    'dialog': {
-      'base': {
-        'padding': 'var(--spacing-4)',
+    section: {
+      base: {
+        padding: 'var(--spacing-3)',
+      },
+    },
+    dialog: {
+      base: {
+        padding: 'var(--spacing-4)',
       },
     },
   },

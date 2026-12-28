@@ -85,6 +85,13 @@ export default defineConfig({
       // Must use regex to match subpaths like @astryxdesign/core/Dialog, @astryxdesign/core/theme/tokens.stylex
       // while not breaking core's own relative imports.
       {
+        find: /^@astryxdesign\/core\/locales\/([^/]+)\.generated\.js$/,
+        replacement: path.join(
+          coreSrc,
+          'i18n/generated-locales/$1.generated.ts',
+        ),
+      },
+      {
         find: /^@astryxdesign\/core\/(.*)$/,
         replacement: path.join(coreSrc, '$1'),
       },

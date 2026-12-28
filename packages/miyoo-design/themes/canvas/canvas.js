@@ -194,16 +194,16 @@ export const canvasTheme = {
     "--color-on-error": "light-dark(#FFFFFF, #18181B)",
     "--color-on-warning": "#111111",
     "--color-info": "light-dark(#009BFF, #3DB0FF)",
-    "--color-info-muted": "light-dark(#b9d7ff, #88bcff3D)",
+    "--color-info-muted": "light-dark(rgb(0 155 255 / 12%), rgb(61 176 255 / 16%))",
     "--color-on-info": "light-dark(#ffffff, #111111)",
     "--color-text-info": "light-dark(#0067ce, #a1caff)",
     "--color-text-success": "light-dark(#2f7d33, #90ca90)",
     "--color-text-warning": "light-dark(#836700, #eec448)",
     "--color-text-error": "light-dark(#c0262c, #ffaea7)",
-    "--color-on-info-muted": "light-dark(#003978, #a1caff)",
-    "--color-on-success-muted": "light-dark(#00490b, #90ca90)",
-    "--color-on-warning-muted": "light-dark(#4b3900, #eec448)",
-    "--color-on-error-muted": "light-dark(#76000c, #ffaea7)",
+    "--color-on-info-muted": "light-dark(#0066B8, #7AC9FF)",
+    "--color-on-success-muted": "light-dark(#246447, #7DD3AC)",
+    "--color-on-warning-muted": "light-dark(#8A5A10, #E9BE6A)",
+    "--color-on-error-muted": "light-dark(#B52B10, #FF947B)",
     "--color-icon-accent": "light-dark(#1b1b1b, #f1f1f1)",
     "--color-icon-primary": "light-dark(#18181B, #F4F4F5)",
     "--color-icon-secondary": "light-dark(#52525B, #A8A8B3)",
@@ -211,9 +211,9 @@ export const canvasTheme = {
     "--color-success": "light-dark(#388360, #4FB285)",
     "--color-warning": "light-dark(#B7791F, #D9A441)",
     "--color-error": "light-dark(#F24822, #FF7050)",
-    "--color-success-muted": "light-dark(#bce0bb, #90ca903D)",
-    "--color-error-muted": "light-dark(#ffc4be, #ff98903D)",
-    "--color-warning-muted": "light-dark(#fae19e, #e2b6233D)",
+    "--color-success-muted": "light-dark(rgb(56 131 96 / 12%), rgb(79 178 133 / 16%))",
+    "--color-error-muted": "light-dark(rgb(242 72 34 / 12%), rgb(255 112 80 / 16%))",
+    "--color-warning-muted": "light-dark(rgb(183 121 31 / 12%), rgb(217 164 65 / 16%))",
     "--color-border": "light-dark(#E4E4E7, #2E2E34)",
     "--color-border-emphasized": "light-dark(#D4D4D8, #44444C)",
     "--color-border-control": "light-dark(#848484, #777777)",
@@ -450,6 +450,26 @@ export const canvasTheme = {
       "variant:gray": {
         "backgroundColor": "var(--color-background-gray)",
         "color": "var(--color-text-gray)"
+      },
+      "variant:soft": {
+        "backgroundColor": "var(--color-neutral)",
+        "color": "var(--color-text-secondary)"
+      },
+      "variant:soft-info": {
+        "backgroundColor": "var(--color-info-muted)",
+        "color": "var(--color-on-info-muted)"
+      },
+      "variant:soft-success": {
+        "backgroundColor": "var(--color-success-muted)",
+        "color": "var(--color-on-success-muted)"
+      },
+      "variant:soft-warning": {
+        "backgroundColor": "var(--color-warning-muted)",
+        "color": "var(--color-on-warning-muted)"
+      },
+      "variant:soft-error": {
+        "backgroundColor": "var(--color-error-muted)",
+        "color": "var(--color-on-error-muted)"
       }
     },
     "segmented-control": {
