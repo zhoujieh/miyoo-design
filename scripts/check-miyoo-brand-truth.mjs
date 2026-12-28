@@ -429,17 +429,203 @@ export function checkNoTrailingCnPeriod({repoRoot = ROOT} = {}) {
   return {ok: violations.length === 0, violations};
 }
 
+const GENERATED_HOME_FILES = new Set([
+  'src/themes/portal.js',
+  'src/themes/portal.d.ts',
+  'src/themes/portalTheme.css',
+]);
+
+const KNOWN_GREEN_HEXES = new Set([
+  '#22c55e',
+  '#10b981',
+  '#16a34a',
+  '#198100',
+  '#388360',
+  '#4fb285',
+  '#15803d',
+  '#059669',
+  '#047857',
+  '#34d399',
+  '#4ade80',
+  '#86efac',
+]);
+
+const BADGE_NAME_RE = /(?:badge|pill|status-dot|live-dot)/i;
+const GREEN_TOKEN_RE = /--color-(?:success(?:-[\w-]+)?|[\w-]*green(?:-[\w-]+)?)\b/i;
+const JSX_GREEN_BADGE_RE =
+  /<Badge\b[^>]*\bvariant\s*=\s*(?:["'`](?:green|success|soft-success)["'`]|\{\s*["'`](?:green|success|soft-success)["'`]\s*\})/g;
+
+function parseColorLiteral(raw) {
+  const s = raw.trim().toLowerCase();
+  const hex = s.match(/^#([0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})$/);
+  if (hex) {
+    let h = hex[1];
+    if (h.length === 3 || h.length === 4) {
+      h = h
+        .split('')
+        .map(ch => ch + ch)
+        .join('');
+    }
+    const r = parseInt(h.slice(0, 2), 16);
+    const g = parseInt(h.slice(2, 4), 16);
+    const b = parseInt(h.slice(4, 6), 16);
+    const a = h.length === 8 ? parseInt(h.slice(6, 8), 16) / 255 : 1;
+    return {r, g, b, a};
+  }
+  const rgb = s.match(
+    /^rgba?\(\s*([\d.]+)\s*[, ]\s*([\d.]+)\s*[, ]\s*([\d.]+)(?:\s*[,/]\s*([\d.]+))?\s*\)$/,
+  );
+  if (rgb) {
+    return {
+      r: Number(rgb[1]),
+      g: Number(rgb[2]),
+      b: Number(rgb[3]),
+      a: rgb[4] === undefined ? 1 : Number(rgb[4]),
+    };
+  }
+  return null;
+}
+
+function isGreenColorLiteral(raw) {
+  const lower = raw.trim().toLowerCase();
+  if (KNOWN_GREEN_HEXES.has(lower)) return true;
+  const parsed = parseColorLiteral(lower);
+  if (!parsed) return false;
+  return parsed.a > 0.05 && parsed.g > parsed.r + 20 && parsed.g > parsed.b + 20;
+}
+
+function stripBlockCommentsPreserveLines(source) {
+  return source.replace(/\/\*[\s\S]*?\*\//g, match =>
+    match.replace(/[^\n]/g, ' '),
+  );
+}
+
+function lineNumberAt(text, index) {
+  let line = 1;
+  for (let i = 0; i < index; i++) {
+    if (text.charCodeAt(i) === 10) line++;
+  }
+  return line;
+}
+
+function findGreenValuesInSnippet(snippet) {
+  const hits = [];
+  const tokenMatch = snippet.match(GREEN_TOKEN_RE);
+  if (tokenMatch) hits.push(tokenMatch[0]);
+
+  const colorRe = /#[0-9a-fA-F]{3,8}\b|rgba?\([^)]+\)/g;
+  let m;
+  while ((m = colorRe.exec(snippet)) !== null) {
+    if (isGreenColorLiteral(m[0])) {
+      hits.push(m[0]);
+    }
+  }
+  return hits;
+}
+
+/**
+ * Deterministic static gate: disallow undeclared green badges / green status
+ * pills in `apps/miyoox-home/src/`.
+ */
+export function checkMiyooxHomeNoUndeclaredGreenBadge({repoRoot = ROOT} = {}) {
+  const violations = [];
+  const homeRoot = join(repoRoot, 'apps/miyoox-home');
+  const homeSrc = join(homeRoot, 'src');
+  if (!existsSync(homeSrc)) {
+    return {ok: true, violations};
+  }
+
+  const files = walkFiles(homeSrc).filter(f => /\.(ts|tsx|css)$/.test(f));
+
+  for (const abs of files) {
+    const relFromHome = relative(homeRoot, abs).replace(/\\/g, '/');
+    if (GENERATED_HOME_FILES.has(relFromHome)) continue;
+    const rel = relative(repoRoot, abs).replace(/\\/g, '/');
+    const raw = readFileSync(abs, 'utf8');
+    const stripped = stripBlockCommentsPreserveLines(raw);
+    const rawLines = raw.split(/\r?\n/);
+
+    if (abs.endsWith('.css')) {
+      const ruleRe = /([^{}]+)\{([^{}]*)\}/g;
+      let match;
+      while ((match = ruleRe.exec(stripped)) !== null) {
+        const selector = match[1].trim();
+        const body = match[2];
+        if (!BADGE_NAME_RE.test(selector)) continue;
+        const bodyOffset = match.index + match[1].length + 1;
+        const bodyLines = body.split(/\r?\n/);
+        const baseLine = lineNumberAt(stripped, bodyOffset);
+        for (let i = 0; i < bodyLines.length; i++) {
+          const lineNo = baseLine + i;
+          const origLine = rawLines[lineNo - 1] ?? '';
+          if (origLine.includes('miyoo-allow-green-badge')) continue;
+          const hits = findGreenValuesInSnippet(bodyLines[i]);
+          if (hits.length > 0) {
+            violations.push(
+              `UNDECLARED_GREEN_BADGE_CSS: ${rel}:${lineNo}: selector "${selector.replace(/\s+/g, ' ').slice(0, 80)}" uses ${hits.join(', ')}`,
+            );
+          }
+        }
+      }
+      continue;
+    }
+
+    // 1. JSX <Badge ... variant="green|success|soft-success">
+    // Blank out single-line // comments while preserving offsets.
+    const noLineComments = stripped
+      .split('\n')
+      .map(line => (line.trimStart().startsWith('//') ? ' '.repeat(line.length) : line))
+      .join('\n');
+
+    JSX_GREEN_BADGE_RE.lastIndex = 0;
+    let jsxMatch;
+    while ((jsxMatch = JSX_GREEN_BADGE_RE.exec(noLineComments)) !== null) {
+      const lineNo = lineNumberAt(noLineComments, jsxMatch.index);
+      const origLine = rawLines[lineNo - 1] ?? '';
+      if (origLine.includes('miyoo-allow-green-badge')) continue;
+      violations.push(
+        `UNDECLARED_GREEN_BADGE_JSX: ${rel}:${lineNo}: ${origLine.trim().slice(0, 120)}`,
+      );
+    }
+
+    // 2. JSX inline styles on badge/pill/status-dot/live-dot elements
+    const lines = noLineComments.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (!line.trim()) continue;
+      const origLine = rawLines[i] ?? '';
+      if (origLine.includes('miyoo-allow-green-badge')) continue;
+      const hasStyle = /\bstyle\s*=/.test(line);
+      const contextStart = Math.max(0, i - 4);
+      const contextEnd = Math.min(lines.length, i + 4);
+      const context = lines.slice(contextStart, contextEnd).join(' ');
+      if (BADGE_NAME_RE.test(context) && (hasStyle || /background|color/i.test(line))) {
+        const hits = findGreenValuesInSnippet(line);
+        if (hits.length > 0 && /style\s*=\s*\{\{[\s\S]*?\}\}|(?:background|color)\s*:/i.test(context)) {
+          violations.push(
+            `UNDECLARED_GREEN_BADGE_STYLE: ${rel}:${i + 1}: ${origLine.trim().slice(0, 120)} (${hits.join(', ')})`,
+          );
+        }
+      }
+    }
+  }
+
+  return {ok: violations.length === 0, violations};
+}
+
 function main() {
   const result = checkBrandTruth();
   const integrity = checkBrandIntegrity();
   const noPeriod = checkNoTrailingCnPeriod();
+  const noGreenBadge = checkMiyooxHomeNoUndeclaredGreenBadge();
   const allViolations = [
     ...result.violations,
     ...integrity.violations,
     ...noPeriod.violations,
+    ...noGreenBadge.violations,
   ];
 
-  if (!result.ok || !integrity.ok || !noPeriod.ok) {
+  if (!result.ok || !integrity.ok || !noPeriod.ok || !noGreenBadge.ok) {
     console.error('❌ MiYoo brand truth check failed:\n');
     for (const v of allViolations) {
       console.error(`  ✗ ${v}`);
@@ -462,6 +648,9 @@ function main() {
   );
   console.log(
     '✓ MiYoo copy rule: OK (no trailing Chinese period `。` in miyoox-home/src, docsite landing, and core docsite zh-CN files).',
+  );
+  console.log(
+    '✓ MiYoo badge rule: OK (no undeclared green badges or green status pills in apps/miyoox-home/src).',
   );
 }
 
