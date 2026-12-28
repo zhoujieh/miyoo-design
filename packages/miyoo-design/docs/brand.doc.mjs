@@ -78,7 +78,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: 'English uses Plus Jakarta Sans (SIL OFL 1.1): mother brand MiYoo / MiYoó uses Bold (700) with optical kerning deltas over GPOS (i-Y -12u, Y-o -30u, o-o -24u); only standalone MiYoó / MiYóo carry the unified 40° horizontal-edge parallelogram Iris acute slash anchored to OpticalLensCanvas.tsx oó as the single geometric SSOT (centerX = cx + 0.1846W, bottomY = maxY + 0.0615H, height = 0.2359H, w:h:dx = 0.088:0.092:0.112, #764FD1 plum / #B091E2 reverse / #000000 mono). All suffixed product lockups (MiYoo Design, MiYoo Canvas, MiYoo Album, MiYoo Memo, MiYoo ToolHub) use plain unaccented MiYoo plus Regular 400 dual-tone suffixes.',
+          text: 'English uses Plus Jakarta Sans (SIL OFL 1.1): mother brand MiYoo uses Bold (700) with optical kerning deltas over GPOS (i-Y -12u, Y-o -30u, o-o -24u). Single-accent focus rule: ONLY standalone MiYoó wordmarks (no graphic mark) carry the unified 40° horizontal-edge parallelogram Iris acute slash anchored to OpticalLensCanvas.tsx oó as the single geometric SSOT (centerX = cx + 0.1846W, bottomY = maxY + 0.0615H, height = 0.2359H, w:h:dx = 0.088:0.092:0.112, #764FD1 plum / #B091E2 reverse / #000000 mono). All graphic+text lockups (horizontal, vertical, product) and suffixed product names (MiYoo Design, MiYoo Canvas, MiYoo Album, MiYoo Memo, MiYoo ToolHub) use plain unaccented MiYoo plus Regular 400 dual-tone suffixes.',
         },
       ],
     },

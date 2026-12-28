@@ -17,7 +17,7 @@
 
 ## 二、定制中英文品牌字标与全生态组合套件（v2.1 Google 双阶双色定稿）
 
-遵循「图形母版 100% 不动、字标零圆角零斜切、中英文严格独立成套」三大核心纪律：中文由 `scripts/generate-brand-wordmarks.swift` 基于 **思源黑体 CN** 生成（母品牌「米由」`Medium 500` 精确插值 `~560`、削平封闭框突脚并齐平「米」底基线 `miBottomY = -81.7u`、`0.95×` 修身、`-22u` 紧字距；后缀降阶 `Regular 400`、`#5E5368 / #B8AEBF / #000000`）；英文基于 **Plus Jakarta Sans** 生成（`MiYoo / MiYoó` 取 `Bold 700`、`i-Y -12u / Y-o -30u / o-o -24u`；仅 `MiYoó / MiYóo` 带 `SG-02` 上下水平边平行四边形鸢尾紫声标 `#764FD1 / #B091E2 / #000000`；全系产品后缀含 `ToolHub` 统一降阶 `Regular 400` 双色区隔）。每款均提供 `plum`、`reverse`、`mono-black` 3 色 SVG 及 `plum` 透明 PNG，完整覆盖 **`toolhub`（米由 工具箱 / MiYoo ToolHub）**：
+遵循「图形母版 100% 不动、字标零圆角零斜切、中英文严格独立成套」三大核心纪律：中文由 `scripts/generate-brand-wordmarks.swift` 基于 **思源黑体 CN** 生成（母品牌「米由」`Medium 500` 精确插值 `~560`、削平封闭框突脚并齐平「米」底基线 `miBottomY = -81.7u`、`0.95×` 修身、`-22u` 紧字距；后缀降阶 `Regular 400`、`#5E5368 / #B8AEBF / #000000`）；英文基于 **Plus Jakarta Sans** 生成（`MiYoo / MiYoó` 取 `Bold 700`、`i-Y -12u / Y-o -30u / o-o -24u`；**单声标焦点规则**：仅独立存在且无图形标的母品牌文字标 `wordmark-en-studio`（`MiYoó`）带 40° 平行四边形鸢尾紫声标 `#764FD1 / #B091E2 / #000000`；凡与图形标同行（横排/竖排）或带产品后缀含 `ToolHub` 一律使用无声标 `MiYoo`，后缀统一降阶 `Regular 400` 双色区隔）。每款均提供 `plum`、`reverse`、`mono-black` 3 色 SVG 及 `plum` 透明 PNG，完整覆盖 **`toolhub`（米由 工具箱 / MiYoo ToolHub）**：
 
 ### 1. 品牌与产品独立字标（`wordmarks/` · 共 13 款 × 3 色 = 39 个 SVG + 13 张透明 PNG，另保留历史对照 `wordmark-en-system-accented-plum.svg`）
 
@@ -26,20 +26,19 @@
 - `wordmark-zh-short`（`米由`）、`wordmark-zh-system`（`米由 设计系统`）、`wordmark-zh-full`（`米由 设计`）、`wordmark-zh-album`（`米由 相册`）、`wordmark-zh-memo`（`米由 妙记`）、`wordmark-zh-toolhub`（`米由 工具箱`）
 - `wordmark-en-studio`（`MiYoó` 鸢尾声标）、`wordmark-en-plain`（`MiYoo`）、`wordmark-en-system`（`MiYoo Design`）、`wordmark-en-canvas`（`MiYoo Canvas`）、`wordmark-en-album`（`MiYoo Album`）、`wordmark-en-memo`（`MiYoo Memo`）、`wordmark-en-toolhub`（`MiYoo ToolHub`）
 
-### 2. 横向图文组合场景（`lockups-horizontal/` · 共 13 款 × 3 色 = 39 个 SVG + 13 张透明 PNG）
+### 2. 横向图文组合场景（`lockups-horizontal/` · 共 12 款 × 3 色 = 36 个 SVG + 12 张透明 PNG）
 
 统一以图形总高 `59.4%` 位置（`cy = 132.5`）对齐右侧字标光学重心，中文与短英文锁定 `0.67H`，带后缀英文（含 `MiYoo ToolHub`）锁定 `0.64H`，图文净空 `0.26H`：
 
 - 中文 6 款：`lockup-zh-compact`（母品牌 `米由`）、`lockup-zh-system`、`lockup-zh-horizontal`、`lockup-zh-album`、`lockup-zh-memo`、`lockup-zh-toolhub`
-- 英文 7 款：`lockup-en-horizontal-accented`（母品牌 `MiYoó` 鸢尾声标）、`lockup-en-horizontal`（`MiYoo`）、`lockup-en-system`（`MiYoo Design`）、`lockup-en-canvas`、`lockup-en-album`、`lockup-en-memo`、`lockup-en-toolhub`（`MiYoo ToolHub`）
+- 英文 6 款：`lockup-en-horizontal`（母品牌无声标 `MiYoo`，单声标焦点规则首选）、`lockup-en-system`（`MiYoo Design`）、`lockup-en-canvas`、`lockup-en-album`、`lockup-en-memo`、`lockup-en-toolhub`（`MiYoo ToolHub`）
 
-### 3. 纵向叠排与中轴陈列场景（`lockups-vertical/` · 共 3 款 × 3 色 = 9 个 SVG + 3 张透明 PNG）
+### 3. 纵向叠排与中轴陈列场景（`lockups-vertical/` · 共 2 款 × 3 色 = 6 个 SVG + 2 张透明 PNG）
 
 统一以图形主体中轴对齐下方字标，上下净空严格 **`0.25H`（`55.60u`）**：
 
 - `lockup-zh-vertical-{plum,reverse,mono-black}.svg`：**中文母品牌竖排（`上图形 + 下纯母品牌「米由」`）**。
-- `lockup-en-vertical-accented-{plum,reverse,mono-black}.svg`：**英文带鸢尾声标竖排（`上图形 + 下 MiYóo`）**。
-- `lockup-en-vertical-{plum,reverse,mono-black}.svg`：**英文极简竖排（`上图形 + 下 MiYoo`）**。
+- `lockup-en-vertical-{plum,reverse,mono-black}.svg`：**英文母品牌竖排（`上图形 + 下无声标 MiYoo`，单声标焦点规则首选）**。
 
 ### 4. 下游产品背书、技术署名与外部联名场景（`endorsements/` · 共 16 个 v2.1 SVG）
 

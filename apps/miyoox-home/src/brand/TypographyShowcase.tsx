@@ -196,9 +196,10 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
               </h4>
               <p className={css.craftDesc}>
                 Mother MiYoo uses Bold 700 (optical kern i-Y -12u / Y-o -30u /
-                o-o -24u). Only MiYoó / MiYóo carry the unified 40°
-                parallelogram acute anchored to the hero optical oó mark; all
-                suffixes including ToolHub step down to Regular 400 dual-tone.
+                o-o -24u). Only standalone MiYoó (no graphic mark) carries the
+                unified 40° parallelogram acute anchored to the hero optical oó
+                mark; all lockups and suffixes including ToolHub use plain MiYoo
+                plus Regular 400 dual-tone.
               </p>
             </div>
 

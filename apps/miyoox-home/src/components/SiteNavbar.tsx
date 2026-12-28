@@ -61,8 +61,8 @@ const NAVBAR_LOCKUPS = {
     dark: '/brand/kit/logos/lockup-zh-compact-reverse.svg',
   },
   en: {
-    light: '/brand/kit/logos/lockup-en-horizontal-accented-plum.svg',
-    dark: '/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg',
+    light: '/brand/kit/logos/lockup-en-horizontal-plum.svg',
+    dark: '/brand/kit/logos/lockup-en-horizontal-reverse.svg',
   },
 } as const;
 

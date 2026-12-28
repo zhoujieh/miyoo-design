@@ -11,12 +11,14 @@
 //       * Product suffixes: Regular (400), enclosed frame feet flattened & grounded (相/箱/目),
 //         0.95x condensation, -22u internal tracking, 0.24em breathing gap from "米由", Google G1 dual-tone.
 //   - English: Plus Jakarta Sans (SIL OFL 1.1)
-//       * Mother brand "MiYoo" / "MiYoó" / "MiYóo": Bold (700),
+//       * Mother brand "MiYoo" (standalone wordmark "MiYoó"): Bold (700),
 //         optical kerning deltas on top of GPOS: i-Y (-12u), Y-o (-30u), o-o (-24u).
-//       * Standalone accent "ó": unified OpticalLensCanvas.tsx 40° parallelogram
+//       * Single-accent focus rule: ONLY standalone wordmark "MiYoó" (no graphic mark)
+//         carries the unified OpticalLensCanvas.tsx 40° parallelogram
 //         (w:h:dx = 0.088:0.092:0.112, horizontal top/bottom edges, ~39.4° ≈ 40° lean,
 //         cx + 0.1846W, bottom maxY + 0.0615H, height 0.2359H relative to target "o"),
 //         Iris Primary (#764FD1) on plum, Iris Soft (#B091E2) on reverse, #000000 on mono.
+//         All graphic+text lockups (horizontal, vertical, product) use plain "MiYoo".
 //       * Product suffixes (Design / Design System / Canvas / Album / Memo / ToolHub):
 //         Regular (400), GPOS kerning, ~0.24em breathing gap, G1 dual-tone.
 //   - Graphic mark: extracted verbatim from brand/logos/source/miyoo-mark.svg (never mutated).
@@ -821,7 +823,7 @@ struct EnSpec {
 }
 
 let enSpecs: [EnSpec] = [
-    EnSpec(lockupName: "lockup-en-horizontal-accented", wordmarkName: "wordmark-en-studio", mother: "MiYoo", suffix: nil, accentIndex: 4, isShort: true, title: "MiYoó English Primary Brand"),
+    EnSpec(lockupName: nil, wordmarkName: "wordmark-en-studio", mother: "MiYoo", suffix: nil, accentIndex: 4, isShort: true, title: "MiYoó English Primary Brand"),
     EnSpec(lockupName: "lockup-en-horizontal", wordmarkName: "wordmark-en-plain", mother: "MiYoo", suffix: nil, accentIndex: nil, isShort: true, title: "MiYoo English Plain Brand"),
     EnSpec(lockupName: "lockup-en-system", wordmarkName: "wordmark-en-system", mother: "MiYoo", suffix: "Design", accentIndex: nil, isShort: false, title: "MiYoo Design English"),
     EnSpec(lockupName: "lockup-en-canvas", wordmarkName: "wordmark-en-canvas", mother: "MiYoo", suffix: "Canvas", accentIndex: nil, isShort: false, title: "MiYoo Canvas English"),
@@ -935,14 +937,13 @@ for spec in enSpecs {
             let body = "  <g id=\"miyoo-lockup\">\n\(renderMarkGroup(color: v.ink))\n    <g id=\"wordmark\">\n\(wmBody)\n    </g>\n  </g>"
             saveLogo(dir: outHoriz, filename: "\(lName)-\(v.key).svg", svg: renderSvgDoc(width: vbW, height: vbH, title: "\(spec.title) — \(v.label)", body: body))
         }
-        if lName == "lockup-en-horizontal-accented" {
+        if lName == "lockup-en-horizontal" {
             let v = VARIANTS[0]
-            var wmBody = "    <path id=\"wordmark-mother\" fill-rule=\"nonzero\" fill=\"\(v.ink)\" d=\"\(toSvgD(motherAllSP, scaleX: sc, scaleY: sc, tx: tx, ty: ty))\"/>"
-            if let ac = comp.acute {
-                wmBody += "\n    <path id=\"accent-acute\" fill-rule=\"nonzero\" fill=\"\(v.ink)\" d=\"\(toSvgD(ac, scaleX: sc, scaleY: sc, tx: tx, ty: ty))\"/>"
-            }
+            let wmBody = "    <path id=\"wordmark-mother\" fill-rule=\"nonzero\" fill=\"\(v.ink)\" d=\"\(toSvgD(motherAllSP, scaleX: sc, scaleY: sc, tx: tx, ty: ty))\"/>"
             let body = "  <g id=\"miyoo-lockup\" fill=\"\(v.ink)\">\n\(renderMarkGroup(color: v.ink))\n    <g id=\"wordmark\">\n\(wmBody)\n    </g>\n  </g>"
-            writeFile("\(outPublic)/miyoo-lockup-en.svg", renderSvgDoc(width: vbW, height: vbH, title: "MiYoo English Accented Horizontal Lockup (图形 + MiYoó) — Mask", body: body))
+            let maskSvg = renderSvgDoc(width: vbW, height: vbH, title: "MiYoo English Horizontal Lockup (图形 + MiYoo) — Mask", body: body)
+            writeFile("\(outPublic)/miyoo-lockup-en.svg", maskSvg)
+            writeFile("\(cfg.outRoot)/apps/miyoox-home/public/miyoo-lockup-en.svg", maskSvg)
         }
     }
 
@@ -1005,10 +1006,9 @@ do {
     }
 }
 
-// 3b) lockup-en-vertical-accented (MiYóo) & lockup-en-vertical (MiYoo)
+// 3b) lockup-en-vertical (MiYoo — single-accent focus rule: no text acute alongside mark)
 for (lName, accentIdx, title) in [
-    ("lockup-en-vertical-accented", Optional(3), "MiYóo English Accented Vertical Lockup"),
-    ("lockup-en-vertical", nil, "MiYoo English Plain Vertical Lockup"),
+    ("lockup-en-vertical", Optional<Int>.none, "MiYoo English Vertical Lockup"),
 ] {
     let comp = layoutEnglishComposite(mother: "MiYoo", suffix: nil, accentCharIndex: accentIdx)
     let motherAllSP = comp.mother.flatMap(\.subpaths)

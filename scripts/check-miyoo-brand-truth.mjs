@@ -158,6 +158,11 @@ export function checkBrandTruth({
  * 3. Every `LOGO_LIBRARY` category in `apps/miyoox-home/src/brand/brandAssets.ts`
  *    must have balanced `zh` and `en` entries, and every referenced `plum/reverse/mono`
  *    SVG path must exist in `apps/docsite/public/brand/kit/logos/`.
+ * 4. Single-accent focus rule (EN):
+ *    - No `lockup-en-*-accented*` double-accent files in `brand/logos/` or
+ *      `apps/docsite/public/brand/kit/logos/`, and no references in `brandAssets.ts`.
+ *    - `apps/docsite/public/miyoo-lockup-en.svg` and `apps/miyoox-home/public/miyoo-lockup-en.svg`
+ *      must exist, be byte-identical, and must NOT contain a text `accent-acute` path.
  */
 export function checkBrandIntegrity({repoRoot = ROOT} = {}) {
   const violations = [];
@@ -286,6 +291,61 @@ export function checkBrandIntegrity({repoRoot = ROOT} = {}) {
             `LOCALE_GAP: LOGO_LIBRARY category "${reqCat}" must contain both zh and en entries (got ${JSON.stringify(counts ?? {})})`,
           );
         }
+      }
+    }
+
+    // 4a: Ban double-accent lockup references in brandAssets.ts.
+    if (/lockup-en-[^'"`\s]*accented/.test(src)) {
+      violations.push(
+        'DOUBLE_ACCENT_REF: apps/miyoox-home/src/brand/brandAssets.ts must not reference lockup-en-*-accented*',
+      );
+    }
+  }
+
+  // 4b: Ban double-accent lockup files in brand/logos/ subdirs and docsite runtime dir.
+  const isBannedDoubleAccent = name => /^lockup-en-.*accented/i.test(name);
+  for (const sub of subdirs) {
+    const srcDir = join(brandLogosRoot, sub);
+    if (!existsSync(srcDir)) continue;
+    for (const file of readdirSync(srcDir)) {
+      if (isBannedDoubleAccent(file)) {
+        violations.push(
+          `DOUBLE_ACCENT_ASSET: brand/logos/${sub}/${file} violates single-accent focus rule`,
+        );
+      }
+    }
+  }
+  if (existsSync(docsiteLogosDir)) {
+    for (const file of readdirSync(docsiteLogosDir)) {
+      if (isBannedDoubleAccent(file)) {
+        violations.push(
+          `DOUBLE_ACCENT_ASSET: apps/docsite/public/brand/kit/logos/${file} violates single-accent focus rule`,
+        );
+      }
+    }
+  }
+
+  // 4c: Verify root EN lockup masks are unaccented and byte-identical across docsite & home.
+  const docsiteLockupEn = join(repoRoot, 'apps/docsite/public/miyoo-lockup-en.svg');
+  const homeLockupEn = join(repoRoot, 'apps/miyoox-home/public/miyoo-lockup-en.svg');
+  if (existsSync(docsiteLockupEn)) {
+    const docContent = readFileSync(docsiteLockupEn, 'utf8');
+    if (/id=["']accent-acute["']/.test(docContent)) {
+      violations.push(
+        'DOUBLE_ACCENT_LOCKUP: apps/docsite/public/miyoo-lockup-en.svg must not contain id="accent-acute"',
+      );
+    }
+    if (existsSync(homeLockupEn)) {
+      const homeContent = readFileSync(homeLockupEn, 'utf8');
+      if (/id=["']accent-acute["']/.test(homeContent)) {
+        violations.push(
+          'DOUBLE_ACCENT_LOCKUP: apps/miyoox-home/public/miyoo-lockup-en.svg must not contain id="accent-acute"',
+        );
+      }
+      if (docContent !== homeContent) {
+        violations.push(
+          'PARITY_MISMATCH: apps/docsite/public/miyoo-lockup-en.svg != apps/miyoox-home/public/miyoo-lockup-en.svg',
+        );
       }
     }
   }
