@@ -50,6 +50,21 @@ export const docs = {
       ],
     },
     {
+      id: 'portal-neutral-palette',
+      title:
+        'Unified web portal color & emphasis standard (miyoox.com / design.miyoox.com / canvas.miyoox.com)',
+      content: [
+        {
+          type: 'prose',
+          text: '96%+ neutral monochrome base (1–2% barely perceptible cool violet bias): page grounds, alternating bands, card surfaces, hairlines, typography, and routine hover/active states across miyoox.com, design.miyoox.com, and canvas.miyoox.com must stay crisp neutral black, white, and gray. Light base uses #F8F8FA / #F2F1F5 / #EFEFF3 / #E8E7EC / #FFFFFF with ink #141318 / #52505A / #706E79 and hairline #E4E3E9 (dark alternating bands #111115 / #0D0D11). Dark base uses #0A0A0D / #121217 / #0D0D11 / #111116 with surfaces #18181E / #1F1F26 / #272730 and ink #F5F5F7 / #A3A2AC / #787782.',
+        },
+        {
+          type: 'prose',
+          text: 'Iris Balanced (#764FD1 light / #B091E2 dark) is strictly capped at <= 2% as a single focal emphasis accent: reserved exclusively for the hero primary CTA, brand mark / MiYoó / oó 40° acute slash, key progress bars and active topology beams, core Slider/Switch active states, and minimal live status dots. Full-screen purple glows, particles, or aurora backdrops, large purple card plates, and purple-tinted routine nav pills, tabs, or hover states are prohibited.',
+        },
+      ],
+    },
+    {
       id: 'typography-construction',
       title: 'Bilingual logotype specification (v2.1 · Google Dual-Tone)',
       content: [

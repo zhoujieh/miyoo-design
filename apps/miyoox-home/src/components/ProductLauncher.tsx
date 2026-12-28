@@ -2,12 +2,9 @@
 
 // Copyright (c) MiYoo.
 
+import {Button} from '@astryxdesign/core/Button';
 import {ArrowUpRightIcon} from '@heroicons/react/20/solid';
-import {
-  SharedIndicator,
-  springSheet,
-  springSnappy,
-} from '@zhoujieh/miyoo-design/motion';
+import {springSheet, springSnappy} from '@zhoujieh/miyoo-design/motion';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {
   useCallback,
@@ -23,24 +20,28 @@ import type {WorkId} from '../data/content';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
 import {useRouter} from '../router/RouterContext';
 
-interface LauncherProductItem {
-  id: WorkId;
+type LauncherItemId = WorkId | 'brand';
+
+interface LauncherTileItem {
+  id: LauncherItemId;
   name: LocalizedText;
   description: LocalizedText;
-  badge: LocalizedText;
+  kindLabel: LocalizedText;
   externalHref?: string;
-  glyph: 'design' | 'canvas' | 'album' | 'memo' | 'toolhub';
+  internalRoute?: '/brand';
+  workId?: WorkId;
+  glyph: 'design' | 'canvas' | 'album' | 'memo' | 'toolhub' | 'brand';
 }
 
-const LAUNCHER_PRODUCTS: LauncherProductItem[] = [
+const LAUNCHER_TILES: LauncherTileItem[] = [
   {
     id: 'design',
-    name: {'zh-CN': '米由设计系统', en: 'MiYoo Design System'},
+    name: {'zh-CN': '米由设计系统', en: 'MiYoo Design'},
     description: {
       'zh-CN': '200+ 可换肤组件与物理动效',
-      en: '200+ components & motion',
+      en: '200+ themeable components & motion',
     },
-    badge: {'zh-CN': '在线', en: 'Live'},
+    kindLabel: {'zh-CN': '外链', en: 'External'},
     externalHref: 'https://design.miyoox.com',
     glyph: 'design',
   },
@@ -49,9 +50,10 @@ const LAUNCHER_PRODUCTS: LauncherProductItem[] = [
     name: {'zh-CN': '米由设计', en: 'MiYoo Canvas'},
     description: {
       'zh-CN': 'AI 编程实时设计画布',
-      en: 'Live canvas for AI coding',
+      en: 'Live design canvas for AI coding',
     },
-    badge: {'zh-CN': 'AI 画布', en: 'AI Canvas'},
+    kindLabel: {'zh-CN': '外链', en: 'External'},
+    externalHref: 'https://canvas.miyoox.com',
     glyph: 'canvas',
   },
   {
@@ -61,7 +63,8 @@ const LAUNCHER_PRODUCTS: LauncherProductItem[] = [
       'zh-CN': '多端真实相册产品实践',
       en: 'Multi-device photo product',
     },
-    badge: {'zh-CN': '多端产品', en: 'Multi-device'},
+    kindLabel: {'zh-CN': '站内', en: 'In-site'},
+    workId: 'album',
     glyph: 'album',
   },
   {
@@ -71,7 +74,8 @@ const LAUNCHER_PRODUCTS: LauncherProductItem[] = [
       'zh-CN': '夫妻共享的家庭 AI 助手',
       en: 'Shared family AI assistant',
     },
-    badge: {'zh-CN': '微信小程序', en: 'Mini-Program'},
+    kindLabel: {'zh-CN': '站内', en: 'In-site'},
+    workId: 'memo',
     glyph: 'memo',
   },
   {
@@ -81,124 +85,167 @@ const LAUNCHER_PRODUCTS: LauncherProductItem[] = [
       'zh-CN': 'macOS 原生效率工具箱',
       en: 'Native macOS utility suite',
     },
-    badge: {'zh-CN': 'macOS · 演进中', en: 'macOS · WIP'},
+    kindLabel: {'zh-CN': '站内', en: 'In-site'},
+    workId: 'toolhub',
     glyph: 'toolhub',
+  },
+  {
+    id: 'brand',
+    name: {'zh-CN': '品牌中心', en: 'Brand Hub'},
+    description: {
+      'zh-CN': '视觉识别与全套规范资产',
+      en: 'Identity rules & brand kit',
+    },
+    kindLabel: {'zh-CN': '站内', en: 'In-site'},
+    internalRoute: '/brand',
+    glyph: 'brand',
   },
 ];
 
-/** Minimal crisp monochrome SVG glyph for each product row (<= 16px). */
-function ProductGlyph({kind}: {kind: LauncherProductItem['glyph']}) {
+const GRID_COLS = 3;
+const GRID_COUNT = LAUNCHER_TILES.length;
+
+/** Crisp monochrome geometric badge glyph (20x20 inside 44x44 neutral tray). */
+function TileGlyph({kind}: {kind: LauncherTileItem['glyph']}) {
   switch (kind) {
     case 'design':
       return (
         <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
           fill="none"
           aria-hidden="true">
           <rect
-            x="2"
-            y="2"
-            width="5"
-            height="5"
-            rx="1.2"
+            x="2.5"
+            y="2.5"
+            width="6.5"
+            height="6.5"
+            rx="1.6"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.5"
           />
           <rect
-            x="9"
-            y="2"
-            width="5"
-            height="5"
-            rx="1.2"
+            x="11"
+            y="2.5"
+            width="6.5"
+            height="6.5"
+            rx="1.6"
             fill="currentColor"
-            fillOpacity="0.2"
+            fillOpacity="0.16"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.5"
           />
           <rect
-            x="2"
-            y="9"
-            width="12"
-            height="5"
-            rx="1.2"
+            x="2.5"
+            y="11"
+            width="15"
+            height="6.5"
+            rx="1.6"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.5"
           />
         </svg>
       );
     case 'canvas':
       return (
         <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
           fill="none"
           aria-hidden="true">
           <rect
-            x="1.8"
-            y="2.5"
-            width="12.4"
-            height="11"
-            rx="2"
+            x="2.2"
+            y="3"
+            width="15.6"
+            height="14"
+            rx="2.4"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.5"
           />
-          <circle cx="5.5" cy="6.2" r="1.3" fill="currentColor" />
-          <path
-            d="M3.2 11.4 6.6 8.6l2.4 2 2.2-1.8 1.8 2.6"
+          <rect
+            x="5.2"
+            y="6"
+            width="4.6"
+            height="8"
+            rx="1"
+            fill="currentColor"
+            fillOpacity="0.16"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+          <rect
+            x="11.6"
+            y="6"
+            width="3.4"
+            height="4"
+            rx="0.9"
+            stroke="currentColor"
+            strokeWidth="1.2"
+          />
+          <line
+            x1="11.6"
+            y1="12.6"
+            x2="15"
+            y2="12.6"
             stroke="currentColor"
             strokeWidth="1.3"
             strokeLinecap="round"
-            strokeLinejoin="round"
           />
         </svg>
       );
     case 'album':
       return (
         <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
           fill="none"
           aria-hidden="true">
           <rect
-            x="2"
-            y="3.5"
-            width="9.5"
-            height="9.5"
-            rx="1.8"
+            x="2.4"
+            y="4.2"
+            width="12"
+            height="12"
+            rx="2.2"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.5"
           />
           <path
-            d="M5 1.9h7.2A1.8 1.8 0 0 1 14 3.7V11"
+            d="M14.4 6.5h1.6a1.8 1.8 0 0 1 1.8 1.8v6.2a2.2 2.2 0 0 1-2.2 2.2H7.2"
+            stroke="currentColor"
+            strokeWidth="1.35"
+            strokeLinecap="round"
+          />
+          <circle cx="6.6" cy="8.2" r="1.35" fill="currentColor" />
+          <path
+            d="M3.6 14 7.3 10.7l2.5 2 2-1.6 1.9 2.9"
             stroke="currentColor"
             strokeWidth="1.3"
             strokeLinecap="round"
+            strokeLinejoin="round"
           />
-          <circle cx="5.6" cy="7.2" r="1.2" fill="currentColor" />
         </svg>
       );
     case 'memo':
       return (
         <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
           fill="none"
           aria-hidden="true">
           <path
-            d="M3 3.2A1.6 1.6 0 0 1 4.6 1.6h6.8A1.6 1.6 0 0 1 13 3.2v7.2a1.6 1.6 0 0 1-1.6 1.6H7.2L4 14.3v-2.3H4.6A1.6 1.6 0 0 1 3 10.4V3.2Z"
+            d="M3.2 5.2a2.2 2.2 0 0 1 2.2-2.2h9.2a2.2 2.2 0 0 1 2.2 2.2v6.6a2.2 2.2 0 0 1-2.2 2.2H8.4l-3.6 2.8V14h.6a2.2 2.2 0 0 1-2.2-2.2V5.2Z"
             stroke="currentColor"
-            strokeWidth="1.4"
+            strokeWidth="1.5"
             strokeLinejoin="round"
           />
           <path
-            d="M5.6 5.6h4.8M5.6 8.2h3.1"
+            d="M6.8 7.5h6.4M6.8 10.4h4.1"
             stroke="currentColor"
-            strokeWidth="1.3"
+            strokeWidth="1.4"
             strokeLinecap="round"
           />
         </svg>
@@ -206,53 +253,105 @@ function ProductGlyph({kind}: {kind: LauncherProductItem['glyph']}) {
     case 'toolhub':
       return (
         <svg
-          width="16"
-          height="16"
-          viewBox="0 0 16 16"
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
           fill="none"
           aria-hidden="true">
-          <path
-            d="M2.6 4.8h10.8M2.6 8h10.8M2.6 11.2h10.8"
+          <rect
+            x="2.4"
+            y="3.2"
+            width="15.2"
+            height="13.6"
+            rx="2.6"
             stroke="currentColor"
-            strokeWidth="1.3"
+            strokeWidth="1.5"
+          />
+          <path
+            d="M6.2 8.2 8.6 10l-2.4 1.8"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+          <path
+            d="M10.4 12h3.4"
+            stroke="currentColor"
+            strokeWidth="1.5"
             strokeLinecap="round"
           />
-          <circle cx="5.5" cy="4.8" r="1.4" fill="currentColor" />
-          <circle cx="10.5" cy="8" r="1.4" fill="currentColor" />
-          <circle cx="6.8" cy="11.2" r="1.4" fill="currentColor" />
+        </svg>
+      );
+    case 'brand':
+      return (
+        <svg
+          width="20"
+          height="20"
+          viewBox="0 0 20 20"
+          fill="none"
+          aria-hidden="true">
+          <circle
+            cx="6.4"
+            cy="11.6"
+            r="3.2"
+            stroke="currentColor"
+            strokeWidth="1.65"
+          />
+          <circle
+            cx="13.6"
+            cy="11.6"
+            r="3.2"
+            stroke="currentColor"
+            strokeWidth="1.65"
+          />
+          <path
+            d="M14.2 6.8h-2l2.3-2.6h2L14.2 6.8Z"
+            fill="currentColor"
+            fillOpacity="0.9"
+          />
         </svg>
       );
   }
 }
 
-/** Geometric 3×3 Bento grid icon that gently settles with Iris dot accents. */
-function BentoGridIcon({active}: {active: boolean}) {
-  const prefersReduced = useReducedMotion();
-  const coords = [
-    [2.2, 2.2],
-    [6.6, 2.2],
-    [11, 2.2],
-    [2.2, 6.6],
-    [6.6, 6.6],
-    [11, 6.6],
-    [2.2, 11],
-    [6.6, 11],
-    [11, 11],
+/** Crisp 9-dot bento matrix trigger with subtle inward convergence on open/hover. */
+function BentoTriggerIcon({
+  open,
+  hovered,
+  prefersReduced,
+}: {
+  open: boolean;
+  hovered: boolean;
+  prefersReduced: boolean;
+}) {
+  const coords: Array<[number, number]> = [
+    [2.5, 2.5],
+    [7.6, 2.5],
+    [12.7, 2.5],
+    [2.5, 7.6],
+    [7.6, 7.6],
+    [12.7, 7.6],
+    [2.5, 12.7],
+    [7.6, 12.7],
+    [12.7, 12.7],
   ];
+  const active = open || hovered;
+  const center = 7.6;
 
   return (
     <motion.svg
-      width="16"
-      height="16"
-      viewBox="0 0 16 16"
+      width="18"
+      height="18"
+      viewBox="0 0 18 18"
       fill="none"
       aria-hidden="true"
-      animate={prefersReduced ? undefined : {scale: active ? 1.06 : 1}}
+      initial={false}
+      animate={prefersReduced ? undefined : {scale: open ? 0.94 : 1}}
       transition={springSnappy}>
-      {coords.map(([x, y], index) => {
-        const isAccentDot = index === 2 || index === 4;
-        const dotFill = active && isAccentDot ? 'var(--iris)' : 'currentColor';
-        const dotOpacity = active ? (isAccentDot ? 1 : 0.72) : 0.92;
+      {coords.map(([x, y]) => {
+        const pull = open ? 0.16 : active ? 0.08 : 0;
+        const dx = (center - x) * pull;
+        const dy = (center - y) * pull;
         return (
           <motion.rect
             key={`${x}-${y}`}
@@ -260,15 +359,15 @@ function BentoGridIcon({active}: {active: boolean}) {
             y={y}
             width="2.8"
             height="2.8"
-            rx="0.85"
-            fill={dotFill}
-            fillOpacity={dotOpacity}
-            animate={{
-              fill: dotFill,
-              fillOpacity: dotOpacity,
-            }}
+            rx="0.9"
+            fill="currentColor"
             initial={false}
-            transition={prefersReduced ? {duration: 0} : {duration: 0.18}}
+            animate={
+              prefersReduced
+                ? {fillOpacity: active ? 1 : 0.88}
+                : {x: dx, y: dy, fillOpacity: active ? 1 : 0.88}
+            }
+            transition={springSnappy}
           />
         );
       })}
@@ -288,7 +387,7 @@ export function ProductLauncher({
   onOpenChange,
 }: ProductLauncherProps) {
   const [open, setOpen] = useState(false);
-  const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [activeId, setActiveId] = useState<LauncherItemId | null>(null);
   const [isTriggerHovered, setIsTriggerHovered] = useState(false);
   const prefersReduced = useReducedMotion();
   const {isZh, pick} = useLocale();
@@ -300,21 +399,29 @@ export function ProductLauncher({
   const pendingFocusRef = useRef<'first' | 'last' | null>(null);
   const panelId = useId();
 
-  const focusNavItem = useCallback((target: 'first' | 'last') => {
-    const items = panelRef.current?.querySelectorAll<HTMLElement>(
+  const getNavItems = useCallback((): HTMLElement[] => {
+    const nodes = panelRef.current?.querySelectorAll<HTMLElement>(
       '[data-launcher-nav-item="true"]',
     );
-    if (!items || items.length === 0) {
-      return;
-    }
-    const el = target === 'last' ? items[items.length - 1] : items[0];
-    el?.focus();
+    return nodes ? Array.from(nodes) : [];
   }, []);
+
+  const focusNavItem = useCallback(
+    (target: 'first' | 'last') => {
+      const items = getNavItems();
+      if (items.length === 0) {
+        return;
+      }
+      const el = target === 'last' ? items[items.length - 1] : items[0];
+      el?.focus();
+    },
+    [getNavItems],
+  );
 
   const closePanel = useCallback((restoreFocus = false) => {
     pendingFocusRef.current = null;
     setOpen(false);
-    setHoveredId(null);
+    setActiveId(null);
     if (restoreFocus) {
       triggerRef.current?.focus();
     }
@@ -324,12 +431,12 @@ export function ProductLauncher({
     onOpenChange?.(open);
   }, [open, onOpenChange]);
 
-  // Close launcher cleanly if route changes externally (e.g. popstate).
+  // Close launcher cleanly when route changes externally.
   useEffect(() => {
     closePanel(false);
   }, [route, closePanel]);
 
-  // Move focus into the menu when opened via keyboard.
+  // Move focus into the drawer when opened via keyboard.
   useEffect(() => {
     if (!open || !pendingFocusRef.current) {
       return;
@@ -371,7 +478,6 @@ export function ProductLauncher({
       closePanel(false);
       return;
     }
-    // Keyboard activation (Enter / Space) fires click with detail === 0.
     if (event.detail === 0) {
       pendingFocusRef.current = 'first';
     }
@@ -394,53 +500,77 @@ export function ProductLauncher({
   };
 
   const handleRootBlur = (event: ReactFocusEvent<HTMLDivElement>) => {
-    if (
-      open &&
-      event.relatedTarget &&
-      !rootRef.current?.contains(event.relatedTarget as Node)
-    ) {
+    if (!open) {
+      return;
+    }
+    const nextTarget = event.relatedTarget as Node | null;
+    if (nextTarget && !rootRef.current?.contains(nextTarget)) {
       closePanel(false);
     }
   };
 
+  /** Full 2D roving keyboard navigation across 3×2 grid + bottom GitHub button. */
   const handlePanelKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
-    if (
-      event.key !== 'ArrowDown' &&
-      event.key !== 'ArrowUp' &&
-      event.key !== 'Home' &&
-      event.key !== 'End'
-    ) {
+    const items = getNavItems();
+    if (items.length === 0) {
       return;
     }
-    const items = panelRef.current?.querySelectorAll<HTMLElement>(
-      '[data-launcher-nav-item="true"]',
-    );
-    if (!items || items.length === 0) {
-      return;
-    }
-    event.preventDefault();
+    const currentIndex = items.indexOf(document.activeElement as HTMLElement);
+    const footerIndex = items.length - 1;
+    let nextIndex: number | null = null;
+
     if (event.key === 'Home') {
-      items[0]?.focus();
-      return;
+      nextIndex = 0;
+    } else if (event.key === 'End') {
+      nextIndex = footerIndex;
+    } else if (currentIndex === -1) {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+        nextIndex = 0;
+      } else if (event.key === 'ArrowUp' || event.key === 'ArrowLeft') {
+        nextIndex = footerIndex;
+      }
+    } else if (currentIndex === footerIndex) {
+      if (event.key === 'ArrowUp') {
+        nextIndex = Math.min(GRID_COUNT - 2, GRID_COUNT - 1);
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
+        nextIndex = 0;
+      } else if (event.key === 'ArrowLeft') {
+        nextIndex = GRID_COUNT - 1;
+      }
+    } else {
+      const row = Math.floor(currentIndex / GRID_COLS);
+      const col = currentIndex % GRID_COLS;
+      if (event.key === 'ArrowRight') {
+        nextIndex = row * GRID_COLS + ((col + 1) % GRID_COLS);
+      } else if (event.key === 'ArrowLeft') {
+        nextIndex = row * GRID_COLS + ((col - 1 + GRID_COLS) % GRID_COLS);
+      } else if (event.key === 'ArrowDown') {
+        nextIndex =
+          row === 0
+            ? Math.min(currentIndex + GRID_COLS, GRID_COUNT - 1)
+            : footerIndex;
+      } else if (event.key === 'ArrowUp') {
+        nextIndex = row === 1 ? currentIndex - GRID_COLS : footerIndex;
+      }
     }
-    if (event.key === 'End') {
-      items[items.length - 1]?.focus();
-      return;
+
+    if (nextIndex !== null) {
+      event.preventDefault();
+      items[nextIndex]?.focus();
     }
-    const currentIndex = Array.from(items).indexOf(
-      document.activeElement as HTMLElement,
-    );
-    const delta = event.key === 'ArrowDown' ? 1 : -1;
-    const nextIndex =
-      currentIndex === -1
-        ? delta > 0
-          ? 0
-          : items.length - 1
-        : (currentIndex + delta + items.length) % items.length;
-    items[nextIndex]?.focus();
   };
 
-  const triggerLabel = isZh ? '全部产品' : 'All products';
+  const activeTile = activeId
+    ? (LAUNCHER_TILES.find(item => item.id === activeId) ?? null)
+    : null;
+
+  const previewText = activeTile
+    ? `${pick(activeTile.description)} · ${pick(activeTile.kindLabel)}`
+    : isZh
+      ? '米由全线产品与规范'
+      : 'MiYoo Ecosystem';
+
+  const triggerLabel = isZh ? '打开全产品启动器' : 'Open product launcher';
 
   return (
     <div ref={rootRef} className="launcher-root" onBlur={handleRootBlur}>
@@ -449,17 +579,20 @@ export function ProductLauncher({
         type="button"
         className="launcher-trigger"
         data-open={open}
-        data-surface-dark={surfaceDark}
         aria-label={triggerLabel}
+        title={triggerLabel}
         aria-haspopup="menu"
         aria-expanded={open}
         aria-controls={open ? panelId : undefined}
-        title={triggerLabel}
         onClick={handleTriggerClick}
         onKeyDown={handleTriggerKeyDown}
         onMouseEnter={() => setIsTriggerHovered(true)}
         onMouseLeave={() => setIsTriggerHovered(false)}>
-        <BentoGridIcon active={open || isTriggerHovered} />
+        <BentoTriggerIcon
+          open={open}
+          hovered={isTriggerHovered}
+          prefersReduced={Boolean(prefersReduced)}
+        />
       </button>
 
       <AnimatePresence>
@@ -468,172 +601,140 @@ export function ProductLauncher({
             ref={panelRef}
             id={panelId}
             role="menu"
-            aria-label={isZh ? '米由全产品启动器' : 'MiYoo product launcher'}
+            aria-label={isZh ? '米由全线产品' : 'MiYoo products'}
             className="launcher-panel"
-            data-surface-dark={surfaceDark}
-            onMouseLeave={() => setHoveredId(null)}
-            onKeyDown={handlePanelKeyDown}
+            data-surface-dark={surfaceDark ? 'true' : undefined}
+            style={{transformOrigin: 'top right'}}
             initial={
-              prefersReduced ? {opacity: 0} : {opacity: 0, scale: 0.96, y: -6}
+              prefersReduced ? {opacity: 0} : {opacity: 0, scale: 0.94, y: -6}
             }
-            animate={{
-              opacity: 1,
-              scale: 1,
-              y: 0,
-              transition: prefersReduced ? {duration: 0} : springSheet,
-            }}
-            exit={{
-              opacity: 0,
-              scale: prefersReduced ? 1 : 0.97,
-              y: prefersReduced ? 0 : -4,
-              transition: prefersReduced
-                ? {duration: 0}
-                : {duration: 0.15, ease: [0.22, 1, 0.36, 1]},
-            }}
-            style={{transformOrigin: 'top right'}}>
-            <div className="launcher-panel-header">
-              <span className="launcher-panel-title">
-                {isZh ? '米由生态' : 'MiYoo Ecosystem'}
-              </span>
-              <span className="launcher-panel-count">
-                {isZh ? '5 款产品' : '5 Products'}
-              </span>
-            </div>
+            animate={
+              prefersReduced ? {opacity: 1} : {opacity: 1, scale: 1, y: 0}
+            }
+            exit={
+              prefersReduced ? {opacity: 0} : {opacity: 0, scale: 0.95, y: -4}
+            }
+            transition={prefersReduced ? {duration: 0.12} : springSheet}
+            onKeyDown={handlePanelKeyDown}>
+            {/* Inner recessed clean well hosting the 3×2 app tile grid */}
+            <div
+              className="launcher-grid-well"
+              onMouseLeave={() => setActiveId(null)}>
+              <div className="launcher-grid">
+                {LAUNCHER_TILES.map((item, index) => {
+                  const isExternal = Boolean(item.externalHref);
+                  const row = Math.floor(index / GRID_COLS);
+                  const col = index % GRID_COLS;
+                  const delay = (row + col) * 0.02;
 
-            <div className="launcher-item-list">
-              {LAUNCHER_PRODUCTS.map((item, index) => {
-                const isActive = hoveredId === item.id;
-                const isExternal = Boolean(item.externalHref);
-                const sharedClassName = 'launcher-item';
-
-                const innerContent = (
-                  <>
-                    {isActive ? (
-                      <SharedIndicator
-                        layoutId="launcher-item-hover"
-                        className="launcher-item-indicator"
-                        borderRadius={10}
-                        transition={
-                          prefersReduced ? {duration: 0} : springSnappy
-                        }
-                      />
-                    ) : null}
-                    <span className="launcher-item-glyph" aria-hidden="true">
-                      <ProductGlyph kind={item.glyph} />
-                    </span>
-                    <span className="launcher-item-copy">
-                      <span className="launcher-item-name">
-                        {pick(item.name)}
-                      </span>
-                      <span className="launcher-item-desc">
-                        {pick(item.description)}
-                      </span>
-                    </span>
-                    <span className="launcher-item-meta">
-                      <span
-                        className="launcher-item-badge"
-                        data-live={isExternal ? 'true' : undefined}>
-                        {pick(item.badge)}
-                      </span>
+                  const inner = (
+                    <>
                       {isExternal ? (
                         <ArrowUpRightIcon
-                          width={14}
-                          height={14}
-                          className="launcher-item-arrow"
+                          width={12}
+                          height={12}
+                          className="launcher-tile-ext"
                           aria-hidden="true"
                         />
                       ) : null}
-                    </span>
-                  </>
-                );
+                      <span className="launcher-tile-icon-box">
+                        <TileGlyph kind={item.glyph} />
+                      </span>
+                      <span className="launcher-tile-name">
+                        {pick(item.name)}
+                      </span>
+                    </>
+                  );
 
-                return (
-                  <motion.div
-                    key={item.id}
-                    initial={prefersReduced ? false : {opacity: 0, y: 6}}
-                    animate={{opacity: 1, y: 0}}
-                    transition={
-                      prefersReduced
-                        ? {duration: 0}
-                        : {
-                            duration: 0.22,
-                            delay: index * 0.025,
-                            ease: [0.22, 1, 0.36, 1],
-                          }
-                    }>
-                    {isExternal ? (
-                      <a
-                        role="menuitem"
-                        data-launcher-nav-item="true"
-                        href={item.externalHref}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={sharedClassName}
-                        onMouseEnter={() => setHoveredId(item.id)}
-                        onFocus={() => setHoveredId(item.id)}
-                        onClick={() => closePanel(false)}>
-                        {innerContent}
-                      </a>
-                    ) : (
-                      <button
-                        type="button"
-                        role="menuitem"
-                        data-launcher-nav-item="true"
-                        className={sharedClassName}
-                        onMouseEnter={() => setHoveredId(item.id)}
-                        onFocus={() => setHoveredId(item.id)}
-                        onClick={() => {
-                          closePanel(false);
-                          navigateToWork(item.id);
-                        }}>
-                        {innerContent}
-                      </button>
-                    )}
-                  </motion.div>
-                );
-              })}
+                  return (
+                    <motion.div
+                      key={item.id}
+                      className="launcher-tile-slot"
+                      initial={
+                        prefersReduced ? false : {opacity: 0, y: 6, scale: 0.96}
+                      }
+                      animate={{opacity: 1, y: 0, scale: 1}}
+                      transition={
+                        prefersReduced
+                          ? {duration: 0}
+                          : {
+                              duration: 0.22,
+                              delay,
+                              ease: [0.22, 1, 0.36, 1],
+                            }
+                      }>
+                      {isExternal ? (
+                        <a
+                          role="menuitem"
+                          data-launcher-nav-item="true"
+                          data-launcher-tile={item.id}
+                          href={item.externalHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="launcher-tile"
+                          onMouseEnter={() => setActiveId(item.id)}
+                          onFocus={() => setActiveId(item.id)}
+                          onClick={() => closePanel(false)}>
+                          {inner}
+                        </a>
+                      ) : (
+                        <button
+                          type="button"
+                          role="menuitem"
+                          data-launcher-nav-item="true"
+                          data-launcher-tile={item.id}
+                          className="launcher-tile"
+                          onMouseEnter={() => setActiveId(item.id)}
+                          onFocus={() => setActiveId(item.id)}
+                          onClick={() => {
+                            closePanel(false);
+                            if (item.internalRoute) {
+                              navigate(item.internalRoute);
+                            } else if (item.workId) {
+                              navigateToWork(item.workId);
+                            }
+                          }}>
+                          {inner}
+                        </button>
+                      )}
+                    </motion.div>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="launcher-panel-footer">
-              <a
-                role="menuitem"
-                data-launcher-nav-item="true"
-                href={route === '/brand' ? '/' : '/brand'}
-                className="launcher-footer-link"
-                onFocus={() => setHoveredId(null)}
-                onClick={event => {
-                  event.preventDefault();
-                  closePanel(false);
-                  navigate(route === '/brand' ? '/' : '/brand');
-                }}>
-                <span>
-                  {route === '/brand'
-                    ? isZh
-                      ? '返回门户首页'
-                      : 'Portal Home'
-                    : isZh
-                      ? '品牌中心'
-                      : 'Brand Hub'}
-                </span>
-              </a>
+            {/* Dynamic single-line preview bar */}
+            <div className="launcher-preview-bar" aria-live="polite">
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.span
+                  key={`${activeId ?? 'default'}-${isZh ? 'zh' : 'en'}`}
+                  className="launcher-preview-text"
+                  data-active={activeTile ? 'true' : undefined}
+                  initial={prefersReduced ? false : {opacity: 0, y: 3}}
+                  animate={{opacity: 1, y: 0}}
+                  exit={prefersReduced ? undefined : {opacity: 0, y: -3}}
+                  transition={
+                    prefersReduced ? {duration: 0} : {duration: 0.14}
+                  }>
+                  {previewText}
+                </motion.span>
+              </AnimatePresence>
+            </div>
 
-              <a
-                role="menuitem"
-                data-launcher-nav-item="true"
+            {/* Centered Google-style outline button */}
+            <div className="launcher-footer-action">
+              <Button
                 href="https://github.com/zhoujieh"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="launcher-footer-link"
-                onFocus={() => setHoveredId(null)}
-                onClick={() => closePanel(false)}>
-                <span>GitHub</span>
-                <ArrowUpRightIcon
-                  width={13}
-                  height={13}
-                  className="launcher-item-arrow"
-                  aria-hidden="true"
-                />
-              </a>
+                variant="secondary"
+                size="sm"
+                className="launcher-github-btn"
+                data-launcher-nav-item="true"
+                label={isZh ? '浏览 GitHub 开源仓' : 'Explore on GitHub'}
+                onFocus={() => setActiveId(null)}
+                onClick={() => closePanel(false)}
+              />
             </div>
           </motion.div>
         ) : null}

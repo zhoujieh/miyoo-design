@@ -328,7 +328,7 @@ export function CanvasLab() {
             <circle cx="2" cy="72" r="2.5" fill="#B091E2" />
             <circle cx="62" cy="104" r="2.5" fill="#B091E2" />
             {!prefersReduced ? (
-              <circle r="3" fill="#EFE8FC">
+              <circle r="3" fill="#F5F5F7">
                 <animateMotion
                   dur="2.6s"
                   repeatCount="indefinite"

@@ -63,20 +63,20 @@ function HomeView({isDark}: {isDark: boolean}) {
         ref={heroRef}
         className="hero-section band-hero"
         aria-labelledby="hero-heading">
-        {/* Layer 1: React Bits Volumetric LightRays (strictly monochromatic) */}
+        {/* Layer 1: React Bits Volumetric LightRays (strictly neutral monochrome) */}
         <motion.div
           className="hero-light-rays-layer"
           style={prefersReduced ? undefined : {y: raysY}}
           aria-hidden="true">
           <LightRays
             raysOrigin="top-center"
-            raysColor={isDark ? '#E4DCF4' : '#6D5994'}
+            raysColor={isDark ? '#E4E4EB' : '#585666'}
             lightMode={!isDark}
-            intensity={isDark ? 0.72 : 1.12}
-            opacity={isDark ? 0.92 : 0.76}
-            glow={isDark ? 0.6 : 0.85}
-            haze={isDark ? 0.28 : 0.32}
-            atmosphere={isDark ? 0.22 : 0.26}
+            intensity={isDark ? 0.56 : 0.92}
+            opacity={isDark ? 0.82 : 0.62}
+            glow={isDark ? 0.45 : 0.65}
+            haze={isDark ? 0.22 : 0.24}
+            atmosphere={isDark ? 0.16 : 0.18}
             saturation={0}
             noiseAmount={isDark ? 0.05 : 0.04}
             raysSpeed={0.72}
@@ -123,6 +123,7 @@ function HomeView({isDark}: {isDark: boolean}) {
                 rel="noopener noreferrer"
                 variant="primary"
                 size="lg"
+                className="hero-primary-cta"
                 label={isZh ? '打开米由设计系统' : 'Open MiYoo Design System'}
               />
 

@@ -74,7 +74,22 @@
 
 ---
 
-## 五、可视化验收看板
+## 五、MiYoo 全线官网统一色彩与强调规范（`miyoox.com` / `design.miyoox.com` / `canvas.miyoox.com` 共守）
+
+全线官网统一执行 **「黑白灰基底（极微弱冷灰紫偏向）+ 品牌主色仅作特别强调」** 纪律（优先于一般印刷物料的暖宣纸比例）：
+
+1. **96%+ 统一黑白灰基底（允许 1–2% 极微弱冷灰紫偏向）**
+   - 页面底色、交替区块、卡片表面、边框、文字与常规悬停/选中态一律采用高纯度中性黑白灰（可带极克制的微紫灰韵，肉眼呈现利落高级的黑白灰，绝不发紫）。
+   - 浅色基底：`#F8F8FA` / `#F2F1F5` / `#EFEFF3` / `#E8E7EC` / `#FFFFFF`，主墨 `#141318`、次墨 `#52505A`、弱墨 `#706E79`，发丝线 `#E4E3E9`；深色交替带（`#works` / 页脚）用碳黑微灰 `#111115` / `#0D0D11`。
+   - 深色基底：`#0A0A0D` / `#121217` / `#0D0D11` / `#111116`，表面层级 `#18181E` / `#1F1F26` / `#272730`，主墨 `#F5F5F7`、次墨 `#A3A2AC`、弱墨 `#787782`。
+2. **品牌主色鸢尾紫（`#764FD1` / 暗底 `#B091E2`）严格收束为「特别强调焦点」（≤ 2%）**
+   - 仅落在需要特别强调的单一焦点：首屏主 CTA 强调、品牌图形/`MiYoó`/`oó` 40° 声标点睛、关键进度/连线焦点、核心开关/滑杆激活态与极简「在线 / Live」圆点。
+3. **严禁大面积铺紫**
+   - 禁止全屏紫色光晕/粒子/极光背景、禁止大块紫色卡片底板、禁止把普通导航激活胶囊、普通选项卡或普通 hover 全部染紫。
+
+---
+
+## 六、可视化验收看板
 
 - 极简 `oó` 辅助图形与 4 大物料总览：[previews/oo-supergraphics-spec-sheet.png](previews/oo-supergraphics-spec-sheet.png)（[HTML](previews/oo-supergraphics-spec.html)）
 - 去 AI 味儿绘制红线对照图：[previews/anti-ai-visual-guidelines-sheet.png](previews/anti-ai-visual-guidelines-sheet.png)（[HTML](previews/anti-ai-visual-guidelines-proposals.html)）

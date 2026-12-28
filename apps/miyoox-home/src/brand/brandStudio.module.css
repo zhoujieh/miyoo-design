@@ -5,25 +5,25 @@
  * - Full-width single-axis gallery skeleton (ZERO left sticky rail, ZERO kickers,
  *   ZERO section numbers, ZERO side-rail helper blurbs)
  * - Zero drop shadows, container nesting <= 1, generous gallery whitespace
- * - Strict MiYoo Warm Paper / Obsidian Plum / Single Iris focal accent
+ * - Unified monochrome neutral base (1-2% cool violet bias); Iris <= 2% focal only
  * - Follows global site theme automatically (no local light/dark switches)
  * - Every horizontal flex action keeps `flex-shrink: 0` (zero text truncation)
  * ========================================================================== */
 
 .pageWrap {
-  --miyoo-bg-paper: light-dark(#f7f3ee, #0b090f);
-  --miyoo-surface-tonal: light-dark(#efeae2, #18141f);
-  --miyoo-surface-elevated: light-dark(#faf8f5, #221c2a);
-  --miyoo-ink-primary: light-dark(#221c26, #f7f3ee);
-  --miyoo-ink-secondary: light-dark(#55495c, #c1b7c7);
-  --miyoo-ink-muted: light-dark(#6e6275, #a397ac);
+  --miyoo-bg-paper: light-dark(#f8f8fa, #0a0a0d);
+  --miyoo-surface-tonal: light-dark(#efeff3, #18181e);
+  --miyoo-surface-elevated: light-dark(#ffffff, #1f1f26);
+  --miyoo-ink-primary: light-dark(#141318, #f5f5f7);
+  --miyoo-ink-secondary: light-dark(#52505a, #a3a2ac);
+  --miyoo-ink-muted: light-dark(#706e79, #787782);
   --miyoo-hairline: light-dark(
-    rgba(48, 40, 51, 0.12),
-    rgba(247, 243, 238, 0.12)
+    rgba(20, 19, 24, 0.1),
+    rgba(245, 245, 247, 0.12)
   );
   --miyoo-hairline-strong: light-dark(
-    rgba(48, 40, 51, 0.18),
-    rgba(247, 243, 238, 0.18)
+    rgba(20, 19, 24, 0.16),
+    rgba(245, 245, 247, 0.18)
   );
   --miyoo-iris-primary: light-dark(#764fd1, #b091e2);
   --miyoo-iris-text: light-dark(#522e9e, #dfd3f7);
@@ -82,7 +82,7 @@
 }
 
 .heroMuted {
-  color: light-dark(#6d6175, #a99eb3);
+  color: light-dark(#706e79, #9a98a4);
 }
 
 .heroLead {
@@ -113,10 +113,10 @@
 }
 
 .compactLink:hover {
-  color: var(--miyoo-iris-text);
+  color: var(--miyoo-ink-primary);
   background-color: light-dark(
-    rgba(34, 28, 38, 0.055),
-    rgba(247, 243, 238, 0.08)
+    rgba(20, 19, 24, 0.06),
+    rgba(245, 245, 247, 0.08)
   );
 }
 
@@ -245,7 +245,7 @@
   font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1;
-  color: var(--miyoo-iris-text);
+  color: var(--miyoo-ink-primary);
   font-variant-numeric: tabular-nums;
 }
 
@@ -506,8 +506,8 @@
 
 .appIconBox {
   border-radius: 26px;
-  background: #302833;
-  color: #f7f3ee;
+  background: #18181e;
+  color: #f5f5f7;
 }
 
 .avatarCircleBox {
@@ -694,7 +694,7 @@
 .metricsIndex {
   font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
   font-size: 11.5px;
-  color: var(--miyoo-iris-text);
+  color: var(--miyoo-ink-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -878,7 +878,7 @@
   font-size: 40px;
   line-height: 1;
   white-space: nowrap;
-  color: var(--miyoo-iris-text);
+  color: var(--miyoo-ink-primary);
 }
 
 .stackInfo {
@@ -930,8 +930,8 @@
   border-radius: 16px;
   border-bottom-color: transparent;
   background: light-dark(
-    rgba(118, 79, 209, 0.06),
-    rgba(176, 145, 226, 0.09)
+    rgba(20, 19, 24, 0.045),
+    rgba(245, 245, 247, 0.07)
   );
 }
 
@@ -1594,8 +1594,8 @@
 .notchCorner {
   --miyoo-notch-bg: var(--color-background-body, var(--miyoo-bg-paper));
   --miyoo-notch-clear: light-dark(
-    rgba(247, 243, 238, 0),
-    rgba(17, 14, 21, 0)
+    rgba(248, 248, 250, 0),
+    rgba(10, 10, 13, 0)
   );
   border-radius: 36px;
 }
