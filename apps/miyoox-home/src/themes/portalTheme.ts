@@ -6,9 +6,10 @@
  * MiYoo Master Brand Portal Theme (miyoox.com & miyoox.com/brand).
  *
  * Built via `astryx theme build src/themes/portalTheme.ts --out src/themes/portalTheme.css`.
- * Strictly decoupled from MiYoo Album's olive `miyooTheme`: pure Warm Paper (#F7F3EE),
- * Deep Plum Ink (#221C26), Obsidian Plum (#0B090F), restrained Iris focus accent,
- * and crisp architectural button radii (10px lg / 8px md & sm, never full-pill 9999px).
+ * Strictly follows the unified MiYoo web portal standard: 96%+ neutral monochrome
+ * black/white/gray base with 1-2% cool violet bias (#F8F8FA / #0A0A0D / #141318),
+ * Iris (#764FD1 / #B091E2) strictly reserved for special focal emphasis (Slider,
+ * Switch, focus outlines, hero CTA), and crisp architectural button radii (10px lg / 8px md & sm).
  */
 
 import {defineTheme} from '@astryxdesign/core/theme';
@@ -19,31 +20,31 @@ export const portalTheme = defineTheme({
   extends: neutralTheme,
 
   tokens: {
-    // Master brand neutral plum & warm paper palette (zero olive green)
-    '--color-accent': 'light-dark(#221C26, #F7F3EE)',
-    '--color-on-accent': 'light-dark(#F7F3EE, #14101B)',
+    // Unified neutral black/white/gray base with barely perceptible cool violet bias
+    '--color-accent': 'light-dark(#141318, #F5F5F7)',
+    '--color-on-accent': 'light-dark(#FFFFFF, #0D0D11)',
     '--color-accent-muted':
-      'light-dark(rgba(34, 28, 38, 0.065), rgba(247, 243, 238, 0.09))',
+      'light-dark(rgba(20, 19, 24, 0.06), rgba(245, 245, 247, 0.09))',
     '--color-neutral':
-      'light-dark(rgba(34, 28, 38, 0.065), rgba(247, 243, 238, 0.09))',
+      'light-dark(rgba(20, 19, 24, 0.06), rgba(245, 245, 247, 0.09))',
 
-    '--color-text-primary': 'light-dark(#221C26, #F7F3EE)',
-    '--color-text-secondary': 'light-dark(#55495C, #C1B7C7)',
-    '--color-text-accent': 'light-dark(#221C26, #F7F3EE)',
-    '--color-icon-primary': 'light-dark(#221C26, #F7F3EE)',
-    '--color-icon-secondary': 'light-dark(#55495C, #C1B7C7)',
-    '--color-icon-accent': 'light-dark(#221C26, #F7F3EE)',
+    '--color-text-primary': 'light-dark(#141318, #F5F5F7)',
+    '--color-text-secondary': 'light-dark(#52505A, #A3A2AC)',
+    '--color-text-accent': 'light-dark(#141318, #F5F5F7)',
+    '--color-icon-primary': 'light-dark(#141318, #F5F5F7)',
+    '--color-icon-secondary': 'light-dark(#52505A, #A3A2AC)',
+    '--color-icon-accent': 'light-dark(#141318, #F5F5F7)',
 
     '--color-overlay-hover':
-      'light-dark(rgba(34, 28, 38, 0.07), rgba(247, 243, 238, 0.11))',
+      'light-dark(rgba(20, 19, 24, 0.065), rgba(245, 245, 247, 0.1))',
     '--color-overlay-pressed':
-      'light-dark(rgba(34, 28, 38, 0.13), rgba(247, 243, 238, 0.18))',
-    '--color-border': 'light-dark(#D4CBC0, rgba(247, 243, 238, 0.16))',
+      'light-dark(rgba(20, 19, 24, 0.12), rgba(245, 245, 247, 0.16))',
+    '--color-border': 'light-dark(#E4E3E9, rgba(245, 245, 247, 0.14))',
     '--focus-outline-color': 'light-dark(#764FD1, #B091E2)',
 
-    '--color-background-body': 'light-dark(#F7F3EE, #0B090F)',
-    '--color-background-surface': 'light-dark(#FFFFFF, #1C1725)',
-    '--color-background-card': 'light-dark(#F8F5F0, #251F33)',
+    '--color-background-body': 'light-dark(#F8F8FA, #0A0A0D)',
+    '--color-background-surface': 'light-dark(#FFFFFF, #18181E)',
+    '--color-background-card': 'light-dark(#EFEFF3, #1F1F26)',
 
     // Crisp architectural button scale
     '--size-element-lg': '44px',
@@ -82,8 +83,8 @@ export const portalTheme = defineTheme({
       },
       'variant:primary': {
         ':hover': {
-          backgroundColor: 'light-dark(#764FD1, #DFD3F7)',
-          color: 'light-dark(#FAF8F5, #14101B)',
+          backgroundColor: 'light-dark(#2B2A33, #E4E3EA)',
+          color: 'light-dark(#FFFFFF, #0D0D11)',
         },
       },
       'size:lg': {
@@ -121,10 +122,10 @@ export const portalTheme = defineTheme({
     slider: {
       base: {
         '--color-accent': 'light-dark(#764FD1, #B091E2)',
-        '--color-on-accent': 'light-dark(#FAF8F5, #14101B)',
+        '--color-on-accent': 'light-dark(#FFFFFF, #0D0D11)',
         '--color-track':
-          'light-dark(rgba(34, 28, 38, 0.16), rgba(247, 243, 238, 0.22))',
-        '--color-tint-hover': 'light-dark(#14101B, #FFFFFF)',
+          'light-dark(rgba(20, 19, 24, 0.14), rgba(245, 245, 247, 0.2))',
+        '--color-tint-hover': 'light-dark(#141318, #FFFFFF)',
         '--focus-outline-color': 'light-dark(#764FD1, #B091E2)',
       },
     },
@@ -132,17 +133,17 @@ export const portalTheme = defineTheme({
       base: {
         '--color-accent': 'light-dark(#764FD1, #B091E2)',
         '--color-background-gray':
-          'light-dark(rgba(34, 28, 38, 0.2), rgba(247, 243, 238, 0.24))',
-        '--color-tint-hover': 'light-dark(#14101B, #FFFFFF)',
+          'light-dark(rgba(20, 19, 24, 0.18), rgba(245, 245, 247, 0.22))',
+        '--color-tint-hover': 'light-dark(#141318, #FFFFFF)',
         '--focus-outline-color': 'light-dark(#764FD1, #B091E2)',
       },
     },
     'switch-thumb': {
       base: {
-        backgroundColor: '#FAF8F5',
+        backgroundColor: '#FFFFFF',
       },
       checked: {
-        backgroundColor: 'light-dark(#FFFFFF, #14101B)',
+        backgroundColor: 'light-dark(#FFFFFF, #0D0D11)',
       },
     },
   },

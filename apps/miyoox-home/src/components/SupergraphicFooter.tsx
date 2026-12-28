@@ -34,11 +34,10 @@ const SHARED_PRODUCT_LINKS: ClosingLinkItem[] = [
       en: 'MiYoo Canvas',
     },
     host: {
-      'zh-CN': 'AI 画布 · #works',
-      en: 'AI Canvas · #works',
+      'zh-CN': 'canvas.miyoox.com',
+      en: 'canvas.miyoox.com',
     },
-    href: '/#works',
-    workId: 'canvas',
+    href: 'https://canvas.miyoox.com',
   },
   {
     label: {

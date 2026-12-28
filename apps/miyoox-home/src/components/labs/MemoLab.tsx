@@ -265,24 +265,24 @@ export function MemoLab() {
                 viewBox="0 0 36 22"
                 fill="none"
                 aria-hidden="true">
-                <circle cx="11" cy="11" r="9.5" fill="#F7F3EE" />
-                <circle cx="11" cy="8.8" r="2.7" fill="#261F33" />
+                <circle cx="11" cy="11" r="9.5" fill="#F5F5F7" />
+                <circle cx="11" cy="8.8" r="2.7" fill="#1D1D24" />
                 <path
                   d="M6.4 16.4C7.2 13.8 9 12.6 11 12.6C13 12.6 14.8 13.8 15.6 16.4"
-                  fill="#261F33"
+                  fill="#1D1D24"
                 />
                 <circle
                   cx="24"
                   cy="11"
                   r="9.5"
-                  fill="#B091E2"
-                  stroke="#261F33"
+                  fill="#52505A"
+                  stroke="#1D1D24"
                   strokeWidth="2"
                 />
-                <circle cx="24" cy="8.8" r="2.7" fill="#181320" />
+                <circle cx="24" cy="8.8" r="2.7" fill="#F5F5F7" />
                 <path
                   d="M19.4 16.4C20.2 13.8 22 12.6 24 12.6C26 12.6 27.8 13.8 28.6 16.4"
-                  fill="#181320"
+                  fill="#F5F5F7"
                 />
               </svg>
 

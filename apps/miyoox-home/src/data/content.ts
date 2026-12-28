@@ -84,6 +84,10 @@ export const WORKS: WorkItem[] = [
     menuBrief: 'Multi-board design canvas for AI coding',
     links: [
       {
+        label: {'zh-CN': '产品官网', en: 'Website'},
+        href: 'https://canvas.miyoox.com',
+      },
+      {
         label: {'zh-CN': 'GitHub', en: 'GitHub'},
         href: 'https://github.com/zhoujieh/miyoo-canvas',
       },
@@ -242,8 +246,8 @@ export const SITE_NODES: SiteNode[] = [
     },
     lineageSummary: {
       'zh-CN':
-        '定义母品牌 90/8/2 色彩纪律与 40° 鸢尾紫声标约束，为 miyoox.com 与 design.miyoox.com 提供统一视觉底座。',
-      en: 'Defines the 90/8/2 neutral-plus-Iris palette and 40° acute accent rules shared as the visual bedrock of miyoox.com and design.miyoox.com.',
+        '定义全线官网黑白灰（微紫偏）基底与 ≤ 2% 鸢尾紫特别强调纪律，为 miyoox.com、design.miyoox.com 与 canvas.miyoox.com 提供统一视觉底座。',
+      en: 'Defines the unified 96%+ monochrome neutral base with <= 2% Iris focal emphasis shared across miyoox.com, design.miyoox.com, and canvas.miyoox.com.',
     },
     siteEdges: ['miyoox-home', 'design-site'],
     lineageTargets: ['miyoox-home', 'design-site'],
@@ -251,12 +255,13 @@ export const SITE_NODES: SiteNode[] = [
   {
     id: 'canvas-gateway',
     host: 'canvas.miyoox.com',
-    role: {'zh-CN': '米由设计评审网关', en: 'Canvas Review Gateway'},
+    role: {'zh-CN': '米由设计独立官网', en: 'MiYoo Canvas Website'},
     status: {'zh-CN': '在线', en: 'Live'},
+    href: 'https://canvas.miyoox.com',
     summary: {
       'zh-CN':
-        '面向多端页面画板与远程批注协作的公网评审网关，承载米由设计画板快照同步与批注回传。',
-      en: 'Public review gateway powering multi-surface board snapshot sync and remote annotation round-trips for MiYoo Canvas.',
+        '米由设计独立官网与多端评审网关，承载产品介绍、画板快照同步与远程批注回传协作。',
+      en: 'Standalone MiYoo Canvas website and review gateway hosting product documentation, multi-surface board sync, and remote annotation round-trips.',
     },
     lineageSummary: {
       'zh-CN':

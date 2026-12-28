@@ -396,11 +396,9 @@ export function ArchitectureMap() {
                         y={node.y > 110 ? 20 : -12}
                         textAnchor="middle"
                         fill={
-                          isSelected
-                            ? 'var(--iris-text)'
-                            : isLinked
-                              ? 'var(--ink-primary)'
-                              : 'var(--ink-muted)'
+                          isSelected || isLinked
+                            ? 'var(--ink-primary)'
+                            : 'var(--ink-muted)'
                         }
                         style={{
                           fontFamily: 'var(--font-mono)',

@@ -382,12 +382,12 @@ function DesktopWorksStage() {
       <div ref={stickyViewportRef} className="works-sticky-viewport">
         <div className="works-veil-layer" aria-hidden="true">
           <DarkVeil
-            color="#764FD1"
-            opacity={0.42}
-            brightness={0.62}
-            glow={0.34}
-            sheen={0.22}
-            speed={0.28}
+            color="#3E3E44"
+            opacity={0.24}
+            brightness={0.55}
+            glow={0.14}
+            sheen={0.18}
+            speed={0.26}
             scale={1.15}
             fade={0.35}
             grain={0.025}
@@ -534,12 +534,12 @@ function MobileWorksStage() {
       aria-labelledby="works-heading">
       <div className="works-veil-layer" aria-hidden="true">
         <DarkVeil
-          color="#764FD1"
-          opacity={0.42}
-          brightness={0.62}
-          glow={0.34}
-          sheen={0.22}
-          speed={0.28}
+          color="#3B3A48"
+          opacity={0.24}
+          brightness={0.55}
+          glow={0.14}
+          sheen={0.18}
+          speed={0.26}
           scale={1.15}
           fade={0.35}
           grain={0.025}
