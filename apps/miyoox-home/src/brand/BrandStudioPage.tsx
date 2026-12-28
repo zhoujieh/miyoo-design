@@ -215,14 +215,13 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
       }
     : {
         src: isDark
-          ? '/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg'
-          : '/brand/kit/logos/lockup-en-horizontal-accented-plum.svg',
-        alt: 'MiYoó Primary Horizontal Lockup',
-        title: 'Master Horizontal (MiYoó)',
-        note: 'Plus Jakarta Sans Bold · -0.05em',
-        plumHref: '/brand/kit/logos/lockup-en-horizontal-accented-plum.svg',
-        reverseHref:
-          '/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg',
+          ? '/brand/kit/logos/lockup-en-horizontal-reverse.svg'
+          : '/brand/kit/logos/lockup-en-horizontal-plum.svg',
+        alt: 'MiYoo Primary Horizontal Lockup',
+        title: 'Master Horizontal (MiYoo)',
+        note: 'Plus Jakarta Sans Bold · Single-accent rule',
+        plumHref: '/brand/kit/logos/lockup-en-horizontal-plum.svg',
+        reverseHref: '/brand/kit/logos/lockup-en-horizontal-reverse.svg',
       };
 
   const primaryVertLockup = isZh
@@ -238,13 +237,13 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
       }
     : {
         src: isDark
-          ? '/brand/kit/logos/lockup-en-vertical-accented-reverse.svg'
-          : '/brand/kit/logos/lockup-en-vertical-accented-plum.svg',
-        alt: 'MiYóo Vertical Lockup',
-        title: 'Master Vertical (MiYóo)',
+          ? '/brand/kit/logos/lockup-en-vertical-reverse.svg'
+          : '/brand/kit/logos/lockup-en-vertical-plum.svg',
+        alt: 'MiYoo Vertical Lockup',
+        title: 'Master Vertical (MiYoo)',
         note: 'Stacked mark · 0.25H clearspace',
-        plumHref: '/brand/kit/logos/lockup-en-vertical-accented-plum.svg',
-        reverseHref: '/brand/kit/logos/lockup-en-vertical-accented-reverse.svg',
+        plumHref: '/brand/kit/logos/lockup-en-vertical-plum.svg',
+        reverseHref: '/brand/kit/logos/lockup-en-vertical-reverse.svg',
       };
 
   const activeOgAsset = COLLATERAL_ASSETS.find(
@@ -653,8 +652,8 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                 </span>
                 <p className={css.doDontText}>
                   {isZh
-                    ? '英文母品牌视觉字标仅在尾音 o 上保留 40° 声标（MiYoó），呼应图形节奏。'
-                    : 'Keep the 40° acute strictly on the trailing "o" of the standalone MiYoó mark.'}
+                    ? '独立英文文字标（无图形标时）保留 40° 声标 MiYoó；凡与图形标同行或带产品后缀一律用无声标 MiYoo。'
+                    : 'Keep the 40° acute strictly on the standalone MiYoó wordmark (no graphic mark); always use plain MiYoo alongside the mark or product suffixes.'}
                 </p>
               </figcaption>
             </figure>
@@ -672,8 +671,8 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                 </span>
                 <p className={css.doDontText}>
                   {isZh
-                    ? '严禁把声标错标在字母 i 上，字母 i 须保持原生几何圆点结构。'
-                    : 'Never place the acute accent over the letter "i".'}
+                    ? '禁止图形标 + MiYoó 双声标重复，也严禁把声标错标在字母 i 上。'
+                    : 'Never pair the graphic mark with MiYoó (double-accent clash), and never place the acute accent over the letter "i".'}
                 </p>
               </figcaption>
             </figure>

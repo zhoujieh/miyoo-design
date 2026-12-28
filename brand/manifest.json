@@ -20,7 +20,7 @@
     "enAlbum": "MiYoo Album",
     "enMemo": "MiYoo Memo",
     "enVisualWordmark": "MiYoó",
-    "accentRule": "Visual accent (SG-02 horizontal-edge parallelogram, w:h:dx = 86:102:116, #764FD1 plum / #B091E2 reverse / #000000 mono) belongs only on standalone mother-brand wordmarks (MiYoó horizontally or MiYóo vertically); never on \"i\" and never on suffixed product lockups including MiYoo ToolHub.",
+    "accentRule": "Single-accent focus rule: English brand text carries the 40° acute accent (MiYoó, OpticalLensCanvas oó SSOT, #764FD1 plum / #B091E2 reverse / #000000 mono) ONLY when standalone without the graphic mark. All graphic+text lockups (horizontal, vertical, product) and suffixed names including MiYoo ToolHub use plain unaccented MiYoo; never place an accent on \"i\".",
     "zhToolHub": "米由工具箱",
     "enToolHub": "MiYoo ToolHub"
   },
@@ -191,40 +191,24 @@
       }
     },
     {
-      "id": "lockup-en-horizontal-accented",
+      "id": "lockup-en-horizontal",
       "category": "lockup-horizontal",
       "locale": "en",
       "scenes": [
         "header",
         "portal-nav",
-        "presentation"
-      ],
-      "titleZh": "母品牌英文带声标横排（MiYoó）",
-      "titleEn": "English Primary Horizontal (MiYoó)",
-      "minHeightPx": 22,
-      "aspectRatio": "859.500 / 226.387",
-      "files": {
-        "plum": "/brand/kit/logos/lockup-en-horizontal-accented-plum.svg",
-        "reverse": "/brand/kit/logos/lockup-en-horizontal-accented-reverse.svg",
-        "mono": "/brand/kit/logos/lockup-en-horizontal-accented-mono-black.svg",
-        "mask": "/miyoo-lockup-en.svg"
-      }
-    },
-    {
-      "id": "lockup-en-horizontal",
-      "category": "lockup-horizontal",
-      "locale": "en",
-      "scenes": [
+        "presentation",
         "small-header",
         "restrained"
       ],
-      "titleZh": "母品牌英文无声标横排（MiYoo）",
-      "titleEn": "English Plain Horizontal (MiYoo)",
+      "titleZh": "母品牌英文横排（MiYoo）",
+      "titleEn": "English Primary Horizontal (MiYoo)",
       "minHeightPx": 20,
       "files": {
         "plum": "/brand/kit/logos/lockup-en-horizontal-plum.svg",
         "reverse": "/brand/kit/logos/lockup-en-horizontal-reverse.svg",
-        "mono": "/brand/kit/logos/lockup-en-horizontal-mono-black.svg"
+        "mono": "/brand/kit/logos/lockup-en-horizontal-mono-black.svg",
+        "mask": "/miyoo-lockup-en.svg"
       },
       "aspectRatio": "859.500 / 226.387"
     },
@@ -324,32 +308,16 @@
       "aspectRatio": "254.428 / 409.705"
     },
     {
-      "id": "lockup-en-vertical-accented",
-      "category": "lockup-vertical",
-      "locale": "en",
-      "scenes": [
-        "poster",
-        "square-display"
-      ],
-      "titleZh": "英文带声标竖排",
-      "titleEn": "English Accented Vertical",
-      "minHeightPx": 44,
-      "files": {
-        "plum": "/brand/kit/logos/lockup-en-vertical-accented-plum.svg",
-        "reverse": "/brand/kit/logos/lockup-en-vertical-accented-reverse.svg",
-        "mono": "/brand/kit/logos/lockup-en-vertical-accented-mono-black.svg"
-      },
-      "aspectRatio": "342.192 / 379.655"
-    },
-    {
       "id": "lockup-en-vertical",
       "category": "lockup-vertical",
       "locale": "en",
       "scenes": [
+        "poster",
+        "square-display",
         "compact-square"
       ],
-      "titleZh": "英文极简竖排",
-      "titleEn": "English Plain Vertical",
+      "titleZh": "英文母品牌竖排（MiYoo）",
+      "titleEn": "English Primary Vertical (MiYoo)",
       "minHeightPx": 44,
       "files": {
         "plum": "/brand/kit/logos/lockup-en-vertical-plum.svg",
