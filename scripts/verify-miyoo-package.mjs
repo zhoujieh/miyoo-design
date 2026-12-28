@@ -338,6 +338,38 @@ export function validateDesignTruth(
   return errors;
 }
 
+const LEADING_CSS_TARGETS = [
+  'themes/canvas/canvas-semantic.css',
+  'themes/canvas/canvas.css',
+  'themes/miyoo/miyoo.css',
+];
+const LEADING_DECL_RE = /(--text-[a-z0-9-]+-leading)\s*:\s*([^;}]+?)(?=\s*[;}]|$)/gi;
+const UNITLESS_NUMBER_RE = /^\d+(?:\.\d+)?$/;
+const LEADING_VAR_REF_RE = /^var\(--text-[a-z0-9-]+-leading\)$/;
+
+/** Ensure every `--text-*-leading` declaration in theme CSS is unitless or references another leading token. */
+export function validateUnitlessLeadingTokens(pkgDir, targetFiles = LEADING_CSS_TARGETS) {
+  const errors = [];
+  for (const relPath of targetFiles) {
+    const absPath = join(pkgDir, relPath);
+    if (!existsSync(absPath)) {
+      errors.push(`${relPath} is missing from the unpacked tarball`);
+      continue;
+    }
+    const stripped = readFileSync(absPath, 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
+    for (const match of stripped.matchAll(LEADING_DECL_RE)) {
+      const prop = match[1];
+      const value = match[2].trim();
+      if (!UNITLESS_NUMBER_RE.test(value) && !LEADING_VAR_REF_RE.test(value)) {
+        errors.push(
+          `${relPath}: ${prop} has invalid value "${value}" (must be a unitless number or var(--text-*-leading))`,
+        );
+      }
+    }
+  }
+  return errors;
+}
+
 /** Symlink workspace peer/runtime dependencies next to the unpacked tarball. */
 function linkConsumerNodeModules(tempRoot, repoRoot) {
   const consumerNodeModules = join(tempRoot, 'node_modules');
@@ -481,6 +513,9 @@ export function verifyTarball({
       }),
     );
 
+    // 7. Verify all `--text-*-leading` theme declarations are unitless ratios (or var refs).
+    errors.push(...validateUnitlessLeadingTokens(unpackedPkgDir));
+
     return {ok: errors.length === 0, errors, exportCount, targetCount};
   } finally {
     rmSync(tempRoot, {recursive: true, force: true});
@@ -503,7 +538,7 @@ function main() {
 
   console.log(
     `✓ ${PKG_NAME} tarball OK: ${result.exportCount} exports, ` +
-      `${result.targetCount} ESM load target(s), peer versions aligned, design-truth.json valid.`,
+      `${result.targetCount} ESM load target(s), peer versions aligned, design-truth.json valid, leading tokens unitless.`,
   );
 }
 

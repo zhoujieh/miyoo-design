@@ -13,6 +13,7 @@ import {
   findRawSourceExports,
   readWorkspaceVersions,
   validateDesignTruth,
+  validateUnitlessLeadingTokens,
   verifyTarball,
 } from './verify-miyoo-package.mjs';
 
@@ -192,6 +193,54 @@ describe('validateDesignTruth', () => {
         checkRepoAssets: true,
       }),
     ).toEqual([]);
+  });
+});
+
+describe('validateUnitlessLeadingTokens', () => {
+  it('accepts unitless numbers and var(--text-*-leading) references', () => {
+    const dir = makeTempDir('miyoo-leading-ok-');
+    fs.writeFileSync(
+      path.join(dir, 'theme.css'),
+      `
+        /* --text-ignored-leading: 20px; */
+        :root {
+          --text-body-leading: 1.5385;
+          --text-micro-leading: 1.4;
+          --text-label-leading: var(--text-field-label-leading);
+          --text-int-leading: 2;
+        }
+      `,
+    );
+    expect(validateUnitlessLeadingTokens(dir, ['theme.css'])).toEqual([]);
+  });
+
+  it('rejects leading tokens with px, rem, em, or % units', () => {
+    const dir = makeTempDir('miyoo-leading-bad-');
+    fs.writeFileSync(
+      path.join(dir, 'theme.css'),
+      `
+        :root {
+          --text-body-leading: 20px;
+          --text-caption-leading: 1.25rem;
+          --text-micro-leading: 1.4em;
+          --text-mono-sm-leading: 120%;
+        }
+      `,
+    );
+    const errors = validateUnitlessLeadingTokens(dir, ['theme.css']);
+    expect(errors).toEqual([
+      'theme.css: --text-body-leading has invalid value "20px" (must be a unitless number or var(--text-*-leading))',
+      'theme.css: --text-caption-leading has invalid value "1.25rem" (must be a unitless number or var(--text-*-leading))',
+      'theme.css: --text-micro-leading has invalid value "1.4em" (must be a unitless number or var(--text-*-leading))',
+      'theme.css: --text-mono-sm-leading has invalid value "120%" (must be a unitless number or var(--text-*-leading))',
+    ]);
+  });
+
+  it('reports missing target CSS files', () => {
+    const dir = makeTempDir('miyoo-leading-missing-');
+    expect(
+      validateUnitlessLeadingTokens(dir, ['themes/canvas/canvas.css']),
+    ).toEqual(['themes/canvas/canvas.css is missing from the unpacked tarball']);
   });
 });
 
