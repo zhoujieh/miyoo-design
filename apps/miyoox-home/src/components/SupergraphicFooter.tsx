@@ -1,6 +1,6 @@
 // Copyright (c) Meta Platforms, Inc. and affiliates.
 
-import {ArrowRightIcon, ArrowUpRightIcon} from '@heroicons/react/20/solid';
+import {ArrowRightIcon} from '@heroicons/react/20/solid';
 import {motion, useReducedMotion} from 'motion/react';
 import type {WorkId} from '../data/content';
 import {useLocale, type LocalizedText} from '../i18n/LocaleContext';
@@ -209,11 +209,7 @@ export function SupergraphicFooter() {
                     <span className="closing-link-host">{pick(item.host)}</span>
                   </span>
                   <span className="closing-link-arrow" aria-hidden="true">
-                    {isInternal ? (
-                      <ArrowRightIcon width={16} height={16} />
-                    ) : (
-                      <ArrowUpRightIcon width={16} height={16} />
-                    )}
+                    <ArrowRightIcon width={16} height={16} />
                   </span>
                 </a>
               );

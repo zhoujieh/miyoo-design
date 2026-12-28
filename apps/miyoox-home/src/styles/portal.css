@@ -436,13 +436,13 @@ body {
   opacity: 0;
   background: linear-gradient(
     to bottom,
-    color-mix(in srgb, var(--nav-veil-bg) 94%, transparent) 0%,
-    color-mix(in srgb, var(--nav-veil-bg) 80%, transparent) 58%,
-    color-mix(in srgb, var(--nav-veil-bg) 28%, transparent) 84%,
+    color-mix(in srgb, var(--nav-veil-bg) 74%, transparent) 0%,
+    color-mix(in srgb, var(--nav-veil-bg) 58%, transparent) 58%,
+    color-mix(in srgb, var(--nav-veil-bg) 20%, transparent) 84%,
     transparent 100%
   );
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
   mask-image: linear-gradient(
     to bottom,
     #000 0%,
@@ -804,10 +804,14 @@ body {
 }
 
 .site-header-outer[data-brand-route='true'][data-frosted='true'] {
-  background: color-mix(in srgb, var(--surface-base) 88%, transparent);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border-bottom-color: var(--hairline);
+  background: color-mix(in srgb, var(--surface-base) 72%, transparent);
+  backdrop-filter: blur(22px) saturate(180%);
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  border-bottom-color: color-mix(in srgb, var(--hairline) 65%, transparent);
+}
+
+[data-theme='dark'] .site-header-outer[data-brand-route='true'][data-frosted='true'] {
+  background: color-mix(in srgb, var(--surface-base) 68%, transparent);
 }
 
 .site-header-bar-brand {
@@ -1112,22 +1116,6 @@ body {
   align-items: center;
   gap: 12px;
   padding-top: 8px;
-}
-
-/* Single focal emphasized CTA on the portal (Iris Balanced <= 2% rule) */
-.hero-actions .hero-primary-cta {
-  background-color: var(--iris);
-  color: var(--iris-ink-on-solid);
-}
-
-.hero-actions .hero-primary-cta:hover {
-  background-color: light-dark(#643ec2, #c4aaea);
-  color: var(--iris-ink-on-solid);
-}
-
-.hero-actions .hero-primary-cta:focus-visible {
-  outline: 2px solid var(--iris);
-  outline-offset: 2px;
 }
 
 .hero-lens-parallax {

@@ -178,30 +178,29 @@ void main() {
   float plainGrid = evalGrid(p + ripDisplace, px) * canvasFade;
   vec3 col = mix(baseCol, gridTint, plainGrid);
 
-  // Subtle neutral silver glass body + smooth directional Fresnel highlight
-  vec3 glassTint = mix(vec3(1.0, 1.0, 1.0), vec3(0.11, 0.11, 0.135), u_dark);
+  // Subtle tonal glass body + smooth directional Fresnel highlight
+  vec3 glassTint = mix(vec3(1.0, 0.996, 0.99), vec3(0.14, 0.115, 0.18), u_dark);
   vec3 glassCol = mix(refractedGrid, glassTint, mix(0.24, 0.20, u_dark));
 
   vec2 norm2d = normalize(surfGrad + vec2(1e-5));
   vec2 lightDir = normalize(vec2(-0.62, 0.78));
   float slopeMag = clamp(length(surfGrad) * 0.06, 0.0, 1.0);
   float spec = pow(max(dot(norm2d, lightDir), 0.0), 3.0) * slopeMag * lensMask;
-  // Neutral silver sheen with a single whisper of iris edge refraction
   vec3 rimChrom = vec3(
-    spec * 0.32 + rimSoft * 0.09,
-    spec * 0.32 + rimSoft * 0.09,
-    spec * 0.35 + rimSoft * 0.115
+    spec * 0.34 + rimSoft * 0.10,
+    spec * 0.30 + rimSoft * 0.09,
+    spec * 0.44 + rimSoft * 0.14
   );
 
-  glassCol += mix(rimChrom * 0.50, rimChrom * 0.64, u_dark);
+  glassCol += mix(rimChrom * 0.52, rimChrom * 0.68, u_dark);
   col = mix(col, glassCol, lensMask);
 
   // Crisp optical hairline edge around glass rings
   float edgeLine = 1.0 - smoothstep(0.0, px * 1.9, abs(dLens));
   col = mix(col, ink, edgeLine * mix(0.22, 0.30, u_dark));
 
-  // Whisper of iris shimmer on ripple crest
-  col = mix(col, iris, abs(ripWave) * 0.12);
+  // Subtle iris shimmer on ripple crest
+  col = mix(col, iris, abs(ripWave) * 0.22);
 
   // 40-deg Iris accent prism positioned above the right "o" ring
   vec2 accentPos = c2 + vec2(0.072, 0.265);

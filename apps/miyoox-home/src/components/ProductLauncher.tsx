@@ -3,7 +3,6 @@
 // Copyright (c) MiYoo.
 
 import {Button} from '@astryxdesign/core/Button';
-import {ArrowUpRightIcon} from '@heroicons/react/20/solid';
 import {springSheet, springSnappy} from '@zhoujieh/miyoo-design/motion';
 import {AnimatePresence, motion, useReducedMotion} from 'motion/react';
 import {
@@ -630,14 +629,6 @@ export function ProductLauncher({
 
                   const inner = (
                     <>
-                      {isExternal ? (
-                        <ArrowUpRightIcon
-                          width={12}
-                          height={12}
-                          className="launcher-tile-ext"
-                          aria-hidden="true"
-                        />
-                      ) : null}
                       <span className="launcher-tile-icon-box">
                         <TileGlyph kind={item.glyph} />
                       </span>
