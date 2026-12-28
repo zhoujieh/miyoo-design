@@ -12,8 +12,8 @@ export const canvasTheme = defineTheme({
     // Background & surface
     '--color-background-body': ['#F2F2F4', '#0E0E10'],
     '--color-background-surface': ['#FFFFFF', '#1A1A1D'],
-    '--color-background-card': ['#FFFFFF', '#1A1A1D'],
-    '--color-background-popover': ['#FAFAFB', '#1A1A1D'],
+    '--color-background-card': ['#FFFFFF', '#232328'],
+    '--color-background-popover': ['#FAFAFC', '#18181C'],
     '--color-background-muted': [
       'rgb(120 120 128 / 16%)',
       'rgb(120 120 128 / 28%)',
@@ -42,6 +42,7 @@ export const canvasTheme = defineTheme({
     '--color-border': ['#E4E4E7', '#2E2E34'],
     '--color-border-emphasized': ['#D4D4D8', '#44444C'],
     '--color-error': ['#F24822', '#FF7050'],
+    '--color-on-error': ['#FFFFFF', '#18181B'],
     '--color-success': ['#388360', '#4FB285'],
     '--color-warning': ['#B7791F', '#D9A441'],
     '--color-info': ['#009BFF', '#3DB0FF'],
