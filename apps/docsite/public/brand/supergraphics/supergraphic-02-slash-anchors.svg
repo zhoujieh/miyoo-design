@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450" role="img" aria-label="MiYoo Supergraphic 02: Pure Acute Slash Anchor">
   <title>MiYoo SG-02 — 极简声标锚点</title>
   <rect width="800" height="450" fill="#110E15"/>
-  <!-- Single pure 40-deg laid-back acute slash with generous negative space -->
-  <path fill="#B091E2" d="M402 276 L316 276 L432 174 L518 174 Z"/>
+  <!-- Single pure 40-deg laid-back acute slash matching OpticalLensCanvas.tsx SSOT (w:h:dx = 0.088:0.092:0.112, anchored upper-right +18.5%W, gap +6.2%H, h 23.6%H) -->
+  <path fill="#B091E2" d="M386.70 276 L289.13 276 L413.30 174 L510.87 174 Z"/>
 </svg>

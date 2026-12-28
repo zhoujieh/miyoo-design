@@ -154,9 +154,16 @@ function HomeView({isDark}: {isDark: boolean}) {
         aria-labelledby="brand-showcase-heading">
         <div className="editorial-section">
           <div className="section-head brand-showcase-head">
-            <h2 id="brand-showcase-heading" className="section-title">
-              {isZh ? '品牌' : 'Brand'}
-            </h2>
+            <div>
+              <h2 id="brand-showcase-heading" className="section-title">
+                {isZh ? '品牌' : 'Brand'}
+              </h2>
+              <p className="brand-showcase-lead">
+                {isZh
+                  ? '从细微日常生发秩序，让「我」与「你」更顺手地相连'
+                  : 'From quiet craft to shared order — built for me and you.'}
+              </p>
+            </div>
 
             <Button
               href="/brand"

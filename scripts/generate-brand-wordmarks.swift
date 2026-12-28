@@ -13,8 +13,9 @@
 //   - English: Plus Jakarta Sans (SIL OFL 1.1)
 //       * Mother brand "MiYoo" / "MiYoó" / "MiYóo": Bold (700),
 //         optical kerning deltas on top of GPOS: i-Y (-12u), Y-o (-30u), o-o (-24u).
-//       * Standalone accent "ó": exact SG-02 parallelogram (w:h:dx = 86:102:116, horizontal
-//         top/bottom edges, ~41.3° lean, aligned to i-dot / cap height 605..745),
+//       * Standalone accent "ó": unified OpticalLensCanvas.tsx 40° parallelogram
+//         (w:h:dx = 0.088:0.092:0.112, horizontal top/bottom edges, ~39.4° ≈ 40° lean,
+//         cx + 0.1846W, bottom maxY + 0.0615H, height 0.2359H relative to target "o"),
 //         Iris Primary (#764FD1) on plum, Iris Soft (#B091E2) on reverse, #000000 on mono.
 //       * Product suffixes (Design / Design System / Canvas / Album / Memo / ToolHub):
 //         Regular (400), GPOS kerning, ~0.24em breathing gap, G1 dual-tone.
@@ -454,15 +455,13 @@ func svgBBoxOf(
     return bb
 }
 
-/// Exact SG-02 parallelogram acute slash centered above an 'o' glyph in font coordinates (+Y up).
-/// Replicates brand/foundations/supergraphics/supergraphic-02-slash-anchors.svg line 5:
-///   M402 276 L316 276 L432 174 L518 174 Z
-/// Ratios: horizontal width w = 86, vertical height h = 102, top-right shift dx = 116 (lean 41.33°).
+/// Canonical 40° parallelogram acute slash matching OpticalLensCanvas.tsx (single geometric SSOT).
+/// OpticalLensCanvas o diameter D = 2 * 0.195 = 0.390; parallelogram wi = 0.044 (w = 0.088),
+/// he = 0.046 (h = 0.092), sk = 0.056 (dx = 0.112, lean atan2(0.092, 0.112) = 39.4° ≈ 40°).
 /// Both bottom and top edges are strictly horizontal.
-func makeAcuteSlash(centerX: CGFloat, bottomY: CGFloat, height: CGFloat = 140.0) -> [Subpath] {
-    let scale = height / 102.0
-    let w = 86.0 * scale
-    let dx = 116.0 * scale
+func makeAcuteSlash(centerX: CGFloat, bottomY: CGFloat, height: CGFloat = 131.0) -> [Subpath] {
+    let w = height * (0.088 / 0.092)
+    let dx = height * (0.112 / 0.092)
     let totalW = w + dx
     let x0 = centerX - totalW * 0.5
     let bl = CGPoint(x: x0, y: bottomY)
@@ -701,8 +700,13 @@ func layoutEnglishComposite(
     let baseBB = m.bbox
     if let ai = accentCharIndex, ai >= 0, ai < m.glyphs.count {
         let g = m.glyphs[ai]
-        // Align SG-02 parallelogram with Plus Jakarta Sans Bold i-dot vertical band [605..745]
-        acuteSP = makeAcuteSlash(centerX: g.bbox.cx, bottomY: g.bbox.maxY + 49.0, height: 140.0)
+        // Unified dimensionless rule anchored to OpticalLensCanvas.tsx oó geometry:
+        // centerX = cx + 0.1846W, bottomY = maxY + 0.0615H, height = 0.2359H
+        acuteSP = makeAcuteSlash(
+            centerX: g.bbox.cx + g.bbox.width * 0.1846,
+            bottomY: g.bbox.maxY + g.bbox.height * 0.0615,
+            height: g.bbox.height * 0.2359
+        )
         totalBB.include(bboxOf(acuteSP!))
     }
     guard let sfx = suffix, !sfx.isEmpty else {

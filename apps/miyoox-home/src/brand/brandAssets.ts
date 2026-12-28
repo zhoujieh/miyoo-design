@@ -1255,13 +1255,13 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
   },
   {
     index: '08',
-    labelZh: 'SG-02 平行四边形声标',
-    labelEn: 'SG-02 parallelogram acute',
+    labelZh: '40° 光学平行四边形声标',
+    labelEn: '40° optical parallelogram acute',
     value: '#764FD1',
     detailZh:
-      '仅母品牌 MiYoó / MiYóo 复刻 SG-02 上下水平边平行四边形声标（比例 86:102:116，深色 #B091E2 / 单黑 #000000）。',
+      '仅母品牌 MiYoó / MiYóo 以首页光学 oó 为唯一基准（cx + 18.5%W、净空 +6.2%H、高 23.6%H，w:h:dx = 0.088:0.092:0.112，深色 #B091E2 / 单黑 #000000）。',
     detailEn:
-      'Standalone MiYoó / MiYóo replicates the SG-02 horizontal-edge parallelogram (86:102:116) in Iris (#764FD1 / #B091E2).',
+      'Standalone MiYoó / MiYóo matches the hero OpticalLensCanvas oó SSOT (cx + 18.5%W, gap +6.2%H, h 23.6%H, w:h:dx = 0.088:0.092:0.112) in Iris (#764FD1 / #B091E2).',
   },
 ];
 

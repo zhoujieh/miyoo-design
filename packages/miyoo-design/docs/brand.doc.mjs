@@ -45,6 +45,10 @@ export const docs = {
         },
         {
           type: 'prose',
+          text: 'Brand story ("Me & You" / 米由): from quiet craft to shared order — built for me and you (从细微日常生发秩序，让「我」与「你」更顺手地相连). 米由 sounds like "Me & You" (日常细微颗粒生发秩序，在创作者与 AI、家人与工具之间搭桥); the twin-dot capsule oo pairs an independent "me" and "you" in sync; and the 40° rising-tone accent ó nods to the second tone of 由 (yóu) with quiet warmth inside a disciplined system.',
+        },
+        {
+          type: 'prose',
           text: 'Mother-brand color Iris Balanced (#764FD1) is strictly decoupled from product UI themes: MiYoo Album (miyooTheme, #3E481D / #F0F0E0) and MiYoo Canvas (canvasTheme, #18181B / #F2F2F4).',
         },
       ],
@@ -74,7 +78,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: 'English uses Plus Jakarta Sans (SIL OFL 1.1): mother brand MiYoo / MiYoó uses Bold (700) with optical kerning deltas over GPOS (i-Y -12u, Y-o -30u, o-o -24u); only standalone MiYoó / MiYóo carry the exact SG-02 horizontal-edge parallelogram Iris acute slash (w:h:dx = 86:102:116, #764FD1 plum / #B091E2 reverse / #000000 mono). All suffixed product lockups (MiYoo Design, MiYoo Canvas, MiYoo Album, MiYoo Memo, MiYoo ToolHub) use plain unaccented MiYoo plus Regular 400 dual-tone suffixes.',
+          text: 'English uses Plus Jakarta Sans (SIL OFL 1.1): mother brand MiYoo / MiYoó uses Bold (700) with optical kerning deltas over GPOS (i-Y -12u, Y-o -30u, o-o -24u); only standalone MiYoó / MiYóo carry the unified 40° horizontal-edge parallelogram Iris acute slash anchored to OpticalLensCanvas.tsx oó as the single geometric SSOT (centerX = cx + 0.1846W, bottomY = maxY + 0.0615H, height = 0.2359H, w:h:dx = 0.088:0.092:0.112, #764FD1 plum / #B091E2 reverse / #000000 mono). All suffixed product lockups (MiYoo Design, MiYoo Canvas, MiYoo Album, MiYoo Memo, MiYoo ToolHub) use plain unaccented MiYoo plus Regular 400 dual-tone suffixes.',
         },
       ],
     },

@@ -3777,7 +3777,14 @@ button,
    ========================================================================== */
 
 .brand-showcase-head {
-  align-items: baseline;
+  align-items: flex-end;
+}
+
+.brand-showcase-lead {
+  margin: 10px 0 0;
+  font-size: clamp(0.95rem, 1.2vw, 1.05rem);
+  line-height: 1.5;
+  color: var(--ink-secondary);
 }
 
 .brand-video-stage {
