@@ -744,26 +744,28 @@ body {
   color: var(--launcher-secondary);
 }
 
-/* Google-style centered bottom hairline outline button */
+/* Full-width borderless soft-surface bottom button */
 .launcher-footer-action {
-  padding: 6px 8px 4px;
+  padding: 4px 0 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
 .launcher-footer-action .launcher-github-btn {
-  border-radius: 999px;
+  width: 100%;
+  height: 40px;
+  border-radius: 18px;
   padding-inline: 18px;
   font-size: 12.5px;
-  background-color: transparent;
-  border: 1px solid var(--launcher-btn-border);
+  background-color: var(--launcher-well-bg);
+  border: none;
   color: var(--launcher-ink);
   box-shadow: none;
 }
 
 .launcher-footer-action .launcher-github-btn:hover {
-  background-color: var(--launcher-btn-hover);
+  background-color: var(--launcher-tile-hover);
   color: var(--launcher-ink);
 }
 
