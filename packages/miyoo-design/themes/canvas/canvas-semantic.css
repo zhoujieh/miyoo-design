@@ -93,7 +93,7 @@
 
   /* Strictly monotonic 5-level semantic typography scale (base = 1) */
   --text-panel-title-size: 15px;
-  --text-panel-title-leading: 22px;
+  --text-panel-title-leading: 1.4667;
   --text-panel-title-weight: 600;
   --text-panel-title-color: var(--color-text-primary);
   --typography-panel-title:
@@ -110,7 +110,7 @@
   --typography-title-lg: var(--typography-panel-title);
 
   --text-section-title-size: 13px;
-  --text-section-title-leading: 18px;
+  --text-section-title-leading: 1.3846;
   --text-section-title-weight: 600;
   --text-section-title-color: var(--color-text-primary);
   --typography-section-title:
@@ -126,7 +126,7 @@
     );
 
   --text-body-size: 13px;
-  --text-body-leading: 20px;
+  --text-body-leading: 1.5385;
   --text-body-weight: 400;
   --text-body-color: var(--color-text-primary);
   --typography-body:
@@ -151,7 +151,7 @@
     );
 
   --text-field-label-size: 12px;
-  --text-field-label-leading: 16px;
+  --text-field-label-leading: 1.3333;
   --text-field-label-weight: 500;
   --text-field-label-color: var(--color-text-secondary);
   --typography-field-label:
@@ -173,7 +173,7 @@
   --typography-label: var(--typography-field-label);
 
   --text-label-strong-size: 12px;
-  --text-label-strong-leading: 16px;
+  --text-label-strong-leading: 1.3333;
   --text-label-strong-weight: 600;
   --text-label-strong-color: var(--color-text-primary);
   --typography-label-strong:
@@ -189,7 +189,7 @@
     );
 
   --text-body-sm-size: 12px;
-  --text-body-sm-leading: 16px;
+  --text-body-sm-leading: 1.3333;
   --text-body-sm-weight: 400;
   --text-body-sm-color: var(--color-text-primary);
   --typography-body-sm:
@@ -205,7 +205,7 @@
     );
 
   --text-caption-size: 11px;
-  --text-caption-leading: 15px;
+  --text-caption-leading: 1.3636;
   --text-caption-weight: 400;
   --text-caption-color: var(--color-text-tertiary);
   --typography-caption:
@@ -221,7 +221,7 @@
     );
 
   --text-micro-size: 10px;
-  --text-micro-leading: 14px;
+  --text-micro-leading: 1.4;
   --text-micro-weight: 500;
   --text-micro-color: var(--color-text-tertiary);
   --typography-micro:
@@ -236,7 +236,7 @@
     );
 
   --text-mono-sm-size: 11px;
-  --text-mono-sm-leading: 14px;
+  --text-mono-sm-leading: 1.2727;
   --text-mono-sm-weight: 400;
   --text-mono-sm-color: var(--color-text-secondary);
   --typography-mono-sm:
@@ -334,25 +334,15 @@
   --font-size-base: calc(13px * var(--ui-font-scale, 1.15));
 
   --text-panel-title-size: 17.25px;
-  --text-panel-title-leading: 25.3px;
   --text-section-title-size: 14.95px;
-  --text-section-title-leading: 20.7px;
   --text-body-size: 14.95px;
-  --text-body-leading: 23px;
   --text-field-label-size: 13.8px;
-  --text-field-label-leading: 18.4px;
   --text-label-size: var(--text-field-label-size);
-  --text-label-leading: var(--text-field-label-leading);
   --text-label-strong-size: 13.8px;
-  --text-label-strong-leading: 18.4px;
   --text-body-sm-size: 13.8px;
-  --text-body-sm-leading: 18.4px;
   --text-caption-size: 12.65px;
-  --text-caption-leading: 17.25px;
   --text-micro-size: 11.5px;
-  --text-micro-leading: 16.1px;
   --text-mono-sm-size: 12.65px;
-  --text-mono-sm-leading: 16.1px;
 }
 
 [data-font-size='xlarge'],
@@ -361,25 +351,15 @@
   --font-size-base: calc(13px * var(--ui-font-scale, 1.3));
 
   --text-panel-title-size: 19.5px;
-  --text-panel-title-leading: 28.6px;
   --text-section-title-size: 16.9px;
-  --text-section-title-leading: 23.4px;
   --text-body-size: 16.9px;
-  --text-body-leading: 26px;
   --text-field-label-size: 15.6px;
-  --text-field-label-leading: 20.8px;
   --text-label-size: var(--text-field-label-size);
-  --text-label-leading: var(--text-field-label-leading);
   --text-label-strong-size: 15.6px;
-  --text-label-strong-leading: 20.8px;
   --text-body-sm-size: 15.6px;
-  --text-body-sm-leading: 20.8px;
   --text-caption-size: 14.3px;
-  --text-caption-leading: 19.5px;
   --text-micro-size: 13px;
-  --text-micro-leading: 18.2px;
   --text-mono-sm-size: 14.3px;
-  --text-mono-sm-leading: 18.2px;
 }
 
 /* Transparency fallback when backdrop-filter is unavailable or disabled */
