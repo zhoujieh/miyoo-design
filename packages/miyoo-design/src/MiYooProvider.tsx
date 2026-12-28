@@ -2,10 +2,29 @@
 
 'use client';
 
-import type {ComponentProps, ReactNode} from 'react';
+import {
+  createContext,
+  useContext,
+  useMemo,
+  type ComponentProps,
+  type ReactNode,
+} from 'react';
 import {MotionConfig} from 'motion/react';
 import {Theme} from '@astryxdesign/core/theme';
 import {miyooTheme} from './miyooTheme.js';
+
+export interface MiYooThemeContextValue {
+  theme: ComponentProps<typeof Theme>['theme'];
+  mode: ComponentProps<typeof Theme>['mode'];
+  reducedMotion: 'user' | 'always' | 'never';
+}
+
+const MiYooThemeContext = createContext<MiYooThemeContextValue | null>(null);
+
+/** Reads the nearest MiYooProvider theme, mode, and reducedMotion settings, or `null` when outside a provider. */
+export function useMiYooTheme(): MiYooThemeContextValue | null {
+  return useContext(MiYooThemeContext);
+}
 
 export interface MiYooProviderProps {
   children: ReactNode;
@@ -22,11 +41,18 @@ export function MiYooProvider({
   theme = miyooTheme,
   reducedMotion = 'user',
 }: MiYooProviderProps) {
+  const value = useMemo<MiYooThemeContextValue>(
+    () => ({theme, mode, reducedMotion}),
+    [theme, mode, reducedMotion],
+  );
+
   return (
-    <MotionConfig reducedMotion={reducedMotion}>
-      <Theme theme={theme} mode={mode}>
-        {children}
-      </Theme>
-    </MotionConfig>
+    <MiYooThemeContext.Provider value={value}>
+      <MotionConfig reducedMotion={reducedMotion}>
+        <Theme theme={theme} mode={mode}>
+          {children}
+        </Theme>
+      </MotionConfig>
+    </MiYooThemeContext.Provider>
   );
 }
