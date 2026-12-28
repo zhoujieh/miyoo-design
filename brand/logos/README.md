@@ -41,13 +41,16 @@
 - `lockup-en-vertical-accented-{plum,reverse,mono-black}.svg`：**英文带鸢尾声标竖排（`上图形 + 下 MiYóo`）**。
 - `lockup-en-vertical-{plum,reverse,mono-black}.svg`：**英文极简竖排（`上图形 + 下 MiYoo`）**。
 
-### 4. 下游产品背书、技术署名与外部联名场景（`endorsements/` · 共 7 个 SVG + 2 张透明 PNG）
+### 4. 下游产品背书、技术署名与外部联名场景（`endorsements/` · 共 16 个 v2.1 SVG）
 
-服务于米由相册（`miyoo-album`）、米由设计（`miyoo-canvas`）等独立产品页脚署名及对外合作联名，最小高度 `22px`：
+服务于米由相册（`miyoo-album`）、米由设计（`miyoo-canvas`）等独立产品页脚署名及对外合作联名，全部由 `scripts/generate-brand-wordmarks.swift` 统一生成并带有 `data-miyoo-generator="v2.1"` 签名，最小高度 `22px`：
 
-- `endorsement-zh-studio-{plum,reverse,mono-black}.svg`：**中文官方出品背书标（`图形 + 米由设计 · 出品`）**。
-- `endorsement-en-powered-{plum,reverse,mono-black}.svg`：**英文设计系统驱动背书标（`图形 + Powered by MiYoo Design`）**。
-- `cobranding-lockup-guide.svg`：**外部联名与独立产品并置比例标尺矢量图**（`主标 + 0.55H 净空 + 1px 细竖线 + 0.55H 净空 + 合作方标识`，四周严守 `0.5H` 最小安全净空）。
+- `endorsement-zh-studio-{plum,reverse,mono-black}.svg`：**中文官方出品背书标（`图形 + 米由 · 出品`）**。
+- `endorsement-zh-powered-{plum,reverse,mono-black}.svg`：**中文设计系统驱动背书标（`图形 + 米由设计系统 · 驱动`）**。
+- `cobranding-lockup-guide-zh-{plum,reverse}.svg`：**中文外部联名并置比例标尺矢量图**（`主标 + 0.55H 净空 + 细竖线 + 0.55H 净空 + 合作方标识`，四周 `0.5H` 安全净空）。
+- `endorsement-en-studio-{plum,reverse,mono-black}.svg`：**英文官方出品背书标（`Mark + Crafted by MiYoo`）**。
+- `endorsement-en-powered-{plum,reverse,mono-black}.svg`：**英文设计系统驱动背书标（`Mark + Powered by MiYoo Design`）**。
+- `cobranding-lockup-guide-en-{plum,reverse}.svg`：**英文外部联名并置比例标尺矢量图**（`Mark + MiYoo + 0.55H + divider + 0.55H + Partner Mark`，四周 `0.5H` 安全净空）。
 
 ## 三、永久沉淀可视化验收与规范看板（`previews/`）
 

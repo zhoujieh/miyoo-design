@@ -765,10 +765,11 @@ func renderMarkGroup(tx: CGFloat = 0, ty: CGFloat = 0, color: String) -> String 
     """
 }
 
-func renderSvgDoc(width: CGFloat, height: CGFloat, title: String, body: String) -> String {
+func renderSvgDoc(width: CGFloat, height: CGFloat, title: String, body: String, generatorTag: String? = nil) -> String {
     let w = fmt3(width), h = fmt3(height), t = xmlEsc(title)
+    let genAttr = generatorTag.map { " data-miyoo-generator=\"\(xmlEsc($0))\"" } ?? ""
     return """
-    <svg xmlns="http://www.w3.org/2000/svg" width="\(w)" height="\(h)" viewBox="0 0 \(w) \(h)" role="img" aria-label="\(t)">
+    <svg xmlns="http://www.w3.org/2000/svg" width="\(w)" height="\(h)" viewBox="0 0 \(w) \(h)" role="img" aria-label="\(t)"\(genAttr)>
       <title>\(t)</title>
     \(body)
     </svg>
@@ -828,6 +829,7 @@ let enSpecs: [EnSpec] = [
 let outHoriz = "\(cfg.outRoot)/brand/logos/lockups-horizontal"
 let outVert = "\(cfg.outRoot)/brand/logos/lockups-vertical"
 let outWm = "\(cfg.outRoot)/brand/logos/wordmarks"
+let outEndorse = "\(cfg.outRoot)/brand/logos/endorsements"
 let outRuntime = "\(cfg.outRoot)/apps/docsite/public/brand/kit/logos"
 let outPublic = "\(cfg.outRoot)/apps/docsite/public"
 
@@ -1034,6 +1036,298 @@ for (lName, accentIdx, title) in [
           </g>
         """
         saveLogo(dir: outVert, filename: "\(lName)-\(v.key).svg", svg: renderSvgDoc(width: vbW, height: vbH, title: "\(title) — \(v.label)", body: body))
+    }
+}
+
+// 3c) Endorsements & Co-branding Spacing Guides (v2.1 pure vector outlines + data-miyoo-generator="v2.1")
+
+func layoutSmallLabel(font: CTFont, text: String, trackingU: CGFloat = 0) -> (subpaths: [Subpath], bbox: BBox) {
+    let attr: [NSAttributedString.Key: Any] = [kCTFontAttributeName as NSAttributedString.Key: font]
+    let astr = NSAttributedString(string: text, attributes: attr)
+    let line = CTLineCreateWithAttributedString(astr)
+    let runs = CTLineGetGlyphRuns(line) as! [CTRun]
+    var all: [Subpath] = []
+    var totalBB = BBox()
+    var cumTrack: CGFloat = 0
+    for run in runs {
+        let n = CTRunGetGlyphCount(run)
+        var cglyphs = [CGGlyph](repeating: 0, count: n)
+        var positions = [CGPoint](repeating: .zero, count: n)
+        CTRunGetGlyphs(run, CFRangeMake(0, 0), &cglyphs)
+        CTRunGetPositions(run, CFRangeMake(0, 0), &positions)
+        for i in 0..<n {
+            if i > 0 { cumTrack += trackingU }
+            if let cgPath = CTFontCreatePathForGlyph(font, cglyphs[i], nil) {
+                let sp = transformSubpaths(extractSubpaths(from: cgPath), tx: positions[i].x + cumTrack, ty: 0)
+                totalBB.include(bboxOf(sp))
+                all += sp
+            }
+        }
+    }
+    return (all, totalBB)
+}
+
+func dotPath(cx: CGFloat, cy: CGFloat, r: CGFloat) -> String {
+    let k = r * 0.5522847498
+    return "M\(fmt3(cx)) \(fmt3(cy - r)) C\(fmt3(cx + k)) \(fmt3(cy - r)) \(fmt3(cx + r)) \(fmt3(cy - k)) \(fmt3(cx + r)) \(fmt3(cy)) C\(fmt3(cx + r)) \(fmt3(cy + k)) \(fmt3(cx + k)) \(fmt3(cy + r)) \(fmt3(cx)) \(fmt3(cy + r)) C\(fmt3(cx - k)) \(fmt3(cy + r)) \(fmt3(cx - r)) \(fmt3(cy + k)) \(fmt3(cx - r)) \(fmt3(cy)) C\(fmt3(cx - r)) \(fmt3(cy - k)) \(fmt3(cx - k)) \(fmt3(cy - r)) \(fmt3(cx)) \(fmt3(cy - r)) Z"
+}
+
+// 3c-i) endorsement-zh-studio: Mark + 米由 · 出品
+do {
+    let motherRun = layoutChineseRun(text: "米由", motherWeight: true, startX: 0)
+    let suffixRun = layoutChineseRun(text: "出品", motherWeight: false, startX: 0)
+    let motherSP = motherRun.glyphs.flatMap(\.subpaths)
+    let suffixSP = suffixRun.glyphs.flatMap(\.subpaths)
+
+    let sc = zhHorizScale
+    let txM = zhMarkLeftX - motherRun.bbox.minX * sc
+    let ty = baseLockupCy + motherRun.bbox.cy * sc
+    let motherSvgBB = svgBBoxOf(motherSP, scaleX: sc, scaleY: sc, tx: txM, ty: ty)
+
+    let dotGap: CGFloat = 34.0
+    let dotR: CGFloat = 9.0
+    let dotCx = motherSvgBB.maxX + dotGap
+    let dotCy = baseLockupCy
+
+    let txS = dotCx + dotGap - suffixRun.bbox.minX * sc
+    let suffixSvgBB = svgBBoxOf(suffixSP, scaleX: sc, scaleY: sc, tx: txS, ty: ty)
+
+    let vbW = suffixSvgBB.maxX + 8.0
+    let vbH = max(baseLockupH, max(motherSvgBB.maxY, suffixSvgBB.maxY) + 8.0)
+    aspectSummary.append(("endorsement-zh-studio", "\(fmt3(vbW)) / \(fmt3(vbH))"))
+    for v in VARIANTS {
+        let body = """
+          <g id="miyoo-endorsement">
+        \(renderMarkGroup(color: v.ink))
+            <g id="wordmark">
+              <path id="wordmark-mother" fill-rule="nonzero" fill="\(v.ink)" d="\(toSvgD(motherSP, scaleX: sc, scaleY: sc, tx: txM, ty: ty))"/>
+              <path id="endorsement-dot" fill="\(v.suffix)" d="\(dotPath(cx: dotCx, cy: dotCy, r: dotR))"/>
+              <path id="wordmark-suffix" fill-rule="nonzero" fill="\(v.suffix)" d="\(toSvgD(suffixSP, scaleX: sc, scaleY: sc, tx: txS, ty: ty))"/>
+            </g>
+          </g>
+        """
+        saveLogo(dir: outEndorse, filename: "endorsement-zh-studio-\(v.key).svg", svg: renderSvgDoc(width: vbW, height: vbH, title: "MiYoo Chinese Studio Endorsement (米由 · 出品) — \(v.label)", body: body, generatorTag: "v2.1"))
+    }
+}
+
+// 3c-ii) endorsement-zh-powered: Mark + 米由设计系统 · 驱动
+do {
+    let comp = layoutChineseComposite(mother: "米由", suffix: "设计系统")
+    let driveRun = layoutChineseRun(text: "驱动", motherWeight: false, startX: 0)
+    let motherSP = comp.mother.flatMap(\.subpaths)
+    let sysSP = comp.suffix.flatMap(\.subpaths)
+    let driveSP = driveRun.glyphs.flatMap(\.subpaths)
+
+    let sc = zhHorizScale
+    let tx = zhMarkLeftX - comp.motherBB.minX * sc
+    let ty = baseLockupCy + comp.motherBB.cy * sc
+    let sysSvgBB = svgBBoxOf(sysSP, scaleX: sc, scaleY: sc, tx: tx, ty: ty)
+
+    let dotGap: CGFloat = 34.0
+    let dotR: CGFloat = 9.0
+    let dotCx = sysSvgBB.maxX + dotGap
+    let dotCy = baseLockupCy
+
+    let txD = dotCx + dotGap - driveRun.bbox.minX * sc
+    let driveSvgBB = svgBBoxOf(driveSP, scaleX: sc, scaleY: sc, tx: txD, ty: ty)
+
+    let vbW = driveSvgBB.maxX + 8.0
+    let vbH = max(baseLockupH, max(sysSvgBB.maxY, driveSvgBB.maxY) + 8.0)
+    aspectSummary.append(("endorsement-zh-powered", "\(fmt3(vbW)) / \(fmt3(vbH))"))
+    for v in VARIANTS {
+        let body = """
+          <g id="miyoo-endorsement">
+        \(renderMarkGroup(color: v.ink))
+            <g id="wordmark">
+              <path id="wordmark-mother" fill-rule="nonzero" fill="\(v.ink)" d="\(toSvgD(motherSP, scaleX: sc, scaleY: sc, tx: tx, ty: ty))"/>
+              <path id="wordmark-suffix" fill-rule="nonzero" fill="\(v.suffix)" d="\(toSvgD(sysSP, scaleX: sc, scaleY: sc, tx: tx, ty: ty))"/>
+              <path id="endorsement-dot" fill="\(v.suffix)" d="\(dotPath(cx: dotCx, cy: dotCy, r: dotR))"/>
+              <path id="endorsement-action" fill-rule="nonzero" fill="\(v.suffix)" d="\(toSvgD(driveSP, scaleX: sc, scaleY: sc, tx: txD, ty: ty))"/>
+            </g>
+          </g>
+        """
+        saveLogo(dir: outEndorse, filename: "endorsement-zh-powered-\(v.key).svg", svg: renderSvgDoc(width: vbW, height: vbH, title: "MiYoo Chinese Powered Endorsement (米由设计系统 · 驱动) — \(v.label)", body: body, generatorTag: "v2.1"))
+    }
+}
+
+// 3c-iii) endorsement-en-studio: Mark + Crafted by MiYoo
+do {
+    let leadRun = layoutEnglishRun(font: pjsRegFont, text: "Crafted by", startX: 0)
+    let brandRun = layoutEnglishRun(font: pjsBoldFont, text: "MiYoo", extraKernPairs: enBrandKern, startX: 0)
+    let leadSP = leadRun.glyphs.flatMap(\.subpaths)
+    let brandSP = brandRun.glyphs.flatMap(\.subpaths)
+
+    let sc = enSuffixScale
+    let ty = baseLockupCy + brandRun.bbox.cy * sc
+    let txLead = enMarkLeftX - leadRun.bbox.minX * sc
+    let leadSvgBB = svgBBoxOf(leadSP, scaleX: sc, scaleY: sc, tx: txLead, ty: ty)
+
+    let gap: CGFloat = enSuffixGapU * sc
+    let txBrand = leadSvgBB.maxX + gap - brandRun.bbox.minX * sc
+    let brandSvgBB = svgBBoxOf(brandSP, scaleX: sc, scaleY: sc, tx: txBrand, ty: ty)
+
+    let vbW = brandSvgBB.maxX + 8.0
+    let vbH = max(baseLockupH, max(leadSvgBB.maxY, brandSvgBB.maxY) + 8.0)
+    aspectSummary.append(("endorsement-en-studio", "\(fmt3(vbW)) / \(fmt3(vbH))"))
+    for v in VARIANTS {
+        let body = """
+          <g id="miyoo-endorsement">
+        \(renderMarkGroup(color: v.ink))
+            <g id="wordmark">
+              <path id="endorsement-prefix" fill-rule="nonzero" fill="\(v.suffix)" d="\(toSvgD(leadSP, scaleX: sc, scaleY: sc, tx: txLead, ty: ty))"/>
+              <path id="wordmark-mother" fill-rule="nonzero" fill="\(v.ink)" d="\(toSvgD(brandSP, scaleX: sc, scaleY: sc, tx: txBrand, ty: ty))"/>
+            </g>
+          </g>
+        """
+        saveLogo(dir: outEndorse, filename: "endorsement-en-studio-\(v.key).svg", svg: renderSvgDoc(width: vbW, height: vbH, title: "Crafted by MiYoo Endorsement — \(v.label)", body: body, generatorTag: "v2.1"))
+    }
+}
+
+// 3c-iv) endorsement-en-powered: Mark + Powered by MiYoo Design
+do {
+    let leadRun = layoutEnglishRun(font: pjsRegFont, text: "Powered by", startX: 0)
+    let comp = layoutEnglishComposite(mother: "MiYoo", suffix: "Design", accentCharIndex: nil)
+    let leadSP = leadRun.glyphs.flatMap(\.subpaths)
+    let motherSP = comp.mother.flatMap(\.subpaths)
+    let suffixSP = comp.suffix.flatMap(\.subpaths)
+
+    let sc = enSuffixScale
+    let ty = baseLockupCy + comp.motherBB.cy * sc
+    let txLead = enMarkLeftX - leadRun.bbox.minX * sc
+    let leadSvgBB = svgBBoxOf(leadSP, scaleX: sc, scaleY: sc, tx: txLead, ty: ty)
+
+    let gap: CGFloat = enSuffixGapU * sc
+    let txBrand = leadSvgBB.maxX + gap - comp.motherBB.minX * sc
+    let totalBrandBB = svgBBoxOf(motherSP + suffixSP, scaleX: sc, scaleY: sc, tx: txBrand, ty: ty)
+
+    let vbW = totalBrandBB.maxX + 8.0
+    let vbH = max(baseLockupH, max(leadSvgBB.maxY, totalBrandBB.maxY) + 8.0)
+    aspectSummary.append(("endorsement-en-powered", "\(fmt3(vbW)) / \(fmt3(vbH))"))
+    for v in VARIANTS {
+        let body = """
+          <g id="miyoo-endorsement">
+        \(renderMarkGroup(color: v.ink))
+            <g id="wordmark">
+              <path id="endorsement-prefix" fill-rule="nonzero" fill="\(v.suffix)" d="\(toSvgD(leadSP, scaleX: sc, scaleY: sc, tx: txLead, ty: ty))"/>
+              <path id="wordmark-mother" fill-rule="nonzero" fill="\(v.ink)" d="\(toSvgD(motherSP, scaleX: sc, scaleY: sc, tx: txBrand, ty: ty))"/>
+              <path id="wordmark-suffix" fill-rule="nonzero" fill="\(v.suffix)" d="\(toSvgD(suffixSP, scaleX: sc, scaleY: sc, tx: txBrand, ty: ty))"/>
+            </g>
+          </g>
+        """
+        saveLogo(dir: outEndorse, filename: "endorsement-en-powered-\(v.key).svg", svg: renderSvgDoc(width: vbW, height: vbH, title: "Powered by MiYoo Design Endorsement — \(v.label)", body: body, generatorTag: "v2.1"))
+    }
+}
+
+// 3c-v) Co-branding Spacing Guides (cobranding-lockup-guide-{zh,en}-{plum,reverse}.svg)
+func renderCobrandingGuide(localeKey: String, isZhGuide: Bool, variant: BrandVariant) -> (svg: String, w: CGFloat, h: CGFloat) {
+    let isDarkV = variant.key == "reverse"
+    let ruleColor = variant.accent
+    let mutedStroke = isDarkV ? "rgba(255,255,255,0.28)" : "rgba(48,40,51,0.22)"
+    let dividerColor = isDarkV ? "rgba(255,255,255,0.34)" : "rgba(48,40,51,0.28)"
+    let partnerFill = isDarkV ? "rgba(255,255,255,0.06)" : "rgba(48,40,51,0.04)"
+
+    // Left lockup metrics (mark height H = canonicalMark.height ~222.39, scaled cleanly inside guide frame)
+    let H = canonicalMark.height
+    let halfH = H * 0.5
+    let gapH = H * 0.55
+
+    let padLeft = halfH
+    let padTop = halfH * 0.9
+    let lockupY = padTop
+
+    // Layout mother wordmark
+    let wmSP: [Subpath]
+    let wmScale: CGFloat
+    let wmTx: CGFloat
+    let wmTy: CGFloat
+    let wmMaxX: CGFloat
+
+    if isZhGuide {
+        let comp = layoutChineseComposite(mother: "米由", suffix: nil)
+        wmSP = comp.mother.flatMap(\.subpaths)
+        wmScale = zhHorizScale
+        wmTx = padLeft + zhMarkLeftX - comp.motherBB.minX * wmScale
+        wmTy = lockupY + baseLockupCy + comp.motherBB.cy * wmScale
+        wmMaxX = svgBBoxOf(wmSP, scaleX: wmScale, scaleY: wmScale, tx: wmTx, ty: wmTy).maxX
+    } else {
+        let comp = layoutEnglishComposite(mother: "MiYoo", suffix: nil, accentCharIndex: nil)
+        wmSP = comp.mother.flatMap(\.subpaths)
+        wmScale = enShortScale
+        wmTx = padLeft + enMarkLeftX - comp.motherBB.minX * wmScale
+        wmTy = lockupY + baseLockupCy + comp.motherBB.cy * wmScale
+        wmMaxX = svgBBoxOf(wmSP, scaleX: wmScale, scaleY: wmScale, tx: wmTx, ty: wmTy).maxX
+    }
+
+    let divX = wmMaxX + gapH
+    let partnerX = divX + gapH
+    let partnerW: CGFloat = 340.0
+    let partnerH: CGFloat = 132.0
+    let partnerY = lockupY + baseLockupCy - partnerH * 0.5
+
+    let vbW = partnerX + partnerW + halfH
+    let vbH = lockupY + baseLockupH + halfH * 0.9
+
+    // Outlined vector labels (zero font dependency)
+    let rulerLabel = layoutSmallLabel(font: pjsRegFont, text: "0.5H")
+    let rSc: CGFloat = 0.044
+    let partnerLabel = isZhGuide
+        ? layoutSmallLabel(font: shRegFont, text: "合作方标识", trackingU: 20)
+        : layoutSmallLabel(font: pjsRegFont, text: "Partner Mark", trackingU: 15)
+    let pSc: CGFloat = 0.046
+
+    func placeLabel(_ lbl: (subpaths: [Subpath], bbox: BBox), scale: CGFloat, cx: CGFloat, cy: CGFloat, fill: String) -> String {
+        let tx = cx - lbl.bbox.cx * scale
+        let ty = cy + lbl.bbox.cy * scale
+        return "<path fill=\"\(fill)\" fill-rule=\"nonzero\" d=\"\(toSvgD(lbl.subpaths, scaleX: scale, scaleY: scale, tx: tx, ty: ty))\"/>"
+    }
+
+    // Clearspace tick bars (0.5H) left, between lockup & divider, between divider & partner, right
+    let tickY = lockupY - 34.0
+    let dimLine = """
+        <g id="clearspace-rulers" stroke="\(ruleColor)" stroke-width="2" fill="none">
+          <line x1="\(fmt3(padLeft))" y1="\(fmt3(tickY))" x2="\(fmt3(padLeft))" y2="\(fmt3(lockupY + 12))"/>
+          <line x1="\(fmt3(wmMaxX))" y1="\(fmt3(tickY))" x2="\(fmt3(wmMaxX))" y2="\(fmt3(lockupY + 12))"/>
+          <line x1="\(fmt3(divX))" y1="\(fmt3(tickY))" x2="\(fmt3(divX))" y2="\(fmt3(lockupY + 12))"/>
+          <line x1="\(fmt3(partnerX))" y1="\(fmt3(tickY))" x2="\(fmt3(partnerX))" y2="\(fmt3(lockupY + 12))"/>
+          <line x1="\(fmt3(wmMaxX))" y1="\(fmt3(tickY + 8))" x2="\(fmt3(divX))" y2="\(fmt3(tickY + 8))"/>
+          <line x1="\(fmt3(divX))" y1="\(fmt3(tickY + 8))" x2="\(fmt3(partnerX))" y2="\(fmt3(tickY + 8))"/>
+          <line x1="\(fmt3(0))" y1="\(fmt3(lockupY + baseLockupCy))" x2="\(fmt3(padLeft))" y2="\(fmt3(lockupY + baseLockupCy))"/>
+          <line x1="\(fmt3(partnerX + partnerW))" y1="\(fmt3(lockupY + baseLockupCy))" x2="\(fmt3(vbW))" y2="\(fmt3(lockupY + baseLockupCy))"/>
+        </g>
+        <g id="clearspace-labels">
+          \(placeLabel(rulerLabel, scale: rSc, cx: (wmMaxX + divX) * 0.5, cy: tickY - 22.0, fill: ruleColor))
+          \(placeLabel(rulerLabel, scale: rSc, cx: (divX + partnerX) * 0.5, cy: tickY - 22.0, fill: ruleColor))
+          \(placeLabel(rulerLabel, scale: rSc, cx: padLeft * 0.5, cy: lockupY + baseLockupCy - 26.0, fill: ruleColor))
+          \(placeLabel(rulerLabel, scale: rSc, cx: partnerX + partnerW + halfH * 0.5, cy: lockupY + baseLockupCy - 26.0, fill: ruleColor))
+        </g>
+    """
+
+    let body = """
+      <g id="cobranding-guide">
+        <rect x="\(fmt3(padLeft))" y="\(fmt3(lockupY))" width="\(fmt3(partnerX + partnerW - padLeft))" height="\(fmt3(baseLockupH))" rx="18" fill="none" stroke="\(mutedStroke)" stroke-width="2" stroke-dasharray="10 8"/>
+    \(dimLine)
+    \(renderMarkGroup(tx: padLeft, ty: lockupY, color: variant.ink))
+        <path id="wordmark-mother" fill-rule="nonzero" fill="\(variant.ink)" d="\(toSvgD(wmSP, scaleX: wmScale, scaleY: wmScale, tx: wmTx, ty: wmTy))"/>
+        <line id="cobrand-divider" x1="\(fmt3(divX))" y1="\(fmt3(lockupY + 34))" x2="\(fmt3(divX))" y2="\(fmt3(lockupY + baseLockupH - 34))" stroke="\(dividerColor)" stroke-width="3"/>
+        <g id="partner-placeholder">
+          <rect x="\(fmt3(partnerX))" y="\(fmt3(partnerY))" width="\(fmt3(partnerW))" height="\(fmt3(partnerH))" rx="20" fill="\(partnerFill)" stroke="\(mutedStroke)" stroke-width="2" stroke-dasharray="8 6"/>
+          \(placeLabel(partnerLabel, scale: pSc, cx: partnerX + partnerW * 0.5, cy: partnerY + partnerH * 0.5, fill: variant.suffix))
+        </g>
+      </g>
+    """
+    let title = isZhGuide
+        ? "MiYoo Chinese Co-branding Spacing Guide (联名并置标尺) — \(variant.label)"
+        : "MiYoo English Co-branding Spacing Guide — \(variant.label)"
+    return (renderSvgDoc(width: vbW, height: vbH, title: title, body: body, generatorTag: "v2.1"), vbW, vbH)
+}
+
+for (lang, isZhGuide) in [("zh", true), ("en", false)] {
+    for v in VARIANTS.prefix(2) { // plum & reverse
+        let res = renderCobrandingGuide(localeKey: lang, isZhGuide: isZhGuide, variant: v)
+        if v.key == "plum" {
+            aspectSummary.append(("cobranding-lockup-guide-\(lang)", "\(fmt3(res.w)) / \(fmt3(res.h))"))
+        }
+        saveLogo(dir: outEndorse, filename: "cobranding-lockup-guide-\(lang)-\(v.key).svg", svg: res.svg)
     }
 }
 

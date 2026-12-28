@@ -149,11 +149,158 @@ export function checkBrandTruth({
   };
 }
 
+/**
+ * Repo-internal brand structural integrity gate:
+ * 1. Every endorsement / co-branding SVG in `brand/logos/endorsements/` and
+ *    `apps/docsite/public/brand/kit/logos/` must carry `data-miyoo-generator="v2.1"`.
+ * 2. Every file under `brand/logos/{lockups-horizontal,lockups-vertical,wordmarks,endorsements}`
+ *    must exist byte-identically under `apps/docsite/public/brand/kit/logos/`.
+ * 3. Every `LOGO_LIBRARY` category in `apps/miyoox-home/src/brand/brandAssets.ts`
+ *    must have balanced `zh` and `en` entries, and every referenced `plum/reverse/mono`
+ *    SVG path must exist in `apps/docsite/public/brand/kit/logos/`.
+ */
+export function checkBrandIntegrity({repoRoot = ROOT} = {}) {
+  const violations = [];
+  const brandLogosRoot = join(repoRoot, 'brand/logos');
+  const docsiteLogosDir = join(repoRoot, 'apps/docsite/public/brand/kit/logos');
+  const expectedGeneratorAttr = 'data-miyoo-generator="v2.1"';
+  const subdirs = [
+    'lockups-horizontal',
+    'lockups-vertical',
+    'wordmarks',
+    'endorsements',
+  ];
+
+  // 1 & 2: Generator signature for endorsements + byte parity across source & docsite runtime.
+  for (const sub of subdirs) {
+    const srcDir = join(brandLogosRoot, sub);
+    if (!existsSync(srcDir)) {
+      violations.push(`MISSING_DIR: brand/logos/${sub}`);
+      continue;
+    }
+    const svgs = readdirSync(srcDir).filter(f => f.endsWith('.svg'));
+    for (const file of svgs) {
+      const srcPath = join(srcDir, file);
+      const dstPath = join(docsiteLogosDir, file);
+      const srcContent = readFileSync(srcPath, 'utf8');
+
+      if (sub === 'endorsements' && !srcContent.includes(expectedGeneratorAttr)) {
+        violations.push(
+          `STALE_ENDORSEMENT: brand/logos/endorsements/${file} missing ${expectedGeneratorAttr}`,
+        );
+      }
+
+      if (!existsSync(dstPath)) {
+        violations.push(
+          `MISSING_RUNTIME_SVG: apps/docsite/public/brand/kit/logos/${file} (from brand/logos/${sub})`,
+        );
+        continue;
+      }
+
+      const dstContent = readFileSync(dstPath, 'utf8');
+      if (srcContent !== dstContent) {
+        violations.push(
+          `PARITY_MISMATCH: brand/logos/${sub}/${file} != apps/docsite/public/brand/kit/logos/${file}`,
+        );
+      }
+      if (sub === 'endorsements' && !dstContent.includes(expectedGeneratorAttr)) {
+        violations.push(
+          `STALE_ENDORSEMENT: apps/docsite/public/brand/kit/logos/${file} missing ${expectedGeneratorAttr}`,
+        );
+      }
+    }
+  }
+
+  // Also ensure no stale un-signed endorsement/cobranding SVG lingers in docsite runtime.
+  if (existsSync(docsiteLogosDir)) {
+    for (const file of readdirSync(docsiteLogosDir)) {
+      if (
+        (file.startsWith('endorsement-') || file.startsWith('cobranding-')) &&
+        file.endsWith('.svg')
+      ) {
+        const content = readFileSync(join(docsiteLogosDir, file), 'utf8');
+        if (!content.includes(expectedGeneratorAttr)) {
+          violations.push(
+            `STALE_ENDORSEMENT: apps/docsite/public/brand/kit/logos/${file} missing ${expectedGeneratorAttr}`,
+          );
+        }
+      }
+    }
+  }
+
+  // 3: Parse LOGO_LIBRARY in brandAssets.ts for zh/en parity and real file existence.
+  const brandAssetsPath = join(
+    repoRoot,
+    'apps/miyoox-home/src/brand/brandAssets.ts',
+  );
+  if (existsSync(brandAssetsPath)) {
+    const src = readFileSync(brandAssetsPath, 'utf8');
+    const blockMatch = src.match(
+      /export const LOGO_LIBRARY:[\s\S]*?=\s*\[([\s\S]*?)\n\];/,
+    );
+    if (!blockMatch) {
+      violations.push(
+        'PARSE_ERROR: Could not locate LOGO_LIBRARY in apps/miyoox-home/src/brand/brandAssets.ts',
+      );
+    } else {
+      const entryRegex = /\{([^{}]+)\}/g;
+      const byCategory = new Map();
+      let m;
+      while ((m = entryRegex.exec(blockMatch[1])) !== null) {
+        const body = m[1];
+        const id = body.match(/id:\s*'([^']+)'/)?.[1];
+        const category = body.match(/category:\s*'([^']+)'/)?.[1];
+        const locale = body.match(/locale:\s*'([^']+)'/)?.[1];
+        if (!id || !category) continue;
+        if (!locale) {
+          violations.push(
+            `MISSING_LOCALE: LOGO_LIBRARY entry "${id}" missing explicit locale field`,
+          );
+          continue;
+        }
+        if (!byCategory.has(category)) {
+          byCategory.set(category, {zh: 0, en: 0, all: 0});
+        }
+        byCategory.get(category)[locale] =
+          (byCategory.get(category)[locale] ?? 0) + 1;
+
+        for (const variantKey of ['plum', 'reverse', 'mono']) {
+          const assetPath = body.match(
+            new RegExp(`${variantKey}:\\s*'([^']+)'`),
+          )?.[1];
+          if (assetPath) {
+            const absAsset = join(repoRoot, 'apps/docsite/public', assetPath);
+            if (!existsSync(absAsset)) {
+              violations.push(
+                `MISSING_ASSET: LOGO_LIBRARY "${id}".${variantKey} -> ${assetPath} not found`,
+              );
+            }
+          }
+        }
+      }
+
+      for (const reqCat of ['horizontal', 'vertical', 'wordmark', 'endorsement']) {
+        const counts = byCategory.get(reqCat);
+        if (!counts || counts.zh === 0 || counts.en === 0) {
+          violations.push(
+            `LOCALE_GAP: LOGO_LIBRARY category "${reqCat}" must contain both zh and en entries (got ${JSON.stringify(counts ?? {})})`,
+          );
+        }
+      }
+    }
+  }
+
+  return {ok: violations.length === 0, violations};
+}
+
 function main() {
   const result = checkBrandTruth();
-  if (!result.ok) {
+  const integrity = checkBrandIntegrity();
+  const allViolations = [...result.violations, ...integrity.violations];
+
+  if (!result.ok || !integrity.ok) {
     console.error('❌ MiYoo brand truth check failed:\n');
-    for (const v of result.violations) {
+    for (const v of allViolations) {
       console.error(`  ✗ ${v}`);
     }
     process.exit(1);
@@ -169,6 +316,9 @@ function main() {
   } else {
     console.log('✓ MiYoo brand truth: OK (no target public directories found).');
   }
+  console.log(
+    '✓ MiYoo brand integrity: OK (v2.1 endorsement signatures, runtime SVG parity, LOGO_LIBRARY zh/en completeness).',
+  );
 }
 
 if (
