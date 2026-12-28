@@ -283,27 +283,36 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
       {/* Brand Origin & Story */}
       <section id="story" className={css.gallerySection}>
         <div className={css.sectionHeader}>
-          <h2 className={css.sectionTitle}>
-            {isZh ? '品牌背景与故事' : 'Origin & Positioning'}
-          </h2>
+          <div>
+            <h2 className={css.sectionTitle}>
+              {isZh ? '品牌背景与故事' : 'Origin & Positioning'}
+            </h2>
+            <p className={css.sectionLead}>
+              {isZh
+                ? '从细微日常生发秩序，让「我」与「你」更顺手地相连。'
+                : 'From quiet craft to shared order — built for me and you.'}
+            </p>
+          </div>
         </div>
 
         <div className={css.originGalleryGrid}>
           <article className={css.originCard}>
-            <span className={css.originGlyph}>yoo</span>
+            <span className={css.originGlyph}>
+              {isZh ? '米由' : 'Me & You'}
+            </span>
             <p className={css.originText}>
               {isZh
-                ? '指向连续、循环与连接，呼应胶囊图形的曲线张力与字母节奏。'
-                : 'Echoes continuity, loops, and connection across the curved mark geometry.'}
+                ? '「米」是日常细微颗粒，「由」是秩序与生发；读音里藏着「我与你」——无论创作者与 AI 协作，还是家人与日常工具，好产品都在两方之间搭一座顺手的桥。'
+                : 'Sounding like "Me & You", MiYoo brings tiny everyday details into calm order — bridging creators with AI tools, and family routines with quiet software.'}
             </p>
           </article>
 
           <article className={css.originCard}>
-            <span className={css.originGlyph}>{isZh ? '由' : 'origin'}</span>
+            <span className={css.originGlyph}>oo</span>
             <p className={css.originText}>
               {isZh
-                ? '关联来源、结构、秩序与生长，把产品实践沉淀为可复用系统。'
-                : 'Stands for origin, structure, and growth — turning real product craft into systems.'}
+                ? '并排相连的两颗圆点，代表独立的「我」与「你」同频流动，不吞并彼此，撑起理性、克制、可延展的视觉识别骨架。'
+                : 'Two side-by-side dots in one capsule represent an independent "me" and "you" moving in sync — anchoring a disciplined, extensible mark.'}
             </p>
           </article>
 
@@ -311,8 +320,8 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             <span className={css.originGlyph}>40°</span>
             <p className={css.originText}>
               {isZh
-                ? '呼应中文第二声读音与图形斜切韵律，仅落在视觉字标 MiYoó 尾音上。'
-                : 'A 40° rising-tone accent nodding to craft, carried strictly on MiYoó.'}
+                ? '取自「由（yóu）」的第二声上扬韵律，落在右侧 o 偏上方并向右上扬起，让理性系统留有一点带温度的呼应感。'
+                : 'A 40° rising-tone accent anchored upper-right above the trailing "o" in MiYoó — a quiet nod of warmth inside a precise system.'}
             </p>
           </article>
         </div>

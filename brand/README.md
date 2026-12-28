@@ -27,10 +27,13 @@
 - **品牌属性**：独立设计品牌与产品载体，覆盖设计工具、开源设计系统与真实日常产品，而非单一组件库或吉祥物项目。
 - **能力方向**：视觉识别、数字产品体验、设计系统及可复用设计资产。
 - **品牌气质与性格**：理性、现代、克制、精确、适度亲和；整体性格**「专业而有趣」**——Logo 与字标承担专业、稳定的正式识别，插画与 IP 承担亲和、情绪与互动表达。
-- **名称寓意**：
-  - **`yoo`**：关联连续、循环与连接，体现曲线形态的连续关系与字形节奏。
-  - **「由」**：关联来源、结构、秩序与生长，体现内外组织与结构延展。
-  - **`yóo` 声调表达**：呼应中文「由（yóu）」的第二声读音，传递亲近、有性格的情感细节。母品牌独立视觉字标可采用 **`MiYoó`** / **`MiYóo`**，而带产品后缀的全称字标（`MiYoo Canvas / Design / Album / Memo`）及仓库名、包名、域名统一保持无声标 **`MiYoo`**。
+- **一句话定位**：
+  - 中文：`从细微日常生发秩序，让「我」与「你」更顺手地相连`
+  - 英文：`From quiet craft to shared order — built for me and you.`
+- **名称寓意与品牌故事（音 · 意 · 形）**：
+  - **米由 · Me & You（音与意）**：「米」是日常细微颗粒，「由」是秩序与生发；读音里藏着「我与你」——无论创作者与 AI 协作，还是家人与日常工具，好产品都在两方之间搭一座顺手的桥。
+  - **双点胶囊 · oo（形）**：并排相连的两颗圆点，代表独立的「我」与「你」同频流动，不吞并彼此，撑起理性、克制、可延展的视觉识别骨架。
+  - **40° 声标 · ó（韵）**：取自「由（yóu）」的第二声上扬韵律，以首页 `OpticalLensCanvas.tsx` 光学 `oó` 为全场景唯一几何基准，落在右侧 `o` 偏上方并向右上扬起（`cx + 18.5%W`、净空 `+6.2%H`、高 `23.6%H`、`w:h:dx = 0.088:0.092:0.112`），让理性系统留有一点带温度的呼应感。母品牌独立视觉字标可采用 **`MiYoó`** / **`MiYóo`**，而带产品后缀的全称字标（`MiYoo Canvas / Design / Album / Memo / ToolHub`）及仓库名、包名、域名统一保持无声标 **`MiYoo`**。
 - **项目与主题边界**：
   - **米由**（`MiYoo`）是母品牌；**米由设计**（`MiYoo Canvas`）是面向 AI Coding 的多画板设计工作台；**米由设计系统**（`MiYoo Design System`）是开源设计系统与组件规范载体；**米由相册**（`miyoo-album`）与**米由妙记**（`miyoo-memo`）是独立业务产品，不因共用设计系统而自动合并或替换各自产品定位。
   - 设计系统内置 UI 主题色（如米由相册 `miyooTheme`、米由设计 `canvasTheme`）服务于产品界面语义，**不自动等同于母品牌主色**。
@@ -115,15 +118,15 @@ brand/
 
 ## 四、资产归档与线上双站同步映射表
 
-| 应用场景             | `brand/` 统一归档路径                                                                                  | 线上发布对应路径（`miyoox-home` & `docsite`）                                        | 当前状态                                                                                                                                  |
-| :------------------- | :----------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :---------------------------------------------------------------------------------------------------------------------------------------- |
-| 图形 Logo 母版       | `brand/logos/source/miyoo-mark.svg`、`brand/logos/masters/miyoo-mark-*.svg`                            | `public/miyoo-mark.svg`、`public/brand/kit/logos/miyoo-mark-*.svg`                   | **已验收定稿并同步双站**                                                                                                                  |
-| 中文全生态字标与横排 | `brand/logos/{lockups-horizontal,wordmarks}/*-zh-{horizontal,system,compact,album,memo,toolhub}-*.svg` | `public/miyoo-lockup-zh.svg`、`public/brand/kit/logos/*-zh-*.svg`                    | **v2.1 已定稿并同步双站**（思源黑体 CN 双阶双色：削脚齐平「米」底基线，覆盖 `米由 / 设计系统 / 设计 / 相册 / 妙记 / 工具箱`）             |
-| 英文全生态字标与横排 | `brand/logos/{lockups-horizontal,wordmarks}/*-en-{horizontal*,canvas,system,album,memo,toolhub}-*.svg` | `public/miyoo-lockup-en.svg`、`public/brand/kit/logos/*-en-*.svg`                    | **v2.1 已定稿并同步双站**（Plus Jakarta Bold 700 双阶双色 + SG-02 声标：覆盖 `MiYoó / MiYoo / Design / Canvas / Album / Memo / ToolHub`） |
-| 品牌动态识别与双坑位 | `brand/motion/*.mp4`、`brand/logos/previews/brand-kinetic-identity-spec.html`                          | `apps/miyoox-home/src/components/BrandKineticStage.tsx`、`public/brand/motion/*.mp4` | **已验收定稿并接入线上双坑位**（`/` 首页单次定格 + `/brand` 首屏无缝闭环）                                                                |
-| 容器图标套件         | `brand/logos/containers/{app-icon,avatar,favicon}/*`                                                   | `public/favicon.*`、`public/brand/kit/containers/*`                                  | **已验收定稿并同步双站**（`+7%` 光学上提）                                                                                                |
-| 社交分享图与海报     | `brand/posters-and-social/{opengraph,posters,social-cards}/*`                                          | `public/brand/kit/posters/*`、`public/brand/miyoo-social-en.png`                     | **已验收定稿并同步双站**                                                                                                                  |
-| 官方渠道二维码       | `brand/posters-and-social/assets/miyoo-wechat-qr.jpg`                                                  | `apps/docsite/public/images/miyoo-wechat-qr.jpg`                                     | **正式渠道素材**                                                                                                                          |
+| 应用场景             | `brand/` 统一归档路径                                                                                  | 线上发布对应路径（`miyoox-home` & `docsite`）                                        | 当前状态                                                                                                                                               |
+| :------------------- | :----------------------------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 图形 Logo 母版       | `brand/logos/source/miyoo-mark.svg`、`brand/logos/masters/miyoo-mark-*.svg`                            | `public/miyoo-mark.svg`、`public/brand/kit/logos/miyoo-mark-*.svg`                   | **已验收定稿并同步双站**                                                                                                                               |
+| 中文全生态字标与横排 | `brand/logos/{lockups-horizontal,wordmarks}/*-zh-{horizontal,system,compact,album,memo,toolhub}-*.svg` | `public/miyoo-lockup-zh.svg`、`public/brand/kit/logos/*-zh-*.svg`                    | **v2.1 已定稿并同步双站**（思源黑体 CN 双阶双色：削脚齐平「米」底基线，覆盖 `米由 / 设计系统 / 设计 / 相册 / 妙记 / 工具箱`）                          |
+| 英文全生态字标与横排 | `brand/logos/{lockups-horizontal,wordmarks}/*-en-{horizontal*,canvas,system,album,memo,toolhub}-*.svg` | `public/miyoo-lockup-en.svg`、`public/brand/kit/logos/*-en-*.svg`                    | **v2.1 已定稿并同步双站**（Plus Jakarta Bold 700 双阶双色 + 首页 `oó` 统一 40° 声标：覆盖 `MiYoó / MiYoo / Design / Canvas / Album / Memo / ToolHub`） |
+| 品牌动态识别与双坑位 | `brand/motion/*.mp4`、`brand/logos/previews/brand-kinetic-identity-spec.html`                          | `apps/miyoox-home/src/components/BrandKineticStage.tsx`、`public/brand/motion/*.mp4` | **已验收定稿并接入线上双坑位**（`/` 首页单次定格 + `/brand` 首屏无缝闭环）                                                                             |
+| 容器图标套件         | `brand/logos/containers/{app-icon,avatar,favicon}/*`                                                   | `public/favicon.*`、`public/brand/kit/containers/*`                                  | **已验收定稿并同步双站**（`+7%` 光学上提）                                                                                                             |
+| 社交分享图与海报     | `brand/posters-and-social/{opengraph,posters,social-cards}/*`                                          | `public/brand/kit/posters/*`、`public/brand/miyoo-social-en.png`                     | **已验收定稿并同步双站**                                                                                                                               |
+| 官方渠道二维码       | `brand/posters-and-social/assets/miyoo-wechat-qr.jpg`                                                  | `apps/docsite/public/images/miyoo-wechat-qr.jpg`                                     | **正式渠道素材**                                                                                                                                       |
 
 ## 五、验收准则与维护边界
 

@@ -164,6 +164,14 @@
   color: var(--miyoo-ink-primary);
 }
 
+.sectionLead {
+  margin: 12px 0 0;
+  max-width: 60ch;
+  font-size: clamp(1rem, 1.35vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--miyoo-ink-secondary);
+}
+
 .sectionHeaderActions {
   display: flex;
   flex-wrap: wrap;
@@ -241,10 +249,10 @@
 }
 
 .originGlyph {
-  font-size: clamp(2.6rem, 4.4vw, 4rem);
+  font-size: clamp(2.2rem, 3.4vw, 3.25rem);
   font-weight: 600;
-  letter-spacing: -0.05em;
-  line-height: 1;
+  letter-spacing: -0.045em;
+  line-height: 1.05;
   color: var(--miyoo-ink-primary);
   font-variant-numeric: tabular-nums;
 }
