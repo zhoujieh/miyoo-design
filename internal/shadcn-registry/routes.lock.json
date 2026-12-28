@@ -1384,8 +1384,18 @@
       "aliases": []
     },
     {
+      "name": "component-zhoujieh-miyoo-design-anchored-panel",
+      "path": "components/zhoujieh-miyoo-design/anchored-panel",
+      "aliases": []
+    },
+    {
       "name": "component-zhoujieh-miyoo-design-animated-number",
       "path": "components/zhoujieh-miyoo-design/animated-number",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-choice-card",
+      "path": "components/zhoujieh-miyoo-design/choice-card",
       "aliases": []
     },
     {
@@ -1424,6 +1434,11 @@
       "aliases": []
     },
     {
+      "name": "component-zhoujieh-miyoo-design-overlay-portal",
+      "path": "components/zhoujieh-miyoo-design/overlay-portal",
+      "aliases": []
+    },
+    {
       "name": "component-zhoujieh-miyoo-design-panel-body",
       "path": "components/zhoujieh-miyoo-design/panel-body",
       "aliases": []
@@ -1446,6 +1461,16 @@
     {
       "name": "component-zhoujieh-miyoo-design-segmented",
       "path": "components/zhoujieh-miyoo-design/segmented",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-selectable-row",
+      "path": "components/zhoujieh-miyoo-design/selectable-row",
+      "aliases": []
+    },
+    {
+      "name": "component-zhoujieh-miyoo-design-settings-sheet",
+      "path": "components/zhoujieh-miyoo-design/settings-sheet",
       "aliases": []
     },
     {
