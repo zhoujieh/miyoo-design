@@ -350,6 +350,28 @@ export function checkBrandIntegrity({repoRoot = ROOT} = {}) {
     }
   }
 
+  // 5: Verify sub-brand assets parity between brand/logos/subbrands/memo and docsite runtime.
+  const memoSubSrc = join(brandLogosRoot, 'subbrands/memo');
+  const memoSubDst = join(docsiteLogosDir, 'subbrands/memo');
+  if (existsSync(memoSubSrc)) {
+    for (const file of readdirSync(memoSubSrc)) {
+      if (file.startsWith('.')) continue;
+      const srcPath = join(memoSubSrc, file);
+      const dstPath = join(memoSubDst, file);
+      if (!existsSync(dstPath)) {
+        violations.push(
+          `MISSING_RUNTIME_SUBBRAND: apps/docsite/public/brand/kit/logos/subbrands/memo/${file}`,
+        );
+        continue;
+      }
+      if (!readFileSync(srcPath).equals(readFileSync(dstPath))) {
+        violations.push(
+          `PARITY_MISMATCH: brand/logos/subbrands/memo/${file} != apps/docsite/public/brand/kit/logos/subbrands/memo/${file}`,
+        );
+      }
+    }
+  }
+
   return {ok: violations.length === 0, violations};
 }
 

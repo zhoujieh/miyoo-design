@@ -49,7 +49,7 @@ export const docs = {
         },
         {
           type: 'prose',
-          text: 'Mother-brand color Iris Balanced (#764FD1) is strictly decoupled from product UI themes: MiYoo Album (miyooTheme, #3E481D / #F0F0E0) and MiYoo Canvas (canvasTheme, #18181B / #F2F2F4).',
+          text: 'Mother-brand color Iris Balanced (#764FD1) is strictly decoupled from product UI themes and independent sub-brands: MiYoo Album (miyooTheme, #3E481D / #F0F0E0), MiYoo Canvas (canvasTheme, #18181B / #F2F2F4), and MiYoo Memo sub-brand v2.0 (warm terracotta #B95B20 light / #D97A42 dark, pebble chat-bubble mark sharing the 40° acute stroke and dual-tone wordmark genes).',
         },
       ],
     },

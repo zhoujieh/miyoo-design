@@ -327,6 +327,87 @@
   color: var(--miyoo-ink-primary);
 }
 
+/* --- Sub-brand Architecture Strip (1-row minimal Google gallery) --- */
+.subbrandStrip {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding-top: 28px;
+  border-top: 1px solid var(--miyoo-hairline);
+}
+
+.subbrandHeader {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subbrandGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 20px;
+}
+
+@media (min-width: 720px) {
+  .subbrandGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.subbrandCard {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin: 0;
+  min-width: 0;
+}
+
+.subbrandStage {
+  height: 184px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px;
+  box-sizing: border-box;
+  border-radius: 28px;
+  background: var(--miyoo-surface-tonal);
+  color: var(--miyoo-ink-primary);
+}
+
+.subbrandImg {
+  max-height: 54px;
+  max-width: min(100%, 300px);
+  width: auto;
+  height: auto;
+  display: block;
+}
+
+.subbrandCaption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0 4px;
+}
+
+.subbrandSwatch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono, 'JetBrains Mono', ui-monospace, monospace);
+  font-size: 11.5px;
+  color: var(--miyoo-ink-muted);
+  white-space: nowrap;
+}
+
+.subbrandDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  flex: none;
+}
+
 .primarySpecimenImg {
   display: block;
   max-height: 64px;

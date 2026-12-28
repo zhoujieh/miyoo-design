@@ -158,8 +158,16 @@ export function MemoLab() {
       {/* WeChat Mini-Program Family Space Stream + Tailored Structured Card */}
       <div className="memo-stream-surface">
         <div className="memo-wx-bar">
-          <span className="memo-wx-title">
-            {isZh ? '米由妙记 · 家庭空间' : 'MiYoo Memo · Family'}
+          <span className="memo-wx-identity">
+            <img
+              src={
+                isZh
+                  ? '/brand/kit/logos/subbrands/memo/lockup-zh-reverse.svg'
+                  : '/brand/kit/logos/subbrands/memo/lockup-en-reverse.svg'
+              }
+              alt={isZh ? '米由妙记' : 'MiYoo Memo'}
+              className="memo-wx-lockup"
+            />
           </span>
           <span className="memo-wx-status">
             <i className="memo-wx-dot" aria-hidden="true" />
@@ -184,6 +192,12 @@ export function MemoLab() {
         <div className="memo-receipt-card">
           <div className="memo-receipt-head">
             <div className="memo-receipt-meta">
+              <img
+                src="/brand/kit/logos/subbrands/memo/avatar-circle.svg"
+                alt=""
+                aria-hidden="true"
+                className="memo-agent-avatar"
+              />
               <FluidContent
                 contentKey={`head-${current.id}-${isZh ? 'zh' : 'en'}`}
                 transition={springMorph}

@@ -352,8 +352,8 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </h3>
             <p className={css.stanceDesc}>
               {isZh
-                ? '米由相册与米由设计各自保留独立的产品定位与界面语义色，不因共用米由设计系统而强行同色'
-                : 'MiYoo Album and MiYoo Canvas keep their own product identities and semantic palettes while sharing MiYoo Design System.'}
+                ? '米由相册、米由设计与米由妙记（暖陶橙 #B95B20）各自保留独立的产品定位与界面语义色，不因共用米由设计系统而强行同色'
+                : 'MiYoo Album, MiYoo Canvas, and MiYoo Memo (warm terracotta #B95B20) keep their own product identities and semantic palettes while sharing MiYoo Design System.'}
             </p>
           </div>
         </div>
@@ -546,6 +546,85 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
               })}
             </motion.div>
           </AnimatePresence>
+        </div>
+
+        {/* Sub-brand Architecture (1-row minimal Google gallery) */}
+        <div className={css.subbrandStrip}>
+          <div className={css.subbrandHeader}>
+            <h3 className={css.stanceTitle} style={{fontSize: 18, margin: 0}}>
+              {isZh ? '母子品牌同框' : 'Sub-brand Architecture'}
+            </h3>
+            <p className={css.stanceDesc} style={{maxWidth: '64ch'}}>
+              {isZh
+                ? '共享 40° 声标笔触与官方双阶字标，图形与主题色按产品定位独立演进'
+                : 'Shared 40° acute geometry and dual-tone wordmarks; marks and palettes evolve independently per product.'}
+            </p>
+          </div>
+          <div className={css.subbrandGrid}>
+            <figure className={css.subbrandCard}>
+              <div className={css.subbrandStage}>
+                <img
+                  src={primaryHorizLockup.src}
+                  alt={isZh ? '米由母品牌横排' : 'MiYoo Master Brand'}
+                  className={css.subbrandImg}
+                />
+              </div>
+              <figcaption className={css.subbrandCaption}>
+                <div>
+                  <div className={css.specimenTitle}>
+                    {isZh ? '母品牌 · 米由' : 'Master · MiYoo'}
+                  </div>
+                  <div className={css.specimenNote}>
+                    {isZh ? '双孔胶囊 · 鸢尾紫' : 'Twin-dot capsule · Iris'}
+                  </div>
+                </div>
+                <span className={css.subbrandSwatch}>
+                  <i
+                    className={css.subbrandDot}
+                    style={{backgroundColor: isDark ? '#B091E2' : '#764FD1'}}
+                    aria-hidden="true"
+                  />
+                  {isDark ? '#B091E2' : '#764FD1'}
+                </span>
+              </figcaption>
+            </figure>
+
+            <figure className={css.subbrandCard}>
+              <div className={css.subbrandStage}>
+                <img
+                  src={
+                    isZh
+                      ? isDark
+                        ? '/brand/kit/logos/subbrands/memo/lockup-zh-reverse.svg'
+                        : '/brand/kit/logos/subbrands/memo/lockup-zh.svg'
+                      : isDark
+                        ? '/brand/kit/logos/subbrands/memo/lockup-en-reverse.svg'
+                        : '/brand/kit/logos/subbrands/memo/lockup-en.svg'
+                  }
+                  alt={isZh ? '米由妙记子品牌横排' : 'MiYoo Memo Sub-brand'}
+                  className={css.subbrandImg}
+                />
+              </div>
+              <figcaption className={css.subbrandCaption}>
+                <div>
+                  <div className={css.specimenTitle}>
+                    {isZh ? '子品牌 · 米由妙记' : 'Sub-brand · MiYoo Memo'}
+                  </div>
+                  <div className={css.specimenNote}>
+                    {isZh ? '聊天气泡 · 暖陶橙' : 'Chat bubble · Terracotta'}
+                  </div>
+                </div>
+                <span className={css.subbrandSwatch}>
+                  <i
+                    className={css.subbrandDot}
+                    style={{backgroundColor: isDark ? '#D97A42' : '#B95B20'}}
+                    aria-hidden="true"
+                  />
+                  {isDark ? '#D97A42' : '#B95B20'}
+                </span>
+              </figcaption>
+            </figure>
+          </div>
         </div>
 
         {/* +7% Optical Lift Diagram */}
