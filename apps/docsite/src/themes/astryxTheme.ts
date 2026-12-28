@@ -3,18 +3,19 @@
 /**
  * MiYoo Shell Theme (built via `astryx theme build` into `astryx.css`).
  *
- * Implements the MiYoo Mother Brand foundations (Warm Paper #F7F3EE / Obsidian
- * Plum #110E15, Plum Ink #302833 / #F7F3EE, Plus Jakarta Sans + humanist CJK,
- * and Iris Balanced --color-brand accent) while keeping product UI themes
+ * Implements the MiYoo neutral black/white/gray shell foundations aligned with
+ * miyoox.com (#FFFFFF / #0A0A0D body, #F6F6F9 / #14141A surface, #141318 /
+ * #F5F5F7 primary ink, Plus Jakarta Sans + humanist CJK, and restrained
+ * Iris Balanced --color-brand accent) while keeping product UI themes
  * (`miyooTheme` for 米由相册 and `canvasTheme` for 米由设计) cleanly decoupled.
  */
 
 import {defineTheme, type TokenValue} from '@astryxdesign/core/theme';
 import {BRAND_IRIS} from '../constants';
 
-const PRIMARY = 'light-dark(#302833, #F7F3EE)';
+const PRIMARY = 'light-dark(#141318, #F5F5F7)';
 const PRIMARY_MUTED =
-  'light-dark(rgba(48, 40, 51, 0.08), rgba(247, 243, 238, 0.13))';
+  'light-dark(rgba(20, 19, 24, 0.08), rgba(245, 245, 247, 0.13))';
 
 const customTokens: Record<string, TokenValue> = {
   '--color-brand': BRAND_IRIS,
@@ -28,9 +29,9 @@ export const astryxTheme = defineTheme({
     '--color-text-accent': PRIMARY,
     '--color-icon-accent': PRIMARY,
     '--color-accent-muted': PRIMARY_MUTED,
-    '--color-on-accent': 'light-dark(#F7F3EE, #18131D)',
-    '--color-background-body': 'light-dark(#F7F3EE, #110E15)',
-    '--color-background-surface': 'light-dark(#FFFFFF, #1C1722)',
+    '--color-on-accent': 'light-dark(#FFFFFF, #0A0A0D)',
+    '--color-background-body': 'light-dark(#FFFFFF, #0A0A0D)',
+    '--color-background-surface': 'light-dark(#F6F6F9, #14141A)',
     '--color-text-primary': PRIMARY,
     '--color-icon-primary': PRIMARY,
 
