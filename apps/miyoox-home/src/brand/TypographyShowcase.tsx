@@ -159,7 +159,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
                 母品牌「米由」取 Medium 500 微提墨量至 ~560（锐利直角零圆角、
                 0.95× 轻修身、-22u 紧字距），产品后缀降阶 Regular 400 +
                 双色区隔（#5E5368 /
-                #B8AEBF），全系削平封闭框突脚并齐平「米」字底基线。
+                #B8AEBF），全系削平封闭框突脚并齐平「米」字底基线
               </p>
             </div>
 
@@ -451,7 +451,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
               </span>
               <p className={css.doDontText}>
                 {isZh
-                  ? '统一使用轮廓化官方 SVG 字标，确保跨平台字形与微喇倒角零偏差。'
+                  ? '统一使用轮廓化官方 SVG 字标，确保跨平台字形与微喇倒角零偏差'
                   : 'Always place official outlined SVG wordmarks for consistent glyph curves everywhere.'}
               </p>
             </figcaption>
@@ -470,7 +470,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
               </span>
               <p className={css.doDontText}>
                 {isZh
-                  ? '严禁用系统字体直接拼打冒充品牌字标，或擅自拉伸字宽与字距。'
+                  ? '严禁用系统字体直接拼打冒充品牌字标，或擅自拉伸字宽与字距'
                   : 'Never re-type the brand wordmark with a system font or distort its tracking.'}
               </p>
             </figcaption>
@@ -495,7 +495,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
               </span>
               <p className={css.doDontText}>
                 {isZh
-                  ? '按当前语言独立使用纯中文或纯英文标识，保持视觉节奏纯粹清晰。'
+                  ? '按当前语言独立使用纯中文或纯英文标识，保持视觉节奏纯粹清晰'
                   : 'Render pure Chinese or pure English lockups separately according to locale.'}
               </p>
             </figcaption>
@@ -514,7 +514,7 @@ export function TypographyShowcase({isDark}: TypographyShowcaseProps) {
               </span>
               <p className={css.doDontText}>
                 {isZh
-                  ? '严禁在同一标题、组合标或按钮中将中英文产品名混排拼锁。'
+                  ? '严禁在同一标题、组合标或按钮中将中英文产品名混排拼锁'
                   : 'Never combine Chinese and English product names inside one lockup or heading.'}
               </p>
             </figcaption>

@@ -24,7 +24,7 @@ import {BRAND_TYPE_TRACKS, type BrandTypeTrackId} from './brandAssets';
 import css from './brandStudio.module.css';
 
 const DEFAULT_SAMPLE_ZH =
-  '专业而克制的识别，温润而灵动的表达。\n米由设计系统与产品矩阵 · 2026';
+  '专业而克制的识别，温润而灵动的表达\n米由设计系统与产品矩阵 · 2026';
 const DEFAULT_SAMPLE_EN =
   'Rational in marks, warm in character.\nMiYoo Design System & Products · 2026';
 

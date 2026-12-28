@@ -753,7 +753,7 @@ export const SUPERGRAPHIC_ITEMS = [
     download: 'miyoo-sg01-oo-bleed.svg',
     titleZh: '巨幅出血',
     titleEn: 'Oversized Bleed',
-    descZh: '纯暖纸底配单枚低透 oó 裁切出血，适合海报与封面底纹。',
+    descZh: '纯暖纸底配单枚低透 oó 裁切出血，适合海报与封面底纹',
     descEn:
       'Pure warm paper with oversized cropped oó bleed for posters and covers.',
   },
@@ -763,7 +763,7 @@ export const SUPERGRAPHIC_ITEMS = [
     download: 'miyoo-sg02-acute-anchor.svg',
     titleZh: '单枚声标',
     titleEn: 'Single Acute Anchor',
-    descZh: '纯暗梅底配单枚 40° 声标，适合章节页与名片压角焦点。',
+    descZh: '纯暗梅底配单枚 40° 声标，适合章节页与名片压角焦点',
     descEn:
       'Obsidian plum field with a single 40° acute anchor for dividers and cards.',
   },
@@ -773,7 +773,7 @@ export const SUPERGRAPHIC_ITEMS = [
     download: 'miyoo-sg03-twin-window.svg',
     titleZh: '纯净双视窗',
     titleEn: 'Twin Window Mask',
-    descZh: '两个干净圆形视窗，可装入摄影或明暗界面对比。',
+    descZh: '两个干净圆形视窗，可装入摄影或明暗界面对比',
     descEn:
       'Two clean circular clipPath windows for photography or dual-theme UI.',
   },
@@ -979,8 +979,7 @@ export const BRAND_TYPE_TRACKS: readonly BrandTypeTrack[] = [
     nameZh: '展示标题轨',
     shortZh: '展示标题',
     nameEn: 'Display',
-    roleZh:
-      '页面主标题、规范章节标题与大尺幅展板宣言，强调几何张力与紧缩字距。',
+    roleZh: '页面主标题、规范章节标题与大尺幅展板宣言，强调几何张力与紧缩字距',
     roleEn:
       'Hero headlines, monograph chapters, and large exhibition titles with crisp, tight tracking.',
     primaryFamily: 'Plus Jakarta Sans / PingFang SC',
@@ -999,7 +998,7 @@ export const BRAND_TYPE_TRACKS: readonly BrandTypeTrack[] = [
     nameZh: '编辑衬线轨',
     shortZh: '编辑衬线',
     nameEn: 'Editorial',
-    roleZh: '品牌故事引语、专题扉页与长篇论述中的人文强调，带来纸媒书卷温度。',
+    roleZh: '品牌故事引语、专题扉页与长篇论述中的人文强调，带来纸媒书卷温度',
     roleEn:
       'Origin stories, pull quotes, and monograph accents carrying calm editorial warmth.',
     primaryFamily: 'Newsreader / Source Serif 4 / Songti SC',
@@ -1017,7 +1016,7 @@ export const BRAND_TYPE_TRACKS: readonly BrandTypeTrack[] = [
     nameZh: '正文与界面轨',
     shortZh: '正文界面',
     nameEn: 'Body',
-    roleZh: '中英文界面正文、规范说明与长读段落，兼顾高清晰度与舒适行高节奏。',
+    roleZh: '中英文界面正文、规范说明与长读段落，兼顾高清晰度与舒适行高节奏',
     roleEn:
       'UI prose, guidelines copy, and long-form reading tuned for effortless legibility.',
     primaryFamily: 'Plus Jakarta Sans / Inter / PingFang SC',
@@ -1036,8 +1035,7 @@ export const BRAND_TYPE_TRACKS: readonly BrandTypeTrack[] = [
     nameZh: '令牌与代码轨',
     shortZh: '代码令牌',
     nameEn: 'Mono',
-    roleZh:
-      '设计令牌名、色值 HEX、比例参数与 MCP JSON 调用示例，默认等宽对齐。',
+    roleZh: '设计令牌名、色值 HEX、比例参数与 MCP JSON 调用示例，默认等宽对齐',
     roleEn:
       'Design tokens, HEX values, optical metrics, and MCP JSON payloads in tabular rhythm.',
     primaryFamily: 'Google Sans Code / JetBrains Mono / SF Mono',
@@ -1105,7 +1103,7 @@ export const BRAND_TYPE_SCALE: readonly BrandTypeScaleRow[] = [
     lineHeight: '1.35',
     weight: 500,
     tracking: '-0.012em',
-    sampleZh: '双层刚性造字，让温润自有骨力。',
+    sampleZh: '双层刚性造字，让温润自有骨力',
     sampleEn: 'Built on discipline, shaped for warmth.',
     usageZh: '引语、衬线导语与专题小标题',
     usageEn: 'Editorial pull quotes & lead-ins',
@@ -1120,7 +1118,7 @@ export const BRAND_TYPE_SCALE: readonly BrandTypeScaleRow[] = [
     weight: 400,
     tracking: '0em',
     sampleZh:
-      '所有对外官方字标均以纯矢量轮廓交付，严禁使用系统字体拼打冒充；产品组合标统一使用无声标主干。',
+      '所有对外官方字标均以纯矢量轮廓交付，严禁使用系统字体拼打冒充；产品组合标统一使用无声标主干',
     sampleEn:
       'Every official wordmark ships as outlined SVG paths. Product lockups always use plain MiYoo without the tone mark.',
     usageZh: '规范正文、使用说明与界面文案',
@@ -1171,8 +1169,7 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
     labelZh: '母品牌字重微提',
     labelEn: 'Mother brand weight',
     value: 'w560',
-    detailZh:
-      '思源黑体 CN Medium 500 精确插值 30% 至 Bold 700，锐利直角零圆角。',
+    detailZh: '思源黑体 CN Medium 500 精确插值 30% 至 Bold 700，锐利直角零圆角',
     detailEn:
       'Source Han Sans CN Medium 500 interpolated 30% toward Bold 700 with razor-sharp native miter corners.',
   },
@@ -1181,7 +1178,7 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
     labelZh: '建筑轻修身',
     labelEn: 'Horizontal condense',
     value: '0.95×',
-    detailZh: '全系汉字水平微收 5%，匹配 Plus Jakarta Sans 紧凑几何比例。',
+    detailZh: '全系汉字水平微收 5%，匹配 Plus Jakarta Sans 紧凑几何比例',
     detailEn:
       'CJK glyphs condense 5% horizontally to balance geometric Latin letterforms.',
   },
@@ -1190,7 +1187,7 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
     labelZh: '光学紧字距',
     labelEn: 'CJK optical tracking',
     value: '-22u',
-    detailZh: '千分网格下收紧字距 -22u，消除中文方块字天然松散感。',
+    detailZh: '千分网格下收紧字距 -22u，消除中文方块字天然松散感',
     detailEn:
       'Tight -22u tracking on the 1000 UPM grid removes excess square-em slack.',
   },
@@ -1199,7 +1196,7 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
     labelZh: '削平封闭框突脚',
     labelEn: 'Flattened box feet',
     value: 'flush',
-    detailZh: '「由 / 箱 / 目 / 相」封闭框底部多余突脚削平齐底，干净利落。',
+    detailZh: '「由 / 箱 / 目 / 相」封闭框底部多余突脚削平齐底，干净利落',
     detailEn:
       'Twin descending feet on enclosed boxes (由 / 相 / 箱) are removed flush to the horizontal bar.',
   },
@@ -1208,7 +1205,7 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
     labelZh: 'Google 双阶后缀',
     labelEn: 'Dual-tone suffix',
     value: 'Regular 400',
-    detailZh: '产品后缀降阶 Regular 400，留出 0.24em 清晰呼吸间距。',
+    detailZh: '产品后缀降阶 Regular 400，留出 0.24em 清晰呼吸间距',
     detailEn:
       'Product suffixes step down to Regular 400 with a crisp 0.24em breathing gap.',
   },
@@ -1218,7 +1215,7 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
     labelEn: 'Suffix color tokens',
     value: '#5E5368',
     detailZh:
-      '浅色柔灰梅 #5E5368 / 深色 #B8AEBF / 单色纯黑 #000000（纯靠字重落差）。',
+      '浅色柔灰梅 #5E5368 / 深色 #B8AEBF / 单色纯黑 #000000（纯靠字重落差）',
     detailEn:
       'Light suffix #5E5368, dark #B8AEBF, mono #000000 (separated purely by weight contrast).',
   },
@@ -1228,7 +1225,7 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
     labelEn: 'Latin optical kern',
     value: 'oo -24u',
     detailZh:
-      'Plus Jakarta Sans Bold 700，在 GPOS 基础上微调 i-Y -12u / Y-o -30u / o-o -24u。',
+      'Plus Jakarta Sans Bold 700，在 GPOS 基础上微调 i-Y -12u / Y-o -30u / o-o -24u',
     detailEn:
       'Plus Jakarta Sans Bold 700 with extra deltas over GPOS: i-Y -12u, Y-o -30u, o-o -24u.',
   },
@@ -1238,7 +1235,7 @@ export const CJK_CONSTRUCTION_METRICS: readonly CjkMetricItem[] = [
     labelEn: '40° optical parallelogram acute',
     value: '#764FD1',
     detailZh:
-      '仅独立存在（无图形标）的母品牌 MiYoó 以首页光学 oó 为唯一基准（cx + 18.5%W、净空 +6.2%H、高 23.6%H，w:h:dx = 0.088:0.092:0.112，深色 #B091E2 / 单黑 #000000）；凡与图形标同行一律无声标 MiYoo。',
+      '仅独立存在（无图形标）的母品牌 MiYoó 以首页光学 oó 为唯一基准（cx + 18.5%W、净空 +6.2%H、高 23.6%H，w:h:dx = 0.088:0.092:0.112，深色 #B091E2 / 单黑 #000000）；凡与图形标同行一律无声标 MiYoo',
     detailEn:
       'Only standalone MiYoó (without the graphic mark) carries the hero OpticalLensCanvas oó acute (cx + 18.5%W, gap +6.2%H, h 23.6%H, w:h:dx = 0.088:0.092:0.112, #764FD1 / #B091E2). All lockups use plain MiYoo.',
   },

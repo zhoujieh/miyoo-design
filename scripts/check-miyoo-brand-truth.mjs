@@ -353,12 +353,64 @@ export function checkBrandIntegrity({repoRoot = ROOT} = {}) {
   return {ok: violations.length === 0, violations};
 }
 
+/**
+ * Deterministic copy gate: disallow trailing Chinese period `。` at the end
+ * of copy strings, multiline template lines, and JSX text nodes in
+ * `apps/miyoox-home/src/` and core docsite Chinese copy files.
+ */
+export function checkNoTrailingCnPeriod({repoRoot = ROOT} = {}) {
+  const violations = [];
+  const homeSrc = join(repoRoot, 'apps/miyoox-home/src');
+  const targets = [
+    ...(existsSync(homeSrc)
+      ? walkFiles(homeSrc).filter(f => /\.(ts|tsx|js|jsx|mjs)$/.test(f))
+      : []),
+    join(repoRoot, 'apps/docsite/src/lib/siteConfig.ts'),
+    join(repoRoot, 'apps/docsite/src/lib/i18n/chrome.zh-CN.ts'),
+    join(repoRoot, 'apps/docsite/src/lib/i18n/content.zh-CN.ts'),
+  ].filter(f => existsSync(f));
+
+  const trailingRe = /。(\s*(?:\\n|['"`]|<|$))/;
+
+  for (const abs of targets) {
+    const rel = relative(repoRoot, abs);
+    const lines = readFileSync(abs, 'utf8').split(/\r?\n/);
+    for (let i = 0; i < lines.length; i++) {
+      const line = lines[i];
+      if (!line.includes('。')) continue;
+      // Ignore single-line comments
+      const trimmed = line.trim();
+      if (trimmed.startsWith('//') || trimmed.startsWith('*')) continue;
+      // Ignore explicit leading-period fragments like '。使用'
+      let idx = -1;
+      while ((idx = line.indexOf('。', idx + 1)) !== -1) {
+        const prev = line[idx - 1];
+        if (prev === "'" || prev === '"' || prev === '`') continue;
+        const rest = line.slice(idx);
+        if (trailingRe.test(rest)) {
+          violations.push(
+            `TRAILING_CN_PERIOD: ${rel}:${i + 1}: ${trimmed.slice(0, 120)}`,
+          );
+          break;
+        }
+      }
+    }
+  }
+
+  return {ok: violations.length === 0, violations};
+}
+
 function main() {
   const result = checkBrandTruth();
   const integrity = checkBrandIntegrity();
-  const allViolations = [...result.violations, ...integrity.violations];
+  const noPeriod = checkNoTrailingCnPeriod();
+  const allViolations = [
+    ...result.violations,
+    ...integrity.violations,
+    ...noPeriod.violations,
+  ];
 
-  if (!result.ok || !integrity.ok) {
+  if (!result.ok || !integrity.ok || !noPeriod.ok) {
     console.error('❌ MiYoo brand truth check failed:\n');
     for (const v of allViolations) {
       console.error(`  ✗ ${v}`);
@@ -378,6 +430,9 @@ function main() {
   }
   console.log(
     '✓ MiYoo brand integrity: OK (v2.1 endorsement signatures, runtime SVG parity, LOGO_LIBRARY zh/en completeness).',
+  );
+  console.log(
+    '✓ MiYoo copy rule: OK (no trailing Chinese period `。` in miyoox-home/src and core docsite zh-CN files).',
   );
 }
 

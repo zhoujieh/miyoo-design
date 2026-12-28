@@ -76,7 +76,7 @@ const SNIPPETS: SnippetItem[] = [
     title: {'zh-CN': '评审跟进常用回复', en: 'Review follow-up reply'},
     alias: {'zh-CN': 'hf', en: 'rev'},
     preview: {
-      'zh-CN': '已核实改动并补充边界自测，更新提交后请复核。',
+      'zh-CN': '已核实改动并补充边界自测，更新提交后请复核',
       en: 'Verified changes and edge-case checks — ready for another look.',
     },
   },
@@ -421,10 +421,10 @@ export function ToolHubLab() {
                       <p className="toolhub-capture-text">
                         {polished
                           ? isZh
-                            ? '把高频小工具收进一个快捷键入口，告别满屏散落的窗口。'
+                            ? '把高频小工具收进一个快捷键入口，告别满屏散落的窗口'
                             : 'Put everyday tools behind one shortcut — no more scattered windows.'
                           : isZh
-                            ? '将常用的实用工具保留在一个快捷键后面，而不是把窗口分散在桌面上。'
+                            ? '将常用的实用工具保留在一个快捷键后面，而不是把窗口分散在桌面上'
                             : 'Keep frequently used desktop utilities behind a single shortcut instead of scattering windows.'}
                       </p>
                     </FluidContent>

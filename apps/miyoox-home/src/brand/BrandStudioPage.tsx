@@ -274,7 +274,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
 
         <p className={css.heroLead}>
           {isZh
-            ? '米由母品牌视觉识别、字体排版、色彩系统与开放资产库。'
+            ? '米由母品牌视觉识别、字体排版、色彩系统与开放资产库'
             : 'MiYoo master brand identity, typography, color system, and open assets.'}
         </p>
       </header>
@@ -288,7 +288,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </h2>
             <p className={css.sectionLead}>
               {isZh
-                ? '从细微日常生发秩序，让「我」与「你」更顺手地相连。'
+                ? '从细微日常生发秩序，让「我」与「你」更顺手地相连'
                 : 'From quiet craft to shared order — built for me and you.'}
             </p>
           </div>
@@ -301,7 +301,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </span>
             <p className={css.originText}>
               {isZh
-                ? '「米」是日常细微颗粒，「由」是秩序与生发；读音里藏着「我与你」——无论创作者与 AI 协作，还是家人与日常工具，好产品都在两方之间搭一座顺手的桥。'
+                ? '「米」是日常细微颗粒，「由」是秩序与生发；读音里藏着「我与你」——无论创作者与 AI 协作，还是家人与日常工具，好产品都在两方之间搭一座顺手的桥'
                 : 'Sounding like "Me & You", MiYoo brings tiny everyday details into calm order — bridging creators with AI tools, and family routines with quiet software.'}
             </p>
           </article>
@@ -310,7 +310,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             <span className={css.originGlyph}>oo</span>
             <p className={css.originText}>
               {isZh
-                ? '并排相连的两颗圆点，代表独立的「我」与「你」同频流动，不吞并彼此，撑起理性、克制、可延展的视觉识别骨架。'
+                ? '并排相连的两颗圆点，代表独立的「我」与「你」同频流动，不吞并彼此，撑起理性、克制、可延展的视觉识别骨架'
                 : 'Two side-by-side dots in one capsule represent an independent "me" and "you" moving in sync — anchoring a disciplined, extensible mark.'}
             </p>
           </article>
@@ -319,7 +319,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             <span className={css.originGlyph}>40°</span>
             <p className={css.originText}>
               {isZh
-                ? '取自「由（yóu）」的第二声上扬韵律，落在右侧 o 偏上方并向右上扬起，让理性系统留有一点带温度的呼应感。'
+                ? '取自「由（yóu）」的第二声上扬韵律，落在右侧 o 偏上方并向右上扬起，让理性系统留有一点带温度的呼应感'
                 : 'A 40° rising-tone accent anchored upper-right above the trailing "o" in MiYoó — a quiet nod of warmth inside a precise system.'}
             </p>
           </article>
@@ -332,7 +332,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </h3>
             <p className={css.stanceDesc}>
               {isZh
-                ? '并非单一组件库或吉祥物项目，而是覆盖视觉识别、数字产品体验与设计系统的长期载体。'
+                ? '并非单一组件库或吉祥物项目，而是覆盖视觉识别、数字产品体验与设计系统的长期载体'
                 : 'More than a component library or mascot — an ongoing practice spanning identity, UI craft, and systems.'}
             </p>
           </div>
@@ -342,7 +342,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </h3>
             <p className={css.stanceDesc}>
               {isZh
-                ? '图形标与字标承担理性、稳定的正式识别；灰阶微插画与 3D 精灵承担亲和、情绪与状态表达。'
+                ? '图形标与字标承担理性、稳定的正式识别；灰阶微插画与 3D 精灵承担亲和、情绪与状态表达'
                 : 'Marks and wordmarks stay crisp and dependable; UI illustrations and 3D buddies carry warmth and feedback.'}
             </p>
           </div>
@@ -352,7 +352,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </h3>
             <p className={css.stanceDesc}>
               {isZh
-                ? '米由相册与米由设计各自保留独立的产品定位与界面语义色，不因共用米由设计系统而强行同色。'
+                ? '米由相册与米由设计各自保留独立的产品定位与界面语义色，不因共用米由设计系统而强行同色'
                 : 'MiYoo Album and MiYoo Canvas keep their own product identities and semantic palettes while sharing MiYoo Design System.'}
             </p>
           </div>
@@ -558,7 +558,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </h3>
             <p className={css.stanceDesc} style={{maxWidth: '54ch'}}>
               {isZh
-                ? '图形标 94.15% 的墨色质量集中在下方 70% 的胶囊主体。进入 App Icon、圆形头像或 Favicon 时，必须整体上提容器高度的 +7%，以消除右上悬浮声标带来的下坠感。'
+                ? '图形标 94.15% 的墨色质量集中在下方 70% 的胶囊主体。进入 App Icon、圆形头像或 Favicon 时，必须整体上提容器高度的 +7%，以消除右上悬浮声标带来的下坠感'
                 : '94.15% of ink mass sits in the lower 70% capsule body. Inside App Icons, avatars, or favicons, lift the entire mark by +7% of container height instead of bounding-box centering.'}
             </p>
             <div className={css.opticalToggleRow}>
@@ -652,7 +652,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                 </span>
                 <p className={css.doDontText}>
                   {isZh
-                    ? '独立英文文字标（无图形标时）保留 40° 声标 MiYoó；凡与图形标同行或带产品后缀一律用无声标 MiYoo。'
+                    ? '独立英文文字标（无图形标时）保留 40° 声标 MiYoó；凡与图形标同行或带产品后缀一律用无声标 MiYoo'
                     : 'Keep the 40° acute strictly on the standalone MiYoó wordmark (no graphic mark); always use plain MiYoo alongside the mark or product suffixes.'}
                 </p>
               </figcaption>
@@ -671,7 +671,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
                 </span>
                 <p className={css.doDontText}>
                   {isZh
-                    ? '禁止图形标 + MiYoó 双声标重复，也严禁把声标错标在字母 i 上。'
+                    ? '禁止图形标 + MiYoó 双声标重复，也严禁把声标错标在字母 i 上'
                     : 'Never pair the graphic mark with MiYoó (double-accent clash), and never place the acute accent over the letter "i".'}
                 </p>
               </figcaption>
@@ -1107,7 +1107,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </h3>
             <p className={css.stanceDesc}>
               {isZh
-                ? '中文界面使用纯中文标识（如「米由设计」或「米由」），英文界面使用纯英文标识（如「MiYoó」），严禁混锁或把声标错标在 i 上。'
+                ? '中文界面使用纯中文标识（如「米由设计」或「米由」），英文界面使用纯英文标识（如「MiYoó」），严禁混锁或把声标错标在 i 上'
                 : 'Use ZH and EN lockups separately by locale; never stack both together or accent the letter "i".'}
             </p>
           </div>
@@ -1117,7 +1117,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </h3>
             <p className={css.stanceDesc}>
               {isZh
-                ? '图形略圆润、字标利落专业、3D 精灵饱满亲和，三者不机械套用同一圆角。'
+                ? '图形略圆润、字标利落专业、3D 精灵饱满亲和，三者不机械套用同一圆角'
                 : 'Slightly rounded mark, crisp editorial wordmarks, fuller 3D buddy — no forced uniform radius.'}
             </p>
           </div>
@@ -1127,7 +1127,7 @@ export function BrandStudioPage({isDark}: BrandStudioPageProps) {
             </h3>
             <p className={css.stanceDesc}>
               {isZh
-                ? '用纸面色阶、细线与留白建立秩序，克制使用单一品牌紫强调当前焦点。'
+                ? '用纸面色阶、细线与留白建立秩序，克制使用单一品牌紫强调当前焦点'
                 : 'Build hierarchy through tonal paper steps, hairlines, and whitespace with one restrained Iris accent.'}
             </p>
           </div>

@@ -174,7 +174,7 @@ export function SupergraphicFooter() {
           transition={REVEAL_TRANSITION}>
           <p className="closing-statement">
             {isZh
-              ? '克制、清晰、可验证。所有产品、开源代码与设计规范均可在以下入口直接查阅。'
+              ? '克制、清晰、可验证。所有产品、开源代码与设计规范均可在以下入口直接查阅'
               : 'Restrained, legible, verifiable. Explore every product, open-source repo, and design standard below.'}
           </p>
 
