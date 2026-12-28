@@ -23,6 +23,16 @@ export interface OverlayPortalProps extends Omit<
   mode?: MiYooProviderProps['mode'];
   /** Optional reduced-motion override. Inherits nearest provider setting, else `'user'`. */
   reducedMotion?: MiYooProviderProps['reducedMotion'];
+  /** Optional locale override. Inherits nearest provider locale, else `'zh-CN'`. */
+  locale?: MiYooProviderProps['locale'];
+  /** Optional message catalogs override. Inherits nearest provider messages. */
+  messages?: MiYooProviderProps['messages'];
+  /** Optional per-locale message overrides. Inherits nearest provider overrides. */
+  overrides?: MiYooProviderProps['overrides'];
+  /** Optional text direction override. Inherits nearest provider dir. */
+  dir?: MiYooProviderProps['dir'];
+  /** Optional calendar override. Inherits nearest provider calendar. */
+  calendar?: MiYooProviderProps['calendar'];
 }
 
 function readDocumentThemeMode(): 'light' | 'dark' | undefined {
@@ -45,6 +55,11 @@ export function OverlayPortal({
   theme,
   mode,
   reducedMotion,
+  locale,
+  messages,
+  overrides,
+  dir,
+  calendar,
 }: OverlayPortalProps) {
   const ctx = useMiYooTheme();
   const explicitMode =
@@ -78,13 +93,23 @@ export function OverlayPortal({
   const resolvedTheme = theme ?? ctx?.theme ?? miyooTheme;
   const resolvedMode = explicitMode ?? docMode ?? ctx?.mode ?? 'system';
   const resolvedReducedMotion = reducedMotion ?? ctx?.reducedMotion ?? 'user';
+  const resolvedLocale = locale ?? ctx?.locale;
+  const resolvedMessages = messages ?? ctx?.messages;
+  const resolvedOverrides = overrides ?? ctx?.overrides;
+  const resolvedDir = dir ?? ctx?.dir;
+  const resolvedCalendar = calendar ?? ctx?.calendar;
 
   return (
     <FloatingPortal container={container} disabled={disabled}>
       <MiYooProvider
         theme={resolvedTheme}
         mode={resolvedMode}
-        reducedMotion={resolvedReducedMotion}>
+        reducedMotion={resolvedReducedMotion}
+        locale={resolvedLocale}
+        messages={resolvedMessages}
+        overrides={resolvedOverrides}
+        dir={resolvedDir}
+        calendar={resolvedCalendar}>
         {children}
       </MiYooProvider>
     </FloatingPortal>

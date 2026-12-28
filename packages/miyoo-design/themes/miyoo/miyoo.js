@@ -452,6 +452,26 @@ export const miyooTheme = {
       "variant:gray": {
         "backgroundColor": "var(--color-background-gray)",
         "color": "var(--color-text-gray)"
+      },
+      "variant:soft": {
+        "backgroundColor": "var(--color-neutral)",
+        "color": "var(--color-text-primary)"
+      },
+      "variant:soft-info": {
+        "backgroundColor": "var(--color-info-muted)",
+        "color": "var(--color-on-info-muted)"
+      },
+      "variant:soft-success": {
+        "backgroundColor": "var(--color-success-muted)",
+        "color": "var(--color-on-success-muted)"
+      },
+      "variant:soft-warning": {
+        "backgroundColor": "var(--color-warning-muted)",
+        "color": "var(--color-on-warning-muted)"
+      },
+      "variant:soft-error": {
+        "backgroundColor": "var(--color-error-muted)",
+        "color": "var(--color-on-error-muted)"
       }
     },
     "segmented-control": {
