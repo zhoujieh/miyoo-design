@@ -70,13 +70,13 @@ function HomeView({isDark}: {isDark: boolean}) {
           aria-hidden="true">
           <LightRays
             raysOrigin="top-center"
-            raysColor={isDark ? '#E4E4EB' : '#585666'}
+            raysColor={isDark ? '#E6E6EA' : '#66666A'}
             lightMode={!isDark}
-            intensity={isDark ? 0.56 : 0.92}
-            opacity={isDark ? 0.82 : 0.62}
-            glow={isDark ? 0.45 : 0.65}
-            haze={isDark ? 0.22 : 0.24}
-            atmosphere={isDark ? 0.16 : 0.18}
+            intensity={isDark ? 0.56 : 0.82}
+            opacity={isDark ? 0.82 : 0.46}
+            glow={isDark ? 0.45 : 0.58}
+            haze={isDark ? 0.22 : 0.2}
+            atmosphere={isDark ? 0.16 : 0.14}
             saturation={0}
             noiseAmount={isDark ? 0.05 : 0.04}
             raysSpeed={0.72}

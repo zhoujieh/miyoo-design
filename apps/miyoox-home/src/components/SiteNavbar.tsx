@@ -281,8 +281,8 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
   const langLabel = isZh ? 'Switch to English' : '切换为中文';
   const themeLabel = isZh
     ? isDark
-      ? '切换为浅色宣纸主题'
-      : '切换为深色暗梅主题'
+      ? '切换为浅色主题'
+      : '切换为深色主题'
     : isDark
       ? 'Switch to light theme'
       : 'Switch to dark theme';
@@ -296,7 +296,8 @@ export function SiteNavbar({isDark, onToggleTheme}: SiteNavbarProps) {
       data-frosted={frosted}
       data-hidden={!visible}
       data-over-dark={overDark}
-      data-brand-route={isBrandRoute}>
+      data-brand-route={isBrandRoute}
+      data-launcher-open={launcherOpen}>
       <motion.div
         className={`site-header-bar${isBrandRoute ? ' site-header-bar-brand' : ''}`}
         initial={false}

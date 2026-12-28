@@ -156,41 +156,29 @@ function TileGlyph({kind}: {kind: LauncherTileItem['glyph']}) {
           fill="none"
           aria-hidden="true">
           <rect
-            x="2.2"
-            y="3"
-            width="15.6"
-            height="14"
+            x="2.4"
+            y="3.2"
+            width="15.2"
+            height="13.6"
             rx="2.4"
             stroke="currentColor"
             strokeWidth="1.5"
           />
           <rect
             x="5.2"
-            y="6"
-            width="4.6"
-            height="8"
-            rx="1"
+            y="6.1"
+            width="5"
+            height="7.8"
+            rx="1.1"
             fill="currentColor"
-            fillOpacity="0.16"
+            fillOpacity="0.14"
             stroke="currentColor"
-            strokeWidth="1.2"
+            strokeWidth="1.35"
           />
-          <rect
-            x="11.6"
-            y="6"
-            width="3.4"
-            height="4"
-            rx="0.9"
+          <path
+            d="M12.3 7.8h2.5M12.3 10.6h2.5M12.3 13.1h1.7"
             stroke="currentColor"
-            strokeWidth="1.2"
-          />
-          <line
-            x1="11.6"
-            y1="12.6"
-            x2="15"
-            y2="12.6"
-            stroke="currentColor"
-            strokeWidth="1.3"
+            strokeWidth="1.4"
             strokeLinecap="round"
           />
         </svg>
@@ -204,25 +192,25 @@ function TileGlyph({kind}: {kind: LauncherTileItem['glyph']}) {
           fill="none"
           aria-hidden="true">
           <rect
-            x="2.4"
-            y="4.2"
-            width="12"
-            height="12"
-            rx="2.2"
+            x="2.5"
+            y="3.8"
+            width="12.2"
+            height="12.2"
+            rx="2.3"
             stroke="currentColor"
             strokeWidth="1.5"
           />
           <path
-            d="M14.4 6.5h1.6a1.8 1.8 0 0 1 1.8 1.8v6.2a2.2 2.2 0 0 1-2.2 2.2H7.2"
+            d="M14.7 6.3h1.3a1.8 1.8 0 0 1 1.8 1.8v6.2a2.2 2.2 0 0 1-2.2 2.2H7.4"
             stroke="currentColor"
-            strokeWidth="1.35"
+            strokeWidth="1.4"
             strokeLinecap="round"
           />
-          <circle cx="6.6" cy="8.2" r="1.35" fill="currentColor" />
+          <circle cx="6.7" cy="7.9" r="1.3" fill="currentColor" />
           <path
-            d="M3.6 14 7.3 10.7l2.5 2 2-1.6 1.9 2.9"
+            d="M3.7 13.7 7.4 10.4l2.4 2 2-1.6 1.9 2.9"
             stroke="currentColor"
-            strokeWidth="1.3"
+            strokeWidth="1.4"
             strokeLinecap="round"
             strokeLinejoin="round"
           />
@@ -263,7 +251,7 @@ function TileGlyph({kind}: {kind: LauncherTileItem['glyph']}) {
             y="3.2"
             width="15.2"
             height="13.6"
-            rx="2.6"
+            rx="2.5"
             stroke="currentColor"
             strokeWidth="1.5"
           />
@@ -291,23 +279,22 @@ function TileGlyph({kind}: {kind: LauncherTileItem['glyph']}) {
           fill="none"
           aria-hidden="true">
           <circle
-            cx="6.4"
-            cy="11.6"
-            r="3.2"
+            cx="6.1"
+            cy="12.1"
+            r="3.45"
             stroke="currentColor"
-            strokeWidth="1.65"
+            strokeWidth="1.5"
           />
           <circle
-            cx="13.6"
-            cy="11.6"
-            r="3.2"
+            cx="13.9"
+            cy="12.1"
+            r="3.45"
             stroke="currentColor"
-            strokeWidth="1.65"
+            strokeWidth="1.5"
           />
           <path
-            d="M14.2 6.8h-2l2.3-2.6h2L14.2 6.8Z"
+            d="M13.65 7.25H11.55L14.15 4.45H16.25L13.65 7.25Z"
             fill="currentColor"
-            fillOpacity="0.9"
           />
         </svg>
       );
@@ -397,6 +384,7 @@ export function ProductLauncher({
   const triggerRef = useRef<HTMLButtonElement>(null);
   const panelRef = useRef<HTMLDivElement>(null);
   const pendingFocusRef = useRef<'first' | 'last' | null>(null);
+  const lastGridColRef = useRef<number>(1);
   const panelId = useId();
 
   const getNavItems = useCallback((): HTMLElement[] => {
@@ -420,6 +408,7 @@ export function ProductLauncher({
 
   const closePanel = useCallback((restoreFocus = false) => {
     pendingFocusRef.current = null;
+    lastGridColRef.current = 1;
     setOpen(false);
     setActiveId(null);
     if (restoreFocus) {
@@ -520,8 +509,10 @@ export function ProductLauncher({
     let nextIndex: number | null = null;
 
     if (event.key === 'Home') {
+      lastGridColRef.current = 0;
       nextIndex = 0;
     } else if (event.key === 'End') {
+      lastGridColRef.current = 1;
       nextIndex = footerIndex;
     } else if (currentIndex === -1) {
       if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
@@ -531,7 +522,10 @@ export function ProductLauncher({
       }
     } else if (currentIndex === footerIndex) {
       if (event.key === 'ArrowUp') {
-        nextIndex = Math.min(GRID_COUNT - 2, GRID_COUNT - 1);
+        nextIndex = Math.min(
+          GRID_COLS + lastGridColRef.current,
+          GRID_COUNT - 1,
+        );
       } else if (event.key === 'ArrowDown' || event.key === 'ArrowRight') {
         nextIndex = 0;
       } else if (event.key === 'ArrowLeft') {
@@ -545,12 +539,19 @@ export function ProductLauncher({
       } else if (event.key === 'ArrowLeft') {
         nextIndex = row * GRID_COLS + ((col - 1 + GRID_COLS) % GRID_COLS);
       } else if (event.key === 'ArrowDown') {
-        nextIndex =
-          row === 0
-            ? Math.min(currentIndex + GRID_COLS, GRID_COUNT - 1)
-            : footerIndex;
+        if (row === 0) {
+          nextIndex = Math.min(currentIndex + GRID_COLS, GRID_COUNT - 1);
+        } else {
+          lastGridColRef.current = col;
+          nextIndex = footerIndex;
+        }
       } else if (event.key === 'ArrowUp') {
-        nextIndex = row === 1 ? currentIndex - GRID_COLS : footerIndex;
+        if (row === 1) {
+          nextIndex = currentIndex - GRID_COLS;
+        } else {
+          lastGridColRef.current = col;
+          nextIndex = footerIndex;
+        }
       }
     }
 

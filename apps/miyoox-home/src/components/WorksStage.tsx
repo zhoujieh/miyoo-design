@@ -382,7 +382,7 @@ function DesktopWorksStage() {
       <div ref={stickyViewportRef} className="works-sticky-viewport">
         <div className="works-veil-layer" aria-hidden="true">
           <DarkVeil
-            color="#3B3A48"
+            color="#3E3E44"
             opacity={0.24}
             brightness={0.55}
             glow={0.14}

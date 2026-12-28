@@ -27,10 +27,10 @@
   );
   --miyoo-iris-primary: light-dark(#764fd1, #b091e2);
   --miyoo-iris-text: light-dark(#522e9e, #dfd3f7);
-  --miyoo-do-fg: light-dark(#246b45, #7acfa0);
+  --miyoo-do-fg: light-dark(#141318, #f5f5f7);
   --miyoo-do-bg: light-dark(
-    rgba(36, 107, 69, 0.09),
-    rgba(122, 207, 160, 0.14)
+    rgba(20, 19, 24, 0.08),
+    rgba(245, 245, 247, 0.12)
   );
   --miyoo-dont-fg: light-dark(#a12e3b, #f0939c);
   --miyoo-dont-bg: light-dark(
