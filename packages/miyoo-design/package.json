@@ -1,6 +1,6 @@
 {
   "name": "@zhoujieh/miyoo-design",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "displayName": "MiYoo Design",
   "private": false,
   "description": "MiYoo Design integration for Astryx, providing the MiYoo Album brand theme (miyoo) and the compact MiYoo Canvas workbench theme (canvas).",
