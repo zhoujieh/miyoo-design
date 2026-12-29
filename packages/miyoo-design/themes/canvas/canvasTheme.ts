@@ -46,6 +46,14 @@ export const canvasTheme = defineTheme({
     '--color-success': ['#388360', '#4FB285'],
     '--color-warning': ['#B7791F', '#D9A441'],
     '--color-info': ['#009BFF', '#3DB0FF'],
+    '--color-info-muted': ['rgb(0 155 255 / 12%)', 'rgb(61 176 255 / 16%)'],
+    '--color-on-info-muted': ['#0066B8', '#7AC9FF'],
+    '--color-success-muted': ['rgb(56 131 96 / 12%)', 'rgb(79 178 133 / 16%)'],
+    '--color-on-success-muted': ['#246447', '#7DD3AC'],
+    '--color-warning-muted': ['rgb(183 121 31 / 12%)', 'rgb(217 164 65 / 16%)'],
+    '--color-on-warning-muted': ['#8A5A10', '#E9BE6A'],
+    '--color-error-muted': ['rgb(242 72 34 / 12%)', 'rgb(255 112 80 / 16%)'],
+    '--color-on-error-muted': ['#B52B10', '#FF947B'],
 
     // Semantic radii
     '--radius-inner': '4px',
@@ -57,6 +65,28 @@ export const canvasTheme = defineTheme({
   components: {
     // Semantic radius tokens own the shape so Core retains connected edges and
     // conditional corner rules.
+    badge: {
+      'variant:soft': {
+        backgroundColor: 'var(--color-neutral)',
+        color: 'var(--color-text-secondary)',
+      },
+      'variant:soft-info': {
+        backgroundColor: 'var(--color-info-muted)',
+        color: 'var(--color-on-info-muted)',
+      },
+      'variant:soft-success': {
+        backgroundColor: 'var(--color-success-muted)',
+        color: 'var(--color-on-success-muted)',
+      },
+      'variant:soft-warning': {
+        backgroundColor: 'var(--color-warning-muted)',
+        color: 'var(--color-on-warning-muted)',
+      },
+      'variant:soft-error': {
+        backgroundColor: 'var(--color-error-muted)',
+        color: 'var(--color-on-error-muted)',
+      },
+    },
     card: {
       base: {
         padding: 'var(--spacing-2)',

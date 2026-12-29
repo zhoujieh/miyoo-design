@@ -118,6 +118,7 @@
     "miyoo:site:build": "DOCSITE_TARGET=canary pnpm --filter @astryxdesign/docsite build",
     "miyoo:home": "pnpm --filter @miyoo/miyoox-home dev",
     "miyoo:home:build": "pnpm --filter @astryxdesign/core build && pnpm --filter @zhoujieh/miyoo-design build && pnpm --filter @miyoo/miyoox-home build",
+    "miyoo:home:verify": "node scripts/verify-miyoox-home.mjs",
     "deploy:home": "bash deploy/push-from-mac.sh --only home miyoo-cloud",
     "deploy:design": "bash deploy/push-from-mac.sh --only design miyoo-cloud",
     "deploy:all": "bash deploy/push-from-mac.sh --only all miyoo-cloud"

@@ -86,3 +86,24 @@ export type {
   ViewMorphProps,
   ViewMorphResult,
 } from './motion/index.js';
+export {
+  AnimatedIcon,
+  CopyCheckIcon,
+  ExternalArrowIcon,
+  LanguageSwitchIcon,
+  MenuMorphIcon,
+  PlayPauseIcon,
+  StatusDotIcon,
+  TerminalIcon,
+  ThemeMorphIcon,
+} from './icons/index.js';
+export type {
+  AnimatedIconPreset,
+  AnimatedIconProps,
+  BaseIconProps,
+  CopyCheckIconProps,
+  MenuMorphIconProps,
+  PlayPauseIconProps,
+  StatusDotIconProps,
+  ThemeMorphIconProps,
+} from './icons/index.js';

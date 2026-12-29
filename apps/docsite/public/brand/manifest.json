@@ -180,14 +180,14 @@
         "miyoo-memo",
         "presentation"
       ],
-      "titleZh": "米由妙记中文横排",
-      "titleEn": "MiYoo Memo Chinese Horizontal",
+      "titleZh": "米由妙记中文横排（独立子品牌）",
+      "titleEn": "MiYoo Memo Chinese Horizontal (Sub-brand)",
       "minHeightPx": 24,
-      "aspectRatio": "908.706 / 226.387",
+      "aspectRatio": "873 / 226.387",
       "files": {
-        "plum": "/brand/kit/logos/lockup-zh-memo-plum.svg",
-        "reverse": "/brand/kit/logos/lockup-zh-memo-reverse.svg",
-        "mono": "/brand/kit/logos/lockup-zh-memo-mono-black.svg"
+        "plum": "/brand/kit/logos/subbrands/memo/lockup-zh.svg",
+        "reverse": "/brand/kit/logos/subbrands/memo/lockup-zh-reverse.svg",
+        "mono": "/brand/kit/logos/subbrands/memo/mark-mono-black.svg"
       }
     },
     {
@@ -279,14 +279,14 @@
         "miyoo-memo",
         "presentation"
       ],
-      "titleZh": "米由妙记英文横排（MiYoo Memo）",
-      "titleEn": "MiYoo Memo Horizontal Lockup",
+      "titleZh": "米由妙记英文横排（独立子品牌）",
+      "titleEn": "MiYoo Memo Horizontal Lockup (Sub-brand)",
       "minHeightPx": 22,
-      "aspectRatio": "1428.489 / 226.387",
+      "aspectRatio": "1382 / 226.387",
       "files": {
-        "plum": "/brand/kit/logos/lockup-en-memo-plum.svg",
-        "reverse": "/brand/kit/logos/lockup-en-memo-reverse.svg",
-        "mono": "/brand/kit/logos/lockup-en-memo-mono-black.svg"
+        "plum": "/brand/kit/logos/subbrands/memo/lockup-en.svg",
+        "reverse": "/brand/kit/logos/subbrands/memo/lockup-en-reverse.svg",
+        "mono": "/brand/kit/logos/subbrands/memo/mark-mono-black.svg"
       }
     },
     {
@@ -1021,6 +1021,56 @@
         "mono": "/brand/kit/logos/wordmark-en-toolhub-mono-black.svg"
       },
       "aspectRatio": "3984.000 / 801.000"
+    },
+    {
+      "id": "memo-mark",
+      "category": "subbrand-mark",
+      "locale": "neutral",
+      "scenes": [
+        "miyoo-memo",
+        "launcher",
+        "subbrand"
+      ],
+      "titleZh": "米由妙记独立图形标（v2.0）",
+      "titleEn": "MiYoo Memo Graphic Mark (v2.0)",
+      "minHeightPx": 16,
+      "aspectRatio": "227 / 223",
+      "files": {
+        "terracotta": "/brand/kit/logos/subbrands/memo/mark-terracotta.svg",
+        "plum": "/brand/kit/logos/subbrands/memo/mark-plum.svg",
+        "reverse": "/brand/kit/logos/subbrands/memo/mark-reverse.svg",
+        "mono": "/brand/kit/logos/subbrands/memo/mark-mono-black.svg"
+      }
+    },
+    {
+      "id": "memo-app-icon",
+      "category": "subbrand-container",
+      "locale": "neutral",
+      "scenes": [
+        "miyoo-memo",
+        "app-icon"
+      ],
+      "titleZh": "米由妙记容器图标（v2.0）",
+      "titleEn": "MiYoo Memo App Icon (v2.0)",
+      "files": {
+        "svg": "/brand/kit/logos/subbrands/memo/app-icon.svg",
+        "png512": "/brand/kit/logos/subbrands/memo/app-icon-512.png"
+      }
+    },
+    {
+      "id": "memo-avatar",
+      "category": "subbrand-container",
+      "locale": "neutral",
+      "scenes": [
+        "miyoo-memo",
+        "avatar"
+      ],
+      "titleZh": "米由妙记圆形头像（v2.0）",
+      "titleEn": "MiYoo Memo Circular Avatar (v2.0)",
+      "files": {
+        "svg": "/brand/kit/logos/subbrands/memo/avatar-circle.svg",
+        "png512": "/brand/kit/logos/subbrands/memo/avatar-circle-512.png"
+      }
     }
   ]
 }

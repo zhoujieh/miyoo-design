@@ -56,7 +56,82 @@
     "wordmark-zh-full-plum.svg": {
       "path": "brand/logos/wordmarks/wordmark-zh-full-plum.svg",
       "sha256": "223e3dbe2828891536b7e8a669861e6013d2bc5be342607573d88c95a65753c7"
+    },
+    "lockup-en-canvas-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-en-canvas-plum.svg",
+      "sha256": "eb825e71f5b7ce1894c5227b2f8d0d3c6fecaa94e53b7cf7e76cd78c46d60418"
+    },
+    "lockup-en-canvas-reverse.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-en-canvas-reverse.svg",
+      "sha256": "4525de5f3fdce343105a27b2eef90ff849cc337a9b1b24b448dcc1bf7a2c38cf"
+    },
+    "lockup-en-album-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-en-album-plum.svg",
+      "sha256": "727794247bc044e2bd3db34ee5f32718188db6f913f68af168f03168c2d53724"
+    },
+    "lockup-zh-album-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-zh-album-plum.svg",
+      "sha256": "21c06c0221dd4aa8f922e24c34b51bf6935b8f240e62ee91d5f70e5b15d78d0b"
+    },
+    "lockup-en-memo-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-en-memo-plum.svg",
+      "sha256": "b305e1239139382ad0859119c669d4f4ad86e70a96cea7cae06d1023a664ac76"
+    },
+    "lockup-zh-memo-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-zh-memo-plum.svg",
+      "sha256": "2b7df09982106f334dc04d9279531ee81e8561fd6429d1810468b45c70d524fa"
+    },
+    "lockup-en-toolhub-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-en-toolhub-plum.svg",
+      "sha256": "69dec0a0b07ca2029e1e8187190aa0849b059caacadbcfc904e3a81991c41952"
+    },
+    "lockup-zh-toolhub-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-zh-toolhub-plum.svg",
+      "sha256": "5805421b1b42b649bb6855fac76b644af9012e0035910ec71609afe10b521775"
+    },
+    "lockup-en-system-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-en-system-plum.svg",
+      "sha256": "39a5e319cc0c5d5297e1c8112e22bc984d138b43fa030aff77c2e9ef247a4ce1"
+    },
+    "lockup-zh-system-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-zh-system-plum.svg",
+      "sha256": "884498d6785283e38fcdee0c93b8bf46faec9a8578c2a4c34c8fde06bdaf1fc0"
+    },
+    "lockup-zh-compact-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-zh-compact-plum.svg",
+      "sha256": "215fe11ab09a02351d91246ede722505249ab9e973d2b3e3f2816086956d067f"
+    },
+    "lockup-zh-compact-reverse.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-zh-compact-reverse.svg",
+      "sha256": "032b1d76844ac457ae60a035cf3aaafa1364e1fe7f4818b700c1eab3f6b063d8"
+    },
+    "lockup-en-horizontal-plum.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-en-horizontal-plum.svg",
+      "sha256": "3b9d1c3e721816462f6d5fa34463c0cf926781102307ee9ff80bfb99f6f90f64"
+    },
+    "lockup-en-horizontal-reverse.svg": {
+      "path": "brand/logos/lockups-horizontal/lockup-en-horizontal-reverse.svg",
+      "sha256": "98ab3f8187004cc0b3395ede6f2dc0bdd0bbf5235dab7969b169fdb02d6380d7"
     }
+  },
+  "brandColors": {
+    "irisPrimary": "#764FD1",
+    "irisDark": "#B091E2",
+    "irisDeep": "#522E9E",
+    "neutralBaseRatio": "96%+",
+    "accentMaxRatio": "2%",
+    "allowedIrisHexes": [
+      "#F7F4FD",
+      "#F1ECFC",
+      "#DFD3F7",
+      "#B091E2",
+      "#926EDA",
+      "#764FD1",
+      "#623BB7",
+      "#522E9E",
+      "#3E2178",
+      "#2A1552"
+    ]
   },
   "defaultThemes": {
     "miyoo-design-pkg-miyoo": "miyooTheme",

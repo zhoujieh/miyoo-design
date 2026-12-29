@@ -706,6 +706,14 @@ body {
   border-color: var(--launcher-icon-hover-border);
 }
 
+.launcher-memo-glyph {
+  color: #b95b20;
+}
+
+.launcher-panel[data-surface-dark='true'] .launcher-memo-glyph {
+  color: #d97a42;
+}
+
 .launcher-tile-name {
   font-size: 12px;
   font-weight: 500;
@@ -3044,6 +3052,18 @@ button,
   color: rgba(245, 245, 247, 0.72);
 }
 
+.memo-wx-identity {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.memo-wx-lockup {
+  display: block;
+  height: 18px;
+  width: auto;
+}
+
 .memo-wx-status {
   display: inline-flex;
   align-items: center;
@@ -3057,7 +3077,7 @@ button,
   width: 6px;
   height: 6px;
   border-radius: 999px;
-  background-color: #a3a2ac;
+  background-color: #d97a42;
   flex: none;
 }
 
@@ -3127,8 +3147,19 @@ button,
 }
 
 .memo-receipt-meta {
+  display: flex;
+  align-items: center;
+  gap: 10px;
   min-width: 0;
   flex: 1 1 auto;
+}
+
+.memo-agent-avatar {
+  width: 24px;
+  height: 24px;
+  border-radius: 999px;
+  flex: none;
+  display: block;
 }
 
 .memo-receipt-tags {
@@ -3207,7 +3238,7 @@ button,
 .memo-bar-fill {
   height: 100%;
   border-radius: 999px;
-  background-color: #b091e2;
+  background-color: #d97a42;
 }
 
 .memo-shared-footer {

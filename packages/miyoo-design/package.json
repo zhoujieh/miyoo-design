@@ -1,6 +1,6 @@
 {
   "name": "@zhoujieh/miyoo-design",
-  "version": "0.3.2",
+  "version": "0.4.0",
   "displayName": "MiYoo Design",
   "private": false,
   "description": "MiYoo Design integration for Astryx, providing the MiYoo Album brand theme (miyoo) and the compact MiYoo Canvas workbench theme (canvas).",
@@ -16,9 +16,14 @@
   ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
+  "bin": {
+    "miyoo-brand-check": "./bin/check-brand-truth.mjs"
+  },
   "files": [
     "astryx.integration.mjs",
     "design-truth.json",
+    "bin",
+    "site",
     "themes",
     "src",
     "docs",
@@ -45,6 +50,22 @@
     "./motion": {
       "types": "./dist/motion/index.d.ts",
       "import": "./dist/motion/index.js"
+    },
+    "./icons": {
+      "types": "./dist/icons/index.d.ts",
+      "import": "./dist/icons/index.js"
+    },
+    "./site": {
+      "types": "./dist/site/index.d.ts",
+      "import": "./dist/site/index.js"
+    },
+    "./site.css": {
+      "types": "./site/site.css.d.ts",
+      "default": "./site/site.css"
+    },
+    "./brand-check": {
+      "types": "./bin/check-brand-truth.d.ts",
+      "import": "./bin/check-brand-truth.mjs"
     },
     "./themes/miyoo": {
       "types": "./themes/miyoo/miyoo.d.ts",

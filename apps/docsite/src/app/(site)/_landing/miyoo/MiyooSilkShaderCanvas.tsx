@@ -6,10 +6,11 @@
  * 100% Original WebGL1 Domain-Warped Fluid Silk & Prismatic Sheen Canvas.
  *
  * - Multi-octave diagonal silk folds with finite-difference 3D surface normals,
- *   specular satin sheen, iridescent prismatic rim light, and anti-banding dither
- * - Light mode: airy warm pearl paper (#FAF7F2 -> #F4EFE8) with soft lavender
- *   iris, ice-blue mist, and champagne folds on the center-right
- * - Dark mode: deep obsidian plum velvet (#100D16) with luminous iris & silver ridges
+ *   specular satin sheen, subtle cool silver rim light, and anti-banding dither
+ * - Light mode: pure white (#FFFFFF) canvas with crisp cool silver-gray silk
+ *   folds (#F4F4F8 / #ECECF2) and a barely-perceptible cool rim whisper
+ * - Dark mode: pure deep charcoal (#0B0B0F) with matte slate silk folds
+ *   (#14141B / #1D1D26) and crisp silver-gray specular ridges
  * - Performance: IntersectionObserver pauses rAF outside viewport; internal buffer
  *   capped at 1280x720 (DPR <= 1.25); reduced-motion renders 1 static frame
  * - Zero third-party dependencies; graceful CSS silk fallback when WebGL is absent
@@ -120,54 +121,48 @@ void main() {
 
   vec3 col;
   if (u_dark < 0.5) {
-    // Light Mode: Sculpted Pearl Ivory & Lilac-Ice Silk (crisp top-left paper, luminous 3D folds)
-    vec3 ivoryPaper = vec3(0.980, 0.969, 0.949);     // #FAF7F2 clean top-left text ground
-    vec3 pearlCrest = vec3(0.992, 0.984, 0.973);     // #FDFBF8 luminous silk ridge
-    vec3 lilacValley = vec3(0.827, 0.784, 0.925);    // #D3C8EC sculpted lilac trough
-    vec3 iceBlueViolet = vec3(0.863, 0.890, 0.980);  // #DCE3FA airy ice-blue fold
-    vec3 irisFresnel = vec3(0.482, 0.361, 0.965);    // #7B5CF6 subtle MiYoo iris rim
-    vec3 oliveMorning = vec3(0.863, 0.890, 0.808);   // #DCE3CE warm olive whisper
+    // Light Mode: Pure White Base & Crisp Cool Silver-Gray 3D Silk (zero yellow, zero purple wash)
+    vec3 pureWhite = vec3(1.000, 1.000, 1.000);       // #FFFFFF clean white ground
+    vec3 whiteCrest = vec3(0.996, 0.996, 0.999);      // luminous white silk ridge
+    vec3 silverValley = vec3(0.914, 0.914, 0.937);    // #E9E9EF sculpted cool silver trough
+    vec3 coolMistFold = vec3(0.953, 0.953, 0.969);    // #F3F3F7 airy silver-gray fold
+    vec3 subtleRim = vec3(0.840, 0.832, 0.892);       // barely-perceptible cool silver-violet edge
 
-    // Enhanced normal relief in light mode for unmistakable 3D silk pleat depth
-    vec3 lightNormal = normalize(vec3((h0 - hx) / eps * 0.52, (h0 - hy) / eps * 0.52, 1.0));
+    // Crisp normal relief for sculptural 3D silk pleats on a pure white stage
+    vec3 lightNormal = normalize(vec3((h0 - hx) / eps * 0.54, (h0 - hy) / eps * 0.54, 1.0));
     float lDiff1 = max(dot(lightNormal, lightDir1), 0.0);
     float lDiff2 = max(dot(lightNormal, lightDir2), 0.0);
-    float lSpec = pow(max(dot(lightNormal, half1), 0.0), 14.0);
-    float lFresnel = pow(1.0 - max(dot(lightNormal, viewDir), 0.0), 2.1);
+    float lSpec = pow(max(dot(lightNormal, half1), 0.0), 16.0);
+    float lFresnel = pow(1.0 - max(dot(lightNormal, viewDir), 0.0), 2.6);
 
-    float foldTone = smoothstep(-0.55, 0.65, h0);
-    vec3 silkBody = mix(lilacValley, iceBlueViolet, foldTone);
-    silkBody = mix(silkBody, pearlCrest, smoothstep(0.28, 0.92, lDiff1) * 0.74);
-    if (u_theme < 0.5) {
-      silkBody = mix(silkBody, oliveMorning, smoothstep(0.32, 0.92, lDiff2) * 0.32);
-    }
+    float foldTone = smoothstep(-0.58, 0.68, h0);
+    vec3 silkBody = mix(silverValley, coolMistFold, foldTone);
+    silkBody = mix(silkBody, whiteCrest, smoothstep(0.26, 0.92, lDiff1) * 0.78);
+    silkBody = mix(silkBody, coolMistFold, smoothstep(0.35, 0.95, lDiff2) * 0.25);
 
-    // Controlled luminous crest specular + subtle MiYoo Iris fresnel edge
-    silkBody = mix(silkBody, pearlCrest, lSpec * 0.42);
-    silkBody = mix(silkBody, irisFresnel, lFresnel * 0.24);
+    // Crisp satin crest specular + whisper-thin cool rim refraction
+    silkBody = mix(silkBody, pureWhite, lSpec * 0.55);
+    silkBody = mix(silkBody, subtleRim, lFresnel * 0.12);
 
-    // Keep top-left headline zone bright & clean; sweep rich silk across center-right & lower stage
-    float topLeftClear = smoothstep(0.18, 0.78, uv.x * 0.78 + (1.0 - uv.y) * 0.46);
-    col = mix(ivoryPaper, silkBody, topLeftClear * 0.88);
-    col = min(col, vec3(0.988, 0.980, 0.969));
+    // Keep top-left headline zone pure white; reveal sculptural silver silk on center-right & lower stage
+    float topLeftClear = smoothstep(0.16, 0.78, uv.x * 0.78 + (1.0 - uv.y) * 0.44);
+    col = mix(pureWhite, silkBody, topLeftClear * 0.9);
+    col = min(col, pureWhite);
   } else {
-    // Dark Mode: Obsidian Velvet & Luminous Iris Silk
-    vec3 obsidianBase = mix(vec3(0.063, 0.051, 0.086), vec3(0.094, 0.071, 0.141), uv.x * 0.6 + uv.y * 0.4);
-    vec3 deepPlum = vec3(0.137, 0.098, 0.220);
-    vec3 luminousIris = vec3(0.663, 0.580, 1.000);
-    vec3 moonSilver = vec3(0.910, 0.894, 0.976);
-    vec3 accentRidge = u_theme < 0.5
-      ? vec3(0.753, 0.796, 0.663)  // sage #C0CBA9
-      : vec3(0.239, 0.690, 1.000); // canvas sky #3DB0FF
+    // Dark Mode: Pure Deep Charcoal & Matte Silver-Slate Silk (zero purple fog)
+    vec3 charcoalBase = mix(vec3(0.043, 0.043, 0.059), vec3(0.059, 0.059, 0.078), uv.x * 0.6 + uv.y * 0.4); // #0B0B0F -> #0F0F14
+    vec3 slateFold = vec3(0.106, 0.106, 0.141);       // #1B1B24 sculpted charcoal fold
+    vec3 silverSheen = vec3(0.745, 0.745, 0.784);     // #BEBEC8 crisp silver ridge
+    vec3 rimWhisper = vec3(0.690, 0.640, 0.800);      // extremely subtle cool rim whisper
 
     float foldTone = smoothstep(-0.65, 0.75, h0);
-    vec3 silkBody = mix(obsidianBase, deepPlum, foldTone * 0.95);
-    silkBody += luminousIris * smoothstep(0.35, 0.95, diff1) * 0.28;
-    silkBody += accentRidge * smoothstep(0.45, 0.95, diff2) * 0.14;
-    silkBody += moonSilver * spec * 0.42;
-    silkBody += luminousIris * fresnel * 0.34;
+    vec3 silkBody = mix(charcoalBase, slateFold, foldTone * 0.95);
+    silkBody += vec3(0.18, 0.18, 0.22) * smoothstep(0.32, 0.95, diff1) * 0.48;
+    silkBody += vec3(0.11, 0.11, 0.14) * smoothstep(0.45, 0.95, diff2) * 0.34;
+    silkBody += silverSheen * spec * 0.24;
+    silkBody += rimWhisper * fresnel * 0.07;
 
-    col = mix(obsidianBase, silkBody, 0.32 + silkMask * 0.68);
+    col = mix(charcoalBase, silkBody, 0.3 + silkMask * 0.7);
   }
 
   // Anti-banding micro-dither (+-0.006) for smooth Retina gradients

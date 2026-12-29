@@ -11,12 +11,17 @@ export {};
 
 declare module '@astryxdesign/core/Badge' {
   interface BadgeVariantMap {
-    'gray': true;
+    gray: true;
+    soft: true;
+    'soft-info': true;
+    'soft-success': true;
+    'soft-warning': true;
+    'soft-error': true;
   }
 }
 
 declare module '@astryxdesign/core/ProgressBar' {
   interface ProgressBarVariantMap {
-    'disabled': true;
+    disabled: true;
   }
 }

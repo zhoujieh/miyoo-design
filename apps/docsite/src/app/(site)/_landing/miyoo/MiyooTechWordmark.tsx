@@ -3,7 +3,7 @@
 'use client';
 
 /**
- * 100% Original 2D-Canvas Marching-Squares Interactive Tech Wordmark (`MiYoó Design`).
+ * 100% Original 2D-Canvas Marching-Squares Interactive Tech Wordmark (`MiYoo Design`).
  *
  * - Extracts clean, crossing-free outer + hole contours via Marching Squares on
  *   an offscreen 2x alpha mask per glyph (eliminating variable-font interior
@@ -22,7 +22,7 @@ import React, {useEffect, useRef} from 'react';
 import {useReducedMotion} from '../../../../lib/motionRuntime';
 import css from './miyooLanding.module.css';
 
-const WORDMARK_TEXT = 'MiYoó Design';
+const WORDMARK_TEXT = 'MiYoo Design';
 const WORDMARK_CHARS = Array.from(WORDMARK_TEXT);
 
 interface SpeckSeed {
@@ -539,21 +539,21 @@ export function MiyooTechWordmark({mode}: {mode: 'light' | 'dark'}) {
 
       const dark = modeRef.current === 'dark';
       const solidFill = dark
-        ? 'rgba(247, 243, 238, 0.16)'
-        : 'rgba(34, 26, 54, 0.145)';
-      const irisStroke = dark ? '#A994FF' : '#6D4CF6';
-      const handleColor = dark ? '#A994FF' : '#6D4CF6';
+        ? 'rgba(245, 245, 247, 0.14)'
+        : 'rgba(20, 19, 24, 0.11)';
+      const irisStroke = dark ? '#B091E2' : '#764FD1';
+      const handleColor = dark ? '#B091E2' : '#764FD1';
       const frameColor = dark
-        ? 'rgba(169, 148, 255, 0.58)'
-        : 'rgba(109, 76, 246, 0.52)';
+        ? 'rgba(163, 162, 172, 0.48)'
+        : 'rgba(82, 80, 90, 0.42)';
       const spliceFill = dark
-        ? 'rgba(169, 148, 255, 0.12)'
-        : 'rgba(109, 76, 246, 0.08)';
+        ? 'rgba(245, 245, 247, 0.06)'
+        : 'rgba(20, 19, 24, 0.04)';
       const spliceStroke = dark
-        ? 'rgba(169, 148, 255, 0.62)'
-        : 'rgba(109, 76, 246, 0.54)';
-      const anchorCore = dark ? '#14101B' : '#FFFFFF';
-      const rulerColor = dark ? '#C8B8FF' : '#5335D4';
+        ? 'rgba(163, 162, 172, 0.56)'
+        : 'rgba(82, 80, 90, 0.48)';
+      const anchorCore = dark ? '#0A0A0D' : '#FFFFFF';
+      const rulerColor = dark ? '#A3A2AC' : '#52505A';
 
       const canvasRect = canvas.getBoundingClientRect();
       const localPx = pointer.x - canvasRect.left;

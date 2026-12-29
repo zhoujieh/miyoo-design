@@ -1,0 +1,588 @@
+/* Copyright (c) MiYoo. */
+/* Global website foundation styles for @zhoujieh/miyoo-design/site */
+
+:root {
+  --miyoo-site-iris: #764fd1;
+  --miyoo-site-iris-deep: #522e9e;
+  --miyoo-site-iris-soft: #b091e2;
+  --miyoo-site-surface: #ffffff;
+  --miyoo-site-surface-muted: #f5f5f7;
+  --miyoo-site-nav-veil: #ffffff;
+  --miyoo-site-ink: #141318;
+  --miyoo-site-ink-secondary: #4a4854;
+  --miyoo-site-ink-muted: #6e6c78;
+  --miyoo-site-hairline: rgba(20, 19, 24, 0.1);
+  --miyoo-site-hairline-strong: rgba(20, 19, 24, 0.18);
+  --miyoo-site-max-width: 1200px;
+  --miyoo-site-gutter: clamp(16px, 4vw, 32px);
+  --miyoo-site-header-height: 64px;
+  --miyoo-site-font-sans: 'Plus Jakarta Sans', 'Inter', 'PingFang SC',
+    'Hiragino Sans GB', 'Noto Sans SC', -apple-system, BlinkMacSystemFont,
+    sans-serif;
+  --miyoo-site-font-mono: 'Google Sans Code', 'JetBrains Mono', 'SF Mono',
+    Menlo, Consolas, monospace;
+}
+
+[data-theme='dark'],
+[data-miyoo-site-mode='dark'] {
+  --miyoo-site-iris: #b091e2;
+  --miyoo-site-iris-deep: #dfd3f7;
+  --miyoo-site-surface: #111115;
+  --miyoo-site-surface-muted: #1b1a22;
+  --miyoo-site-nav-veil: #111115;
+  --miyoo-site-ink: #f5f5f7;
+  --miyoo-site-ink-secondary: #c9c7d2;
+  --miyoo-site-ink-muted: #9a97a6;
+  --miyoo-site-hairline: rgba(245, 245, 247, 0.12);
+  --miyoo-site-hairline-strong: rgba(245, 245, 247, 0.22);
+}
+
+/* ==========================================================================
+   SiteGlassHeader — feathered translucent frosted glass top bar
+   Do NOT set isolation: isolate or will-change on .miyoo-site-header-outer.
+   ========================================================================== */
+
+.miyoo-site-header-outer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 50;
+  padding: 0 var(--miyoo-site-gutter);
+  box-sizing: border-box;
+}
+
+.miyoo-site-header-outer::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 -24px 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    to bottom,
+    color-mix(in srgb, var(--miyoo-site-nav-veil) 74%, transparent) 0%,
+    color-mix(in srgb, var(--miyoo-site-nav-veil) 58%, transparent) 58%,
+    color-mix(in srgb, var(--miyoo-site-nav-veil) 20%, transparent) 84%,
+    transparent 100%
+  );
+  -webkit-backdrop-filter: blur(22px) saturate(180%);
+  backdrop-filter: blur(22px) saturate(180%);
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.58) 76%,
+    rgba(0, 0, 0, 0.16) 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 58%,
+    rgba(0, 0, 0, 0.58) 76%,
+    rgba(0, 0, 0, 0.16) 90%,
+    transparent 100%
+  );
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.miyoo-site-header-outer[data-frosted='true'][data-hidden='false']::before,
+.miyoo-site-header-outer[data-drawer-open='true']::before {
+  opacity: 1;
+}
+
+.miyoo-site-header-outer[data-hidden='true'] {
+  pointer-events: none;
+}
+
+.miyoo-site-header-outer[data-over-dark='true'] {
+  color-scheme: dark;
+  --miyoo-site-nav-veil: #111115;
+  --miyoo-site-ink: #f5f5f7;
+  --miyoo-site-ink-secondary: #d8d6e0;
+  --miyoo-site-hairline-strong: rgba(245, 245, 247, 0.22);
+  --miyoo-site-iris: #b091e2;
+}
+
+.miyoo-site-header-bar {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: var(--miyoo-site-max-width);
+  height: var(--miyoo-site-header-height);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-width: 0;
+}
+
+.miyoo-site-header-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  flex-shrink: 0;
+}
+
+.miyoo-site-header-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.miyoo-site-header-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: 999px;
+  font-family: var(--miyoo-site-font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--miyoo-site-ink-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    color 180ms ease,
+    background-color 180ms ease;
+}
+
+.miyoo-site-header-nav-link:hover,
+.miyoo-site-header-nav-link[aria-current='page'],
+.miyoo-site-header-nav-link[data-active='true'] {
+  color: var(--miyoo-site-ink);
+}
+
+.miyoo-site-header-nav-link:focus-visible {
+  outline: 2px solid var(--miyoo-site-iris);
+  outline-offset: 2px;
+}
+
+.miyoo-site-header-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.miyoo-site-menu-trigger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--miyoo-site-ink);
+  cursor: pointer;
+}
+
+.miyoo-site-menu-trigger:hover {
+  background: color-mix(in srgb, var(--miyoo-site-ink) 6%, transparent);
+}
+
+.miyoo-site-menu-trigger:focus-visible {
+  outline: 2px solid var(--miyoo-site-iris);
+  outline-offset: 2px;
+}
+
+.miyoo-site-mobile-drawer {
+  position: relative;
+  z-index: 1;
+  max-width: var(--miyoo-site-max-width);
+  margin: 0 auto 12px;
+  padding: 12px 14px;
+  border: 1px solid var(--miyoo-site-hairline);
+  border-radius: 14px;
+  background: color-mix(in srgb, var(--miyoo-site-surface) 92%, transparent);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.miyoo-site-mobile-drawer a {
+  display: flex;
+  align-items: center;
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-family: var(--miyoo-site-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--miyoo-site-ink);
+  text-decoration: none;
+}
+
+.miyoo-site-mobile-drawer a:hover {
+  background: color-mix(in srgb, var(--miyoo-site-ink) 5%, transparent);
+}
+
+/* ==========================================================================
+   SiteUtilityControls — language & theme switch buttons
+   ========================================================================== */
+
+.miyoo-site-utility-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.miyoo-site-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-width: 34px;
+  height: 34px;
+  padding: 0 8px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--miyoo-site-ink);
+  font-family: var(--miyoo-site-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.miyoo-site-icon-btn:hover {
+  background: color-mix(in srgb, var(--miyoo-site-ink) 6%, transparent);
+}
+
+.miyoo-site-icon-btn:focus-visible {
+  outline: 2px solid var(--miyoo-site-iris);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   SiteBrandLockup
+   ========================================================================== */
+
+.miyoo-site-brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  border-radius: 6px;
+}
+
+.miyoo-site-brand-lockup:focus-visible {
+  outline: 2px solid var(--miyoo-site-iris);
+  outline-offset: 3px;
+}
+
+.miyoo-site-brand-lockup img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  user-select: none;
+}
+
+/* ==========================================================================
+   SiteCommandBox — overflow-safe install command box
+   ========================================================================== */
+
+.miyoo-site-command-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  padding: 10px 12px 10px 14px;
+  box-sizing: border-box;
+  border: 1px solid var(--miyoo-site-hairline);
+  border-radius: 10px;
+  background: var(--miyoo-site-surface-muted);
+  color: var(--miyoo-site-ink);
+}
+
+.miyoo-site-command-scroll {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.miyoo-site-command-code {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--miyoo-site-font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.miyoo-site-command-prefix {
+  color: var(--miyoo-site-ink-muted);
+  user-select: none;
+}
+
+.miyoo-site-command-copy {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-shrink: 0;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 8px;
+  border: 1px solid var(--miyoo-site-hairline);
+  border-radius: 7px;
+  background: var(--miyoo-site-surface);
+  color: var(--miyoo-site-ink);
+  font-family: var(--miyoo-site-font-sans);
+  font-size: 12px;
+  cursor: pointer;
+  transition:
+    border-color 160ms ease,
+    color 160ms ease;
+}
+
+.miyoo-site-command-copy:hover {
+  border-color: var(--miyoo-site-hairline-strong);
+}
+
+.miyoo-site-command-copy[data-copied='true'] {
+  color: var(--miyoo-site-iris);
+  border-color: color-mix(in srgb, var(--miyoo-site-iris) 45%, transparent);
+}
+
+.miyoo-site-command-copy:focus-visible {
+  outline: 2px solid var(--miyoo-site-iris);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   SiteFooter — matrix, copyright, ICP/MPS beian, iOS safe area
+   ========================================================================== */
+
+.miyoo-site-footer {
+  width: 100%;
+  border-top: 1px solid var(--miyoo-site-hairline);
+  background: var(--miyoo-site-surface);
+  color: var(--miyoo-site-ink);
+  font-family: var(--miyoo-site-font-sans);
+  box-sizing: border-box;
+}
+
+.miyoo-site-footer-matrix {
+  max-width: var(--miyoo-site-max-width);
+  margin: 0 auto;
+  padding: 40px var(--miyoo-site-gutter) 32px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 28px 24px;
+  box-sizing: border-box;
+}
+
+.miyoo-site-footer-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.miyoo-site-footer-heading {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--miyoo-site-ink);
+}
+
+.miyoo-site-footer-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.miyoo-site-footer-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 13px;
+  color: var(--miyoo-site-ink-muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+  word-break: break-word;
+}
+
+.miyoo-site-footer-link:hover {
+  color: var(--miyoo-site-ink);
+}
+
+.miyoo-site-footer-link:focus-visible {
+  outline: 2px solid var(--miyoo-site-iris);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.miyoo-site-footer-legal {
+  border-top: 1px solid var(--miyoo-site-hairline);
+}
+
+.miyoo-site-footer-legal-inner {
+  max-width: var(--miyoo-site-max-width);
+  margin: 0 auto;
+  padding: 20px var(--miyoo-site-gutter)
+    calc(28px + env(safe-area-inset-bottom, 0px));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  font-size: 12px;
+  color: var(--miyoo-site-ink-muted);
+  box-sizing: border-box;
+}
+
+.miyoo-site-footer-beian {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 20px;
+}
+
+.miyoo-site-footer-mps-img {
+  width: 15px;
+  height: 15px;
+  object-fit: contain;
+  flex: none;
+}
+
+/* ==========================================================================
+   SiteChangelogView — timeline from CHANGELOG.md
+   ========================================================================== */
+
+.miyoo-site-changelog {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--miyoo-site-font-sans);
+}
+
+.miyoo-site-changelog-entry {
+  display: grid;
+  grid-template-columns: minmax(0, 180px) minmax(0, 1fr);
+  gap: 16px 32px;
+  padding-top: 24px;
+  border-top: 1px solid var(--miyoo-site-hairline);
+  min-width: 0;
+}
+
+.miyoo-site-changelog-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.miyoo-site-changelog-version {
+  margin: 0;
+  font-family: var(--miyoo-site-font-mono);
+  font-size: 16px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  color: var(--miyoo-site-ink);
+}
+
+.miyoo-site-changelog-date {
+  font-family: var(--miyoo-site-font-mono);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  color: var(--miyoo-site-ink-muted);
+}
+
+.miyoo-site-changelog-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.miyoo-site-changelog-section-title {
+  margin: 0 0 6px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--miyoo-site-ink);
+}
+
+.miyoo-site-changelog-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--miyoo-site-ink-secondary);
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================================================
+   Responsive breakpoints
+   ========================================================================== */
+
+@media (max-width: 768px) {
+  .miyoo-site-header-nav {
+    display: none;
+  }
+
+  .miyoo-site-menu-trigger {
+    display: inline-flex;
+  }
+
+  .miyoo-site-changelog-entry {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .miyoo-site-footer-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 32px var(--miyoo-site-gutter) 24px;
+  }
+
+  .miyoo-site-footer-legal-inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (max-width: 390px) {
+  .miyoo-site-footer-matrix {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   Reduced motion fallback
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .miyoo-site-header-outer::before,
+  .miyoo-site-header-nav-link,
+  .miyoo-site-icon-btn,
+  .miyoo-site-command-copy,
+  .miyoo-site-footer-link {
+    transition-duration: 0.01ms !important;
+  }
+}
