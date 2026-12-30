@@ -48,8 +48,4 @@ Codex 技能引用原 Claude 协议，原文随上游保留；MiYoo 的范围和
 - 上游自动发布、外部服务和定时工作流已移到 `.github/upstream-workflows/`，不自动执行；MiYoo 基础 CI 在主分支推送、PR 和手动操作时检查构建与测试，不发布包。
 - 门户（`miyoox.com` / `miyoox.com/brand`）与米由设计系统文档站（`design.miyoox.com`）统一部署在国内自管云主机 `miyoo-cloud`（`43.138.152.12` · Caddy 自动 HTTPS + `systemd` + `/srv/`）。向 `main` 推送仅同步源码并触发 `.github/workflows/miyoo-check.yml` 校验，绝不自动部署线上；仅在用户明确要求发布时显式执行 `pnpm deploy:home`、`pnpm deploy:design` 或 `pnpm deploy:all`。严守双备案红线（两站页脚必须保留 `湘ICP备2026024787号-2`、`湘公网安备43072602000277号` 与警徽图标 `mps-beian.png`）与环回端口隔离红线（`miyoo-docsite.service` 仅监听 `127.0.0.1:3100`，严禁直出公网）。不误操作旧 WEUX 或产品站点。
 - 文档站使用 `miyoo:site` / `miyoo:site:build` 固定读取本仓库 workspace 资产，不切到上游 `latest` 公开包快照。域名分流、发布命令、验收清单与应急回滚见 `docs/部署与访问.md` 与 `deploy/README.md`。设计站发布与产品组件包升级、产品发布分别执行。
-- 子代理默认 Luna（`gpt-6-luna`），显式推理等级、任务自包含、按文件职责分工；主代理复核后统一同步。
-- Issue 与看板约定（仅在使用 Issue/里程碑时遵守，不强制日常小改建单）：沿用 MiYoo 统一 9 个全中文标签（`需求`/`缺陷`、`已排期`、`待开发`/`开发中`/`评审中`/`待验收`、`高优先`/`阻塞`）；挂入 Milestone 同步加 `已排期`、移出版本同步摘掉，正常关单保留作记录。
-- 对应看板：GitHub Project #2「MiYoo Design」（`PVT_kwHOALfIWM4BwuPW`，Status 字段 `PVTSSF_lAHOALfIWM4BwuPWzhupZE0`：`待定池=2c6dac9b`、`待开发=257e8f4d`、`开发中=e64d7ad4`、`评审中=5c074457`、`待验收=f91ad870`、`已完成=9380835a`）。
-- 切换状态时同步更新互斥标签、看板列与 Orca 工作区状态（`开发中`/`in-progress`、`评审中`/`in-review`、`待验收`/`in-review --unread`、`已完成`/`completed`）。
-- **分支与提交规范（MiYoo 全线统一）**：唯一常驻主干 `main`（禁强推）；任务切短分支（`version/v<x.y.z>`、`hotfix/v<x.y.z>`、`feat|fix|refactor|brand|docs/<topic>`，上游升级专用 `upstream/astryx-v<x.y.z>`）且合入即删，编码 Worker 严禁直推 `main`；提交格式 `<type>(<scope>): <中文简述> (Refs #<n>)`（`type` 限于 `feat/fix/perf/refactor/style/docs/test/chore`，过程提交禁写 `Closes/Fixes #n`）。
+- 常规小改直接在本地迭代并快进同步 `main`（禁强推、禁向 `upstream` 推送）；并行开发或上游升级按需切主题短分支（如 `upstream/astryx-v<x.y.z>`），不强制每改必开 PR 或建 Issue（仅中大需求由 MiYoo Bot 走 `gh-board.mjs` 建单）。
