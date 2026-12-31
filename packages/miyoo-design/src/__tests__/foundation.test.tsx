@@ -599,10 +599,42 @@ describe('themes/canvas/canvas.css single-source tokens', () => {
     }
 
     for (const swatch of ['default', 'pure', 'soft', 'warm', 'cool', 'sage']) {
-      expect(css).toContain(`[data-canvas-bg-swatch='${swatch}']`);
-      expect(css).toContain(
-        `:root[data-theme='dark'] [data-canvas-bg-swatch='${swatch}']`,
+      const lightSwatch = css.match(
+        new RegExp(`\\[data-canvas-bg-swatch='${swatch}'\\]\\s*\\{([^}]+)\\}`),
       );
+      const darkSwatch = css.match(
+        new RegExp(
+          `:root\\[data-theme='dark'\\] \\[data-canvas-bg-swatch='${swatch}'\\],[\\s\\S]*?\\{([^}]+)\\}`,
+        ),
+      );
+      expect(lightSwatch, `Missing light swatch ${swatch}`).not.toBeNull();
+      expect(darkSwatch, `Missing dark swatch ${swatch}`).not.toBeNull();
+
+      for (const [mode, body] of [
+        ['light', lightSwatch![1]],
+        ['dark', darkSwatch![1]],
+      ] as const) {
+        expect(body, `${swatch}/${mode} --canvas-swatch`).toContain(
+          '--canvas-swatch:',
+        );
+        expect(body, `${swatch}/${mode} --canvas-swatch-dot`).toContain(
+          '--canvas-swatch-dot:',
+        );
+        expect(body, `${swatch}/${mode} --canvas-swatch-label`).toContain(
+          '--canvas-swatch-label:',
+        );
+        expect(
+          body,
+          `${swatch}/${mode} --canvas-swatch-label-active`,
+        ).toContain('--canvas-swatch-label-active:');
+        expect(body, `${swatch}/${mode} --canvas-swatch-ring`).toContain(
+          '--canvas-swatch-ring:',
+        );
+        expect(
+          body,
+          `${swatch}/${mode} must not hardcode background-color`,
+        ).not.toContain('background-color:');
+      }
     }
   });
 });

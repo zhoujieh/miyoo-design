@@ -1845,69 +1845,105 @@
 
 /* Swatch preview tokens for the 6 workbench tone presets (light & dark) */
 [data-canvas-bg-swatch='default'] {
-  --canvas-bg-swatch: #F8F8FA;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #F0F0F3;
+  --canvas-swatch-dot: #C9C9D2;
+  --canvas-swatch-label: rgb(24 24 27 / 58%);
+  --canvas-swatch-label-active: rgb(24 24 27 / 90%);
+  --canvas-swatch-ring: rgb(24 24 27 / 9%);
 }
 
 [data-canvas-bg-swatch='pure'] {
-  --canvas-bg-swatch: #FFFFFF;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #FFFFFF;
+  --canvas-swatch-dot: #CECED7;
+  --canvas-swatch-label: rgb(24 24 27 / 58%);
+  --canvas-swatch-label-active: rgb(24 24 27 / 90%);
+  --canvas-swatch-ring: rgb(24 24 27 / 10%);
 }
 
 [data-canvas-bg-swatch='soft'] {
-  --canvas-bg-swatch: #ECEEF2;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #ECEEF2;
+  --canvas-swatch-dot: #BBC1CD;
+  --canvas-swatch-label: rgb(24 24 27 / 58%);
+  --canvas-swatch-label-active: rgb(24 24 27 / 90%);
+  --canvas-swatch-ring: rgb(24 24 27 / 9%);
 }
 
 [data-canvas-bg-swatch='warm'] {
-  --canvas-bg-swatch: #F5F1EA;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #F5F1EA;
+  --canvas-swatch-dot: #D1C6B4;
+  --canvas-swatch-label: rgb(24 24 27 / 58%);
+  --canvas-swatch-label-active: rgb(24 24 27 / 90%);
+  --canvas-swatch-ring: rgb(24 24 27 / 9%);
 }
 
 [data-canvas-bg-swatch='cool'] {
-  --canvas-bg-swatch: #ECF1F7;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #ECF1F7;
+  --canvas-swatch-dot: #BDCCE0;
+  --canvas-swatch-label: rgb(24 24 27 / 58%);
+  --canvas-swatch-label-active: rgb(24 24 27 / 90%);
+  --canvas-swatch-ring: rgb(24 24 27 / 9%);
 }
 
 [data-canvas-bg-swatch='sage'] {
-  --canvas-bg-swatch: #EDF3EF;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #EDF3EF;
+  --canvas-swatch-dot: #BDD1C5;
+  --canvas-swatch-label: rgb(24 24 27 / 58%);
+  --canvas-swatch-label-active: rgb(24 24 27 / 90%);
+  --canvas-swatch-ring: rgb(24 24 27 / 9%);
 }
 
 :root[data-theme='dark'] [data-canvas-bg-swatch='default'],
 [data-theme='dark'] [data-canvas-bg-swatch='default'] {
-  --canvas-bg-swatch: #161619;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #141418;
+  --canvas-swatch-dot: #34343E;
+  --canvas-swatch-label: rgb(244 244 245 / 68%);
+  --canvas-swatch-label-active: rgb(244 244 245 / 95%);
+  --canvas-swatch-ring: rgb(255 255 255 / 10%);
 }
 
 :root[data-theme='dark'] [data-canvas-bg-swatch='pure'],
 [data-theme='dark'] [data-canvas-bg-swatch='pure'] {
-  --canvas-bg-swatch: #0D0D10;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #0D0D10;
+  --canvas-swatch-dot: #2A2A32;
+  --canvas-swatch-label: rgb(244 244 245 / 68%);
+  --canvas-swatch-label-active: rgb(244 244 245 / 95%);
+  --canvas-swatch-ring: rgb(255 255 255 / 10%);
 }
 
 :root[data-theme='dark'] [data-canvas-bg-swatch='soft'],
 [data-theme='dark'] [data-canvas-bg-swatch='soft'] {
-  --canvas-bg-swatch: #1C1C22;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #1C1C22;
+  --canvas-swatch-dot: #4A4F5E;
+  --canvas-swatch-label: rgb(244 244 245 / 68%);
+  --canvas-swatch-label-active: rgb(244 244 245 / 95%);
+  --canvas-swatch-ring: rgb(255 255 255 / 10%);
 }
 
 :root[data-theme='dark'] [data-canvas-bg-swatch='warm'],
 [data-theme='dark'] [data-canvas-bg-swatch='warm'] {
-  --canvas-bg-swatch: #1D1A17;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #1D1A17;
+  --canvas-swatch-dot: #4F4339;
+  --canvas-swatch-label: rgb(244 244 245 / 68%);
+  --canvas-swatch-label-active: rgb(244 244 245 / 95%);
+  --canvas-swatch-ring: rgb(255 255 255 / 10%);
 }
 
 :root[data-theme='dark'] [data-canvas-bg-swatch='cool'],
 [data-theme='dark'] [data-canvas-bg-swatch='cool'] {
-  --canvas-bg-swatch: #151B26;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #151B26;
+  --canvas-swatch-dot: #374E70;
+  --canvas-swatch-label: rgb(244 244 245 / 68%);
+  --canvas-swatch-label-active: rgb(244 244 245 / 95%);
+  --canvas-swatch-ring: rgb(255 255 255 / 10%);
 }
 
 :root[data-theme='dark'] [data-canvas-bg-swatch='sage'],
 [data-theme='dark'] [data-canvas-bg-swatch='sage'] {
-  --canvas-bg-swatch: #161E19;
-  background-color: var(--canvas-bg-swatch);
+  --canvas-swatch: #161E19;
+  --canvas-swatch-dot: #34473B;
+  --canvas-swatch-label: rgb(244 244 245 / 68%);
+  --canvas-swatch-label-active: rgb(244 244 245 / 95%);
+  --canvas-swatch-ring: rgb(255 255 255 / 10%);
 }
 
 /* Transparency fallback when backdrop-filter is unavailable or disabled */
