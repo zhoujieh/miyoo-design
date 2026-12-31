@@ -132,6 +132,16 @@ const styles = stylex.create({
   // theme-colored text on top.
   themeCard: {
     width: '100%',
+    borderRadius: 16,
+  },
+  themeCardSelected: {
+    width: '100%',
+    borderRadius: 16,
+    overflow: 'visible',
+    outlineWidth: 2,
+    outlineStyle: 'solid',
+    outlineColor: 'var(--color-accent)',
+    outlineOffset: 1,
   },
   // Inner card surface — lives inside the per-card <Theme>
   // wrapper so the theme's heading typography (used by the
@@ -152,14 +162,23 @@ const styles = stylex.create({
   // blobs). Mixed with surface as the base so light + dark themes
   // both get a soft, painterly look.
   themedSurface: {
+    width: '100%',
     height: 120,
     padding: 'var(--spacing-4)',
+    boxSizing: 'border-box' as const,
     // Hardcoded radius rather than var(--radius-container) so each
     // card matches the others regardless of the represented theme's
     // own container radius. Stay in sync with the docsite's container
     // radius (16px in astryxTheme.ts) so the outer SelectableCard's
     // border and selection ring align cleanly with zero corner clipping.
     borderRadius: 16,
+    // Subtle neutral hairline so light-surface themes (MiYoo Canvas,
+    // MiYoo Album, Neutral) remain clearly bounded against the white
+    // sidebar when unselected. Selected cards layer a 2px accent ring
+    // on top via themeCardSelected.
+    borderWidth: 1,
+    borderStyle: 'solid',
+    borderColor: 'color-mix(in srgb, var(--color-border) 85%, transparent)',
     display: 'flex',
     flexDirection: 'row' as const,
     alignItems: 'center',
@@ -664,7 +683,9 @@ export function ThemePackagePage({
                       onChange={() => handleSelectPkg(pkg.name)}
                       padding={0}
                       variant="transparent"
-                      xstyle={styles.themeCard}>
+                      xstyle={
+                        isActive ? styles.themeCardSelected : styles.themeCard
+                      }>
                       {cardTheme ? (
                         <Theme theme={cardTheme} mode="light">
                           <div
@@ -776,7 +797,10 @@ export function ThemePackagePage({
                       isSelected={isActive}
                       onChange={() => handleSelectPkg(pkg.name)}
                       padding={0}
-                      variant="transparent">
+                      variant="transparent"
+                      xstyle={
+                        isActive ? styles.themeCardSelected : styles.themeCard
+                      }>
                       {cardTheme ? (
                         <Theme theme={cardTheme} mode="light">
                           <div

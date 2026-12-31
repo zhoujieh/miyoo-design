@@ -1454,6 +1454,11 @@
       "aliases": []
     },
     {
+      "name": "component-zhoujieh-miyoo-design-search-input",
+      "path": "components/zhoujieh-miyoo-design/search-input",
+      "aliases": []
+    },
+    {
       "name": "component-zhoujieh-miyoo-design-section-header",
       "path": "components/zhoujieh-miyoo-design/section-header",
       "aliases": []
