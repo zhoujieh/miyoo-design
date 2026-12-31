@@ -14,6 +14,13 @@
 
   /* Unified Astryx + Canvas root semantic tokens (light) */
   --color-background-body: #F2F2F4;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: color-mix(
+    in srgb,
+    var(--color-background-surface) 78%,
+    var(--color-background-body) 22%
+  );
+  --canvas-dot: #DFDFE4;
   --color-background-surface: #FFFFFF;
   --color-background-card: #FFFFFF;
   --color-background-popover: #FAFAFC;
@@ -23,6 +30,9 @@
   --color-overlay-pressed: rgb(120 120 128 / 12%);
   --color-accent: #18181B;
   --color-on-accent: #FFFFFF;
+  --color-pure-black: #000000;
+  --color-pure-white: #FFFFFF;
+  --color-on-solid: #FFFFFF;
   --color-brand-accent: #764FD1;
   --color-brand-accent-soft: rgb(118 79 209 / 12%);
   --color-text-primary: #18181B;
@@ -45,6 +55,8 @@
   --hairline-width: 0.5px;
   --divider-short-width: 1px;
   --edge-weak: rgb(24 24 27 / 6%);
+  --edge-scroll: var(--edge-weak);
+  --edge-shadow-soft: rgb(0 0 0 / 6%);
   --workspace-card-border: color-mix(
     in srgb,
     var(--color-text-primary, #18181B) 10%,
@@ -78,11 +90,13 @@
   --surface-floating-filter: blur(18px) saturate(1.25);
   --surface-card-bg: #FFFFFF;
   --surface-card-hover: #F4F4F6;
+  --surface-card-border: var(--edge-weak);
   --surface-card-subtle: rgb(24 24 27 / 3%);
   --surface-input-bg: rgb(24 24 27 / 5%);
   --surface-input-hover-bg: rgb(24 24 27 / 8%);
   --surface-hover-bg: rgb(24 24 27 / 5%);
   --surface-selected-bg: rgb(24 24 27 / 7%);
+  --surface-thumb-bg: #FFFFFF;
   --surface-scrim-bg: rgb(0 0 0 / 12%);
   --surface-loading-bg: rgb(250 250 252 / 86%);
   --surface-loading-filter: blur(10px);
@@ -90,6 +104,22 @@
     0 0 0 var(--hairline-width) var(--edge-float),
     0 12px 32px rgb(0 0 0 / 10%),
     0 2px 8px rgb(0 0 0 / 5%);
+  --surface-liquid-glass-bg: color-mix(
+    in srgb,
+    var(--color-background-surface) 66%,
+    transparent
+  );
+  --surface-liquid-glass-filter: blur(32px) saturate(1.75);
+  --surface-liquid-glass-shadow:
+    0 0 0 var(--hairline-width) var(--edge-float),
+    0 8px 24px rgb(15 23 42 / 10%),
+    0 2px 6px rgb(15 23 42 / 5%);
+  --surface-liquid-glass-bubble-bg: color-mix(
+    in srgb,
+    var(--color-background-surface) 44%,
+    transparent
+  );
+  --surface-liquid-glass-bubble-shadow: 0 1px 4px rgb(15 23 42 / 6%);
 
   /* Chart tokens (light) */
   --chart-surface: #FFFFFF;
@@ -284,6 +314,13 @@
 [data-astryx-theme='canvas'][data-theme='dark'] {
   /* Unified Astryx + Canvas root semantic tokens (dark) */
   --color-background-body: #0E0E10;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: color-mix(
+    in srgb,
+    var(--color-background-surface) 68%,
+    var(--color-background-body) 32%
+  );
+  --canvas-dot: #2E2E34;
   --color-background-surface: #1A1A1D;
   --color-background-card: #232328;
   --color-background-popover: #18181C;
@@ -293,6 +330,9 @@
   --color-overlay-pressed: rgb(120 120 128 / 24%);
   --color-accent: #F4F4F5;
   --color-on-accent: #18181B;
+  --color-pure-black: #000000;
+  --color-pure-white: #FFFFFF;
+  --color-on-solid: #FFFFFF;
   --color-brand-accent: #B091E2;
   --color-brand-accent-soft: rgb(176 145 226 / 16%);
   --color-text-primary: #F4F4F5;
@@ -313,6 +353,8 @@
 
   /* 3-level border hierarchy (dark) */
   --edge-weak: rgb(255 255 255 / 8%);
+  --edge-scroll: rgb(255 255 255 / 6%);
+  --edge-shadow-soft: rgb(0 0 0 / 6%);
   --workspace-card-border: color-mix(
     in srgb,
     var(--color-text-primary, #F4F4F5) 12%,
@@ -325,17 +367,31 @@
   --surface-floating-opaque: #18181C;
   --surface-card-bg: #232328;
   --surface-card-hover: #2B2B31;
+  --surface-card-border: rgb(255 255 255 / 12%);
   --surface-card-subtle: rgb(255 255 255 / 4%);
   --surface-input-bg: rgb(255 255 255 / 7%);
   --surface-input-hover-bg: rgb(255 255 255 / 11%);
   --surface-hover-bg: rgb(255 255 255 / 7%);
   --surface-selected-bg: rgb(255 255 255 / 11%);
+  --surface-thumb-bg: #4A4A50;
   --surface-scrim-bg: rgb(0 0 0 / 32%);
   --surface-loading-bg: rgb(14 14 16 / 86%);
   --surface-elevation-float:
     0 0 0 var(--hairline-width) var(--edge-float),
     0 16px 40px rgb(0 0 0 / 48%),
     0 4px 12px rgb(0 0 0 / 28%);
+  --surface-liquid-glass-bg: color-mix(
+    in srgb,
+    var(--surface-card-bg) 72%,
+    transparent
+  );
+  --surface-liquid-glass-filter: blur(32px) saturate(1.75);
+  --surface-liquid-glass-shadow:
+    0 0 0 var(--hairline-width) var(--edge-float),
+    0 10px 28px rgb(0 0 0 / 36%),
+    0 2px 8px rgb(0 0 0 / 20%);
+  --surface-liquid-glass-bubble-bg: rgb(255 255 255 / 10%);
+  --surface-liquid-glass-bubble-shadow: 0 2px 6px rgb(0 0 0 / 20%);
 
   /* Chart tokens (dark) */
   --chart-surface: #232328;
@@ -399,6 +455,431 @@
   --text-mono-sm-size: 14.3px;
 }
 
+/* Global workbench tone presets (pure / soft / warm / cool / sage)
+ * Penetrates both :root and portaled [data-astryx-theme='canvas'] subtrees
+ * so dialogs, drawers, popovers, and settings panels follow the active tone. */
+
+/* Tone: pure (light) */
+:root:not([data-theme='dark'])[data-canvas-bg='pure'],
+:root:not([data-theme='dark'])[data-canvas-bg='pure']
+  [data-astryx-theme='canvas']:not([data-theme='dark']),
+[data-astryx-theme='canvas']:not([data-theme='dark'])[data-canvas-bg='pure'] {
+  --color-background-body: #F4F4F6;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #FFFFFF;
+  --canvas-dot: #DFDFE4;
+  --color-background-surface: #FFFFFF;
+  --color-background-card: #FFFFFF;
+  --surface-card-bg: #FFFFFF;
+  --surface-card-hover: #F4F4F6;
+  --chart-surface: #FFFFFF;
+  --color-background-popover: #F6F6F8;
+  --surface-floating-bg: rgb(246 246 248 / 94%);
+  --surface-floating-opaque: #F6F6F8;
+  --surface-loading-bg: rgb(246 246 248 / 86%);
+  --color-border: #E4E4E7;
+  --color-border-emphasized: #D4D4D8;
+  --color-border-subtle: rgb(24 24 27 / 7%);
+  --color-background-muted: rgb(120 120 128 / 15%);
+  --color-neutral: rgb(120 120 128 / 15%);
+  --color-overlay-hover: rgb(120 120 128 / 7%);
+  --color-overlay-pressed: rgb(120 120 128 / 11%);
+  --surface-card-subtle: rgb(24 24 27 / 3%);
+  --surface-input-bg: rgb(24 24 27 / 5%);
+  --surface-input-hover-bg: rgb(24 24 27 / 8%);
+  --surface-hover-bg: rgb(24 24 27 / 5%);
+  --surface-selected-bg: rgb(24 24 27 / 7%);
+  --surface-thumb-bg: #FFFFFF;
+}
+
+/* Tone: pure (dark) */
+:root[data-theme='dark'][data-canvas-bg='pure'],
+:root[data-theme='dark'][data-canvas-bg='pure']
+  [data-astryx-theme='canvas']:not([data-theme='light']),
+[data-astryx-theme='canvas'][data-theme='dark'][data-canvas-bg='pure'] {
+  --color-background-body: #060608;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #0D0D10;
+  --canvas-dot: #242429;
+  --color-background-surface: #151519;
+  --color-background-card: #1D1D22;
+  --surface-card-bg: #1D1D22;
+  --surface-card-hover: #25252B;
+  --chart-surface: #1D1D22;
+  --color-background-popover: #121216;
+  --surface-floating-bg: rgb(18 18 22 / 94%);
+  --surface-floating-opaque: #121216;
+  --surface-loading-bg: rgb(6 6 8 / 86%);
+  --color-border: #28282F;
+  --color-border-emphasized: #3E3E47;
+  --color-border-subtle: rgb(255 255 255 / 8%);
+  --color-background-muted: rgb(120 120 128 / 26%);
+  --color-neutral: rgb(120 120 128 / 26%);
+  --color-overlay-hover: rgb(120 120 128 / 15%);
+  --color-overlay-pressed: rgb(120 120 128 / 22%);
+  --surface-card-subtle: rgb(255 255 255 / 4%);
+  --surface-input-bg: rgb(255 255 255 / 7%);
+  --surface-input-hover-bg: rgb(255 255 255 / 11%);
+  --surface-hover-bg: rgb(255 255 255 / 7%);
+  --surface-selected-bg: rgb(255 255 255 / 11%);
+  --surface-thumb-bg: #46464E;
+}
+
+/* Tone: soft (light) */
+:root:not([data-theme='dark'])[data-canvas-bg='soft'],
+:root:not([data-theme='dark'])[data-canvas-bg='soft']
+  [data-astryx-theme='canvas']:not([data-theme='dark']),
+[data-astryx-theme='canvas']:not([data-theme='dark'])[data-canvas-bg='soft'] {
+  --color-background-body: #DFE2E7;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #ECEEF2;
+  --canvas-dot: #CFD4DC;
+  --color-background-surface: #F9FAFC;
+  --color-background-card: #F9FAFC;
+  --surface-card-bg: #F9FAFC;
+  --surface-card-hover: #EDF0F5;
+  --chart-surface: #F9FAFC;
+  --color-background-popover: #EEF1F6;
+  --surface-floating-bg: rgb(238 241 246 / 94%);
+  --surface-floating-opaque: #EEF1F6;
+  --surface-loading-bg: rgb(238 241 246 / 86%);
+  --color-border: #D3D8E1;
+  --color-border-emphasized: #C0C7D3;
+  --color-border-subtle: rgb(24 28 36 / 8%);
+  --color-background-muted: rgb(90 98 112 / 15%);
+  --color-neutral: rgb(90 98 112 / 15%);
+  --color-overlay-hover: rgb(90 98 112 / 8%);
+  --color-overlay-pressed: rgb(90 98 112 / 12%);
+  --surface-card-subtle: rgb(24 28 36 / 3.5%);
+  --surface-input-bg: rgb(24 28 36 / 5.5%);
+  --surface-input-hover-bg: rgb(24 28 36 / 9%);
+  --surface-hover-bg: rgb(24 28 36 / 5.5%);
+  --surface-selected-bg: rgb(24 28 36 / 8%);
+  --surface-thumb-bg: #FFFFFF;
+}
+
+/* Tone: soft (dark) */
+:root[data-theme='dark'][data-canvas-bg='soft'],
+:root[data-theme='dark'][data-canvas-bg='soft']
+  [data-astryx-theme='canvas']:not([data-theme='light']),
+[data-astryx-theme='canvas'][data-theme='dark'][data-canvas-bg='soft'] {
+  --color-background-body: #131317;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #1C1C22;
+  --canvas-dot: #32323B;
+  --color-background-surface: #22232B;
+  --color-background-card: #2A2C35;
+  --surface-card-bg: #2A2C35;
+  --surface-card-hover: #333540;
+  --chart-surface: #2A2C35;
+  --color-background-popover: #1E1F26;
+  --surface-floating-bg: rgb(30 31 38 / 94%);
+  --surface-floating-opaque: #1E1F26;
+  --surface-loading-bg: rgb(19 19 23 / 86%);
+  --color-border: #363844;
+  --color-border-emphasized: #4B4E5D;
+  --color-border-subtle: rgb(240 242 250 / 9%);
+  --color-background-muted: rgb(148 154 172 / 26%);
+  --color-neutral: rgb(148 154 172 / 26%);
+  --color-overlay-hover: rgb(148 154 172 / 15%);
+  --color-overlay-pressed: rgb(148 154 172 / 22%);
+  --surface-card-subtle: rgb(240 242 250 / 4.5%);
+  --surface-input-bg: rgb(240 242 250 / 7.5%);
+  --surface-input-hover-bg: rgb(240 242 250 / 12%);
+  --surface-hover-bg: rgb(240 242 250 / 7.5%);
+  --surface-selected-bg: rgb(240 242 250 / 12%);
+  --surface-thumb-bg: #505360;
+}
+
+/* Tone: warm (light) */
+:root:not([data-theme='dark'])[data-canvas-bg='warm'],
+:root:not([data-theme='dark'])[data-canvas-bg='warm']
+  [data-astryx-theme='canvas']:not([data-theme='dark']),
+[data-astryx-theme='canvas']:not([data-theme='dark'])[data-canvas-bg='warm'] {
+  --color-background-body: #EAE4DA;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #F5F1EA;
+  --canvas-dot: #DCD4C8;
+  --color-background-surface: #FCF9F4;
+  --color-background-card: #FCF9F4;
+  --surface-card-bg: #FCF9F4;
+  --surface-card-hover: #F1EBE1;
+  --chart-surface: #FCF9F4;
+  --color-background-popover: #F4EFE7;
+  --surface-floating-bg: rgb(244 239 231 / 94%);
+  --surface-floating-opaque: #F4EFE7;
+  --surface-loading-bg: rgb(244 239 231 / 86%);
+  --color-border: #DFD7C9;
+  --color-border-emphasized: #CEC3B2;
+  --color-border-subtle: rgb(42 36 30 / 8%);
+  --color-background-muted: rgb(87 77 65 / 14%);
+  --color-neutral: rgb(87 77 65 / 14%);
+  --color-overlay-hover: rgb(87 77 65 / 7%);
+  --color-overlay-pressed: rgb(87 77 65 / 11%);
+  --surface-card-subtle: rgb(42 36 30 / 3.5%);
+  --surface-input-bg: rgb(42 36 30 / 5.5%);
+  --surface-input-hover-bg: rgb(42 36 30 / 9%);
+  --surface-hover-bg: rgb(42 36 30 / 5.5%);
+  --surface-selected-bg: rgb(42 36 30 / 8%);
+  --surface-thumb-bg: #FFFFFF;
+  --color-text-secondary: #57514A;
+  --color-text-tertiary: #6F685F;
+  --color-icon-secondary: #57514A;
+  --chart-label: #57514A;
+}
+
+/* Tone: warm (dark) */
+:root[data-theme='dark'][data-canvas-bg='warm'],
+:root[data-theme='dark'][data-canvas-bg='warm']
+  [data-astryx-theme='canvas']:not([data-theme='light']),
+[data-astryx-theme='canvas'][data-theme='dark'][data-canvas-bg='warm'] {
+  --color-background-body: #13110F;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #1D1A17;
+  --canvas-dot: #35302B;
+  --color-background-surface: #231F1B;
+  --color-background-card: #2C2722;
+  --surface-card-bg: #2C2722;
+  --surface-card-hover: #352F29;
+  --chart-surface: #2C2722;
+  --color-background-popover: #1F1B18;
+  --surface-floating-bg: rgb(31 27 24 / 94%);
+  --surface-floating-opaque: #1F1B18;
+  --surface-loading-bg: rgb(19 17 15 / 86%);
+  --color-border: #3A332D;
+  --color-border-emphasized: #50473F;
+  --color-border-subtle: rgb(245 236 224 / 9%);
+  --color-background-muted: rgb(245 236 224 / 20%);
+  --color-neutral: rgb(245 236 224 / 20%);
+  --color-overlay-hover: rgb(245 236 224 / 12%);
+  --color-overlay-pressed: rgb(245 236 224 / 18%);
+  --surface-card-subtle: rgb(245 236 224 / 4.5%);
+  --surface-input-bg: rgb(245 236 224 / 7.5%);
+  --surface-input-hover-bg: rgb(245 236 224 / 12%);
+  --surface-hover-bg: rgb(245 236 224 / 7.5%);
+  --surface-selected-bg: rgb(245 236 224 / 12%);
+  --surface-thumb-bg: #544B43;
+  --color-text-secondary: #B2AAA0;
+  --color-text-tertiary: #8A8177;
+  --color-icon-secondary: #B2AAA0;
+  --chart-label: #B2AAA0;
+}
+
+/* Tone: cool (light) */
+:root:not([data-theme='dark'])[data-canvas-bg='cool'],
+:root:not([data-theme='dark'])[data-canvas-bg='cool']
+  [data-astryx-theme='canvas']:not([data-theme='dark']),
+[data-astryx-theme='canvas']:not([data-theme='dark'])[data-canvas-bg='cool'] {
+  --color-background-body: #DFE7F0;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #ECF1F7;
+  --canvas-dot: #CEDAE6;
+  --color-background-surface: #F9FBFE;
+  --color-background-card: #F9FBFE;
+  --surface-card-bg: #F9FBFE;
+  --surface-card-hover: #EBF1F8;
+  --chart-surface: #F9FBFE;
+  --color-background-popover: #EEF4FA;
+  --surface-floating-bg: rgb(238 244 250 / 94%);
+  --surface-floating-opaque: #EEF4FA;
+  --surface-loading-bg: rgb(238 244 250 / 86%);
+  --color-border: #D1DDEA;
+  --color-border-emphasized: #BDCCE0;
+  --color-border-subtle: rgb(22 36 56 / 8%);
+  --color-background-muted: rgb(75 94 118 / 14%);
+  --color-neutral: rgb(75 94 118 / 14%);
+  --color-overlay-hover: rgb(75 94 118 / 7%);
+  --color-overlay-pressed: rgb(75 94 118 / 11%);
+  --surface-card-subtle: rgb(22 36 56 / 3.5%);
+  --surface-input-bg: rgb(22 36 56 / 5.5%);
+  --surface-input-hover-bg: rgb(22 36 56 / 9%);
+  --surface-hover-bg: rgb(22 36 56 / 5.5%);
+  --surface-selected-bg: rgb(22 36 56 / 8%);
+  --surface-thumb-bg: #FFFFFF;
+  --color-text-secondary: #4B5563;
+  --color-text-tertiary: #647080;
+  --color-icon-secondary: #4B5563;
+  --chart-label: #4B5563;
+}
+
+/* Tone: cool (dark) */
+:root[data-theme='dark'][data-canvas-bg='cool'],
+:root[data-theme='dark'][data-canvas-bg='cool']
+  [data-astryx-theme='canvas']:not([data-theme='light']),
+[data-astryx-theme='canvas'][data-theme='dark'][data-canvas-bg='cool'] {
+  --color-background-body: #0D1119;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #151B26;
+  --canvas-dot: #2A3446;
+  --color-background-surface: #1B2331;
+  --color-background-card: #232D3E;
+  --surface-card-bg: #232D3E;
+  --surface-card-hover: #2B374B;
+  --chart-surface: #232D3E;
+  --color-background-popover: #171E2A;
+  --surface-floating-bg: rgb(23 30 42 / 94%);
+  --surface-floating-opaque: #171E2A;
+  --surface-loading-bg: rgb(13 17 25 / 86%);
+  --color-border: #2F3C52;
+  --color-border-emphasized: #435470;
+  --color-border-subtle: rgb(224 236 250 / 9%);
+  --color-background-muted: rgb(224 236 250 / 20%);
+  --color-neutral: rgb(224 236 250 / 20%);
+  --color-overlay-hover: rgb(224 236 250 / 12%);
+  --color-overlay-pressed: rgb(224 236 250 / 18%);
+  --surface-card-subtle: rgb(224 236 250 / 4.5%);
+  --surface-input-bg: rgb(224 236 250 / 7.5%);
+  --surface-input-hover-bg: rgb(224 236 250 / 12%);
+  --surface-hover-bg: rgb(224 236 250 / 7.5%);
+  --surface-selected-bg: rgb(224 236 250 / 12%);
+  --surface-thumb-bg: #47566E;
+  --color-text-secondary: #A5B2C4;
+  --color-text-tertiary: #7D8B9F;
+  --color-icon-secondary: #A5B2C4;
+  --chart-label: #A5B2C4;
+}
+
+/* Tone: sage (light) */
+:root:not([data-theme='dark'])[data-canvas-bg='sage'],
+:root:not([data-theme='dark'])[data-canvas-bg='sage']
+  [data-astryx-theme='canvas']:not([data-theme='dark']),
+[data-astryx-theme='canvas']:not([data-theme='dark'])[data-canvas-bg='sage'] {
+  --color-background-body: #E1E9E4;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #EDF3EF;
+  --canvas-dot: #CFDCD4;
+  --color-background-surface: #F9FCFA;
+  --color-background-card: #F9FCFA;
+  --surface-card-bg: #F9FCFA;
+  --surface-card-hover: #ECF3EE;
+  --chart-surface: #F9FCFA;
+  --color-background-popover: #EFF6F2;
+  --surface-floating-bg: rgb(239 246 242 / 94%);
+  --surface-floating-opaque: #EFF6F2;
+  --surface-loading-bg: rgb(239 246 242 / 86%);
+  --color-border: #D2E0D7;
+  --color-border-emphasized: #BFD1C6;
+  --color-border-subtle: rgb(22 40 30 / 8%);
+  --color-background-muted: rgb(72 96 82 / 14%);
+  --color-neutral: rgb(72 96 82 / 14%);
+  --color-overlay-hover: rgb(72 96 82 / 7%);
+  --color-overlay-pressed: rgb(72 96 82 / 11%);
+  --surface-card-subtle: rgb(22 40 30 / 3.5%);
+  --surface-input-bg: rgb(22 40 30 / 5.5%);
+  --surface-input-hover-bg: rgb(22 40 30 / 9%);
+  --surface-hover-bg: rgb(22 40 30 / 5.5%);
+  --surface-selected-bg: rgb(22 40 30 / 8%);
+  --surface-thumb-bg: #FFFFFF;
+  --color-text-secondary: #4C5851;
+  --color-text-tertiary: #647269;
+  --color-icon-secondary: #4C5851;
+  --chart-label: #4C5851;
+}
+
+/* Tone: sage (dark) */
+:root[data-theme='dark'][data-canvas-bg='sage'],
+:root[data-theme='dark'][data-canvas-bg='sage']
+  [data-astryx-theme='canvas']:not([data-theme='light']),
+[data-astryx-theme='canvas'][data-theme='dark'][data-canvas-bg='sage'] {
+  --color-background-body: #0E1310;
+  --canvas-shell-bg: var(--color-background-body);
+  --canvas-bg: #161E19;
+  --canvas-dot: #2B3830;
+  --color-background-surface: #1C2620;
+  --color-background-card: #243129;
+  --surface-card-bg: #243129;
+  --surface-card-hover: #2C3B32;
+  --chart-surface: #243129;
+  --color-background-popover: #18211C;
+  --surface-floating-bg: rgb(24 33 28 / 94%);
+  --surface-floating-opaque: #18211C;
+  --surface-loading-bg: rgb(14 19 16 / 86%);
+  --color-border: #304036;
+  --color-border-emphasized: #44594C;
+  --color-border-subtle: rgb(224 242 232 / 9%);
+  --color-background-muted: rgb(224 242 232 / 20%);
+  --color-neutral: rgb(224 242 232 / 20%);
+  --color-overlay-hover: rgb(224 242 232 / 12%);
+  --color-overlay-pressed: rgb(224 242 232 / 18%);
+  --surface-card-subtle: rgb(224 242 232 / 4.5%);
+  --surface-input-bg: rgb(224 242 232 / 7.5%);
+  --surface-input-hover-bg: rgb(224 242 232 / 12%);
+  --surface-hover-bg: rgb(224 242 232 / 7.5%);
+  --surface-selected-bg: rgb(224 242 232 / 12%);
+  --surface-thumb-bg: #485B4F;
+  --color-text-secondary: #A6B5AD;
+  --color-text-tertiary: #7E8F85;
+  --color-icon-secondary: #A6B5AD;
+  --chart-label: #A6B5AD;
+}
+
+/* Swatch preview tokens for the 6 workbench tone presets (light & dark) */
+[data-canvas-bg-swatch='default'] {
+  --canvas-bg-swatch: #F8F8FA;
+  background-color: var(--canvas-bg-swatch);
+}
+
+[data-canvas-bg-swatch='pure'] {
+  --canvas-bg-swatch: #FFFFFF;
+  background-color: var(--canvas-bg-swatch);
+}
+
+[data-canvas-bg-swatch='soft'] {
+  --canvas-bg-swatch: #ECEEF2;
+  background-color: var(--canvas-bg-swatch);
+}
+
+[data-canvas-bg-swatch='warm'] {
+  --canvas-bg-swatch: #F5F1EA;
+  background-color: var(--canvas-bg-swatch);
+}
+
+[data-canvas-bg-swatch='cool'] {
+  --canvas-bg-swatch: #ECF1F7;
+  background-color: var(--canvas-bg-swatch);
+}
+
+[data-canvas-bg-swatch='sage'] {
+  --canvas-bg-swatch: #EDF3EF;
+  background-color: var(--canvas-bg-swatch);
+}
+
+:root[data-theme='dark'] [data-canvas-bg-swatch='default'],
+[data-theme='dark'] [data-canvas-bg-swatch='default'] {
+  --canvas-bg-swatch: #161619;
+  background-color: var(--canvas-bg-swatch);
+}
+
+:root[data-theme='dark'] [data-canvas-bg-swatch='pure'],
+[data-theme='dark'] [data-canvas-bg-swatch='pure'] {
+  --canvas-bg-swatch: #0D0D10;
+  background-color: var(--canvas-bg-swatch);
+}
+
+:root[data-theme='dark'] [data-canvas-bg-swatch='soft'],
+[data-theme='dark'] [data-canvas-bg-swatch='soft'] {
+  --canvas-bg-swatch: #1C1C22;
+  background-color: var(--canvas-bg-swatch);
+}
+
+:root[data-theme='dark'] [data-canvas-bg-swatch='warm'],
+[data-theme='dark'] [data-canvas-bg-swatch='warm'] {
+  --canvas-bg-swatch: #1D1A17;
+  background-color: var(--canvas-bg-swatch);
+}
+
+:root[data-theme='dark'] [data-canvas-bg-swatch='cool'],
+[data-theme='dark'] [data-canvas-bg-swatch='cool'] {
+  --canvas-bg-swatch: #151B26;
+  background-color: var(--canvas-bg-swatch);
+}
+
+:root[data-theme='dark'] [data-canvas-bg-swatch='sage'],
+[data-theme='dark'] [data-canvas-bg-swatch='sage'] {
+  --canvas-bg-swatch: #161E19;
+  background-color: var(--canvas-bg-swatch);
+}
+
 /* Transparency fallback when backdrop-filter is unavailable or disabled */
 @supports not (
   (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
@@ -406,11 +887,22 @@
   :root,
   :root[data-theme='dark'],
   [data-astryx-theme='canvas'],
-  [data-astryx-theme='canvas'][data-theme='dark'] {
+  [data-astryx-theme='canvas'][data-theme='dark'],
+  :root[data-canvas-bg],
+  :root:not([data-theme='dark'])[data-canvas-bg],
+  :root[data-theme='dark'][data-canvas-bg],
+  :root:not([data-theme='dark'])[data-canvas-bg]
+    [data-astryx-theme='canvas']:not([data-theme='dark']),
+  :root[data-theme='dark'][data-canvas-bg]
+    [data-astryx-theme='canvas']:not([data-theme='light']),
+  [data-astryx-theme='canvas']:not([data-theme='dark'])[data-canvas-bg],
+  [data-astryx-theme='canvas'][data-theme='dark'][data-canvas-bg] {
     --surface-floating-bg: var(--surface-floating-opaque);
     --surface-floating-filter: none;
     --surface-loading-bg: var(--surface-floating-opaque);
     --surface-loading-filter: none;
+    --surface-liquid-glass-bg: var(--surface-floating-opaque);
+    --surface-liquid-glass-filter: none;
   }
 }
 
@@ -418,11 +910,22 @@
   :root,
   :root[data-theme='dark'],
   [data-astryx-theme='canvas'],
-  [data-astryx-theme='canvas'][data-theme='dark'] {
+  [data-astryx-theme='canvas'][data-theme='dark'],
+  :root[data-canvas-bg],
+  :root:not([data-theme='dark'])[data-canvas-bg],
+  :root[data-theme='dark'][data-canvas-bg],
+  :root:not([data-theme='dark'])[data-canvas-bg]
+    [data-astryx-theme='canvas']:not([data-theme='dark']),
+  :root[data-theme='dark'][data-canvas-bg]
+    [data-astryx-theme='canvas']:not([data-theme='light']),
+  [data-astryx-theme='canvas']:not([data-theme='dark'])[data-canvas-bg],
+  [data-astryx-theme='canvas'][data-theme='dark'][data-canvas-bg] {
     --surface-floating-bg: var(--surface-floating-opaque);
     --surface-floating-filter: none;
     --surface-loading-bg: var(--surface-floating-opaque);
     --surface-loading-filter: none;
+    --surface-liquid-glass-bg: var(--surface-floating-opaque);
+    --surface-liquid-glass-filter: none;
   }
 }
 

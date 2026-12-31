@@ -433,6 +433,178 @@ describe('themes/canvas/canvas.css single-source tokens', () => {
     expect(css).toContain(':not(:is(.ui-field, .canvas-comment-input) *)');
     expect(css).toContain('background-color: transparent;');
   });
+
+  it('defines primitive polarity, thumb/border/scroll, and liquid-glass material tokens with reduced-transparency fallback', () => {
+    for (const token of [
+      '--canvas-shell-bg',
+      '--canvas-bg',
+      '--canvas-dot',
+      '--color-pure-black: #000000;',
+      '--color-pure-white: #FFFFFF;',
+      '--color-on-solid: #FFFFFF;',
+      '--surface-thumb-bg: #FFFFFF;',
+      '--surface-thumb-bg: #4A4A50;',
+      '--surface-card-border: var(--edge-weak);',
+      '--surface-card-border: rgb(255 255 255 / 12%);',
+      '--edge-scroll: var(--edge-weak);',
+      '--edge-scroll: rgb(255 255 255 / 6%);',
+      '--edge-shadow-soft: rgb(0 0 0 / 6%);',
+      '--surface-liquid-glass-bg:',
+      '--surface-liquid-glass-filter: blur(32px) saturate(1.75);',
+      '--surface-liquid-glass-shadow:',
+      '--surface-liquid-glass-bubble-bg:',
+      '--surface-liquid-glass-bubble-shadow:',
+    ]) {
+      expect(css).toContain(token);
+    }
+
+    const supportsBlock = css.match(
+      /@supports not \(\s*\(backdrop-filter: blur\(1px\)\) or \(-webkit-backdrop-filter: blur\(1px\)\)\s*\)\s*\{[\s\S]*?\n\}/,
+    );
+    const reducedBlock = css.match(
+      /@media \(prefers-reduced-transparency: reduce\)\s*\{[\s\S]*?\n\}/,
+    );
+    expect(supportsBlock).not.toBeNull();
+    expect(reducedBlock).not.toBeNull();
+
+    for (const fallback of [supportsBlock![0], reducedBlock![0]]) {
+      expect(fallback).toContain(
+        '--surface-floating-bg: var(--surface-floating-opaque);',
+      );
+      expect(fallback).toContain(
+        '--surface-liquid-glass-bg: var(--surface-floating-opaque);',
+      );
+      expect(fallback).toContain('--surface-liquid-glass-filter: none;');
+      expect(fallback).toContain(':root[data-canvas-bg]');
+    }
+
+    // Fallbacks must come after all global tone preset blocks
+    const lastToneIndex = css.lastIndexOf("[data-canvas-bg='sage']");
+    expect(lastToneIndex).toBeGreaterThan(-1);
+    expect(css.indexOf('@supports not (')).toBeGreaterThan(lastToneIndex);
+    expect(
+      css.indexOf('@media (prefers-reduced-transparency: reduce)'),
+    ).toBeGreaterThan(lastToneIndex);
+  });
+
+  it('defines 5 global workbench tones (light/dark) penetrating OverlayPortal with WCAG AA >= 4.5 contrast and 6 swatch previews', () => {
+    const hexToRgb = (hex: string): [number, number, number] => {
+      const normalized = hex.replace('#', '');
+      return [
+        parseInt(normalized.slice(0, 2), 16),
+        parseInt(normalized.slice(2, 4), 16),
+        parseInt(normalized.slice(4, 6), 16),
+      ];
+    };
+    const relativeLuminance = ([r, g, b]: [number, number, number]) => {
+      const channel = (v: number) => {
+        const s = v / 255;
+        return s <= 0.03928 ? s / 12.92 : ((s + 0.055) / 1.055) ** 2.4;
+      };
+      return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+    };
+    const contrastRatio = (fg: string, bg: string) => {
+      const l1 = relativeLuminance(hexToRgb(fg));
+      const l2 = relativeLuminance(hexToRgb(bg));
+      return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+    };
+
+    const readVar = (block: string, name: string): string | null => {
+      const m = block.match(new RegExp(`${name}:\\s*([^;]+);`));
+      return m ? m[1].trim() : null;
+    };
+
+    const presets = ['pure', 'soft', 'warm', 'cool', 'sage'] as const;
+    const defaultText = {
+      light: {primary: '#18181B', secondary: '#52525B'},
+      dark: {primary: '#F4F4F5', secondary: '#A8A8B3'},
+    };
+
+    for (const id of presets) {
+      const lightRe = new RegExp(
+        `:root:not\\(\\[data-theme='dark'\\]\\)\\[data-canvas-bg='${id}'\\],[\\s\\S]*?\\{([^}]+)\\}`,
+      );
+      const darkRe = new RegExp(
+        `:root\\[data-theme='dark'\\]\\[data-canvas-bg='${id}'\\],[\\s\\S]*?\\{([^}]+)\\}`,
+      );
+
+      const lightFull = css.match(lightRe);
+      const darkFull = css.match(darkRe);
+      expect(lightFull, `Missing light tone block for ${id}`).not.toBeNull();
+      expect(darkFull, `Missing dark tone block for ${id}`).not.toBeNull();
+
+      // Both light and dark selectors must penetrate OverlayPortal [data-astryx-theme='canvas']
+      expect(lightFull![0]).toContain(
+        `:root:not([data-theme='dark'])[data-canvas-bg='${id}']`,
+      );
+      expect(lightFull![0]).toContain(
+        `[data-astryx-theme='canvas']:not([data-theme='dark'])`,
+      );
+      expect(darkFull![0]).toContain(
+        `:root[data-theme='dark'][data-canvas-bg='${id}']`,
+      );
+      expect(darkFull![0]).toContain(
+        `[data-astryx-theme='canvas']:not([data-theme='light'])`,
+      );
+
+      for (const [mode, body] of [
+        ['light', lightFull![1]],
+        ['dark', darkFull![1]],
+      ] as const) {
+        const bgBody = readVar(body, '--color-background-body');
+        const canvasBg = readVar(body, '--canvas-bg');
+        const floatingBg = readVar(body, '--surface-floating-bg');
+        const floatingOpaque = readVar(body, '--surface-floating-opaque');
+        const cardBg = readVar(body, '--surface-card-bg');
+        const border = readVar(body, '--color-border');
+
+        expect(bgBody, `${id}/${mode} --color-background-body`).not.toBeNull();
+        expect(canvasBg, `${id}/${mode} --canvas-bg`).not.toBeNull();
+        expect(
+          floatingBg,
+          `${id}/${mode} --surface-floating-bg`,
+        ).not.toBeNull();
+        expect(
+          floatingOpaque,
+          `${id}/${mode} --surface-floating-opaque`,
+        ).not.toBeNull();
+        expect(cardBg, `${id}/${mode} --surface-card-bg`).not.toBeNull();
+        expect(border, `${id}/${mode} --color-border`).not.toBeNull();
+
+        const alphaMatch = floatingBg!.match(/\/\s*(\d+)%\)/);
+        expect(alphaMatch, `${id}/${mode} floating alpha`).not.toBeNull();
+        expect(Number(alphaMatch![1])).toBeGreaterThanOrEqual(90);
+
+        const textPrimary =
+          readVar(body, '--color-text-primary') ?? defaultText[mode].primary;
+        const textSecondary =
+          readVar(body, '--color-text-secondary') ??
+          defaultText[mode].secondary;
+
+        for (const [surfaceName, bgHex] of [
+          ['body', bgBody!],
+          ['card', cardBg!],
+          ['floating-opaque', floatingOpaque!],
+        ] as const) {
+          expect(
+            contrastRatio(textPrimary, bgHex),
+            `${id}/${mode} text-primary vs ${surfaceName}`,
+          ).toBeGreaterThanOrEqual(4.5);
+          expect(
+            contrastRatio(textSecondary, bgHex),
+            `${id}/${mode} text-secondary vs ${surfaceName}`,
+          ).toBeGreaterThanOrEqual(4.5);
+        }
+      }
+    }
+
+    for (const swatch of ['default', 'pure', 'soft', 'warm', 'cool', 'sage']) {
+      expect(css).toContain(`[data-canvas-bg-swatch='${swatch}']`);
+      expect(css).toContain(
+        `:root[data-theme='dark'] [data-canvas-bg-swatch='${swatch}']`,
+      );
+    }
+  });
 });
 
 describe('themes/workbench.css interaction state unification', () => {
@@ -475,5 +647,22 @@ describe('themes/workbench.css interaction state unification', () => {
       ".ui-list-row:hover:not(:disabled):not([aria-disabled='true']):not([data-selected]):not([data-selected='true']):not([aria-selected='true'])",
     );
     expect(css).toContain("[data-has-pill='true'] .ui-list-row:hover");
+  });
+
+  it('wires --surface-thumb-bg on Segmented thumb and hairline --surface-card-border on SettingsGroup card', () => {
+    const thumbBlock = css.match(/\.ui-segment-thumb\s*\{([^}]+)\}/);
+    expect(thumbBlock).not.toBeNull();
+    expect(thumbBlock![1]).toContain(
+      'background-color: var(--surface-thumb-bg, var(--color-background-surface, #ffffff));',
+    );
+
+    const cardBlock = css.match(/\.ui-settings-group-card\s*\{([^}]+)\}/);
+    expect(cardBlock).not.toBeNull();
+    expect(cardBlock![1]).toContain(
+      'box-shadow: inset 0 0 0 var(--hairline-width, 0.5px)',
+    );
+    expect(cardBlock![1]).toContain(
+      'var(--surface-card-border, var(--edge-weak))',
+    );
   });
 });
