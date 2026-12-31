@@ -14,6 +14,8 @@ export interface SegmentedOption {
   icon?: ReactNode;
 }
 
+export type SegmentedShape = 'rounded' | 'pill';
+
 export interface SegmentedProps {
   label: string;
   options: ReadonlyArray<SegmentedOption>;
@@ -21,6 +23,7 @@ export interface SegmentedProps {
   onChange: (value: string) => void;
   isDisabled?: boolean;
   layout?: string;
+  shape?: SegmentedShape;
   className?: string;
   renderIcon?: (icon: ReactNode, option: SegmentedOption) => ReactNode;
 }
@@ -36,6 +39,7 @@ export function Segmented({
   onChange,
   isDisabled,
   layout,
+  shape = 'rounded',
   className,
   renderIcon,
 }: SegmentedProps) {
@@ -127,6 +131,7 @@ export function Segmented({
       role="radiogroup"
       aria-label={label}
       data-layout={layout}
+      data-shape={shape}
       style={style}
       onKeyDown={onKeyDown}>
       <span

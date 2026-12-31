@@ -2,18 +2,31 @@
 
 export {
   MIYOO_SPRINGS,
+  OVERLAY_ENTER_TRANSITION,
+  OVERLAY_EXIT_TRANSITION,
+  OVERLAY_MOTION_PRESETS,
   reducedMotionTransition,
   resolveMiYooTransition,
   springMorph,
   springSheet,
   springSnappy,
 } from './tokens.js';
-export type {MiYooSpringName} from './tokens.js';
+export type {MiYooSpringName, OverlayMotionPresetName} from './tokens.js';
 
 export {motion, MotionConfig} from 'motion/react';
 
 export {useElementSize} from './useElementSize.js';
 export type {ElementSize} from './useElementSize.js';
+
+export {
+  SLIDING_HIGHLIGHT_SPRING,
+  useSlidingHighlight,
+} from './useSlidingHighlight.js';
+export type {
+  SlidingHighlightRect,
+  UseSlidingHighlightOptions,
+  UseSlidingHighlightResult,
+} from './useSlidingHighlight.js';
 
 export {MorphSurface} from './MorphSurface.js';
 export type {

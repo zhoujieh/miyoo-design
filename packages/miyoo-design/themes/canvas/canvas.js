@@ -275,7 +275,21 @@ export const canvasTheme = {
     "--shadow-inset-selected": "inset 0px 0px 0px 2px #0074e280",
     "--shadow-inset-success": "inset 0px 0px 0px 2px #2f7d334D",
     "--shadow-inset-warning": "inset 0px 0px 0px 2px #f8d36a4D",
-    "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D"
+    "--shadow-inset-error": "inset 0px 0px 0px 2px #de47454D",
+    "--hairline-width": "0.5px",
+    "--divider-short-width": "1px",
+    "--edge-weak": "light-dark(rgb(24 24 27 / 6%), rgb(255 255 255 / 8%))",
+    "--workspace-card-border": "light-dark(color-mix(in srgb, var(--color-text-primary, #18181B) 10%, transparent), color-mix(in srgb, var(--color-text-primary, #F4F4F5) 12%, transparent))",
+    "--edge-float": "light-dark(rgb(24 24 27 / 8%), rgb(255 255 255 / 16%))",
+    "--control-radius-compact": "6px",
+    "--control-radius": "8px",
+    "--control-radius-pill": "9999px",
+    "--control-inset": "3px",
+    "--rounded-sm": "4px",
+    "--rounded-md": "8px",
+    "--rounded-lg": "12px",
+    "--rounded-panel": "22px",
+    "--rounded-full": "9999px"
   },
   localTokens: {
     "--astryx-theme-neutral-color-status-fill-accent": "light-dark(#0074e2, #6d9cfe)"

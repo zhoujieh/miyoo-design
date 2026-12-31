@@ -60,6 +60,12 @@ export const docs = {
       description: 'Layout mode exposed via data-layout (for example "fill").',
     },
     {
+      name: 'shape',
+      type: "'rounded' | 'pill'",
+      description:
+        'Corner shape mode exposed via data-shape. Defaults to "rounded" (inherits --control-radius with concentric inner radius); "pill" uses --control-radius-pill (9999px).',
+    },
+    {
       name: 'className',
       type: 'string',
       description: 'Additional CSS class names appended to ui-segmented.',

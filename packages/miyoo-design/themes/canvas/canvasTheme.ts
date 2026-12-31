@@ -55,12 +55,35 @@ export const canvasTheme = defineTheme({
     '--color-error-muted': ['rgb(242 72 34 / 12%)', 'rgb(255 112 80 / 16%)'],
     '--color-on-error-muted': ['#B52B10', '#FF947B'],
 
+    // 3-level border hierarchy & hairline/short-divider metrics
+    '--hairline-width': '0.5px',
+    '--divider-short-width': '1px',
+    '--edge-weak': ['rgb(24 24 27 / 6%)', 'rgb(255 255 255 / 8%)'],
+    '--workspace-card-border': [
+      'color-mix(in srgb, var(--color-text-primary, #18181B) 10%, transparent)',
+      'color-mix(in srgb, var(--color-text-primary, #F4F4F5) 12%, transparent)',
+    ],
+    '--edge-float': ['rgb(24 24 27 / 8%)', 'rgb(255 255 255 / 16%)'],
+
     // Semantic radii
     '--radius-inner': '4px',
     '--radius-element': '8px',
     '--radius-container': '12px',
     '--radius-page': '12px',
     '--radius-chat': '12px',
+
+    // Control radius context & concentric inset tokens
+    '--control-radius-compact': '6px',
+    '--control-radius': '8px',
+    '--control-radius-pill': '9999px',
+    '--control-inset': '3px',
+
+    // 4-tier container scene radii
+    '--rounded-sm': '4px',
+    '--rounded-md': '8px',
+    '--rounded-lg': '12px',
+    '--rounded-panel': '22px',
+    '--rounded-full': '9999px',
   },
   components: {
     // Semantic radius tokens own the shape so Core retains connected edges and

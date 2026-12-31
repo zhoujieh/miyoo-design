@@ -36,7 +36,13 @@ export type {SectionHeaderProps} from './SectionHeader.js';
 export {ListRow} from './ListRow.js';
 export type {ListRowProps} from './ListRow.js';
 export {Segmented} from './Segmented.js';
-export type {SegmentedOption, SegmentedProps} from './Segmented.js';
+export type {
+  SegmentedOption,
+  SegmentedProps,
+  SegmentedShape,
+} from './Segmented.js';
+export {SearchInput} from './SearchInput.js';
+export type {SearchInputProps, SearchInputShape} from './SearchInput.js';
 export {ToolCapsule} from './ToolCapsule.js';
 export type {ToolCapsuleGroup, ToolCapsuleProps} from './ToolCapsule.js';
 export {FloatingPortal} from './FloatingPortal.js';
@@ -54,12 +60,17 @@ export {CrispIcon} from './CrispIcon.js';
 export type {CrispIconProps} from './CrispIcon.js';
 export {
   MIYOO_SPRINGS,
+  OVERLAY_ENTER_TRANSITION,
+  OVERLAY_EXIT_TRANSITION,
+  OVERLAY_MOTION_PRESETS,
+  SLIDING_HIGHLIGHT_SPRING,
   reducedMotionTransition,
   resolveMiYooTransition,
   springMorph,
   springSheet,
   springSnappy,
   useElementSize,
+  useSlidingHighlight,
   MorphSurface,
   FluidContent,
   SharedIndicator,
@@ -73,7 +84,11 @@ export {
 } from './motion/index.js';
 export type {
   MiYooSpringName,
+  OverlayMotionPresetName,
   ElementSize,
+  SlidingHighlightRect,
+  UseSlidingHighlightOptions,
+  UseSlidingHighlightResult,
   MorphAnchor,
   MorphExpandDirection,
   MorphStateConfig,

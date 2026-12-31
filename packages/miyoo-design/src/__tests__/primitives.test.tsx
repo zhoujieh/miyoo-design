@@ -11,6 +11,8 @@ import {MotionConfig} from 'motion/react';
 import {FloatingPortal} from '../FloatingPortal';
 import {HoverPopoverSurface} from '../HoverPopoverSurface';
 import {CrispIcon} from '../CrispIcon';
+import {Segmented} from '../Segmented';
+import {SearchInput} from '../SearchInput';
 import {MorphSurface} from '../motion/MorphSurface';
 
 afterEach(() => {
@@ -186,5 +188,89 @@ describe('MorphSurface portalContainer', () => {
     } finally {
       portalRoot.remove();
     }
+  });
+});
+
+describe('Segmented shape variants', () => {
+  const options = [
+    {value: 'grid', label: 'Grid'},
+    {value: 'list', label: 'List'},
+  ];
+
+  it('defaults to data-shape="rounded" and supports data-shape="pill"', () => {
+    const onChange = vi.fn();
+    const {rerender} = render(
+      <Segmented
+        label="View mode"
+        options={options}
+        value="grid"
+        onChange={onChange}
+      />,
+    );
+
+    const group = screen.getByRole('radiogroup', {name: 'View mode'});
+    expect(group).toHaveAttribute('data-shape', 'rounded');
+
+    rerender(
+      <Segmented
+        label="View mode"
+        options={options}
+        value="list"
+        shape="pill"
+        onChange={onChange}
+      />,
+    );
+    expect(group).toHaveAttribute('data-shape', 'pill');
+    expect(screen.getByRole('radio', {name: 'List'})).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+  });
+});
+
+describe('SearchInput', () => {
+  it('applies ui-input/ui-search-input classes, default clear button, and rounded shape', () => {
+    const onChange = vi.fn();
+    render(
+      <SearchInput
+        value="canvas"
+        onChange={onChange}
+        placeholder="Filter..."
+        controlClassName="custom-search"
+      />,
+    );
+
+    const input = screen.getByRole('searchbox', {name: 'Search'});
+    expect(input).toHaveAttribute('data-shape', 'rounded');
+    const wrapper = input.closest('.astryx-text-input');
+    expect(wrapper).not.toBeNull();
+    expect(wrapper).toHaveClass('ui-input', 'ui-search-input', 'custom-search');
+    expect(wrapper).not.toHaveClass('ui-search-input-pill');
+
+    const clearBtn = screen.getByRole('button', {name: /clear/i});
+    fireEvent.click(clearBtn);
+    expect(onChange).toHaveBeenCalledWith('', expect.anything());
+  });
+
+  it('supports shape="pill" and custom startIcon', () => {
+    render(
+      <SearchInput
+        label="Find board"
+        value=""
+        onChange={vi.fn()}
+        shape="pill"
+        startIcon={<span data-testid="custom-search-icon">*</span>}
+      />,
+    );
+
+    const input = screen.getByRole('searchbox', {name: 'Find board'});
+    expect(input).toHaveAttribute('data-shape', 'pill');
+    const wrapper = input.closest('.astryx-text-input');
+    expect(wrapper).toHaveClass(
+      'ui-input',
+      'ui-search-input',
+      'ui-search-input-pill',
+    );
+    expect(screen.getByTestId('custom-search-icon')).toBeInTheDocument();
   });
 });

@@ -41,12 +41,36 @@
   --color-warning: #B7791F;
   --color-info: #009BFF;
 
+  /* 3-level border hierarchy & hairline/short-divider metrics (light) */
+  --hairline-width: 0.5px;
+  --divider-short-width: 1px;
+  --edge-weak: rgb(24 24 27 / 6%);
+  --workspace-card-border: color-mix(
+    in srgb,
+    var(--color-text-primary, #18181B) 10%,
+    transparent
+  );
+  --edge-float: rgb(24 24 27 / 8%);
+
   /* Semantic radii */
   --radius-inner: 4px;
   --radius-element: 8px;
   --radius-container: 12px;
   --radius-panel: 20px;
   --radius-full: 9999px;
+
+  /* Control radius context & concentric inset tokens */
+  --control-radius-compact: 6px;
+  --control-radius: 8px;
+  --control-radius-pill: 9999px;
+  --control-inset: 3px;
+
+  /* 4-tier container scene radii */
+  --rounded-sm: 4px;
+  --rounded-md: 8px;
+  --rounded-lg: 12px;
+  --rounded-panel: 22px;
+  --rounded-full: 9999px;
 
   /* High-opacity floating materials & stepped solid card surfaces (light) */
   --surface-floating-bg: rgb(250 250 252 / 94%);
@@ -63,7 +87,9 @@
   --surface-loading-bg: rgb(250 250 252 / 86%);
   --surface-loading-filter: blur(10px);
   --surface-elevation-float:
-    0 12px 32px rgb(0 0 0 / 10%), 0 2px 8px rgb(0 0 0 / 5%);
+    0 0 0 var(--hairline-width) var(--edge-float),
+    0 12px 32px rgb(0 0 0 / 10%),
+    0 2px 8px rgb(0 0 0 / 5%);
 
   /* Chart tokens (light) */
   --chart-surface: #FFFFFF;
@@ -285,6 +311,15 @@
   --color-warning: #D9A441;
   --color-info: #3DB0FF;
 
+  /* 3-level border hierarchy (dark) */
+  --edge-weak: rgb(255 255 255 / 8%);
+  --workspace-card-border: color-mix(
+    in srgb,
+    var(--color-text-primary, #F4F4F5) 12%,
+    transparent
+  );
+  --edge-float: rgb(255 255 255 / 16%);
+
   /* High-opacity floating materials & stepped solid card surfaces (dark) */
   --surface-floating-bg: rgb(24 24 28 / 94%);
   --surface-floating-opaque: #18181C;
@@ -298,7 +333,9 @@
   --surface-scrim-bg: rgb(0 0 0 / 32%);
   --surface-loading-bg: rgb(14 14 16 / 86%);
   --surface-elevation-float:
-    0 16px 40px rgb(0 0 0 / 48%), 0 4px 12px rgb(0 0 0 / 28%);
+    0 0 0 var(--hairline-width) var(--edge-float),
+    0 16px 40px rgb(0 0 0 / 48%),
+    0 4px 12px rgb(0 0 0 / 28%);
 
   /* Chart tokens (dark) */
   --chart-surface: #232328;
@@ -389,39 +426,79 @@
   }
 }
 
-/* Native borderless input / control / floating skins for canvas theme */
-:is([data-astryx-theme='canvas'], .ui-anchored-panel)
-  :is(
-    .astryx-text-input,
-    .astryx-number-input,
-    .astryx-text-area,
-    .astryx-selector,
-    .astryx-slider,
-    .astryx-code-block,
-    .astryx-segmented-control,
-    .astryx-segmented-control-item
-  ) {
+/* Compact inspector / dense property panel radius context (6px outer, 3px inner) */
+[data-control-density='compact'],
+.ui-inspector,
+.ui-panel-grid {
+  --control-radius: var(--control-radius-compact, 6px);
+  --radius-element: var(--control-radius-compact, 6px);
+}
+
+/* Native borderless input / control / floating skins for canvas theme.
+ * Low-specificity :where(...) wrappers prevent overriding downstream shells,
+ * and embedded controls inside composite shells (.ui-field, .canvas-comment-input)
+ * stay strictly transparent to eliminate double-layered backgrounds. */
+:where(
+  :is([data-astryx-theme='canvas'], .ui-anchored-panel)
+    :is(
+      .astryx-text-input,
+      .astryx-number-input,
+      .astryx-text-area,
+      .astryx-selector,
+      .astryx-slider,
+      .astryx-code-block,
+      .astryx-segmented-control,
+      .astryx-segmented-control-item
+    )
+) {
   border: 0;
 }
 
-:is([data-astryx-theme='canvas'], .ui-anchored-panel)
-  :is(
-    .astryx-text-input,
-    .astryx-number-input,
-    .astryx-text-area,
-    .astryx-selector
-  ) {
+:where(
+  :is([data-astryx-theme='canvas'], .ui-anchored-panel)
+    :is(
+      .astryx-text-input,
+      .astryx-number-input,
+      .astryx-text-area,
+      .astryx-selector
+    ):not(:is(.ui-field, .canvas-comment-input) *)
+) {
   background-color: var(--surface-input-bg);
 }
 
-:is([data-astryx-theme='canvas'], .ui-anchored-panel)
-  :is(
-    .astryx-text-input,
-    .astryx-number-input,
-    .astryx-text-area,
-    .astryx-selector
-  ):hover:not(:disabled):not([data-disabled='true']) {
+:where(
+  :is([data-astryx-theme='canvas'], .ui-anchored-panel)
+    :is(
+      .astryx-text-input,
+      .astryx-number-input,
+      .astryx-text-area,
+      .astryx-selector
+    ):not(:is(.ui-field, .canvas-comment-input) *):hover:not(:disabled):not(
+      [data-disabled='true']
+    ):not([aria-disabled='true'])
+) {
   background-color: var(--surface-input-hover-bg);
+}
+
+:where(
+  :is([data-astryx-theme='canvas'], .ui-anchored-panel)
+    :is(.ui-field, .canvas-comment-input)
+    :is(
+      .astryx-text-input,
+      .astryx-number-input,
+      .astryx-text-area,
+      .astryx-selector
+    ),
+  :is([data-astryx-theme='canvas'], .ui-anchored-panel)
+    :is(.ui-field, .canvas-comment-input)
+    :is(
+      .astryx-text-input,
+      .astryx-number-input,
+      .astryx-text-area,
+      .astryx-selector
+    ):is(:hover, :focus, :focus-within, :disabled, [data-disabled='true'], [aria-disabled='true'])
+) {
+  background-color: transparent;
 }
 
 :is([data-astryx-theme='canvas'], .ui-anchored-panel)

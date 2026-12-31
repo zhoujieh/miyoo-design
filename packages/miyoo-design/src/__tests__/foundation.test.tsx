@@ -395,4 +395,85 @@ describe('themes/canvas/canvas.css single-source tokens', () => {
       expect(css).toContain(token);
     }
   });
+
+  it('defines 3-level border hierarchy without top white highlight and control radius context', () => {
+    expect(css).toContain('--hairline-width: 0.5px;');
+    expect(css).toContain('--divider-short-width: 1px;');
+    expect(css).toContain('--edge-weak: rgb(24 24 27 / 6%);');
+    expect(css).toContain('--edge-weak: rgb(255 255 255 / 8%);');
+    expect(css).toContain('--edge-float: rgb(24 24 27 / 8%);');
+    expect(css).toContain('--edge-float: rgb(255 255 255 / 16%);');
+    expect(css).toContain('--workspace-card-border:');
+
+    const floatBlocks = css.match(/--surface-elevation-float:[^;]+;/g) ?? [];
+    expect(floatBlocks.length).toBeGreaterThanOrEqual(2);
+    for (const block of floatBlocks) {
+      expect(block).toContain('0 0 0 var(--hairline-width) var(--edge-float)');
+      expect(block).not.toContain('inset 0 1px 0');
+    }
+
+    expect(css).toContain('--control-radius-compact: 6px;');
+    expect(css).toContain('--control-radius: 8px;');
+    expect(css).toContain('--control-radius-pill: 9999px;');
+    expect(css).toContain('--control-inset: 3px;');
+    expect(css).toContain('--rounded-sm: 4px;');
+    expect(css).toContain('--rounded-md: 8px;');
+    expect(css).toContain('--rounded-lg: 12px;');
+    expect(css).toContain('--rounded-panel: 22px;');
+    expect(css).toContain('--rounded-full: 9999px;');
+
+    expect(css).toContain("[data-control-density='compact']");
+    expect(css).toContain('.ui-inspector');
+    expect(css).toContain('.ui-panel-grid');
+    expect(css).toContain('--control-radius: var(--control-radius-compact');
+  });
+
+  it('lowers specificity of native input background rules and excludes composite shells', () => {
+    expect(css).toContain(':where(');
+    expect(css).toContain(':not(:is(.ui-field, .canvas-comment-input) *)');
+    expect(css).toContain('background-color: transparent;');
+  });
+});
+
+describe('themes/workbench.css interaction state unification', () => {
+  const workbenchPath = resolve(
+    process.cwd(),
+    'packages/miyoo-design/themes/workbench.css',
+  );
+  const css = readFileSync(workbenchPath, 'utf8');
+
+  it('removes SectionHeader hover grey fill', () => {
+    const match = css.match(/button\.ui-section-header:hover\s*\{([^}]+)\}/);
+    expect(match).not.toBeNull();
+    expect(match![1]).toContain('background-color: transparent;');
+  });
+
+  it('preserves solid ToolButton active background on hover and unifies disabled states', () => {
+    expect(css).toContain(
+      ".ui-tool-button:hover:not(:disabled):not([aria-disabled='true']):not([aria-pressed='true']):not([data-active='true'])",
+    );
+    expect(css).toContain(
+      ".ui-tool-button[aria-pressed='true']:hover:not(:disabled):not([aria-disabled='true'])",
+    );
+    expect(css).toContain(
+      ".ui-tool-button[data-active='true']:hover:not(:disabled):not([aria-disabled='true'])",
+    );
+    expect(css).toContain(".ui-tool-button[aria-disabled='true']");
+    expect(css).toContain('opacity: 0.4;');
+  });
+
+  it('applies concentric Segmented thumb formula and pill shape', () => {
+    expect(css).toContain(
+      'calc(var(--control-radius, 8px) - var(--control-inset, 3px))',
+    );
+    expect(css).toContain(".ui-segmented[data-shape='pill']");
+    expect(css).toContain('var(--control-radius-pill, 9999px)');
+  });
+
+  it('separates ListRow hover from selected/disabled states and respects data-has-pill', () => {
+    expect(css).toContain(
+      ".ui-list-row:hover:not(:disabled):not([aria-disabled='true']):not([data-selected]):not([data-selected='true']):not([aria-selected='true'])",
+    );
+    expect(css).toContain("[data-has-pill='true'] .ui-list-row:hover");
+  });
 });

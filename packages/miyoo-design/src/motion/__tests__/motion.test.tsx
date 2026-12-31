@@ -4,17 +4,23 @@ import {describe, it, expect, vi, afterEach} from 'vitest';
 import {
   render,
   screen,
+  fireEvent,
   act,
 } from '../../../../../internal/test-utils/src/index';
 import {MotionConfig} from 'motion/react';
 import {MiYooProvider} from '../../MiYooProvider';
 import {
   MIYOO_SPRINGS,
+  OVERLAY_ENTER_TRANSITION,
+  OVERLAY_EXIT_TRANSITION,
+  OVERLAY_MOTION_PRESETS,
+  SLIDING_HIGHLIGHT_SPRING,
   reducedMotionTransition,
   resolveMiYooTransition,
   springMorph,
   springSheet,
   springSnappy,
+  useSlidingHighlight,
   MorphSurface,
   FluidContent,
   SharedIndicator,
@@ -419,18 +425,171 @@ describe('ViewMorph & startViewMorph', () => {
   });
 });
 
+describe('OVERLAY_MOTION_PRESETS', () => {
+  it('defines anchored, dockedPanel, modalDialog, and edgeDrawer with 180ms enter (opacity 1) and 120ms exit fade', () => {
+    expect(OVERLAY_ENTER_TRANSITION).toEqual({duration: 0.18, ease: 'easeOut'});
+    expect(OVERLAY_EXIT_TRANSITION).toEqual({duration: 0.12, ease: 'easeIn'});
+
+    for (const preset of Object.values(OVERLAY_MOTION_PRESETS)) {
+      expect(preset.initial.opacity).toBe(1);
+      expect(preset.animate.opacity).toBe(1);
+      expect(preset.animate.transition).toBe(OVERLAY_ENTER_TRANSITION);
+      expect(preset.exit.opacity).toBe(0);
+      expect(preset.exit.transition).toBe(OVERLAY_EXIT_TRANSITION);
+    }
+
+    expect(OVERLAY_MOTION_PRESETS.anchored.initial.y).toBe(6);
+    expect(OVERLAY_MOTION_PRESETS.anchored.initial.scale).toBe(0.96);
+    expect(OVERLAY_MOTION_PRESETS.dockedPanel.initial.x).toBe(8);
+    expect(OVERLAY_MOTION_PRESETS.dockedPanel.initial.scale).toBe(0.98);
+    expect(OVERLAY_MOTION_PRESETS.modalDialog.initial.y).toBe(12);
+    expect(OVERLAY_MOTION_PRESETS.modalDialog.initial.scale).toBe(0.97);
+    expect(OVERLAY_MOTION_PRESETS.edgeDrawer.initial.x).toBe('100%');
+  });
+});
+
+describe('useSlidingHighlight', () => {
+  it('uses the standard spring physics and tracks 2D item bounds while hiding on selected/disabled items', () => {
+    expect(SLIDING_HIGHLIGHT_SPRING).toEqual({
+      type: 'spring',
+      stiffness: 580,
+      damping: 42,
+      mass: 0.45,
+    });
+
+    function Inner() {
+      const highlight = useSlidingHighlight<HTMLDivElement>();
+      return (
+        <div
+          ref={highlight.containerRef}
+          data-testid="grid"
+          {...highlight.containerProps}>
+          <span
+            data-testid="pill"
+            data-rect={JSON.stringify(highlight.rect)}
+            data-visible={String(highlight.isVisible)}
+            data-transition={JSON.stringify(highlight.transition)}
+          />
+          <button type="button" data-testid="item-a">
+            A
+          </button>
+          <button
+            type="button"
+            data-testid="item-selected"
+            data-selected="true">
+            Selected
+          </button>
+          <button type="button" data-testid="item-disabled" disabled>
+            Disabled
+          </button>
+        </div>
+      );
+    }
+
+    function Harness({reduced = false}: {reduced?: boolean}) {
+      return (
+        <MotionConfig reducedMotion={reduced ? 'always' : 'never'}>
+          <Inner />
+        </MotionConfig>
+      );
+    }
+
+    const {rerender} = render(<Harness />);
+    const grid = screen.getByTestId('grid');
+    const itemA = screen.getByTestId('item-a');
+    const itemSelected = screen.getByTestId('item-selected');
+    const itemDisabled = screen.getByTestId('item-disabled');
+
+    expect(grid).toHaveAttribute('data-has-pill', 'true');
+
+    vi.spyOn(grid, 'getBoundingClientRect').mockReturnValue({
+      left: 100,
+      top: 50,
+      right: 500,
+      bottom: 250,
+      width: 400,
+      height: 200,
+      x: 100,
+      y: 50,
+      toJSON: () => ({}),
+    });
+    vi.spyOn(itemA, 'getBoundingClientRect').mockReturnValue({
+      left: 140,
+      top: 90,
+      right: 260,
+      bottom: 130,
+      width: 120,
+      height: 40,
+      x: 140,
+      y: 90,
+      toJSON: () => ({}),
+    });
+    vi.spyOn(itemSelected, 'getBoundingClientRect').mockReturnValue({
+      left: 280,
+      top: 90,
+      right: 400,
+      bottom: 130,
+      width: 120,
+      height: 40,
+      x: 280,
+      y: 90,
+      toJSON: () => ({}),
+    });
+
+    fireEvent.pointerMove(itemA);
+    const pill = screen.getByTestId('pill');
+    expect(pill).toHaveAttribute('data-visible', 'true');
+    expect(JSON.parse(pill.getAttribute('data-rect')!)).toEqual({
+      x: 40,
+      y: 40,
+      width: 120,
+      height: 40,
+      opacity: 1,
+    });
+    expect(JSON.parse(pill.getAttribute('data-transition')!)).toEqual(
+      SLIDING_HIGHLIGHT_SPRING,
+    );
+
+    // Selected item hides pill (opacity -> 0) to prevent double-layered hover fill
+    fireEvent.pointerMove(itemSelected);
+    expect(screen.getByTestId('pill')).toHaveAttribute('data-visible', 'false');
+    expect(
+      JSON.parse(screen.getByTestId('pill').getAttribute('data-rect')!).opacity,
+    ).toBe(0);
+
+    // Re-hover unselected item, then disabled item hides pill
+    fireEvent.pointerMove(itemA);
+    expect(screen.getByTestId('pill')).toHaveAttribute('data-visible', 'true');
+    fireEvent.pointerMove(itemDisabled);
+    expect(screen.getByTestId('pill')).toHaveAttribute('data-visible', 'false');
+
+    // Pointer leave hides pill
+    fireEvent.pointerMove(itemA);
+    fireEvent.pointerLeave(grid);
+    expect(screen.getByTestId('pill')).toHaveAttribute('data-visible', 'false');
+
+    // Reduced motion swaps spring to quick fade fallback
+    rerender(<Harness reduced />);
+    expect(
+      JSON.parse(screen.getByTestId('pill').getAttribute('data-transition')!),
+    ).toEqual(reducedMotionTransition);
+  });
+});
+
 describe('use client directive preservation', () => {
   it('keeps "use client" at top of compiled client modules when dist exists', async () => {
     const {existsSync, readFileSync} = await import('node:fs');
     const {resolve} = await import('node:path');
     const files = [
       'packages/miyoo-design/dist/MiYooProvider.js',
+      'packages/miyoo-design/dist/SearchInput.js',
       'packages/miyoo-design/dist/motion/MorphSurface.js',
       'packages/miyoo-design/dist/motion/FluidContent.js',
       'packages/miyoo-design/dist/motion/SharedIndicator.js',
       'packages/miyoo-design/dist/motion/AnimatedNumber.js',
       'packages/miyoo-design/dist/motion/ViewMorph.js',
       'packages/miyoo-design/dist/motion/useIsomorphicLayoutEffect.js',
+      'packages/miyoo-design/dist/motion/useSlidingHighlight.js',
     ];
     for (const rel of files) {
       const full = resolve(process.cwd(), rel);
